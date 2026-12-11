@@ -1,0 +1,15 @@
+{
+  "checked_at": 1796971753.9255989,
+  "controls_not_public": [
+    {
+      "path": "/api/cancel",
+      "method": "POST",
+      "status": 404
+    },
+    {
+      "path": "/api/publish",
+      "method": "POST",
+      "status": 404
+    }
+  ]
+}

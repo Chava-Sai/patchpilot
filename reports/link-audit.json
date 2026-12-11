@@ -1,29 +1,29 @@
 {
-  "base": "http://127.0.0.1:8765",
+  "base": "https://patchpilot-chava-sai.vercel.app",
   "links": [
     {
       "text": "Skip to content",
-      "url": "http://127.0.0.1:8765/?preview",
+      "url": "https://patchpilot-chava-sai.vercel.app/?preview",
       "status": 200
     },
     {
       "text": "How the pipeline works",
-      "url": "http://127.0.0.1:8765/project-guide.html",
+      "url": "https://patchpilot-chava-sai.vercel.app/project-guide.html",
       "status": 200
     },
     {
       "text": "Completion audit",
-      "url": "http://127.0.0.1:8765/project-status.html",
+      "url": "https://patchpilot-chava-sai.vercel.app/project-status.html",
       "status": 200
     },
     {
       "text": "Testing guide",
-      "url": "http://127.0.0.1:8765/testing-guide.html",
+      "url": "https://patchpilot-chava-sai.vercel.app/testing-guide.html",
       "status": 200
     },
     {
       "text": "Research report",
-      "url": "http://127.0.0.1:8765/research-report.html",
+      "url": "https://patchpilot-chava-sai.vercel.app/research-report.html",
       "status": 200
     },
     {
@@ -38,7 +38,7 @@
     },
     {
       "text": "PatchPilot",
-      "url": "http://127.0.0.1:8765/",
+      "url": "https://patchpilot-chava-sai.vercel.app/",
       "status": 200
     },
     {
@@ -49,6 +49,11 @@
     {
       "text": "Read the literature context",
       "url": "https://github.com/Chava-Sai/patchpilot/blob/main/docs/LITERATURE_REVIEW.md",
+      "status": 200
+    },
+    {
+      "text": "Read the follow-up protocol, controls and results",
+      "url": "https://github.com/Chava-Sai/patchpilot/blob/main/reports/flask-frozen-v2-2026-12-11/REPORT.md",
       "status": 200
     }
   ],

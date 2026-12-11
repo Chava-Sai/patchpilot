@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-11",
+  "live": "https://patchpilot-chava-sai.vercel.app/",
+  "source": "https://github.com/Chava-Sai/patchpilot",
+  "deployment_id": "dpl_AvX9CTXV16pfPe2GKggQyNRvnehD",
+  "engineering_checks": {
+    "python_tests": 42,
+    "browser_tests": 12,
+    "webhook_tests": 10,
+    "docker_fixture_checks": 12,
+    "hosted_ci": "passed",
+    "production_accessibility_and_exposure": "passed",
+    "links_and_anchors": "11 destinations;6 anchors verified",
+    "e2e_issue_to_terminal_seconds": 52.393
+  },
+  "scope": "Controlled single-module GitHub repair App; source and report delivered; not a general autonomous repair service",
+  "research_outcomes": {
+    "v1_valid_model_patches": "0/4",
+    "v2_valid_model_patches": "0/2",
+    "v1_reference_controls": "2/4",
+    "v2_reference_controls": "2/2",
+    "human_acceptance": "unmeasured; AI review only",
+    "api_spend_usd": 0,
+    "compute_cost": "unmeasured"
+  },
+  "remaining": [
+    "General repository repair quality",
+    "Independent human acceptance study",
+    "Attributable hardware/energy cost",
+    "Always-on compute independent of the owner Mac"
+  ],
+  "merging": "No automatic merge; proposals remain drafts"
+}

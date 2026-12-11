@@ -24,7 +24,7 @@ The controlled App engineering milestone is implemented and deployed. The broade
 
 ## What remains a real limitation
 
-1. The first frozen model produced no valid patch on four real issues; the constrained7B follow-up on two new Flask issues also produced no valid patch. Localization, structured editing and output reliability need further development on separate development issues, followed by a new evaluation. This cannot be replaced by another prompt on the same frozen tasks and labelled fresh evidence.
+1. The first frozen model produced no valid patch on four real issues; the constrained 7B follow-up on two new Flask issues also produced no valid patch. Localization, structured editing and output reliability need further development on separate development issues, followed by a new evaluation. This cannot be replaced by another prompt on the same frozen tasks and labelled fresh evidence.
 2. Historical Requests tests exhibit certificate/environment failures even for reference fixes. Evaluator controls must be healthy before a comparative accuracy claim. See the report's control outcomes.
 3. Human acceptance is unmeasured. The owner delegated decisions to the assistant; an assistant review is not a human study. There are zero human-reviewed patches.
 4. Local inference API spend is$0. Hardware and electricity attribution are unknown; resource proxies are recorded, not called total cost.

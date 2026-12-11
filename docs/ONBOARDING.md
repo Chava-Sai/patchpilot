@@ -2,7 +2,7 @@
 
 This project supports one selected Python sample repository per installation. It is not a public service for arbitrary repositories. No paid model API is required. The browser preview is independent of the local execution worker.
 
-1. Clone the full source; run `npm ci`, `npm run build` and the Python tests. Python3.11+ and Node22 are required. See SETUP.md for Colima, Docker, kind, kube-router and the local Ollama model.
+1. Clone the full source; run `npm ci`, `npm run build` and the Python tests. Python 3.11+ and Node 22 are required. See SETUP.md for Colima, Docker, kind, kube-router and the local Ollama model.
 2. Copy `examples/sample_repo` into a repository you own named `patchpilot-sample`. Keep its calculator module and tests. The supported issue contract is empty-input validation for `mean(values)`.
 3. Register a separate private GitHub App with the owner-reviewed manifest:
    `python3 scripts/register_app.py https://YOUR-PROJECT.vercel.app --owner YOUR-LOGIN --name "PatchPilot YOUR-LOGIN"`.
@@ -15,8 +15,8 @@ This project supports one selected Python sample repository per installation. It
 ## Maintenance and recovery
 
 - Status: `python3 scripts/app_worker.py --status`.
-- Cooperative cancel: `python3 scripts/app_worker.py --cancel RUN_ID`. The current bounded operation finishes before cancellation takes effect. Model requests can take up to180seconds; tests have container deadlines.
-- Recovery: stop the worker first, inspect the failed/stale run, then `python3 scripts/app_worker.py --recover ISSUE_NUMBER --reason "explanation of infrastructure recovery"`. A running claim needs an expired120second heartbeat. A verified or published proposal cannot be retried this way. The previous run and reason remain in the recovery audit.
+- Cooperative cancel: `python3 scripts/app_worker.py --cancel RUN_ID`. The current bounded operation finishes before cancellation takes effect. Model requests can take up to 180 seconds; tests have container deadlines.
+- Recovery: stop the worker first, inspect the failed/stale run, then `python3 scripts/app_worker.py --recover ISSUE_NUMBER --reason "explanation of infrastructure recovery"`. A running claim needs an expired 120 second heartbeat. A verified or published proposal cannot be retried this way. The previous run and reason remain in the recovery audit.
 - Successful work is never automatically retried. Queue polling can recover from network outages without repeating model execution. A failed PR publication is an integration failure, not a successful repair delivery.
 - Traces: each terminal run has a credential-free OTLP JSON file under `.patchpilot/traces`. Set `PATCHPILOT_OTLP_ENDPOINT=http://127.0.0.1:4318/v1/traces` for a local collector. Collector failure preserves file evidence and does not change test outcomes. Jaeger may be run locally; its UI binds only to loopback.
 - Keep keys, controller credentials and SQLite private. Revoke the App installation to stop access. This setup deliberately avoids public multi-tenant compute and automatic merging.

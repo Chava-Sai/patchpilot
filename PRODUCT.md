@@ -20,7 +20,7 @@ No paid API or subscriptions. Use existing hardware. Report real measurements se
 PatchPilot. The owner rejected the storm-gray, pale-sky and sun-yellow treatment, then found the compact white version too plain. After viewing graphite, the owner asked to continue. The current direction uses layered graphite surfaces, pale text, slate rules, cobalt primary actions and light-blue selection and focus, with Instrument Sans and dark source evidence. Keep the evidence useful, human review explicit and motion limited to control feedback and phase-summary changes. The public review surface leads with the proposed fix and recorded replay. This continuation is not a formal quality approval.
 
 ## Evidence on Hand
-Three educational fixtures, real local AI pilot, verified Docker and Kubernetes execution, signed local webhook replay, real private GitHub draft PR, and local review history. The App produced draft PR #4 through real Vercel delivery and App authentication. No SWE-bench performance claim or maintainer acceptance study exists yet.
+Three educational fixtures, real local AI pilot, verified Docker and Kubernetes execution, signed local webhook replay, real private GitHub draft PR, and local review history. The App produced draft PR #4 through real Vercel delivery and App authentication. Two separately frozen real-issue studies retained zero usable model patches (0/4 and0/2). Official evaluator controls and failures are reported; no general accuracy or maintainer acceptance claim is made. Full source and verified CI are public.
 
 ## Product Principles
 Human review is mandatory. Verification evidence stays inspectable. Model output is untrusted. Failures remain visible. Free local operation is the default.

@@ -49,12 +49,20 @@ const fs = require("node:fs");
         if (seen.has(address)) continue;
         seen.add(address);
         const response = await context.request.get(address, { timeout: 30000 });
-        report.links.push({
-          text: link.text,
-          url: address,
-          status: response.status(),
-        });
-        expect(response.ok(), `${address}: ${response.status()}`).toBe(true);
+        let verified=response.ok();
+        const item={text:link.text,url:address,status:response.status()};
+        // GitHub can rate-limit anonymous HTML checks while the file remains valid.
+        // Verify the exact underlying public repository/file through its REST API.
+        if (!verified && response.status()===429 && url.hostname==='github.com') {
+          const parts=url.pathname.split('/').filter(Boolean);
+          let endpoint='https://api.github.com/repos/'+parts.slice(0,2).map(encodeURIComponent).join('/');
+          if(parts[2]==='blob' && parts.length>4) endpoint+='/contents/'+parts.slice(4).map(encodeURIComponent).join('/')+'?ref='+encodeURIComponent(parts[3]);
+          const alternative=await context.request.get(endpoint,{headers:{'User-Agent':'PatchPilot-LinkAudit','Accept':'application/vnd.github+json'},timeout:30000});
+          item.verificationMethod='GitHub REST resource; HTML temporarily rate-limited';
+          item.verificationStatus=alternative.status();verified=alternative.ok();
+        }
+        report.links.push(item);
+        expect(verified, `${address}: ${response.status()}`).toBe(true);
       }
       const images = await page
         .locator("img")

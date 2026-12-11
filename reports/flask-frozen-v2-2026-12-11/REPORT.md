@@ -1,12 +1,12 @@
 # Separately frozen Flask follow-up — 11 December 2026
 
-This experiment used the two remaining Flask issues in the same pinned SWE-bench Lite revision, with all v1 IDs excluded. The task IDs,7B model, constrained JSON edit schema and named-source localization policy were declared before inference. The v1 failure categories informed development; these two issue bodies and evaluation outcomes did not guide policy tuning. No failed output was retried.
+This experiment used the two remaining Flask issues in the same pinned SWE-bench Lite revision, with all v1 IDs excluded. The task IDs, 7B model, constrained JSON edit schema and named-source localization policy were declared before inference. The v1 failure categories informed development; these two issue bodies and evaluation outcomes did not guide policy tuning. No failed output was retried.
 
 ## Results
 
 Two attempts produced zero usable patches. One model response abstained with an empty edit list. The other response supplied replacement text that did not uniquely match the original. Both outputs were valid JSON, but valid syntax did not establish useful repair coverage. No generated candidate reached repository test evaluation. Regression rate and human acceptance remain unmeasured.
 
-Median source-retrieval/generation/validation time was15.911seconds. Local model API spend was$0.00per attempt; attributable hardware/energy cost is unknown. Timing excludes initial model download and evaluator environment installation.
+Median source-retrieval/generation/validation time was 15.911 seconds. Local model API spend was $0.00 per attempt; attributable hardware/energy cost is unknown. Timing excludes initial model download and evaluator environment installation.
 
 ## Official evaluator controls
 
