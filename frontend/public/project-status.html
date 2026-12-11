@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Project completion audit — PatchPilot project documentation."><title>Project completion audit — PatchPilot</title><link rel="stylesheet" href="/project-docs.css"><link rel="icon" href="/favicon.svg"></head><body><header><a href="/">PatchPilot</a><a href="/#workbench">Inspect a repair</a></header><main><h1>Project completion audit</h1><p class="lead">The controlled software-repair App, four-issue baseline and separate two-issue follow-up are implemented. General-purpose repair quality and independent human acceptance remain open.</p>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Project completion audit — PatchPilot project documentation."><title>Project completion audit — PatchPilot</title><link rel="stylesheet" href="/project-docs.css"><link rel="icon" href="/favicon.svg"></head><body><header><a href="/">PatchPilot</a><a href="/#workbench">Inspect a repair</a></header><main><h1>Project completion audit</h1><p class="lead">The controlled repair App is deployed. The local research agent now has three officially verified upstream repairs; dependable general repair and independent human acceptance remain open.</p>
 <p>Updated 11 December 2026. <a href="https://github.com/Chava-Sai/patchpilot">Full source on GitHub</a>.</p>
 <h2>Verified engineering deliverables</h2>
 <ul>
@@ -7,9 +7,9 @@
 <li>Draft-only publication with exact-source GitHub Check summary and line annotation; no automatic merge.</li>
 <li>Persistent evidence, cooperative cancellation, heartbeat leases and explicit audited recovery.</li>
 <li>OTLP trace export, verified in a local Jaeger collector, and a macOS login worker service.</li>
-<li>Public source and hosted CI:42 Python, 12 browser and 10 webhook tests passed.</li>
-<li>Fresh real issue completed in 52.393 seconds from creation, including delivery and queue delay; repair execution 16.264 seconds. Draft remained unmerged.</li>
-<li>Frozen SWE-bench dataset/model/environment configuration, all four unsuccessful model attempts, unchanged-behavior control, official evaluator and failure analysis.</li>
+<li>Public source and hosted CI: 53 Python, 12 browser, 10 webhook and 12 container fixture checks passed.</li>
+<li>A supported sample-repository issue completed in 52.393 seconds from creation, including delivery and queue delay; repair execution 16.264 seconds. Draft remained unmerged.</li>
+<li>Frozen dataset/model/source-policy configuration, official evaluator, unchanged/reference controls, working and failed patches, and per-issue failure analysis.</li>
 </ul>
 <h2>Research and operating limits</h2>
 <table>
@@ -22,11 +22,11 @@
 <tbody>
 <tr>
 <td>Real-issue resolution</td>
-<td>V1: 0/4 successes. V2: 0/2 successes on new Flask issues. Neither model policy produced a usable patch. These different studies are not pooled.</td>
+<td>V1: 0/4. V2: 0/2. V3: 1/4, including pytest-11143 with 114 existing tests preserved. V4 resolves 2/4 new issue IDs; all four reference controls pass and no candidate introduces a detected failure in its designated existing tests. These studies are not pooled into a general accuracy score.</td>
 </tr>
 <tr>
 <td>Regressions</td>
-<td>Unknown on the frozen set:0 evaluable model candidates. Zero coverage must not be described as zero regressions.</td>
+<td>V3 introduced regressions in 1 of 3 candidates with comparable existing-test coverage. One case has no designated coverage. Passing tests do not prove all behavior is preserved.</td>
 </tr>
 <tr>
 <td>Human acceptance</td>
@@ -34,7 +34,7 @@
 </tr>
 <tr>
 <td>Completion time</td>
-<td>One supported App issue measured end to end; the research report separately measures unsuccessful automated attempts. This is not a general latency estimate.</td>
+<td>One supported App issue measured end to end. V3 median generation: 44.912 seconds; generation plus per-instance evaluation: 184.719 seconds, excluding shared builds, downloads and queue delay. This is not hosted general-service latency.</td>
 </tr>
 <tr>
 <td>Cost</td>

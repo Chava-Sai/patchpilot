@@ -15,9 +15,9 @@ def evaluate(study, round_number, stages):
     manifest=json.loads((study/'manifest.json').read_text())
     dataset=Path('.patchpilot/research/evaluations')/study.name/'dataset.json'
     if not dataset.exists():raise ValueError('Missing private evaluator dataset')
-    if not (study/'predictions.jsonl').exists():raise ValueError('Generation must finish and seal predictions first')
+    if 'model' in stages and not (study/'predictions.jsonl').exists():raise ValueError('Generation must finish and seal predictions first')
     baseline=study/'baseline.jsonl'
-    if not baseline.exists():
+    if 'baseline' in stages and not baseline.exists():
         predictions=[]
         for item in json.loads((study/'agent-inputs.json').read_text()):
             sources=read_sources(Path('.patchpilot/research/repos')/item['repo'].replace('/','__'),item['base_commit'])

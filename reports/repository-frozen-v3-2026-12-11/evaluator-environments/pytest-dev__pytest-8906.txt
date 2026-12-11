@@ -1,0 +1,10 @@
+SOURCE_COMMIT=69356d20cfee9a81972dcbf93d8caf9eabe113e8
+Python 3.9.25
+attrs==23.1.0
+iniconfig==2.0.0
+packaging==23.1
+pluggy==0.13.1
+py==1.11.0
+# Editable Git install with no remote (pytest==7.0.0.dev36+g69356d20c)
+-e /testbed
+tomli==2.5.0

@@ -104,8 +104,10 @@ For frontend development, run `npm run dev` alongside the Python server. Vite pr
 
 MIT licensed. Instrument Sans retains its OFL license in `frontend/public/fonts/`. The abandoned photograph and prior visual iterations are archived under `.impeccable/archive/`. No paid design library is required.
 
-## Operational and research completion work
+## Operational and research evidence
 
 The worker now supports durable cancellation, heartbeat leases, explicit audited recovery, exact-source draft Check runs and OTLP trace export. A macOS login service is available; it still requires an awake connected Mac. The [frozen real-issue study and its retained failures](reports/swebench-2026-12-11/REPORT.md) distinguish generation failures from evaluator-control problems. See [research context](docs/LITERATURE_REVIEW.md) and the [owner review sheet](reports/OWNER_REVIEW.md).
 
 The [separately frozen 7B Flask follow-up](reports/flask-frozen-v2-2026-12-11/REPORT.md) also produced 0/2 usable model patches; both reference controls passed. These negative results constrain the general-repair claim and are retained with raw predictions. The controlled App repair path is independently verified in [end-to-end evidence](reports/operations-e2e.json).
+
+The [repair-quality report](reports/REPAIR_QUALITY.md) records three official real-issue resolutions: pytest-11143, SymPy-23262 and SymPy-22714. V3 resolves 1/4 attempts, including a separate failed candidate with regressions; the issue-disjoint V4 follow-up resolves 2/4 with no introduced failures in its designated existing tests. [Local repository research](docs/REPOSITORY_REPAIR.md) uses Qwen3.5 9B, source-aware retrieval and bounded source edits; this path is separate from the installed sample App adapter. Further issue-disjoint cohorts retain every attempt.

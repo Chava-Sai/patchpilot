@@ -4,12 +4,12 @@
 
 ## Results
 
-| Issue | Valid patch | Official resolved | Failing issue tests | Existing tests preserved | Reference control |
+| Issue | Valid patch | Official resolved | Issue tests passed | Existing tests preserved | Reference control |
 | --- | --- | --- | --- | --- | --- |
-| sympy__sympy-24102 | patch_generated | False | 0/2 | No comparable tests | True |
-| sympy__sympy-20442 | patch_generated | False | 0/1 | 18/24 | True |
-| pytest-dev__pytest-8906 | patch_generated | False | 0/1 | 84/84 | True |
-| pytest-dev__pytest-11143 | patch_generated | True | 1/1 | 114/114 | True |
+| sympy__sympy-24102 | Yes | No | 0/2 | No comparable tests | Pass |
+| sympy__sympy-20442 | Yes | No | 0/1 | 18/24 | Pass |
+| pytest-dev__pytest-8906 | Yes | No | 0/1 | 84/84 | Pass |
+| pytest-dev__pytest-11143 | Yes | Yes | 1/1 | 114/114 | Pass |
 
 - Valid source patches: 4/4; completed official model evaluations: 4/4.
 - Reference environment controls: 4/4 resolved. Unchanged-code controls: 0/4 resolved. Reference fixes are controls only and never count as model repairs.
@@ -21,11 +21,11 @@
 
 ## Frozen protocol and input separation
 
-The manifest pins dataset revision/checksum, task IDs, base commits, local model digest, inference settings, agent/runner code hashes and budget before inference. Canonical-input audit verifies that only issue text, repository name, ID and base commit reach generation. Reference patches and evaluation tests are kept in the ignored evaluator directory and are not supplied to the agent. See input-audit.json, generation-provenance.json and predictions.jsonl.
+The manifest pins dataset revision/checksum, task IDs, base commits, local model digest, inference settings, agent/runner code hashes and budget before inference. Its call budget is 3; the declared generation policy is: Symbol-aware BM25 and model localization;2files/22000source characters; raw SEARCH/REPLACE source anchors; one static-validation-only correction. No evaluator feedback or gold/test input. Canonical-input audit verifies that only issue text, repository name, ID and base commit reach generation. Reference patches and evaluation tests are kept in the ignored evaluator directory and are not supplied to the agent. See input-audit.json, generation-provenance.json and predictions.jsonl.
 
 The agent reads pinned Git blobs without executing repository code on the host. BM25 and Python symbols retrieve implementations; a model call selects source targets. Raw SEARCH/REPLACE blocks preserve Python quotes and newlines. Edits must match a unique visible source anchor, respect source boundaries and parse as Python. At most one static-validation correction is permitted. No official test feedback is used to retry a candidate in this study. Tests execute in the official harness's disposable Docker containers inside the local Linux VM. This research evaluator is separate from the controlled Kubernetes App runner.
 
-Source excerpts retain upstream license notices in upstream-licenses/. Full model final outputs are retained in *.agent.json; hidden model reasoning is not exported.
+The retained model-evaluator image IDs, verified base commits and installed package lists are in container-images.json and evaluator-environments/. They were captured after grading, not pre-registered. V3 reference images were rebuilt for model grading; V4 reused instance images across stages. Source excerpts retain upstream license notices in upstream-licenses/. Full model final outputs are retained in *.agent.json; hidden model reasoning is not exported.
 
 ## Interpretation and limitations
 

@@ -1,0 +1,26 @@
+{
+  "sympy__sympy-24102": {
+    "official_test_seconds": 2.53,
+    "instance_image_reused": false,
+    "evaluator_wall_seconds": 204.414,
+    "source_log_sha256": "ae802d1316647eef02a4d5450e4c4e74659f5d3cd3af8707bd3ab9374f2618b9"
+  },
+  "sympy__sympy-20442": {
+    "official_test_seconds": 4.67,
+    "instance_image_reused": false,
+    "evaluator_wall_seconds": 190.351,
+    "source_log_sha256": "dcf2c48a7b9f74c3d7e884bdc5db9b934b80c43995313745813512c4695a6be0"
+  },
+  "pytest-dev__pytest-8906": {
+    "official_test_seconds": 5.84,
+    "instance_image_reused": false,
+    "evaluator_wall_seconds": 81.621,
+    "source_log_sha256": "51015b6e8e012baa1e8fee0b0d91727a98facf684e660d51acb7e8e7bba8fb2b"
+  },
+  "pytest-dev__pytest-11143": {
+    "official_test_seconds": 7.05,
+    "instance_image_reused": false,
+    "evaluator_wall_seconds": 73.407,
+    "source_log_sha256": "482509d9494346c2d9dad7285cec1e16e45c71e5d44c40353972736209618c1d"
+  }
+}

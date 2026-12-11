@@ -1,0 +1,664 @@
+{
+  "source_context": {
+    "sympy/geometry/point.py": {
+      "sha256": "54b6446efd9876eee6430a67f75728d0e2957a5cbff5901bf29449a111d5a52e",
+      "total_lines": 1376,
+      "blocks": [
+        {
+          "start_line": 1,
+          "end_line": 25,
+          "source": "\"\"\"Geometrical Points.\n\nContains\n========\nPoint\nPoint2D\nPoint3D\n\nWhen methods of Point require 1 or more points as arguments, they\ncan be passed as a sequence of coordinates or Points:\n\n>>> from sympy.geometry.point import Point\n>>> Point(1, 1).is_collinear((2, 2), (3, 4))\nFalse\n>>> Point(1, 1).is_collinear(Point(2, 2), Point(3, 4))\nFalse\n\n\"\"\"\n\nimport warnings\n\nfrom sympy.core import S, sympify, Expr\nfrom sympy.core.add import Add\nfrom sympy.core.containers import Tuple\nfrom sympy.core.numbers import Float\n"
+        },
+        {
+          "start_line": 107,
+          "end_line": 180,
+          "source": "    is_Point = True\n\n    def __new__(cls, *args, **kwargs):\n        evaluate = kwargs.get('evaluate', global_parameters.evaluate)\n        on_morph = kwargs.get('on_morph', 'ignore')\n\n        # unpack into coords\n        coords = args[0] if len(args) == 1 else args\n\n        # check args and handle quickly handle Point instances\n        if isinstance(coords, Point):\n            # even if we're mutating the dimension of a point, we\n            # don't reevaluate its coordinates\n            evaluate = False\n            if len(coords) == kwargs.get('dim', len(coords)):\n                return coords\n\n        if not is_sequence(coords):\n            raise TypeError(filldedent('''\n                Expecting sequence of coordinates, not `{}`'''\n                                       .format(func_name(coords))))\n        # A point where only `dim` is specified is initialized\n        # to zeros.\n        if len(coords) == 0 and kwargs.get('dim', None):\n            coords = (S.Zero,)*kwargs.get('dim')\n\n        coords = Tuple(*coords)\n        dim = kwargs.get('dim', len(coords))\n\n        if len(coords) < 2:\n            raise ValueError(filldedent('''\n                Point requires 2 or more coordinates or\n                keyword `dim` > 1.'''))\n        if len(coords) != dim:\n            message = (\"Dimension of {} needs to be changed \"\n                       \"from {} to {}.\").format(coords, len(coords), dim)\n            if on_morph == 'ignore':\n                pass\n            elif on_morph == \"error\":\n                raise ValueError(message)\n            elif on_morph == 'warn':\n                warnings.warn(message)\n            else:\n                raise ValueError(filldedent('''\n                        on_morph value should be 'error',\n                        'warn' or 'ignore'.'''))\n        if any(coords[dim:]):\n            raise ValueError('Nonzero coordinates cannot be removed.')\n        if any(a.is_number and im(a) for a in coords):\n            raise ValueError('Imaginary coordinates are not permitted.')\n        if not all(isinstance(a, Expr) for a in coords):\n            raise TypeError('Coordinates must be valid SymPy expressions.')\n\n        # pad with zeros appropriately\n        coords = coords[:dim] + (S.Zero,)*(dim - len(coords))\n\n        # Turn any Floats into rationals and simplify\n        # any expressions before we instantiate\n        if evaluate:\n            coords = coords.xreplace({\n                f: simplify(nsimplify(f, rational=True))\n                 for f in coords.atoms(Float)})\n\n        # return 2D or 3D instances\n        if len(coords) == 2:\n            kwargs['_nocheck'] = True\n            return Point2D(*coords, **kwargs)\n        elif len(coords) == 3:\n            kwargs['_nocheck'] = True\n            return Point3D(*coords, **kwargs)\n\n        # the general Point\n        return GeometryEntity.__new__(cls, *coords)\n\n"
+        },
+        {
+          "start_line": 222,
+          "end_line": 222,
+          "source": "        coords = [simplify(a + b) for a, b in zip(s, o)]\n"
+        },
+        {
+          "start_line": 231,
+          "end_line": 231,
+          "source": "        coords = [simplify(x/divisor) for x in self.args]\n"
+        },
+        {
+          "start_line": 279,
+          "end_line": 279,
+          "source": "        coords = [simplify(x*factor) for x in self.args]\n"
+        },
+        {
+          "start_line": 288,
+          "end_line": 288,
+          "source": "        coords = [-x for x in self.args]\n"
+        },
+        {
+          "start_line": 302,
+          "end_line": 302,
+          "source": "        dim = getattr(cls, '_ambient_dimension', None)\n"
+        },
+        {
+          "start_line": 304,
+          "end_line": 304,
+          "source": "        dim = kwargs.get('dim', dim)\n"
+        },
+        {
+          "start_line": 307,
+          "end_line": 307,
+          "source": "            dim = max(i.ambient_dimension for i in points)\n"
+        },
+        {
+          "start_line": 327,
+          "end_line": 327,
+          "source": "        points = Point._normalize_dimension(*[Point(i) for i in args])\n"
+        },
+        {
+          "start_line": 329,
+          "end_line": 329,
+          "source": "        points = [i - origin for i in points[1:]]\n"
+        },
+        {
+          "start_line": 380,
+          "end_line": 380,
+          "source": "        points = cls._normalize_dimension(*[Point(i) for i in points])\n"
+        },
+        {
+          "start_line": 384,
+          "end_line": 384,
+          "source": "        points = list(uniq(points))\n"
+        },
+        {
+          "start_line": 442,
+          "end_line": 442,
+          "source": "            p = Point(p)  # raise the error via Point\n"
+        },
+        {
+          "start_line": 481,
+          "end_line": 481,
+          "source": "        coords = [x.evalf(n=dps, **options) for x in self.args]\n"
+        },
+        {
+          "start_line": 558,
+          "end_line": 560,
+          "source": "        points = (self,) + args\n        points = Point._normalize_dimension(*[Point(i) for i in points])\n        points = list(uniq(points))\n"
+        },
+        {
+          "start_line": 601,
+          "end_line": 603,
+          "source": "        points = (self,) + args\n        points = Point._normalize_dimension(*[Point(i) for i in points])\n        points = list(uniq(points))\n"
+        },
+        {
+          "start_line": 607,
+          "end_line": 607,
+          "source": "        points = [p - origin for p in points]\n"
+        },
+        {
+          "start_line": 725,
+          "end_line": 725,
+          "source": "        dim = self.ambient_dimension\n"
+        },
+        {
+          "start_line": 910,
+          "end_line": 917,
+          "source": "    _ambient_dimension = 2\n\n    def __new__(cls, *args, _nocheck=False, **kwargs):\n        if not _nocheck:\n            kwargs['dim'] = 2\n            args = Point(*args, **kwargs)\n        return GeometryEntity.__new__(cls, *args)\n\n"
+        },
+        {
+          "start_line": 1025,
+          "end_line": 1041,
+          "source": "        return Point(self.x + x, self.y + y)\n\n    @property\n    def coordinates(self):\n        \"\"\"\n        Returns the two coordinates of the Point.\n\n        Examples\n        ========\n\n        >>> from sympy import Point2D\n        >>> p = Point2D(0, 1)\n        >>> p.coordinates\n        (0, 1)\n        \"\"\"\n        return self.args\n\n"
+        },
+        {
+          "start_line": 1117,
+          "end_line": 1124,
+          "source": "    _ambient_dimension = 3\n\n    def __new__(cls, *args, _nocheck=False, **kwargs):\n        if not _nocheck:\n            kwargs['dim'] = 3\n            args = Point(*args, **kwargs)\n        return GeometryEntity.__new__(cls, *args)\n\n"
+        },
+        {
+          "start_line": 1186,
+          "end_line": 1186,
+          "source": "        a = self.direction_ratio(point)\n"
+        },
+        {
+          "start_line": 1316,
+          "end_line": 1332,
+          "source": "        return Point3D(self.x + x, self.y + y, self.z + z)\n\n    @property\n    def coordinates(self):\n        \"\"\"\n        Returns the three coordinates of the Point.\n\n        Examples\n        ========\n\n        >>> from sympy import Point3D\n        >>> p = Point3D(0, 1, 2)\n        >>> p.coordinates\n        (0, 1, 2)\n        \"\"\"\n        return self.args\n\n"
+        }
+      ]
+    }
+  },
+  "targets": [
+    {
+      "path": "sympy/geometry/point.py",
+      "symbol": "Point.__new__"
+    }
+  ],
+  "ranking": [
+    {
+      "path": "sympy/parsing/sympy_parser.py",
+      "score": 821.622,
+      "symbols": [
+        {
+          "name": "parse_expr",
+          "start": 918,
+          "end": 1100,
+          "kind": "FunctionDef",
+          "score": 344.25849038323145
+        },
+        {
+          "name": "eval_expr",
+          "start": 907,
+          "end": 915,
+          "kind": "FunctionDef",
+          "score": 280.6154910897139
+        },
+        {
+          "name": "convert_equals_signs",
+          "start": 845,
+          "end": 879,
+          "kind": "FunctionDef",
+          "score": 204.7798051487737
+        },
+        {
+          "name": "implicit_multiplication",
+          "start": 462,
+          "end": 484,
+          "kind": "FunctionDef",
+          "score": 177.38632842121785
+        },
+        {
+          "name": "implicit_application",
+          "start": 487,
+          "end": 509,
+          "kind": "FunctionDef",
+          "score": 175.70696783713686
+        }
+      ]
+    },
+    {
+      "path": "sympy/geometry/point.py",
+      "score": 585.834,
+      "symbols": [
+        {
+          "name": "Point2D",
+          "start": 860,
+          "end": 1070,
+          "kind": "ClassDef",
+          "score": 228.6423987354126
+        },
+        {
+          "name": "Point",
+          "start": 42,
+          "end": 857,
+          "kind": "ClassDef",
+          "score": 203.2499236851485
+        },
+        {
+          "name": "Point.__add__",
+          "start": 186,
+          "end": 223,
+          "kind": "FunctionDef",
+          "score": 103.13326350591447
+        },
+        {
+          "name": "Point.__new__",
+          "start": 109,
+          "end": 179,
+          "kind": "FunctionDef",
+          "score": 98.5112283088188
+        },
+        {
+          "name": "Point.__mul__",
+          "start": 251,
+          "end": 280,
+          "kind": "FunctionDef",
+          "score": 94.39611398599449
+        }
+      ]
+    },
+    {
+      "path": "sympy/core/sympify.py",
+      "score": 528.174,
+      "symbols": [
+        {
+          "name": "sympify",
+          "start": 97,
+          "end": 480,
+          "kind": "FunctionDef",
+          "score": 109.37576055453276
+        },
+        {
+          "name": "_sympify",
+          "start": 483,
+          "end": 509,
+          "kind": "FunctionDef",
+          "score": 25.79577662963574
+        },
+        {
+          "name": "CantSympify",
+          "start": 35,
+          "end": 60,
+          "kind": "ClassDef",
+          "score": 25.195065919113244
+        },
+        {
+          "name": "SympifyError",
+          "start": 17,
+          "end": 28,
+          "kind": "ClassDef",
+          "score": 18.61452048977231
+        },
+        {
+          "name": "kernS",
+          "start": 512,
+          "end": 611,
+          "kind": "FunctionDef",
+          "score": 16.629605484713565
+        }
+      ]
+    },
+    {
+      "path": "sympy/parsing/ast_parser.py",
+      "score": 450.243,
+      "symbols": [
+        {
+          "name": "parse_expr",
+          "start": 64,
+          "end": 79,
+          "kind": "FunctionDef",
+          "score": 305.30925208218207
+        },
+        {
+          "name": "Transform",
+          "start": 28,
+          "end": 62,
+          "kind": "ClassDef",
+          "score": 106.2307543466828
+        },
+        {
+          "name": "Transform.__init__",
+          "start": 30,
+          "end": 33,
+          "kind": "FunctionDef",
+          "score": 95.02431364618046
+        },
+        {
+          "name": "Transform.visit_Name",
+          "start": 44,
+          "end": 55,
+          "kind": "FunctionDef",
+          "score": 49.15932546671973
+        },
+        {
+          "name": "Transform.visit_Num",
+          "start": 35,
+          "end": 42,
+          "kind": "FunctionDef",
+          "score": 8.328012477569239
+        }
+      ]
+    },
+    {
+      "path": "sympy/vector/point.py",
+      "score": 429.815,
+      "symbols": [
+        {
+          "name": "Point",
+          "start": 9,
+          "end": 151,
+          "kind": "ClassDef",
+          "score": 186.73486214603247
+        },
+        {
+          "name": "Point.express_coordinates",
+          "start": 121,
+          "end": 148,
+          "kind": "FunctionDef",
+          "score": 41.69190285939388
+        },
+        {
+          "name": "Point.__new__",
+          "start": 14,
+          "end": 41,
+          "kind": "FunctionDef",
+          "score": 31.61987908156925
+        },
+        {
+          "name": "Point.locate_new",
+          "start": 93,
+          "end": 119,
+          "kind": "FunctionDef",
+          "score": 19.809454239500262
+        },
+        {
+          "name": "Point.position_wrt",
+          "start": 43,
+          "end": 91,
+          "kind": "FunctionDef",
+          "score": 17.621752439568944
+        }
+      ]
+    },
+    {
+      "path": "sympy/physics/vector/point.py",
+      "score": 412.576,
+      "symbols": [
+        {
+          "name": "Point",
+          "start": 8,
+          "end": 621,
+          "kind": "ClassDef",
+          "score": 167.15945098603754
+        },
+        {
+          "name": "Point._pdict_list",
+          "start": 70,
+          "end": 115,
+          "kind": "FunctionDef",
+          "score": 31.724574712421905
+        },
+        {
+          "name": "Point.set_pos",
+          "start": 339,
+          "end": 368,
+          "kind": "FunctionDef",
+          "score": 27.509637668805237
+        },
+        {
+          "name": "Point.locatenew",
+          "start": 251,
+          "end": 280,
+          "kind": "FunctionDef",
+          "score": 26.63693033385402
+        },
+        {
+          "name": "Point.vel",
+          "start": 499,
+          "end": 579,
+          "kind": "FunctionDef",
+          "score": 26.542179261737722
+        }
+      ]
+    },
+    {
+      "path": "sympy/diffgeom/diffgeom.py",
+      "score": 304.19,
+      "symbols": [
+        {
+          "name": "Point",
+          "start": 793,
+          "end": 873,
+          "kind": "ClassDef",
+          "score": 199.03929333901195
+        },
+        {
+          "name": "BaseScalarField",
+          "start": 876,
+          "end": 977,
+          "kind": "ClassDef",
+          "score": 38.6765765362336
+        },
+        {
+          "name": "CoordinateSymbol",
+          "start": 715,
+          "end": 790,
+          "kind": "ClassDef",
+          "score": 37.950263408727054
+        },
+        {
+          "name": "Patch",
+          "start": 90,
+          "end": 158,
+          "kind": "ClassDef",
+          "score": 37.245192811481516
+        },
+        {
+          "name": "CoordSystem",
+          "start": 161,
+          "end": 712,
+          "kind": "ClassDef",
+          "score": 33.431398234433
+        }
+      ]
+    },
+    {
+      "path": "sympy/assumptions/assume.py",
+      "score": 280.281,
+      "symbols": [
+        {
+          "name": "UndefinedPredicate.eval",
+          "start": 423,
+          "end": 453,
+          "kind": "FunctionDef",
+          "score": 181.21444709071437
+        },
+        {
+          "name": "Predicate.eval",
+          "start": 341,
+          "end": 352,
+          "kind": "FunctionDef",
+          "score": 162.90002837783524
+        },
+        {
+          "name": "Predicate",
+          "start": 225,
+          "end": 356,
+          "kind": "ClassDef",
+          "score": 36.363266655698595
+        },
+        {
+          "name": "UndefinedPredicate",
+          "start": 359,
+          "end": 453,
+          "kind": "ClassDef",
+          "score": 32.77235360167185
+        },
+        {
+          "name": "AppliedPredicate",
+          "start": 81,
+          "end": 172,
+          "kind": "ClassDef",
+          "score": 31.211460190658737
+        }
+      ]
+    },
+    {
+      "path": "sympy/core/numbers.py",
+      "score": 279.954,
+      "symbols": [
+        {
+          "name": "Integer",
+          "start": 2052,
+          "end": 2505,
+          "kind": "ClassDef",
+          "score": 179.82503451592083
+        },
+        {
+          "name": "ImaginaryUnit",
+          "start": 4387,
+          "end": 4468,
+          "kind": "ClassDef",
+          "score": 42.69779326670395
+        },
+        {
+          "name": "ImaginaryUnit._eval_power",
+          "start": 4434,
+          "end": 4461,
+          "kind": "FunctionDef",
+          "score": 36.96960856445661
+        },
+        {
+          "name": "NegativeInfinity",
+          "start": 3483,
+          "end": 3647,
+          "kind": "ClassDef",
+          "score": 35.09532614279532
+        },
+        {
+          "name": "Number",
+          "start": 552,
+          "end": 852,
+          "kind": "ClassDef",
+          "score": 33.672165909956696
+        }
+      ]
+    },
+    {
+      "path": "sympy/logic/boolalg.py",
+      "score": 264.652,
+      "symbols": [
+        {
+          "name": "Implies.eval",
+          "start": 1215,
+          "end": 1239,
+          "kind": "FunctionDef",
+          "score": 172.8497921398741
+        },
+        {
+          "name": "ITE.eval",
+          "start": 1405,
+          "end": 1434,
+          "kind": "FunctionDef",
+          "score": 163.64012676559054
+        },
+        {
+          "name": "Exclusive.eval",
+          "start": 1468,
+          "end": 1473,
+          "kind": "FunctionDef",
+          "score": 158.21861615348692
+        },
+        {
+          "name": "Nand.eval",
+          "start": 1096,
+          "end": 1098,
+          "kind": "FunctionDef",
+          "score": 156.87158685718128
+        },
+        {
+          "name": "Nor.eval",
+          "start": 1130,
+          "end": 1132,
+          "kind": "FunctionDef",
+          "score": 156.87158685718128
+        }
+      ]
+    }
+  ],
+  "calls": [
+    {
+      "options": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "seed": 42,
+        "num_ctx": 24576,
+        "num_predict": 3072,
+        "presence_penalty": 0,
+        "repeat_penalty": 1
+      },
+      "think": true,
+      "prompt_sha256": "73189c2da2e0e34275bbaa4cef80928a8e52249681b951d9aaf3afd44f69a7a8",
+      "input_tokens": 1591,
+      "output_tokens": 3072,
+      "seconds": 76.587,
+      "done_reason": "length",
+      "response": "",
+      "call": 1,
+      "stage": "localization"
+    },
+    {
+      "options": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "seed": 42,
+        "num_ctx": 24576,
+        "num_predict": 3072,
+        "presence_penalty": 0,
+        "repeat_penalty": 1
+      },
+      "think": true,
+      "prompt_sha256": "c9ffa2c577da784183e204243d3b67fd3decd8f08b434b8d2542c311b82b2ebf",
+      "input_tokens": 5994,
+      "output_tokens": 574,
+      "seconds": 35.282,
+      "done_reason": "stop",
+      "response": "{\"targets\": [{\"path\": \"sympy/geometry/point.py\", \"symbol\": \"Point.__new__\"}] }",
+      "call": 2,
+      "stage": "context_refinement"
+    },
+    {
+      "options": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "seed": 42,
+        "num_ctx": 24576,
+        "num_predict": 6144,
+        "presence_penalty": 0,
+        "repeat_penalty": 1
+      },
+      "think": true,
+      "prompt_sha256": "bca79ab4e085a86e5500bf85652cc31c82fba399c324651e1bb873d8c8fb6126",
+      "input_tokens": 2589,
+      "output_tokens": 653,
+      "seconds": 26.514,
+      "done_reason": "stop",
+      "response": "FILE: sympy/geometry/point.py\n<<<<<<< SEARCH\n        if any(a.is_number and im(a) for a in coords):\n            raise ValueError('Imaginary coordinates are not permitted.')\n=======\n        if any(a.is_number and im(a) and evaluate for a in coords):\n            raise ValueError('Imaginary coordinates are not permitted.')\n>>>>>>> REPLACE",
+      "call": 3,
+      "stage": "editing"
+    },
+    {
+      "options": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0.0,
+        "seed": 42,
+        "num_ctx": 24576,
+        "num_predict": 3072,
+        "presence_penalty": 1.5,
+        "repeat_penalty": 1
+      },
+      "think": false,
+      "prompt_sha256": "61e68e55c034cfa0b7cf35cbecd3a70ec47dc1cc6a2a7198f34a32e6b1b19fe8",
+      "input_tokens": 2625,
+      "output_tokens": 741,
+      "seconds": 29.871,
+      "done_reason": "stop",
+      "response": "{\n  \"revise\": true,\n  \"feedback\": \"The proposed change incorrectly modifies the validation logic. The error message 'Imaginary coordinates are not permitted' is intended to catch cases where user-provided data contains explicit imaginary units (like `I` or `im(a)`), regardless of whether evaluation is enabled or disabled. \\n\\nIn the reported issue, `Integer(1)` and `Integer(2)` are real numbers (`is_number=True`) with zero imaginary parts (`im(a)=0`). The condition `im(a) for a in coords` evaluates to `False`, so no error should be raised.\\n\\nThe user's code fails because `evaluate=False` prevents the automatic simplification of `Integer(1)` (which is already simple) but more importantly, the parsing flow with `evaluate=False` might be triggering different transformation paths or the issue description implies a misunderstanding of why it failed in the first place. However, looking closely at the traceback: \\n\\nThe error occurs inside `Point2D.__new__` -> `Point.__new__`. \\nThe check `if any(a.is_number and im(a) for a in coords):` checks if any coordinate is a number AND has an imaginary part.\\nFor `Integer(1)`, `im(Integer(1))` is 0. So the condition should be false.\\n\\nWait, let's re-read the error trace carefully.\\nThe user runs: `sp.S('Point2D(Integer(1),Integer(2))')` inside `evaluate(False)`.\\nInside `parse_expr`, it calls `eval`. The string becomes `Point2D(Integer(1), Integer(2))`. \\nThis constructs a `Point2D`. `Point2D.__new__` calls `Point(*args, **kwargs)`. \\n`Point.__new__` receives `(Integer(1), Integer(2))`. It unpacks them into `coords = (Integer(1), Integer(2))`. \\nThe check `if any(a.is_number and im(a) for a in coords)` iterates over `Integer(1)` and `Integer(2)`. Both are numbers. `im(Integer(1))` is 0. The condition should be false.\\n\\nWhy did the user get the error? \\nAh, I see the issue now. In the original code provided in the prompt (lines 153), the check is: `if any(a.is_number and im(a) for a in coords):`. \\nIf the user's environment had some weird state or if my assumption about `im(Integer(1))` being 0 is wrong in that specific version/context, maybe? No, `Integer` is definitely real.\\n\\nLet's look at the traceback again. The error is `ValueError: Imaginary coordinates are not permitted.` raised at line 912 (in the user's stack trace) which corresponds to the check in the source code provided.\\n\\nIs it possible that `im(a)` returns something non-zero for `Integer`? No. \\nIs it possible `a.is_number` is false? No.\\n\\nWait, maybe the issue is NOT with the condition itself but how `evaluate=False` interacts with the parsing of the string arguments? \\nActually, looking at the user's command: `sp.S('Point2D(Integer(1),Integer(2))')`. The string contains `Integer(1)`. When parsed with `evaluate=False`, does it behave differently?\\n\\nLet's reconsider the \"            \t\t}",
+      "call": 4,
+      "stage": "semantic_review"
+    },
+    {
+      "options": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "seed": 42,
+        "num_ctx": 24576,
+        "num_predict": 6144,
+        "presence_penalty": 0,
+        "repeat_penalty": 1
+      },
+      "think": true,
+      "prompt_sha256": "50829bed0f180ef0c7eaf2956c291f7cc85617d10c1e0afad2942ec77553dd98",
+      "input_tokens": 3416,
+      "output_tokens": 535,
+      "seconds": 23.379,
+      "done_reason": "stop",
+      "response": "FILE: sympy/geometry/point.py\n<<<<<<< SEARCH\n        if any(a.is_number and im(a) for a in coords):\n            raise ValueError('Imaginary coordinates are not permitted.')\n=======\n        if evaluate and any(a.is_number and im(a) for a in coords):\n            raise ValueError('Imaginary coordinates are not permitted.')\n>>>>>>> REPLACE",
+      "call": 5,
+      "stage": "review_revision"
+    }
+  ],
+  "validation_error": null,
+  "changed_files": [
+    "sympy/geometry/point.py"
+  ]
+}

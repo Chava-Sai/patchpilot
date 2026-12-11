@@ -1,0 +1,13 @@
+--- a/src/_pytest/nodes.py
++++ b/src/_pytest/nodes.py
+@@ -278,8 +278,10 @@
+             raise ValueError("is not a string or pytest.mark.* Marker")
+         self.keywords[marker_.name] = marker_
+         if append:
++            self.keywords[marker_.name].mark = marker_.mark
+             self.own_markers.append(marker_.mark)
+         else:
++            self.keywords[marker_.name].mark = marker_.mark
+             self.own_markers.insert(0, marker_.mark)
+ 
+     def iter_markers(self, name: Optional[str] = None) -> Iterator[Mark]:

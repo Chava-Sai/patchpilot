@@ -46,7 +46,7 @@ DOCKER_HOST=unix:///Users/sai/.colima/patchpilot/docker.sock \
   --run_id patchpilot-repository-v4-model
 ```
 
-Adapt the Docker socket on another machine. Reference controls use `--predictions_path gold` and a separate `positive-control` run ID. Baselines add a comment to original source and have their own `baseline` prediction label/run ID. Keeping instance images only saves rebuild time; it does not reuse running containers. Official aggregate reports are written to the working directory by this harness version. The summarizer copies aggregate and per-case grading evidence into the study folder.
+Adapt the Docker socket on another machine. Reference controls use `--predictions_path gold` and a separate `positive-control` run ID. Baselines add a comment to original source and have their own `baseline` prediction label/run ID. Keeping instance images only saves rebuild time; it does not reuse running containers. After grading, archive_evaluator_environment.py records retained image IDs, verifies source commits and captures installed packages in read-only containers with networking disabled. These are post-evaluation records, not pre-registered image digests; V3 reference images were rebuilt for model grading, whereas V4 reused instance images across stages. Official aggregate reports are written to the working directory by this harness version. The summarizer copies aggregate and per-case grading evidence into the study folder.
 
 ## How to read the evidence
 

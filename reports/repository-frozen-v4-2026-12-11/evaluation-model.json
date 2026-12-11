@@ -1,0 +1,27 @@
+{
+  "command": [
+    ".patchpilot/research/venv/bin/python",
+    "-m",
+    "swebench.harness.run_evaluation",
+    "--dataset_name",
+    ".patchpilot/research/evaluations/repository-frozen-v4-2026-12-11/dataset.json",
+    "--predictions_path",
+    "reports/repository-frozen-v4-2026-12-11/predictions.jsonl",
+    "--max_workers",
+    "1",
+    "--namespace",
+    "",
+    "--timeout",
+    "600",
+    "--cache_level",
+    "instance",
+    "--run_id",
+    "patchpilot-repository-v4-model"
+  ],
+  "started_at": 1796981934.8240068,
+  "stage": "model",
+  "cache_scope": "instance images only; each stage creates new containers",
+  "returncode": 0,
+  "seconds": 81.243,
+  "aggregate_report": "patchpilot-repository-v4.patchpilot-repository-v4-model.json"
+}

@@ -1,4 +1,27 @@
-<p class="lead">Four real software issues attempted. No valid model patch produced.</p>
+<p class="lead">The local model repaired three real upstream issues across two fresh frozen sets.</p>
+<p>One pytest repair preserves 114 designated existing tests. Two SymPy repairs preserve 61 and 11 respectively. Each passes its official issue test in a disposable container. All remain proposals for review; none has been merged or independently accepted by a person.</p>
+<h2>Fresh issue results</h2>
+<table><thead><tr><th>Frozen study</th><th>Issues resolved</th><th>Reference controls</th></tr></thead><tbody>
+<tr><td>V3: local 9B model, symbol context and source anchors</td><td>1 of 4</td><td>4 of 4 pass</td></tr>
+<tr><td>V4: refined context and source review</td><td>2 of 4</td><td>4 of 4 pass</td></tr>
+</tbody></table>
+<p>All attempts remain visible. V3 also produced three unsuccessful patches, including one that introduced six existing-test failures. One candidate lacks designated existing-test coverage. V3 detected regressions in 1 of 3 candidates with comparable coverage. These small, different cohorts do not establish a general repair success rate or a causal improvement from a larger model.</p>
+<p>V4 detected no introduced failures across four candidates with designated existing-test coverage. Two candidates still failed their issue tests. Its unchanged-code controls resolved none. Across all four differently scoped cohorts, all 14 attempts remain recorded, with three verified resolutions.</p>
+<h2>Inspect the working patches</h2>
+<pre><code>if not isinstance(docstring, str):
+    return False
+return "PYTEST_DONT_REWRITE" in docstring</code></pre>
+<p><a href="https://github.com/Chava-Sai/patchpilot/blob/main/reports/repository-frozen-v3-2026-12-11/pytest-dev__pytest-11143.patch">Read the generated patch</a> and <a href="https://github.com/Chava-Sai/patchpilot/blob/main/reports/repository-frozen-v3-2026-12-11/official-reports/model/pytest-dev__pytest-11143.json">its official grading evidence</a>.</p>
+<p>Also inspect the <a href="https://github.com/Chava-Sai/patchpilot/blob/main/reports/repository-frozen-v4-2026-12-11/sympy__sympy-23262.patch">SymPy one-element tuple repair</a> and <a href="https://github.com/Chava-Sai/patchpilot/blob/main/reports/repository-frozen-v4-2026-12-11/sympy__sympy-22714.patch">SymPy evaluation-flag repair</a>. <a href="https://github.com/Chava-Sai/patchpilot/blob/main/reports/repository-frozen-v4-2026-12-11/REPORT.md">The full V4 report includes both unsuccessful candidates and all control results</a>.</p>
+<h2>What changed</h2>
+<p>Source selection now reaches the relevant functions and allows implementation paths such as <code>_pytest</code>. Raw source edits preserve quotes and newlines, with unique visible anchors and syntax checks. The follow-up reads helper functions and referenced attributes, reviews candidates for concrete correctness problems, and withholds an incomplete review. Official tests determine resolution; an AI review alone does not.</p>
+<p>The current research model is Qwen3.5 9B, running locally through Ollama. No paid model API is used. Model and input digests are checked before inference; official evaluation tests and reference fixes are excluded from model inputs. The research path is separate from the installed sample-repository App.</p>
+<h2>Time, cost and review</h2>
+<p>V3 median generation time was 44.912 seconds. Its combined generation and per-instance evaluator median was 184.719 seconds, excluding shared environment builds, initial downloads and queue delay. Model API spend was $0 per attempt; hardware and electricity attribution are unmeasured. V4 median generation was 181.316 seconds; generation plus evaluator work was 200.862 seconds with cached instance images. The cohorts used different cache conditions, so these are not a paired latency comparison. Independent human acceptance is unmeasured.</p>
+<p>Public benchmark issues may occur in model training. V4 uses new issue IDs but familiar repositories. Testing successive cohorts until a repair works is an adaptive process; the full history is retained rather than reporting only the best cohort.</p>
+<p><a href="https://github.com/Chava-Sai/patchpilot/blob/main/reports/REPAIR_QUALITY.md">Read all results and failure analysis</a>, <a href="https://github.com/Chava-Sai/patchpilot/blob/main/docs/REPOSITORY_REPAIR.md">reproduce the local experiment</a>, or <a href="/project-status.html">check the remaining project limits</a>.</p>
+
+<h2>Earlier four-issue baseline</h2>
 <p>This small Requests/Flask study is separate from the 3/3 known educational repairs shown in the workbench. Issues were selected before inference using repository metadata and a fixed hash ordering. Dataset revision, base commits, model digest, settings and environment are pinned.</p>
 <h2>Observed results</h2>
 <table>

@@ -27,7 +27,7 @@ for repo in ('sympy/sympy','pytest-dev/pytest'):
 if len(selected)!=4:raise ValueError('Insufficient disjoint eligible issues')
 with urllib.request.urlopen('http://127.0.0.1:11434/api/tags') as response:models=json.load(response)['models']
 model=next(m for m in models if m['name']==args.model)
-manifest={'scope':'Fresh project-held-out four-issue repository repair evaluation; public-training exposure unknown',
+manifest={'scope':'Fresh issue-disjoint four-issue repository repair evaluation; public-training exposure unknown',
  'dataset':'princeton-nlp/SWE-bench_Lite','dataset_revision':'6ec7bb89b9342f664a54a6e0a6ea6501d3437cc2','parquet_sha256':hashlib.sha256(dataset.read_bytes()).hexdigest(),
  'selection':f'Two lowest SHA256(patchpilot-v{args.round}:frozen:instance_id) per eligible repository; Sympy>=1.8, pytest>=6.0; all prior evaluation IDs excluded',
  'excluded_prior_ids':sorted(used),'eligible_pool':len(eligible),'frozen_at':time.time(),'model':args.model,'model_digest':model['digest'],

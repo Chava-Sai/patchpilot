@@ -1,0 +1,16 @@
+--- a/src/_pytest/tmpdir.py
++++ b/src/_pytest/tmpdir.py
+@@ -154,7 +154,12 @@
+     import getpass
+ 
+     try:
+-        return getpass.getuser()
++        user = getpass.getuser()
++        # Handle domain-qualified usernames (e.g., 'domain\username')
++        # by extracting just the local username part
++        if "\\" in user:
++            user = user.split("\\")[-1]
++        return user
+     except (ImportError, KeyError):
+         return None
+ 

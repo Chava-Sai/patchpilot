@@ -1,0 +1,46 @@
+{
+  "captured_at": 1796982258.049886,
+  "scope": "Post-evaluation retained instance images, not pre-registered image digests. V3 reference images were removed and rebuilt for model grading; V4 uses the same cached instance images across reference/model/baseline. Each stage uses new containers.",
+  "images": [
+    {
+      "instance_id": "sympy__sympy-23262",
+      "base_commit": "fdc707f73a65a429935c01532cd3970d3355eab6",
+      "image_tag": "sweb.eval.arm64.sympy__sympy-23262:latest",
+      "image_id": "sha256:00d880f36d875dfc1c643b8e348a8ba262a910ae2723bdf3449ec78c6f538a6c",
+      "architecture": "arm64",
+      "os": "linux",
+      "created": "2026-12-11T15:02:59.20844819+05:30",
+      "installed_environment_sha256": "71050f335662dda3b5a272120e360ef2e9423009b4b6b39460a11fa755e850dd"
+    },
+    {
+      "instance_id": "sympy__sympy-22714",
+      "base_commit": "3ff4717b6aef6086e78f01cdfa06f64ae23aed7e",
+      "image_tag": "sweb.eval.arm64.sympy__sympy-22714:latest",
+      "image_id": "sha256:664ebf9ff2b3104be85002a3dfe34ae07898335c125181e2424392fed1f029e1",
+      "architecture": "arm64",
+      "os": "linux",
+      "created": "2026-12-11T15:06:16.781722915+05:30",
+      "installed_environment_sha256": "730145164aa082d4a755c834be4fcad0bae9d13c4bf0cf35d54c033411c3d81f"
+    },
+    {
+      "instance_id": "pytest-dev__pytest-7490",
+      "base_commit": "7f7a36478abe7dd1fa993b115d22606aa0e35e88",
+      "image_tag": "sweb.eval.arm64.pytest-dev__pytest-7490:latest",
+      "image_id": "sha256:3862a1aa0e68d07f43a1fd2d69de4f47b206d36fdc34d032c6e235c1fde86a74",
+      "architecture": "arm64",
+      "os": "linux",
+      "created": "2026-12-11T15:07:25.594799032+05:30",
+      "installed_environment_sha256": "03ebfc1e1d7a9d34775205b0e3cac10f40f42f66a76798ae161cac7f27299333"
+    },
+    {
+      "instance_id": "pytest-dev__pytest-8365",
+      "base_commit": "4964b468c83c06971eb743fbc57cc404f760c573",
+      "image_tag": "sweb.eval.arm64.pytest-dev__pytest-8365:latest",
+      "image_id": "sha256:107b7a5407af8610c0da9b789be032f6b3a1746978299ff2707e2745837c4d43",
+      "architecture": "arm64",
+      "os": "linux",
+      "created": "2026-12-11T15:08:33.24349837+05:30",
+      "installed_environment_sha256": "14e05e16c46ad9e51aca703a34d9c886d3e9ad16df18567a92a1598bbbb8dea6"
+    }
+  ]
+}

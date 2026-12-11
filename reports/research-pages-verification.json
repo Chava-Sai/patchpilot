@@ -1,0 +1,47 @@
+{
+  "base": "http://127.0.0.1:8765",
+  "checks": [
+    {
+      "width": 320,
+      "path": "/research-report.html",
+      "accessibilityViolations": 0,
+      "horizontalOverflow": false,
+      "pageErrors": 0
+    },
+    {
+      "width": 320,
+      "path": "/project-status.html",
+      "accessibilityViolations": 0,
+      "horizontalOverflow": false,
+      "pageErrors": 0
+    },
+    {
+      "width": 390,
+      "path": "/research-report.html",
+      "accessibilityViolations": 0,
+      "horizontalOverflow": false,
+      "pageErrors": 0
+    },
+    {
+      "width": 390,
+      "path": "/project-status.html",
+      "accessibilityViolations": 0,
+      "horizontalOverflow": false,
+      "pageErrors": 0
+    },
+    {
+      "width": 1440,
+      "path": "/research-report.html",
+      "accessibilityViolations": 0,
+      "horizontalOverflow": false,
+      "pageErrors": 0
+    },
+    {
+      "width": 1440,
+      "path": "/project-status.html",
+      "accessibilityViolations": 0,
+      "horizontalOverflow": false,
+      "pageErrors": 0
+    }
+  ]
+}

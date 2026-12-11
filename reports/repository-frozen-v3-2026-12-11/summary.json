@@ -18,7 +18,8 @@
   "human_acceptance_rate": null,
   "median_generation_seconds": 44.912,
   "median_generation_plus_evaluator_seconds": 184.7185,
-  "timing_scope": "Generation includes retrieval, model calls and static edit validation. Combined timing adds the official per-instance evaluator wall time, including instance build/cleanup; excludes shared environment builds, download and queue time. Not hosted service latency.",
+  "model_evaluations_reusing_instance_images": 0,
+  "timing_scope": "Generation includes retrieval, model calls and static edit validation. Combined timing adds the official per-instance evaluator wall time, including instance build/cleanup; excludes shared environment builds, download and queue time. Not hosted service latency. Cache conditions differ between cohorts; combined timings are not a paired latency comparison.",
   "api_cost_usd_per_attempt": 0,
   "attributable_hardware_energy_cost_usd": null,
   "input_tokens": 18242,
@@ -41,6 +42,7 @@
       "introduced_regression_tests": [],
       "generation_seconds": 47.881,
       "official_test_seconds": 2.53,
+      "instance_image_reused": false,
       "generation_plus_evaluator_seconds": 252.295
     },
     {
@@ -66,6 +68,7 @@
       ],
       "generation_seconds": 55.522,
       "official_test_seconds": 4.67,
+      "instance_image_reused": false,
       "generation_plus_evaluator_seconds": 245.873
     },
     {
@@ -84,6 +87,7 @@
       "introduced_regression_tests": [],
       "generation_seconds": 41.943,
       "official_test_seconds": 5.84,
+      "instance_image_reused": false,
       "generation_plus_evaluator_seconds": 123.564
     },
     {
@@ -102,6 +106,7 @@
       "introduced_regression_tests": [],
       "generation_seconds": 36.55,
       "official_test_seconds": 7.05,
+      "instance_image_reused": false,
       "generation_plus_evaluator_seconds": 109.957
     }
   ]

@@ -1,0 +1,62 @@
+[
+  {
+    "instance_id": "sympy__sympy-23262",
+    "started_at": 1796980937.894089,
+    "api_cost_usd": 0,
+    "compute_cost_usd": null,
+    "status": "patch_generated",
+    "validation_error": null,
+    "changed_files": [
+      "sympy/utilities/lambdify.py"
+    ],
+    "input_tokens": 15526,
+    "output_tokens": 3881,
+    "model_calls": 5,
+    "seconds": 148.247
+  },
+  {
+    "instance_id": "sympy__sympy-22714",
+    "started_at": 1796981086.140835,
+    "api_cost_usd": 0,
+    "compute_cost_usd": null,
+    "status": "patch_generated",
+    "validation_error": null,
+    "changed_files": [
+      "sympy/geometry/point.py"
+    ],
+    "input_tokens": 16215,
+    "output_tokens": 5575,
+    "model_calls": 5,
+    "seconds": 214.385
+  },
+  {
+    "instance_id": "pytest-dev__pytest-7490",
+    "started_at": 1796981300.526052,
+    "api_cost_usd": 0,
+    "compute_cost_usd": null,
+    "status": "patch_generated",
+    "validation_error": null,
+    "changed_files": [
+      "src/_pytest/nodes.py"
+    ],
+    "input_tokens": 37932,
+    "output_tokens": 9578,
+    "model_calls": 6,
+    "seconds": 307.373
+  },
+  {
+    "instance_id": "pytest-dev__pytest-8365",
+    "started_at": 1796981607.900654,
+    "api_cost_usd": 0,
+    "compute_cost_usd": null,
+    "status": "patch_generated",
+    "validation_error": null,
+    "changed_files": [
+      "src/_pytest/tmpdir.py"
+    ],
+    "input_tokens": 14127,
+    "output_tokens": 3030,
+    "model_calls": 5,
+    "seconds": 120.544
+  }
+]

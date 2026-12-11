@@ -1,11 +1,12 @@
 # Project status — 11 December 2026
 
-The controlled App engineering milestone is implemented and deployed. The broader goal of a dependable general software-repair agent is not complete. The frozen study records negative results and evaluator-control limitations rather than claiming successful general repair.
+The controlled App engineering milestone is implemented and deployed. The broader goal of a dependable general software-repair agent is not complete. The research now includes three official real-issue resolutions across the V3 and V4 cohorts, alongside retained failures and evaluator-control limits. General reliability and independent human acceptance remain open.
 
 - Live demonstration: https://patchpilot-chava-sai.vercel.app/
 - Full source: https://github.com/Chava-Sai/patchpilot
 - Completion audit: https://patchpilot-chava-sai.vercel.app/project-status.html
-- Research report: reports/swebench-2026-12-11/REPORT.md
+- Repair quality: reports/REPAIR_QUALITY.md
+- Historical baseline: reports/swebench-2026-12-11/REPORT.md
 
 ## Completed and verified
 
@@ -24,7 +25,7 @@ The controlled App engineering milestone is implemented and deployed. The broade
 
 ## What remains a real limitation
 
-1. The first frozen model produced no valid patch on four real issues; the constrained 7B follow-up on two new Flask issues also produced no valid patch. Localization, structured editing and output reliability need further development on separate development issues, followed by a new evaluation. This cannot be replaced by another prompt on the same frozen tasks and labelled fresh evidence.
+1. Earlier frozen cohorts produced 0/4 and 0/2 usable patches. V3 now produces four candidates and resolves 1/4 real issues; one failed candidate introduces regressions. The successful pytest patch preserves 114 designated existing tests. The refined policy resolves 2/4 in the separate issue-disjoint V4 cohort, with no detected introduced failures in its designated existing tests. All 14 attempts across all cohorts remain recorded. Small public cohorts do not establish dependable general repair or causally identify a model/policy improvement.
 2. Historical Requests tests exhibit certificate/environment failures even for reference fixes. Evaluator controls must be healthy before a comparative accuracy claim. See the report's control outcomes.
 3. Human acceptance is unmeasured. The owner delegated decisions to the assistant; an assistant review is not a human study. There are zero human-reviewed patches.
 4. Local inference API spend is$0. Hardware and electricity attribution are unknown; resource proxies are recorded, not called total cost.

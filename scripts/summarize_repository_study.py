@@ -14,6 +14,8 @@ def summarize(study, round_number):
     manifest = json.loads((study / 'manifest.json').read_text())
     generation = json.loads((study / 'generation.json').read_text())
     by_id = {r['instance_id']: r for r in generation}
+    timing_path = study / 'evaluator-timings.json'
+    timings = json.loads(timing_path.read_text()) if timing_path.exists() else {}
     count = len(manifest['instances'])
     if len(by_id) != count:
         raise ValueError('Incomplete generation evidence')
@@ -27,10 +29,11 @@ def summarize(study, round_number):
     for kind, (label, run_id) in runs.items():
         filename = f'{label}.{run_id}.json'
         source = Path(filename)
+        if not source.exists():source = study / filename
         if not source.exists():
             raise ValueError(f'Wait for completed evaluator report: {filename}')
         aggregates[kind] = json.loads(source.read_text())
-        shutil.copyfile(source, study / filename)
+        if source.resolve() != (study / filename).resolve():shutil.copyfile(source, study / filename)
         details[kind] = {}
         destination = study / 'official-reports' / kind
         destination.mkdir(parents=True, exist_ok=True)
@@ -38,21 +41,28 @@ def summarize(study, round_number):
             instance_id = item['instance_id']
             directory = Path('logs/run_evaluation') / run_id / label / instance_id
             report = directory / 'report.json'
+            if not report.exists():report = destination / f'{instance_id}.json'
             if not report.exists():
                 details[kind][instance_id] = None
                 continue
             result = json.loads(report.read_text())[instance_id]
             details[kind][instance_id] = result
-            shutil.copyfile(report, destination / f'{instance_id}.json')
-            if kind == 'model':
+            if report.resolve() != (destination / f'{instance_id}.json').resolve():shutil.copyfile(report, destination / f'{instance_id}.json')
+            if kind == 'model' and not (directory / 'run_instance.log').exists():
+                by_id[instance_id].update(timings.get(instance_id, {}))
+            if kind == 'model' and (directory / 'run_instance.log').exists():
                 # Only timing metadata is exported; logs contain evaluation-only test code.
                 log = (directory / 'run_instance.log').read_text()
                 times = re.findall(r'^([\d-]+ [\d:,]+) - INFO -', log, re.M)
                 runtime = re.search(r'Test runtime: ([\d.]+) seconds', log)
                 by_id[instance_id]['official_test_seconds'] = float(runtime[1]) if runtime else None
+                by_id[instance_id]['instance_image_reused'] = 'already exists, skipping build' in log
                 if times:
                     start, end = [datetime.strptime(t, '%Y-%m-%d %H:%M:%S,%f') for t in (times[0], times[-1])]
                     by_id[instance_id]['evaluator_wall_seconds'] = (end - start).total_seconds()
+                timings[instance_id] = {k: by_id[instance_id].get(k) for k in ('official_test_seconds','instance_image_reused','evaluator_wall_seconds')}
+                timings[instance_id]['source_log_sha256'] = hashlib.sha256((directory / 'run_instance.log').read_bytes()).hexdigest()
+    timing_path.write_text(json.dumps(timings, indent=2)+'\n')
     cases = []
     for item in manifest['instances']:
         instance_id = item['instance_id']
@@ -81,6 +91,7 @@ def summarize(study, round_number):
             'introduced_regression_tests': sorted(introduced),
             'generation_seconds': record['seconds'],
             'official_test_seconds': record.get('official_test_seconds'),
+            'instance_image_reused': record.get('instance_image_reused'),
             'generation_plus_evaluator_seconds': record['seconds'] + record['evaluator_wall_seconds'] if record.get('evaluator_wall_seconds') is not None else None,
         })
     resolved = sum(c['resolved'] for c in cases)
@@ -102,7 +113,8 @@ def summarize(study, round_number):
         'human_reviewed': 0, 'human_acceptance_rate': None,
         'median_generation_seconds': statistics.median(r['seconds'] for r in generation),
         'median_generation_plus_evaluator_seconds': statistics.median(c['generation_plus_evaluator_seconds'] for c in cases) if all(c['generation_plus_evaluator_seconds'] is not None for c in cases) else None,
-        'timing_scope': 'Generation includes retrieval, model calls and static edit validation. Combined timing adds the official per-instance evaluator wall time, including instance build/cleanup; excludes shared environment builds, download and queue time. Not hosted service latency.',
+        'model_evaluations_reusing_instance_images': sum(c['instance_image_reused'] is True for c in cases),
+        'timing_scope': 'Generation includes retrieval, model calls and static edit validation. Combined timing adds the official per-instance evaluator wall time, including instance build/cleanup; excludes shared environment builds, download and queue time. Not hosted service latency. Cache conditions differ between cohorts; combined timings are not a paired latency comparison.',
         'api_cost_usd_per_attempt': 0, 'attributable_hardware_energy_cost_usd': None,
         'input_tokens': sum(r.get('input_tokens', 0) for r in generation),
         'output_tokens': sum(r.get('output_tokens', 0) for r in generation),
@@ -110,11 +122,11 @@ def summarize(study, round_number):
         'cases': cases,
     }
     (study / 'summary.json').write_text(json.dumps(summary, indent=2)+'\n')
-    rows = ['| Issue | Valid patch | Official resolved | Failing issue tests | Existing tests preserved | Reference control |', '| --- | --- | --- | --- | --- | --- |']
+    rows = ['| Issue | Valid patch | Official resolved | Issue tests passed | Existing tests preserved | Reference control |', '| --- | --- | --- | --- | --- | --- |']
     for c in cases:
         ftp_total = c['fail_to_pass_passed'] + c['fail_to_pass_failed']
         ptp = f"{c['regression_comparable_tests'] - len(c['introduced_regression_tests'])}/{c['regression_comparable_tests']}" if c['regression_comparable_tests'] else 'No comparable tests'
-        rows.append(f"| {c['instance_id']} | {c['generation_status']} | {c['resolved']} | {c['fail_to_pass_passed']}/{ftp_total} | {ptp} | {c['environment_valid']} |")
+        rows.append(f"| {c['instance_id']} | {'Yes' if c['generation_status']=='patch_generated' else c['generation_status']} | {'Yes' if c['resolved'] else 'No'} | {c['fail_to_pass_passed']}/{ftp_total} | {ptp} | {'Pass' if c['environment_valid'] else 'Fail'} |")
     report = f'''# Repository repair study v{round_number} — 11 December 2026
 
 {resolved}/{count} fresh issue attempts resolved under the official SWE-bench harness. All attempts remain in the denominator. This is a small, metadata-selected study, not a representative leaderboard score or a private training holdout.
@@ -133,11 +145,11 @@ def summarize(study, round_number):
 
 ## Frozen protocol and input separation
 
-The manifest pins dataset revision/checksum, task IDs, base commits, local model digest, inference settings, agent/runner code hashes and budget before inference. Canonical-input audit verifies that only issue text, repository name, ID and base commit reach generation. Reference patches and evaluation tests are kept in the ignored evaluator directory and are not supplied to the agent. See input-audit.json, generation-provenance.json and predictions.jsonl.
+The manifest pins dataset revision/checksum, task IDs, base commits, local model digest, inference settings, agent/runner code hashes and budget before inference. Its call budget is {manifest["max_model_calls"]}; the declared generation policy is: {manifest["generation_policy"]} Canonical-input audit verifies that only issue text, repository name, ID and base commit reach generation. Reference patches and evaluation tests are kept in the ignored evaluator directory and are not supplied to the agent. See input-audit.json, generation-provenance.json and predictions.jsonl.
 
 The agent reads pinned Git blobs without executing repository code on the host. BM25 and Python symbols retrieve implementations; a model call selects source targets. Raw SEARCH/REPLACE blocks preserve Python quotes and newlines. Edits must match a unique visible source anchor, respect source boundaries and parse as Python. At most one static-validation correction is permitted. No official test feedback is used to retry a candidate in this study. Tests execute in the official harness's disposable Docker containers inside the local Linux VM. This research evaluator is separate from the controlled Kubernetes App runner.
 
-Source excerpts retain upstream license notices in upstream-licenses/. Full model final outputs are retained in *.agent.json; hidden model reasoning is not exported.
+The retained model-evaluator image IDs, verified base commits and installed package lists are in container-images.json and evaluator-environments/. They were captured after grading, not pre-registered. V3 reference images were rebuilt for model grading; V4 reused instance images across stages. Source excerpts retain upstream license notices in upstream-licenses/. Full model final outputs are retained in *.agent.json; hidden model reasoning is not exported.
 
 ## Interpretation and limitations
 
