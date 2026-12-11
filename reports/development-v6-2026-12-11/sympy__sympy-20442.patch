@@ -1,0 +1,13 @@
+--- a/sympy/physics/units/util.py
++++ b/sympy/physics/units/util.py
+@@ -31,6 +31,10 @@
+     exprmat = Matrix([dim_dependencies.get(k, 0) for k in canon_dim_units])
+ 
+     res_exponents = camat.solve_least_squares(exprmat, method=None)
++    # Check if solution is exact (all exponents are integers)
++    if res_exponents is not None:
++        if not all(exp.is_integer for exp in res_exponents):
++            return None
+     return res_exponents
+ 
+ 

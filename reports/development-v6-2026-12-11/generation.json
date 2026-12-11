@@ -1,0 +1,32 @@
+[
+  {
+    "instance_id": "sympy__sympy-24102",
+    "started_at": 1796980518.717788,
+    "api_cost_usd": 0,
+    "compute_cost_usd": null,
+    "status": "patch_generated",
+    "validation_error": null,
+    "changed_files": [
+      "sympy/parsing/mathematica.py"
+    ],
+    "input_tokens": 18997,
+    "output_tokens": 11218,
+    "model_calls": 5,
+    "seconds": 215.902
+  },
+  {
+    "instance_id": "sympy__sympy-20442",
+    "started_at": 1796980734.619709,
+    "api_cost_usd": 0,
+    "compute_cost_usd": null,
+    "status": "patch_generated",
+    "validation_error": null,
+    "changed_files": [
+      "sympy/physics/units/util.py"
+    ],
+    "input_tokens": 8588,
+    "output_tokens": 7575,
+    "model_calls": 4,
+    "seconds": 198.174
+  }
+]

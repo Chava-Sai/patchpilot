@@ -61,6 +61,10 @@ def summarize(study, round_number):
         ftp = status.get('FAIL_TO_PASS', {})
         ptp = status.get('PASS_TO_PASS', {})
         regression_coverage = len(ptp.get('success', [])) + len(ptp.get('failure', []))
+        baseline_ptp = baseline.get('tests_status', {}).get('PASS_TO_PASS', {}) if baseline else {}
+        baseline_passed = set(baseline_ptp.get('success', []))
+        comparable = baseline_passed & (set(ptp.get('success', [])) | set(ptp.get('failure', [])))
+        introduced = baseline_passed & set(ptp.get('failure', []))
         record = by_id[instance_id]
         cases.append({
             'instance_id': instance_id, 'generation_status': record['status'],
@@ -72,13 +76,16 @@ def summarize(study, round_number):
             'fail_to_pass_failed': len(ftp.get('failure', [])),
             'pass_to_pass_total': regression_coverage,
             'pass_to_pass_failed': len(ptp.get('failure', [])),
+            'baseline_pass_to_pass_failed': len(baseline_ptp.get('failure', [])),
+            'regression_comparable_tests': len(comparable),
+            'introduced_regression_tests': sorted(introduced),
             'generation_seconds': record['seconds'],
             'official_test_seconds': record.get('official_test_seconds'),
             'generation_plus_evaluator_seconds': record['seconds'] + record['evaluator_wall_seconds'] if record.get('evaluator_wall_seconds') is not None else None,
         })
     resolved = sum(c['resolved'] for c in cases)
-    covered = [c for c in cases if c['pass_to_pass_total']]
-    regressed = sum(bool(c['pass_to_pass_failed']) for c in covered)
+    covered = [c for c in cases if c['regression_comparable_tests']]
+    regressed = sum(bool(c['introduced_regression_tests']) for c in covered)
     p = resolved / count; z = 1.959963984540054; d = 1 + z * z / count
     center = (p + z * z / (2 * count)) / d
     radius = z * math.sqrt(p * (1 - p) / count + z * z / (4 * count * count)) / d
@@ -91,7 +98,7 @@ def summarize(study, round_number):
         'unchanged_control_resolved': sum(c['unchanged_control_resolved'] for c in cases),
         'candidate_regression_rate': regressed / len(covered) if covered else None,
         'candidates_with_pass_to_pass_coverage': len(covered), 'candidates_with_regression': regressed,
-        'regression_scope': 'Only official PASS_TO_PASS tests; empty test lists provide no regression evidence. Not full-repository suites.',
+        'regression_scope': 'Official PASS_TO_PASS tests that passed in unchanged-code controls and have parsed model results. Empty lists provide no evidence; pre-existing baseline failures are excluded. Not full-repository suites.',
         'human_reviewed': 0, 'human_acceptance_rate': None,
         'median_generation_seconds': statistics.median(r['seconds'] for r in generation),
         'median_generation_plus_evaluator_seconds': statistics.median(c['generation_plus_evaluator_seconds'] for c in cases) if all(c['generation_plus_evaluator_seconds'] is not None for c in cases) else None,
@@ -106,7 +113,7 @@ def summarize(study, round_number):
     rows = ['| Issue | Valid patch | Official resolved | Failing issue tests | Existing tests preserved | Reference control |', '| --- | --- | --- | --- | --- | --- |']
     for c in cases:
         ftp_total = c['fail_to_pass_passed'] + c['fail_to_pass_failed']
-        ptp = f"{c['pass_to_pass_total'] - c['pass_to_pass_failed']}/{c['pass_to_pass_total']}" if c['pass_to_pass_total'] else 'No designated tests'
+        ptp = f"{c['regression_comparable_tests'] - len(c['introduced_regression_tests'])}/{c['regression_comparable_tests']}" if c['regression_comparable_tests'] else 'No comparable tests'
         rows.append(f"| {c['instance_id']} | {c['generation_status']} | {c['resolved']} | {c['fail_to_pass_passed']}/{ftp_total} | {ptp} | {c['environment_valid']} |")
     report = f'''# Repository repair study v{round_number} — 11 December 2026
 
@@ -118,7 +125,7 @@ def summarize(study, round_number):
 
 - Valid source patches: {summary['generated_valid_patches']}/{count}; completed official model evaluations: {summary['official_model_instances_completed']}/{count}.
 - Reference environment controls: {summary['environment_valid_instances']}/{count} resolved. Unchanged-code controls: {summary['unchanged_control_resolved']}/{count} resolved. Reference fixes are controls only and never count as model repairs.
-- Detected regressions: {regressed}/{len(covered)} candidates with designated PASS_TO_PASS coverage. Cases without designated existing tests are unmeasured. Coverage is limited to official tests, not all possible behavior.
+- Detected regressions: {regressed}/{len(covered)} candidates with PASS_TO_PASS tests that also pass in unchanged-code controls. Cases without comparable existing tests are unmeasured; pre-existing baseline failures are excluded. Coverage is limited to official tests, not all possible behavior.
 - Independent human patch acceptance: unmeasured (0 reviews). AI review does not count as human acceptance. No patch was merged.
 - Median generation: {summary['median_generation_seconds']:.3f} seconds. Combined generation/evaluator timing and its exact scope are in summary.json; shared builds, downloads and queue delay are excluded.
 - Local model API spend: $0.00 per attempt. Existing hardware and electricity are not assigned a monetary cost.

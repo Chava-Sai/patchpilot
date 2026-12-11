@@ -1,0 +1,546 @@
+{
+  "source_context": {
+    "sympy/physics/units/util.py": {
+      "sha256": "f2a7beaf2dc2ee31fb966697a23df266623cdc518098bca429ca3e680e9238b5",
+      "total_lines": 194,
+      "blocks": [
+        {
+          "start_line": 1,
+          "end_line": 110,
+          "source": "\"\"\"\nSeveral methods to simplify expressions involving unit objects.\n\"\"\"\n\nfrom sympy import Add, Mul, Pow, Tuple, sympify\nfrom sympy.core.compatibility import reduce, Iterable, ordered\nfrom sympy.physics.units.dimensions import Dimension\nfrom sympy.physics.units.prefixes import Prefix\nfrom sympy.physics.units.quantities import Quantity\nfrom sympy.utilities.iterables import sift\n\n\ndef _get_conversion_matrix_for_expr(expr, target_units, unit_system):\n    from sympy import Matrix\n\n    dimension_system = unit_system.get_dimension_system()\n\n    expr_dim = Dimension(unit_system.get_dimensional_expr(expr))\n    dim_dependencies = dimension_system.get_dimensional_dependencies(expr_dim, mark_dimensionless=True)\n    target_dims = [Dimension(unit_system.get_dimensional_expr(x)) for x in target_units]\n    canon_dim_units = [i for x in target_dims for i in dimension_system.get_dimensional_dependencies(x, mark_dimensionless=True)]\n    canon_expr_units = {i for i in dim_dependencies}\n\n    if not canon_expr_units.issubset(set(canon_dim_units)):\n        return None\n\n    seen = set()\n    canon_dim_units = [i for i in canon_dim_units if not (i in seen or seen.add(i))]\n\n    camat = Matrix([[dimension_system.get_dimensional_dependencies(i, mark_dimensionless=True).get(j, 0) for i in target_dims] for j in canon_dim_units])\n    exprmat = Matrix([dim_dependencies.get(k, 0) for k in canon_dim_units])\n\n    res_exponents = camat.solve_least_squares(exprmat, method=None)\n    return res_exponents\n\n\ndef convert_to(expr, target_units, unit_system=\"SI\"):\n    \"\"\"\n    Convert ``expr`` to the same expression with all of its units and quantities\n    represented as factors of ``target_units``, whenever the dimension is compatible.\n\n    ``target_units`` may be a single unit/quantity, or a collection of\n    units/quantities.\n\n    Examples\n    ========\n\n    >>> from sympy.physics.units import speed_of_light, meter, gram, second, day\n    >>> from sympy.physics.units import mile, newton, kilogram, atomic_mass_constant\n    >>> from sympy.physics.units import kilometer, centimeter\n    >>> from sympy.physics.units import gravitational_constant, hbar\n    >>> from sympy.physics.units import convert_to\n    >>> convert_to(mile, kilometer)\n    25146*kilometer/15625\n    >>> convert_to(mile, kilometer).n()\n    1.609344*kilometer\n    >>> convert_to(speed_of_light, meter/second)\n    299792458*meter/second\n    >>> convert_to(day, second)\n    86400*second\n    >>> 3*newton\n    3*newton\n    >>> convert_to(3*newton, kilogram*meter/second**2)\n    3*kilogram*meter/second**2\n    >>> convert_to(atomic_mass_constant, gram)\n    1.660539060e-24*gram\n\n    Conversion to multiple units:\n\n    >>> convert_to(speed_of_light, [meter, second])\n    299792458*meter/second\n    >>> convert_to(3*newton, [centimeter, gram, second])\n    300000*centimeter*gram/second**2\n\n    Conversion to Planck units:\n\n    >>> convert_to(atomic_mass_constant, [gravitational_constant, speed_of_light, hbar]).n()\n    7.62963085040767e-20*gravitational_constant**(-0.5)*hbar**0.5*speed_of_light**0.5\n\n    \"\"\"\n    from sympy.physics.units import UnitSystem\n    unit_system = UnitSystem.get_unit_system(unit_system)\n\n    if not isinstance(target_units, (Iterable, Tuple)):\n        target_units = [target_units]\n\n    if isinstance(expr, Add):\n        return Add.fromiter(convert_to(i, target_units, unit_system) for i in expr.args)\n\n    expr = sympify(expr)\n\n    if not isinstance(expr, Quantity) and expr.has(Quantity):\n        expr = expr.replace(lambda x: isinstance(x, Quantity), lambda x: x.convert_to(target_units, unit_system))\n\n    def get_total_scale_factor(expr):\n        if isinstance(expr, Mul):\n            return reduce(lambda x, y: x * y, [get_total_scale_factor(i) for i in expr.args])\n        elif isinstance(expr, Pow):\n            return get_total_scale_factor(expr.base) ** expr.exp\n        elif isinstance(expr, Quantity):\n            return unit_system.get_quantity_scale_factor(expr)\n        return expr\n\n    depmat = _get_conversion_matrix_for_expr(expr, target_units, unit_system)\n    if depmat is None:\n        return expr\n\n    expr_scale_factor = get_total_scale_factor(expr)\n    return expr_scale_factor * Mul.fromiter((1/get_total_scale_factor(u) * u) ** p for u, p in zip(target_units, depmat))\n\n"
+        },
+        {
+          "start_line": 133,
+          "end_line": 134,
+          "source": "    p = expr.atoms(Prefix)\n    expr = expr.xreplace({p: p.scale_factor for p in p})\n"
+        },
+        {
+          "start_line": 144,
+          "end_line": 144,
+          "source": "        expr = expr.xreplace({vi: ref*vi.scale_factor for vi in v[1:]})\n"
+        },
+        {
+          "start_line": 160,
+          "end_line": 160,
+          "source": "    unit_system = UnitSystem.get_unit_system(unit_system)\n"
+        },
+        {
+          "start_line": 174,
+          "end_line": 174,
+          "source": "                    i = Dimension(unit_system.get_dimensional_expr(i))\n"
+        }
+      ]
+    },
+    "sympy/physics/units/quantities.py": {
+      "sha256": "e9dbd92defd8c98e5e01dba04847330b5ccc43c5d393020c49f1cbc51db5cf65",
+      "total_lines": 211,
+      "blocks": [
+        {
+          "start_line": 1,
+          "end_line": 25,
+          "source": "\"\"\"\nPhysical quantities.\n\"\"\"\n\nfrom sympy import AtomicExpr, Symbol, sympify\nfrom sympy.physics.units.dimensions import _QuantityMapper\nfrom sympy.physics.units.prefixes import Prefix\nfrom sympy.utilities.exceptions import SymPyDeprecationWarning\n\n\nclass Quantity(AtomicExpr):\n    \"\"\"\n    Physical quantity: can be a unit of measure, a constant or a generic quantity.\n    \"\"\"\n\n    is_commutative = True\n    is_real = True\n    is_number = False\n    is_nonzero = True\n    _diff_wrt = True\n\n    def __new__(cls, name, abbrev=None, dimension=None, scale_factor=None,\n                latex_repr=None, pretty_unicode_repr=None,\n                pretty_ascii_repr=None, mathml_presentation_repr=None,\n                **assumptions):\n"
+        },
+        {
+          "start_line": 28,
+          "end_line": 28,
+          "source": "            name = Symbol(name)\n"
+        },
+        {
+          "start_line": 53,
+          "end_line": 53,
+          "source": "            abbrev = name\n"
+        },
+        {
+          "start_line": 55,
+          "end_line": 55,
+          "source": "            abbrev = Symbol(abbrev)\n"
+        },
+        {
+          "start_line": 82,
+          "end_line": 82,
+          "source": "        unit_system = UnitSystem.get_unit_system(unit_system)\n"
+        },
+        {
+          "start_line": 93,
+          "end_line": 93,
+          "source": "        unit_system = UnitSystem.get_unit_system(unit_system)\n"
+        },
+        {
+          "start_line": 104,
+          "end_line": 104,
+          "source": "        scale_factor = sympify(scale_factor)\n"
+        },
+        {
+          "start_line": 106,
+          "end_line": 110,
+          "source": "        scale_factor = scale_factor.replace(\n            lambda x: isinstance(x, Prefix),\n            lambda x: x.scale_factor\n        )\n        scale_factor = sympify(scale_factor)\n"
+        },
+        {
+          "start_line": 121,
+          "end_line": 121,
+          "source": "        unit_system = UnitSystem.get_default_unit_system()\n"
+        },
+        {
+          "start_line": 139,
+          "end_line": 139,
+          "source": "        unit_system = UnitSystem.get_default_unit_system()\n"
+        },
+        {
+          "start_line": 165,
+          "end_line": 165,
+          "source": "        unit_system = UnitSystem.get_unit_system(unit_system)\n"
+        },
+        {
+          "start_line": 178,
+          "end_line": 178,
+          "source": "        unit_system = UnitSystem.get_unit_system(unit_system)\n"
+        },
+        {
+          "start_line": 186,
+          "end_line": 207,
+          "source": "                          if len(self.args) >= 2 else self.args[0])\n\n    def convert_to(self, other, unit_system=\"SI\"):\n        \"\"\"\n        Convert the quantity to another quantity of same dimensions.\n\n        Examples\n        ========\n\n        >>> from sympy.physics.units import speed_of_light, meter, second\n        >>> speed_of_light\n        speed_of_light\n        >>> speed_of_light.convert_to(meter/second)\n        299792458*meter/second\n\n        >>> from sympy.physics.units import liter\n        >>> liter.convert_to(meter**3)\n        meter**3/1000\n        \"\"\"\n        from .util import convert_to\n        return convert_to(self, other, unit_system)\n\n"
+        }
+      ]
+    }
+  },
+  "targets": [
+    {
+      "path": "sympy/physics/units/util.py",
+      "symbol": "convert_to"
+    },
+    {
+      "path": "sympy/physics/units/quantities.py",
+      "symbol": "Quantity.convert_to"
+    }
+  ],
+  "ranking": [
+    {
+      "path": "sympy/physics/units/quantities.py",
+      "score": 305.751,
+      "symbols": [
+        {
+          "name": "Quantity.convert_to",
+          "start": 188,
+          "end": 206,
+          "kind": "FunctionDef",
+          "score": 237.0221834615619
+        },
+        {
+          "name": "Quantity",
+          "start": 11,
+          "end": 211,
+          "kind": "ClassDef",
+          "score": 46.92309315832474
+        },
+        {
+          "name": "Quantity.set_global_relative_scale_factor",
+          "start": 99,
+          "end": 112,
+          "kind": "FunctionDef",
+          "score": 19.276997858744295
+        },
+        {
+          "name": "Quantity.scale_factor",
+          "start": 133,
+          "end": 140,
+          "kind": "FunctionDef",
+          "score": 17.287707414058755
+        },
+        {
+          "name": "Quantity._collect_factor_and_dimension",
+          "start": 168,
+          "end": 179,
+          "kind": "FunctionDef",
+          "score": 17.085225405592677
+        }
+      ]
+    },
+    {
+      "path": "sympy/physics/units/util.py",
+      "score": 295.094,
+      "symbols": [
+        {
+          "name": "convert_to",
+          "start": 37,
+          "end": 109,
+          "kind": "FunctionDef",
+          "score": 222.28656505511327
+        },
+        {
+          "name": "quantity_simplify",
+          "start": 112,
+          "end": 146,
+          "kind": "FunctionDef",
+          "score": 23.68821969307657
+        },
+        {
+          "name": "_get_conversion_matrix_for_expr",
+          "start": 13,
+          "end": 34,
+          "kind": "FunctionDef",
+          "score": 23.05501904592021
+        },
+        {
+          "name": "check_dimensions",
+          "start": 149,
+          "end": 194,
+          "kind": "FunctionDef",
+          "score": 10.721093539856849
+        },
+        {
+          "name": "convert_to.get_total_scale_factor",
+          "start": 95,
+          "end": 102,
+          "kind": "FunctionDef",
+          "score": 2.760787172565635
+        }
+      ]
+    },
+    {
+      "path": "sympy/polys/domainmatrix.py",
+      "score": 209.693,
+      "symbols": [
+        {
+          "name": "DomainMatrix.convert_to",
+          "start": 513,
+          "end": 516,
+          "kind": "FunctionDef",
+          "score": 173.64142391568157
+        },
+        {
+          "name": "DomainMatrix.unify",
+          "start": 522,
+          "end": 532,
+          "kind": "FunctionDef",
+          "score": 37.42476258355693
+        },
+        {
+          "name": "DomainMatrix",
+          "start": 484,
+          "end": 651,
+          "kind": "ClassDef",
+          "score": 31.308384355992306
+        },
+        {
+          "name": "DomainMatrix.to_field",
+          "start": 518,
+          "end": 520,
+          "kind": "FunctionDef",
+          "score": 18.712381291778463
+        },
+        {
+          "name": "DDM.lu_solve",
+          "start": 175,
+          "end": 184,
+          "kind": "FunctionDef",
+          "score": 1.1391816196926845
+        }
+      ]
+    },
+    {
+      "path": "sympy/physics/units/unitsystem.py",
+      "score": 149.231,
+      "symbols": [
+        {
+          "name": "UnitSystem.print_unit_base",
+          "start": 71,
+          "end": 88,
+          "kind": "FunctionDef",
+          "score": 86.93740297954889
+        },
+        {
+          "name": "UnitSystem",
+          "start": 15,
+          "end": 213,
+          "kind": "ClassDef",
+          "score": 43.58120292402667
+        },
+        {
+          "name": "UnitSystem.__init__",
+          "start": 27,
+          "end": 39,
+          "kind": "FunctionDef",
+          "score": 23.697900391758367
+        },
+        {
+          "name": "UnitSystem.extend",
+          "start": 58,
+          "end": 69,
+          "kind": "FunctionDef",
+          "score": 21.81150437023546
+        },
+        {
+          "name": "UnitSystem.dim",
+          "start": 124,
+          "end": 131,
+          "kind": "FunctionDef",
+          "score": 14.74866620823306
+        }
+      ]
+    },
+    {
+      "path": "sympy/physics/units/__init__.py",
+      "score": 114.771,
+      "symbols": [
+        {
+          "name": "find_unit",
+          "start": 216,
+          "end": 262,
+          "kind": "FunctionDef",
+          "score": 22.65698806238195
+        }
+      ]
+    },
+    {
+      "path": "sympy/core/expr.py",
+      "score": 82.969,
+      "symbols": [
+        {
+          "name": "Expr.__int__",
+          "start": 304,
+          "end": 339,
+          "kind": "FunctionDef",
+          "score": 28.42500215400795
+        },
+        {
+          "name": "Expr",
+          "start": 16,
+          "end": 3861,
+          "kind": "ClassDef",
+          "score": 13.846106515441663
+        },
+        {
+          "name": "Expr.equals",
+          "start": 702,
+          "end": 835,
+          "kind": "FunctionDef",
+          "score": 13.181998552919548
+        },
+        {
+          "name": "Expr.__float__",
+          "start": 341,
+          "end": 350,
+          "kind": "FunctionDef",
+          "score": 12.640500059503916
+        },
+        {
+          "name": "Expr.round",
+          "start": 3709,
+          "end": 3855,
+          "kind": "FunctionDef",
+          "score": 12.218094142054403
+        }
+      ]
+    },
+    {
+      "path": "sympy/simplify/simplify.py",
+      "score": 72.918,
+      "symbols": [
+        {
+          "name": "simplify",
+          "start": 411,
+          "end": 743,
+          "kind": "FunctionDef",
+          "score": 21.495439283557406
+        },
+        {
+          "name": "nsimplify",
+          "start": 1419,
+          "end": 1555,
+          "kind": "FunctionDef",
+          "score": 13.0950261223909
+        },
+        {
+          "name": "separatevars",
+          "start": 38,
+          "end": 109,
+          "kind": "FunctionDef",
+          "score": 12.703783696974181
+        },
+        {
+          "name": "hypersimp",
+          "start": 277,
+          "end": 321,
+          "kind": "FunctionDef",
+          "score": 12.079263599281354
+        },
+        {
+          "name": "signsimp",
+          "start": 346,
+          "end": 408,
+          "kind": "FunctionDef",
+          "score": 9.717792939743118
+        }
+      ]
+    },
+    {
+      "path": "sympy/integrals/risch.py",
+      "score": 72.292,
+      "symbols": [
+        {
+          "name": "integer_powers",
+          "start": 52,
+          "end": 116,
+          "kind": "FunctionDef",
+          "score": 17.44153242411767
+        },
+        {
+          "name": "integrate_primitive",
+          "start": 1425,
+          "end": 1471,
+          "kind": "FunctionDef",
+          "score": 15.7943055018949
+        },
+        {
+          "name": "DifferentialExtension",
+          "start": 119,
+          "end": 746,
+          "kind": "ClassDef",
+          "score": 15.688195390494577
+        },
+        {
+          "name": "DifferentialExtension._rewrite_exps_pows",
+          "start": 294,
+          "end": 399,
+          "kind": "FunctionDef",
+          "score": 15.459012237483838
+        },
+        {
+          "name": "integrate_hyperexponential",
+          "start": 1526,
+          "end": 1588,
+          "kind": "FunctionDef",
+          "score": 13.718984534066037
+        }
+      ]
+    },
+    {
+      "path": "sympy/functions/elementary/miscellaneous.py",
+      "score": 67.955,
+      "symbols": [
+        {
+          "name": "MinMaxBase._collapse_arguments",
+          "start": 412,
+          "end": 544,
+          "kind": "FunctionDef",
+          "score": 19.97669871987158
+        },
+        {
+          "name": "MinMaxBase",
+          "start": 378,
+          "end": 683,
+          "kind": "ClassDef",
+          "score": 16.243738897752234
+        },
+        {
+          "name": "sqrt",
+          "start": 64,
+          "end": 151,
+          "kind": "FunctionDef",
+          "score": 9.735868417133918
+        },
+        {
+          "name": "real_root",
+          "start": 311,
+          "end": 371,
+          "kind": "FunctionDef",
+          "score": 9.594732516688108
+        },
+        {
+          "name": "cbrt",
+          "start": 154,
+          "end": 208,
+          "kind": "FunctionDef",
+          "score": 9.005627358366143
+        }
+      ]
+    },
+    {
+      "path": "sympy/physics/continuum_mechanics/beam.py",
+      "score": 67.834,
+      "symbols": [
+        {
+          "name": "Beam.__init__",
+          "start": 73,
+          "end": 129,
+          "kind": "FunctionDef",
+          "score": 22.9408856894583
+        },
+        {
+          "name": "Beam3D.__init__",
+          "start": 1840,
+          "end": 1873,
+          "kind": "FunctionDef",
+          "score": 21.675627005419926
+        },
+        {
+          "name": "Beam.apply_load",
+          "start": 395,
+          "end": 470,
+          "kind": "FunctionDef",
+          "score": 15.875494241981484
+        },
+        {
+          "name": "Beam3D.polar_moment",
+          "start": 1951,
+          "end": 1972,
+          "kind": "FunctionDef",
+          "score": 15.577624279457778
+        },
+        {
+          "name": "Beam.second_moment",
+          "start": 202,
+          "end": 205,
+          "kind": "FunctionDef",
+          "score": 14.850065191128078
+        }
+      ]
+    }
+  ],
+  "calls": [
+    {
+      "prompt_sha256": "089124bded33b1200f4ad8e9c9338a090ad9cf1c41cab092a4740e30097080d8",
+      "input_tokens": 1427,
+      "output_tokens": 523,
+      "seconds": 12.789,
+      "done_reason": "stop",
+      "response": "{\n  \"targets\": [\n    {\n      \"path\": \"sympy/physics/units/util.py\",\n      \"symbol\": \"convert_to\"\n    },\n    {\n      \"path\": \"sympy/physics/units/quantities.py\",\n      \"symbol\": \"Quantity.convert_to\"\n    }\n  ]\n}",
+      "call": 1,
+      "stage": "localization"
+    },
+    {
+      "prompt_sha256": "c5849990e1953430b570a5bfe34a6b9512c569499d4960ab8229d0319d47fa9b",
+      "input_tokens": 2115,
+      "output_tokens": 3072,
+      "seconds": 64.981,
+      "done_reason": "length",
+      "response": "",
+      "call": 2,
+      "stage": "context_refinement"
+    },
+    {
+      "prompt_sha256": "982666c706240db1e32e9a00904366098d538f36567479761fa0bd4566a74f65",
+      "input_tokens": 2512,
+      "output_tokens": 908,
+      "seconds": 23.84,
+      "done_reason": "stop",
+      "response": "FILE: sympy/physics/units/util.py\n<<<<<<< SEARCH\n    res_exponents = camat.solve_least_squares(exprmat, method=None)\n    return res_exponents\n=======\n    res_exponents = camat.solve_least_squares(exprmat, method=None)\n    # Check if solution is exact (all exponents are integers)\n    if res_exponents is not None:\n        if not all(exp.is_integer for exp in res_exponents):\n            return None\n    return res_exponents\n>>>>>>> REPLACE",
+      "call": 3,
+      "stage": "editing"
+    },
+    {
+      "prompt_sha256": "3919a9bfc72bee752ec0b0eb7103f2d6e2c6c2e40e1b3ead85223c3b69ffe688",
+      "input_tokens": 2534,
+      "output_tokens": 3072,
+      "seconds": 80.073,
+      "done_reason": "length",
+      "response": "",
+      "call": 4,
+      "stage": "semantic_review"
+    }
+  ],
+  "validation_error": null,
+  "changed_files": [
+    "sympy/physics/units/util.py"
+  ]
+}

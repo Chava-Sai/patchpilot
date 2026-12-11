@@ -1,0 +1,70 @@
+{
+  "scope": "Fresh project-held-out four-issue repository repair evaluation; public-training exposure unknown",
+  "dataset": "princeton-nlp/SWE-bench_Lite",
+  "dataset_revision": "6ec7bb89b9342f664a54a6e0a6ea6501d3437cc2",
+  "parquet_sha256": "7a21f37b8bc179c7db5beeb14e88ac538ba283455c776e6b2535bbfb6e3551b4",
+  "selection": "Two lowest SHA256(patchpilot-v4:frozen:instance_id) per eligible repository; Sympy>=1.8, pytest>=6.0; all prior evaluation IDs excluded",
+  "excluded_prior_ids": [
+    "pallets__flask-4045",
+    "pallets__flask-4992",
+    "pallets__flask-5063",
+    "psf__requests-2148",
+    "psf__requests-2317",
+    "psf__requests-3362",
+    "pytest-dev__pytest-11143",
+    "pytest-dev__pytest-8906",
+    "sympy__sympy-20442",
+    "sympy__sympy-24102"
+  ],
+  "eligible_pool": 23,
+  "frozen_at": 1796980916.331805,
+  "model": "qwen3.5:9b",
+  "model_digest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911",
+  "prediction_label": "patchpilot-repository-v4",
+  "max_model_calls": 6,
+  "options": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "seed": 42,
+    "num_ctx": 24576,
+    "num_predict": 6144,
+    "presence_penalty": 0,
+    "repeat_penalty": 1
+  },
+  "runner_sha256": "72816883ce95e89466afc4c556c75f8ddd6d43aaedb59b597fdbfecf95a82099",
+  "agent_sha256": "002cb67608432136d431201a51c0144cbf346946e9ae3392bde0c1a7140cc5c6",
+  "generation_policy": "BM25/symbol localization, source-only localization refinement and bounded local-callee/attribute context; raw SEARCH/REPLACE; one static correction and one source-only semantic review/revision, at most6model calls. No evaluator feedback or gold/test input.",
+  "harness": "swebench==3.0.15",
+  "evaluation_workers": 1,
+  "evaluation_timeout_seconds": 600,
+  "environment_policy": "Reference-patch controls required. Retain failed controls in the frozen denominator and mark environment-invalid; never replace them silently.",
+  "instances": [
+    {
+      "instance_id": "sympy__sympy-23262",
+      "repo": "sympy/sympy",
+      "base_commit": "fdc707f73a65a429935c01532cd3970d3355eab6",
+      "version": "1.11"
+    },
+    {
+      "instance_id": "sympy__sympy-22714",
+      "repo": "sympy/sympy",
+      "base_commit": "3ff4717b6aef6086e78f01cdfa06f64ae23aed7e",
+      "version": "1.10"
+    },
+    {
+      "instance_id": "pytest-dev__pytest-7490",
+      "repo": "pytest-dev/pytest",
+      "base_commit": "7f7a36478abe7dd1fa993b115d22606aa0e35e88",
+      "version": "6.0"
+    },
+    {
+      "instance_id": "pytest-dev__pytest-8365",
+      "repo": "pytest-dev/pytest",
+      "base_commit": "4964b468c83c06971eb743fbc57cc404f760c573",
+      "version": "6.3"
+    }
+  ],
+  "agent_input_sha256": "9fb6bdb2c73a84671d994e3f29a093a749ed7172e3d8c59d5592f547698b5d13"
+}

@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -17,14 +18,23 @@ def run(output):
     with urllib.request.urlopen('http://127.0.0.1:11434/api/tags') as response:models=json.load(response)['models']
     model=next(m for m in models if m['name']==manifest['model'])
     if model.get('remote_host') or model.get('remote_model'):raise ValueError('Only installed local models are allowed')
-    provenance={'model_digest':model['digest'],'manifest_sha256':hashlib.sha256(manifest_path.read_bytes()).hexdigest(),
+    if model['digest']!=manifest['model_digest']:raise ValueError('Installed model differs from frozen digest')
+    input_bytes=(output/'agent-inputs.json').read_bytes();input_digest=hashlib.sha256(input_bytes).hexdigest()
+    if manifest.get('agent_input_sha256') and input_digest!=manifest['agent_input_sha256']:raise ValueError('Agent input differs from frozen digest')
+    items=json.loads(input_bytes)
+    for item in items:
+        if set(item)!={'instance_id','repo','base_commit','problem_statement'}:raise ValueError('Unexpected agent input fields')
+        if not re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+',item['repo']) or any(p in ('.','..') for p in item['repo'].split('/')):raise ValueError('Invalid repository name')
+        if not re.fullmatch(r'[0-9a-f]{40}',item['base_commit']):raise ValueError('Expected pinned Git commit')
+        if not re.fullmatch(r'[A-Za-z0-9_-]+',item['instance_id']):raise ValueError('Invalid instance ID')
+    provenance={'agent_input_sha256':input_digest,'model_digest':model['digest'],'manifest_sha256':hashlib.sha256(manifest_path.read_bytes()).hexdigest(),
         'agent_sha256':hashlib.sha256((Path(__file__).resolve().parents[1]/'patchpilot/repository_agent.py').read_bytes()).hexdigest(),'started_at':time.time()}
     if manifest.get('agent_sha256') and manifest['agent_sha256']!=provenance['agent_sha256']:raise ValueError('Policy code differs from frozen protocol')
     runner_digest=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
     if manifest.get('runner_sha256') and manifest['runner_sha256']!=runner_digest:raise ValueError('Runner differs from frozen protocol')
     provenance['runner_sha256']=runner_digest
     with (output/'generation-provenance.json').open('x') as handle:handle.write(json.dumps(provenance,indent=2)+'\n')
-    items=json.loads((output/'agent-inputs.json').read_text());predictions=[];records=[]
+    predictions=[];records=[]
     for item in items:
         started=time.monotonic();record={'instance_id':item['instance_id'],'started_at':time.time(),'api_cost_usd':0,'compute_cost_usd':None}
         patch=''

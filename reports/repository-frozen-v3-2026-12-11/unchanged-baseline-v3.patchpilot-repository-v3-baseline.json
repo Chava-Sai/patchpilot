@@ -1,0 +1,32 @@
+{
+    "total_instances": 4,
+    "submitted_instances": 4,
+    "completed_instances": 4,
+    "resolved_instances": 0,
+    "unresolved_instances": 4,
+    "empty_patch_instances": 0,
+    "error_instances": 0,
+    "completed_ids": [
+        "pytest-dev__pytest-11143",
+        "pytest-dev__pytest-8906",
+        "sympy__sympy-20442",
+        "sympy__sympy-24102"
+    ],
+    "incomplete_ids": [],
+    "empty_patch_ids": [],
+    "submitted_ids": [
+        "pytest-dev__pytest-11143",
+        "pytest-dev__pytest-8906",
+        "sympy__sympy-20442",
+        "sympy__sympy-24102"
+    ],
+    "resolved_ids": [],
+    "unresolved_ids": [
+        "pytest-dev__pytest-11143",
+        "pytest-dev__pytest-8906",
+        "sympy__sympy-20442",
+        "sympy__sympy-24102"
+    ],
+    "error_ids": [],
+    "schema_version": 2
+}

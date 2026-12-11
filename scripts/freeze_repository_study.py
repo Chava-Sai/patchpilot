@@ -31,17 +31,19 @@ manifest={'scope':'Fresh project-held-out four-issue repository repair evaluatio
  'dataset':'princeton-nlp/SWE-bench_Lite','dataset_revision':'6ec7bb89b9342f664a54a6e0a6ea6501d3437cc2','parquet_sha256':hashlib.sha256(dataset.read_bytes()).hexdigest(),
  'selection':f'Two lowest SHA256(patchpilot-v{args.round}:frozen:instance_id) per eligible repository; Sympy>=1.8, pytest>=6.0; all prior evaluation IDs excluded',
  'excluded_prior_ids':sorted(used),'eligible_pool':len(eligible),'frozen_at':time.time(),'model':args.model,'model_digest':model['digest'],
- 'prediction_label':f'patchpilot-repository-v{args.round}','max_model_calls':3,
- 'options':{'temperature':0.2,'seed':42,'num_ctx':16384,'num_predict':6144,'presence_penalty':0,'repeat_penalty':1},
+ 'prediction_label':f'patchpilot-repository-v{args.round}','max_model_calls':6,
+ 'options':{'temperature':0.6,'top_p':0.95,'top_k':20,'min_p':0.0,'seed':42,'num_ctx':24576,'num_predict':6144,'presence_penalty':0,'repeat_penalty':1},
  'runner_sha256':hashlib.sha256((root/'scripts/repository_experiment.py').read_bytes()).hexdigest(),
  'agent_sha256':hashlib.sha256((root/'patchpilot/repository_agent.py').read_bytes()).hexdigest(),
- 'generation_policy':'Symbol-aware BM25 and model localization;2files/22000source characters; raw SEARCH/REPLACE source anchors; one static-validation-only correction. No evaluator feedback or gold/test input.',
+ 'generation_policy':'BM25/symbol localization, source-only localization refinement and bounded local-callee/attribute context; raw SEARCH/REPLACE; one static correction and one source-only semantic review/revision, at most6model calls. No evaluator feedback or gold/test input.',
  'harness':'swebench==3.0.15','evaluation_workers':1,'evaluation_timeout_seconds':600,
  'environment_policy':'Reference-patch controls required. Retain failed controls in the frozen denominator and mark environment-invalid; never replace them silently.',
  'instances':[{k:r[k] for k in ('instance_id','repo','base_commit','version')} for r in selected]}
+inputs=json.dumps([{k:r[k] for k in ('instance_id','repo','base_commit','problem_statement')} for r in selected],indent=2)+'\n'
+manifest['agent_input_sha256']=hashlib.sha256(inputs.encode()).hexdigest()
 args.output.mkdir(parents=True,exist_ok=False)
 (args.output/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
-(args.output/'agent-inputs.json').write_text(json.dumps([{k:r[k] for k in ('instance_id','repo','base_commit','problem_statement')} for r in selected],indent=2)+'\n')
+(args.output/'agent-inputs.json').write_text(inputs)
 evaluation=root/'.patchpilot/research/evaluations'/args.output.name;evaluation.mkdir(parents=True,exist_ok=False)
 (evaluation/'dataset.json').write_text(json.dumps(selected))
 print(json.dumps({'ids':[r['instance_id'] for r in selected],'evaluation_path':str(evaluation/'dataset.json'),'manifest_sha256':hashlib.sha256((args.output/'manifest.json').read_bytes()).hexdigest()}))
