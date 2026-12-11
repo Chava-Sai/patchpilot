@@ -42,6 +42,45 @@
       "status": 200
     },
     {
+      "text": "Read the generated patch",
+      "url": "https://github.com/Chava-Sai/patchpilot/blob/main/reports/repository-frozen-v3-2026-12-11/pytest-dev__pytest-11143.patch",
+      "status": 200
+    },
+    {
+      "text": "its official grading evidence",
+      "url": "https://github.com/Chava-Sai/patchpilot/blob/main/reports/repository-frozen-v3-2026-12-11/official-reports/model/pytest-dev__pytest-11143.json",
+      "status": 200
+    },
+    {
+      "text": "SymPy one-element tuple repair",
+      "url": "https://github.com/Chava-Sai/patchpilot/blob/main/reports/repository-frozen-v4-2026-12-11/sympy__sympy-23262.patch",
+      "status": 200
+    },
+    {
+      "text": "SymPy evaluation-flag repair",
+      "url": "https://github.com/Chava-Sai/patchpilot/blob/main/reports/repository-frozen-v4-2026-12-11/sympy__sympy-22714.patch",
+      "status": 200
+    },
+    {
+      "text": "The full V4 report includes both unsuccessful candidates and all control results",
+      "url": "https://github.com/Chava-Sai/patchpilot/blob/main/reports/repository-frozen-v4-2026-12-11/REPORT.md",
+      "status": 200
+    },
+    {
+      "text": "Read all results and failure analysis",
+      "url": "https://github.com/Chava-Sai/patchpilot/blob/main/reports/REPAIR_QUALITY.md",
+      "status": 429,
+      "verificationMethod": "GitHub REST resource; HTML temporarily rate-limited",
+      "verificationStatus": 200
+    },
+    {
+      "text": "reproduce the local experiment",
+      "url": "https://github.com/Chava-Sai/patchpilot/blob/main/docs/REPOSITORY_REPAIR.md",
+      "status": 429,
+      "verificationMethod": "GitHub REST resource; HTML temporarily rate-limited",
+      "verificationStatus": 200
+    },
+    {
       "text": "Read the full protocol, artifacts and failure analysis",
       "url": "https://github.com/Chava-Sai/patchpilot/blob/main/reports/swebench-2026-12-11/REPORT.md",
       "status": 200

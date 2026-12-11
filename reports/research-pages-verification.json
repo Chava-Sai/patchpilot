@@ -1,47 +1,59 @@
 {
-  "base": "http://127.0.0.1:8765",
+  "base": "https://patchpilot-chava-sai.vercel.app",
   "checks": [
     {
       "width": 320,
       "path": "/research-report.html",
       "accessibilityViolations": 0,
       "horizontalOverflow": false,
-      "pageErrors": 0
+      "pageErrors": 0,
+      "releaseSha256": "71459a6e6397863f31a88acd22580dfb356a8645718fd861e7dc95119d3e9bf3",
+      "matchesPackagedRelease": true
     },
     {
       "width": 320,
       "path": "/project-status.html",
       "accessibilityViolations": 0,
       "horizontalOverflow": false,
-      "pageErrors": 0
+      "pageErrors": 0,
+      "releaseSha256": "4e24109af489da1e56695fcce0e86f85f723d20bd423fb1b362e9ef437803d7a",
+      "matchesPackagedRelease": true
     },
     {
       "width": 390,
       "path": "/research-report.html",
       "accessibilityViolations": 0,
       "horizontalOverflow": false,
-      "pageErrors": 0
+      "pageErrors": 0,
+      "releaseSha256": "71459a6e6397863f31a88acd22580dfb356a8645718fd861e7dc95119d3e9bf3",
+      "matchesPackagedRelease": true
     },
     {
       "width": 390,
       "path": "/project-status.html",
       "accessibilityViolations": 0,
       "horizontalOverflow": false,
-      "pageErrors": 0
+      "pageErrors": 0,
+      "releaseSha256": "4e24109af489da1e56695fcce0e86f85f723d20bd423fb1b362e9ef437803d7a",
+      "matchesPackagedRelease": true
     },
     {
       "width": 1440,
       "path": "/research-report.html",
       "accessibilityViolations": 0,
       "horizontalOverflow": false,
-      "pageErrors": 0
+      "pageErrors": 0,
+      "releaseSha256": "71459a6e6397863f31a88acd22580dfb356a8645718fd861e7dc95119d3e9bf3",
+      "matchesPackagedRelease": true
     },
     {
       "width": 1440,
       "path": "/project-status.html",
       "accessibilityViolations": 0,
       "horizontalOverflow": false,
-      "pageErrors": 0
+      "pageErrors": 0,
+      "releaseSha256": "4e24109af489da1e56695fcce0e86f85f723d20bd423fb1b362e9ef437803d7a",
+      "matchesPackagedRelease": true
     }
   ]
 }

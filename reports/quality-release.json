@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-11",
+  "source_commit": "503889eb78642ae3aa751ca4a9eba6567e82761c",
+  "live_url": "https://patchpilot-chava-sai.vercel.app/",
+  "research_url": "https://patchpilot-chava-sai.vercel.app/research-report.html",
+  "deployment_id": "dpl_CyuheXHMfsjp6HGoEzE7jGxa6FhR",
+  "hosted_ci": {
+    "url": "https://github.com/Chava-Sai/patchpilot/actions/runs/48757695497",
+    "conclusion": "success",
+    "python_tests": 53,
+    "browser_tests": 12,
+    "webhook_tests": 10,
+    "known_fixture_container_checks": 12
+  },
+  "live_checks": {
+    "report": "research-pages-verification.json",
+    "viewports": [
+      320,
+      390,
+      1440
+    ],
+    "accessibility_violations": 0,
+    "horizontal_overflow": false,
+    "public_security_report": "public-verification.json",
+    "links_report": "link-audit.json",
+    "verified_link_destinations": 18,
+    "verified_anchors": 6
+  },
+  "studies": [
+    {
+      "study": "repository-frozen-v3-2026-12-11",
+      "attempted": 4,
+      "resolved": 1,
+      "manifest_sha256": "01866219f0c3589bb7a8c930e6f0411922a0f638c44dc18b0952accb20c0a53f",
+      "summary_sha256": "cd5a3be49e315e8e474e8c85de8d66db7d39d9f5990018206348c1a65abea21c",
+      "reference_controls_resolved": 4,
+      "candidate_regression_rate": 0.3333333333333333,
+      "regression_covered_candidates": 3
+    },
+    {
+      "study": "repository-frozen-v4-2026-12-11",
+      "attempted": 4,
+      "resolved": 2,
+      "manifest_sha256": "13d534ec39bd3a7bc26cd51d3edfef3ab1aa9a0852efefc5b435e466bdb0c8bd",
+      "summary_sha256": "51ac2d35f738d55278cf1a88fa585dee10ec017d7fbecd1a4d2ae8b59a33145e",
+      "reference_controls_resolved": 4,
+      "candidate_regression_rate": 0.0,
+      "regression_covered_candidates": 4
+    }
+  ],
+  "all_historical_attempts": 14,
+  "total_verified_real_issue_repairs": 3,
+  "human_reviewed": 0,
+  "auto_merges": 0,
+  "model_api_spend_usd": 0,
+  "compute_cost_usd": null,
+  "scope": "Small public issue cohorts under adaptive development; not a general accuracy estimate. Research Docker evaluator remains separate from the controlled Kubernetes App adapter."
+}
