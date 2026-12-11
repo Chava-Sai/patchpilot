@@ -1,0 +1,50 @@
+{
+  "dataset": "princeton-nlp/SWE-bench_Lite",
+  "dataset_revision": "6ec7bb89b9342f664a54a6e0a6ea6501d3437cc2",
+  "parquet_sha256": "7a21f37b8bc179c7db5beeb14e88ac538ba283455c776e6b2535bbfb6e3551b4",
+  "harness": "swebench==3.0.15",
+  "frozen_at": 1796971036.7547798,
+  "selection": "All remaining Flask issues in the pinned Lite test split, excluding all v1 IDs; no selection based on model results. Requests excluded after v1 reference controls showed environment/TLS problems.",
+  "eligible_pool": 2,
+  "total_dataset": 300,
+  "excluded_by_scope": 298,
+  "attempts_per_issue": 1,
+  "model": "qwen2.5-coder:7b",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 8192,
+    "num_predict": 4096
+  },
+  "policies": [
+    "unchanged-source baseline",
+    "single-shot lexical-localization repair"
+  ],
+  "max_files": 3,
+  "max_source_characters": 18000,
+  "test_timeout_seconds": 600,
+  "max_parallel_evaluations": 1,
+  "gold_or_test_feedback_to_agent": false,
+  "issue_exposure": "Public issues may occur in model training; no private holdout claim",
+  "compute_cost": "unknown; API $0; report elapsed time and tokens as resource proxies",
+  "instances": [
+    {
+      "instance_id": "pallets__flask-4992",
+      "repo": "pallets/flask",
+      "base_commit": "4c288bc97ea371817199908d0d9b12de9dae327e",
+      "problem_sha256": "54baa9ef6e844bb0fc6f9c072305b9cdd4563c994910c2aea28b21b351c3c17c",
+      "evaluation_test_patch_sha256": "851c94393511592a1e3b65ea1d909b73b342ef55388819c6bd9632edb71ad304"
+    },
+    {
+      "instance_id": "pallets__flask-5063",
+      "repo": "pallets/flask",
+      "base_commit": "182ce3dd15dfa3537391c3efaf9c3ff407d134d4",
+      "problem_sha256": "b834204dff890eda07bc76f2817e6338d490b1603ab5435143fb71335a790b85",
+      "evaluation_test_patch_sha256": "e5b1124e11d391cc01f7d9d03ada6ccd629a817a3334d5980884ed276237bf96"
+    }
+  ],
+  "prediction_label": "patchpilot-qwen7b-frozen-v2",
+  "prior_development_feedback": "v1 failure categories informed constrained editing and model size; v2 issue bodies/outcomes were not used for tuning",
+  "structured_edit_schema": true,
+  "localization": "named-source-v2"
+}

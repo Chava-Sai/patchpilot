@@ -1,0 +1,49 @@
+[
+  {
+    "instance_id": "pallets__flask-4992",
+    "started_at": 1796971191.2257779,
+    "api_cost_usd": 0,
+    "compute_cost_usd": null,
+    "source_paths": [
+      "src/flask/cli.py",
+      "src/flask/scaffold.py",
+      "src/flask/helpers.py"
+    ],
+    "source_hashes": {
+      "src/flask/cli.py": "a4b9a758e6defc6e3f640150761ee4830a8f3314579b8a1485a51206924c7aae",
+      "src/flask/scaffold.py": "12d4caff83fd4f57d51c2d29ec0a873508ac035f596a100d1729edccd18d04ac",
+      "src/flask/helpers.py": "efa15481302a200fabae2498f5e6ff9ae002906bd0ad9550b91a32269d4a4c1e"
+    },
+    "prompt_sha256": "624754514fbc5d7dec6981e7c13c1c2e3e9002f7115e56422c7d9dc1e58230ed",
+    "tokens": {
+      "input": 4927,
+      "output": 7
+    },
+    "status": "abstained",
+    "seconds": 13.993
+  },
+  {
+    "instance_id": "pallets__flask-5063",
+    "started_at": 1796971205.21935,
+    "api_cost_usd": 0,
+    "compute_cost_usd": null,
+    "source_paths": [
+      "src/flask/blueprints.py",
+      "src/flask/cli.py",
+      "src/flask/scaffold.py"
+    ],
+    "source_hashes": {
+      "src/flask/blueprints.py": "d449d715d57276945d15de8d90baa199384a2a21b00bf10783d22805196d02df",
+      "src/flask/cli.py": "a4b9a758e6defc6e3f640150761ee4830a8f3314579b8a1485a51206924c7aae",
+      "src/flask/scaffold.py": "12d4caff83fd4f57d51c2d29ec0a873508ac035f596a100d1729edccd18d04ac"
+    },
+    "prompt_sha256": "f9a2272b2f3b369d7d9c7973a35c80b4683c1d166db7fbc8235cf07b60d157ba",
+    "tokens": {
+      "input": 4972,
+      "output": 221
+    },
+    "status": "generation_error",
+    "error": "ValueError: Old text must match exactly once",
+    "seconds": 17.829
+  }
+]

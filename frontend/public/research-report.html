@@ -1,1 +1,54 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Frozen real-issue evaluation — PatchPilot project documentation."><title>Frozen real-issue evaluation — PatchPilot</title><link rel="stylesheet" href="/project-docs.css"><link rel="icon" href="/favicon.svg"></head><body><header><a href="/">PatchPilot</a><a href="/#workbench">Inspect a repair</a></header><main><h1>Frozen real-issue evaluation</h1><p class="lead">Four real software issues attempted. No valid model patch produced.</p><p>This small Requests/Flask study is separate from the 3/3 known educational repairs shown in the workbench. Issues were selected before inference using repository metadata and a fixed hash ordering. Dataset revision, base commits, model digest, settings and environment are pinned.</p><h 2>Observed results</h 2><table><thead><tr><th>Measure</th><th>Result</th></tr></thead><tbody><tr><td>End-to-end issues resolved</td><td>0/4</td></tr><tr><td>Valid generated patches</td><td>0/4</td></tr><tr><td>Official model test instances completed</td><td>0; all four predictions empty after generation failure</td></tr><tr><td>Detected regression rate</td><td>Unmeasured; zero evaluable model candidates</td></tr><tr><td>Human acceptance</td><td>Unmeasured; zero human reviews</td></tr><tr><td>Median unsuccessful attempt</td><td>35.8205 seconds; source retrieval, local generation and edit validation</td></tr><tr><td>Model API spend per attempt</td><td>$0.00; compute attribution unknown</td></tr></tbody></table><h 2>Why generation failed</h 2><p>One proposal targeted a file outside its selected context. Another supplied text that did not match the original uniquely. Two outputs exhausted the generation cap and were invalid JSON. All were rejected before code execution. No reference patch or evaluation feedback was used to repair the outputs or repeat the attempts.</p><h 2>What the controls establish</h 2><p>The official evaluator completed all four unchanged-behavior baseline instances without infrastructure errors, resolving none. Only two of four reference-patch positive controls resolved; old Requests tests show certificate/environment problems. This is not a clean comparative accuracy evaluation. This limits evaluator validity. Reference results are never counted as model repairs. Full control results and raw aggregate evidence are in the repository report.</p><h 2>Interpretation</h 2><p>A working integration on simple known contracts does not establish a general repository repair agent. This sample is small and scope-restricted, and public issues may have appeared in training. The descriptive 95%Wilson interval for 0/4 is 0–0.490; it does not make the sample representative.</p><p><a href="https://github.com/Chava-Sai/patchpilot/blob/main/reports/swebench-2026-12-11/REPORT.md">Read the full protocol, artifacts and failure analysis</a>. <a href="https://github.com/Chava-Sai/patchpilot/blob/main/docs/LITERATURE_REVIEW.md">Read the literature context</a>. <a href="/project-status.html">See the completion audit</a>.</p></main><footer><a href="/">Return to PatchPilot</a></footer></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Frozen real-issue evaluation — PatchPilot project documentation."><title>Frozen real-issue evaluation — PatchPilot</title><link rel="stylesheet" href="/project-docs.css"><link rel="icon" href="/favicon.svg"></head><body><header><a href="/">PatchPilot</a><a href="/#workbench">Inspect a repair</a></header><main><h1>Frozen real-issue evaluation</h1><p class="lead">Four real software issues attempted. No valid model patch produced.</p>
+<p>This small Requests/Flask study is separate from the 3/3 known educational repairs shown in the workbench. Issues were selected before inference using repository metadata and a fixed hash ordering. Dataset revision, base commits, model digest, settings and environment are pinned.</p>
+<h2>Observed results</h2>
+<table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>End-to-end issues resolved</td>
+<td>0/4</td>
+</tr>
+<tr>
+<td>Valid generated patches</td>
+<td>0/4</td>
+</tr>
+<tr>
+<td>Official model test instances completed</td>
+<td>0; all four predictions empty after generation failure</td>
+</tr>
+<tr>
+<td>Detected regression rate</td>
+<td>Unmeasured; zero evaluable model candidates</td>
+</tr>
+<tr>
+<td>Human acceptance</td>
+<td>Unmeasured; zero human reviews</td>
+</tr>
+<tr>
+<td>Median unsuccessful attempt</td>
+<td>35.8205 seconds; source retrieval, local generation and edit validation</td>
+</tr>
+<tr>
+<td>Model API spend per attempt</td>
+<td>$0.00; compute attribution unknown</td>
+</tr>
+</tbody>
+</table>
+<h2>Why generation failed</h2>
+<p>One proposal targeted a file outside its selected context. Another supplied text that did not match the original uniquely. Two outputs exhausted the generation cap and were invalid JSON. All were rejected before code execution. No reference patch or evaluation feedback was used to repair the outputs or repeat the attempts.</p>
+<h2>What the controls establish</h2>
+<p>The official evaluator completed all four unchanged-behavior baseline instances without infrastructure errors, resolving none. Only two of four reference-patch positive controls resolved; old Requests tests show certificate/environment problems. This is not a clean comparative accuracy evaluation. Reference results are never counted as model repairs. Full control results and raw aggregate evidence are in the repository report.</p>
+<h2>Interpretation</h2>
+<p>A working integration on simple known contracts does not establish a general repository repair agent. This sample is small and scope-restricted, and public issues may have appeared in training. The descriptive 95% Wilson interval for 0/4 is 0–0.490; it does not make the sample representative.</p>
+<p>
+<a href="https://github.com/Chava-Sai/patchpilot/blob/main/reports/swebench-2026-12-11/REPORT.md">Read the full protocol, artifacts and failure analysis</a>. <a href="https://github.com/Chava-Sai/patchpilot/blob/main/docs/LITERATURE_REVIEW.md">Read the literature context</a>. <a href="/project-status.html">See the completion audit</a>.</p>
+
+<h2>Separately frozen 7B follow-up</h2>
+<p>Two new Flask issues were frozen before inference with a larger local model and constrained JSON edits. Neither produced a usable patch: one abstained and one failed exact-text validation. Both outputs were valid JSON. Median source-retrieval/generation/validation time was 15.911 seconds. No generated candidate reached repository tests. The unchanged-behavior control resolved 0/2, while both reference-patch controls resolved their issues (2/2), confirming working evaluator environments for this follow-up.</p>
+<p>This is a different task set and policy, so results are not pooled or used as a causal model-size comparison. <a href="https://github.com/Chava-Sai/patchpilot/blob/main/reports/flask-frozen-v2-2026-12-11/REPORT.md">Read the follow-up protocol, controls and results</a>.</p>
+</main><footer><a href="/">Return to PatchPilot</a></footer></body></html>

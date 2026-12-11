@@ -17,6 +17,11 @@ jobs:
       - run: python scripts/check_secrets.py
       - run: python -m unittest discover -s tests -v
       - run: python -m patchpilot benchmark --output reports/ci-demo.json
+      - run: docker build -t patchpilot-runner:ci -f deploy/Dockerfile.runner .
+      - run: python scripts/container_smoke.py
+        env:
+          PATCHPILOT_DOCKER_CONTEXT: default
+          PATCHPILOT_RUNNER_IMAGE: patchpilot-runner:ci
   browser:
     runs-on: ubuntu-latest
     timeout-minutes: 10

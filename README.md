@@ -1,5 +1,9 @@
 # PatchPilot
 
+[Live demo](https://patchpilot-chava-sai.vercel.app/) · [Source](https://github.com/Chava-Sai/patchpilot) · [CI](https://github.com/Chava-Sai/patchpilot/actions/workflows/ci.yml)
+
+![PatchPilot source and verification review](frontend/public/social-card.png)
+
 A local AI software repair workbench: reproduce an issue, generate a patch, verify it in disposable containers, and send a draft for human review. **Never auto-merge.**
 
 **Status: deployed controlled-sample prototype.** [Live evidence site](https://patchpilot-chava-sai.vercel.app/) and a private installed GitHub App. Vercel receives signed issues; an outbound worker on the owner’s Mac runs Ollama and Kubernetes. General-purpose repository repair remains out of scope. See [deployment and operation](docs/DEPLOYMENT.md) and [self-hosting onboarding](docs/ONBOARDING.md).
@@ -102,4 +106,6 @@ MIT licensed. Instrument Sans retains its OFL license in `frontend/public/fonts/
 
 ## Operational and research completion work
 
-The worker now supports durable cancellation, heartbeat leases, explicit audited recovery, exact-source draft Check runs and OTLP trace export. A macOS login service is available; it still requires an awake connected Mac. The frozen real-issue evaluation and its negative outcomes are retained under reports/swebench-2026-12-11. See [research context](docs/LITERATURE_REVIEW.md) and the [owner review sheet](reports/OWNER_REVIEW.md).
+The worker now supports durable cancellation, heartbeat leases, explicit audited recovery, exact-source draft Check runs and OTLP trace export. A macOS login service is available; it still requires an awake connected Mac. The [frozen real-issue study and its retained failures](reports/swebench-2026-12-11/REPORT.md) distinguish generation failures from evaluator-control problems. See [research context](docs/LITERATURE_REVIEW.md) and the [owner review sheet](reports/OWNER_REVIEW.md).
+
+The [separately frozen7B Flask follow-up](reports/flask-frozen-v2-2026-12-11/REPORT.md) also produced0/2usable model patches; both reference controls passed. These negative results constrain the general-repair claim and are retained with raw predictions. The controlled App repair path is independently verified in [end-to-end evidence](reports/operations-e2e.json).

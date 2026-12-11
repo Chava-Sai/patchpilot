@@ -64,6 +64,10 @@ def supervise():
                    'model_available':available('http://127.0.0.1:11434/api/tags'),
                    'dashboard_available':available('http://127.0.0.1:8765/api/runtime'),
                    'hosting':'local Mac; unavailable during sleep, logout or disconnection'}
+            health=STATE/'queue-health.json'
+            if health.exists():
+                try:state['github_queue']=json.loads(health.read_text())
+                except (ValueError,OSError):state['github_queue']={'status':'health update unavailable'}
             (STATE/'status.json').write_text(json.dumps(state,indent=2))
             time.sleep(20)
     finally:

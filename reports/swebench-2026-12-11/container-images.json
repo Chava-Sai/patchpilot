@@ -1,0 +1,26 @@
+[
+  {
+    "id": "sha256:e97150ed0b469bb577db3f2a07a838b57743be1606a2fa99bed5045d7fd9d8d6",
+    "tags": [
+      "sweb.env.py.arm64.d13cdf3c18bec0743c2ba2:latest"
+    ],
+    "architecture": "arm64",
+    "created": "2026-12-11T11:37:19.419875647+05:30"
+  },
+  {
+    "id": "sha256:647b02d18e00119832a96b9f3ef1a6367b3d2ac24d515f0127041c341b4aa09f",
+    "tags": [
+      "sweb.env.py.arm64.1f92e6d7cef88badc4f744:latest"
+    ],
+    "architecture": "arm64",
+    "created": "2026-12-11T11:36:00.915282034+05:30"
+  },
+  {
+    "id": "sha256:059fbc84242aa17f567e380e35fc4b171c085378dcf4c10072870e6b41d63b25",
+    "tags": [
+      "sweb.base.py.arm64:latest"
+    ],
+    "architecture": "arm64",
+    "created": "2026-12-11T11:34:59.332964453+05:30"
+  }
+]

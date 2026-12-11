@@ -33,3 +33,7 @@ The real local-model development pilot is reported in [PILOT.md](../reports/PILO
 Current defensible claim: built a local software-repair verification workbench with persistent evidence, regression rejection, signed webhook intake, and container execution adapters.
 
 Only after measurement: add the number of held-out issues attempted, resolution outcomes, confidence intervals, reviewer results, runtime, and costs. The public evidence site and controlled private GitHub App are deployed. Do not claim arbitrary repository support, secure multi-tenancy, an always-on cloud worker, or SWE-bench performance. Kubernetes execution and enforced egress isolation are verified for the supported sample; see the deployment and network-policy evidence.
+
+## Completed frozen baseline
+
+The four-issue study is in reports/swebench-2026-12-11/REPORT.md. It records0/4valid model patches, official empty-prediction handling, a0/4unchanged-behavior control and2/4reference-control resolution. Failed certificate/environment controls prevent a clean comparative accuracy claim. Model outputs were not repaired or retried against the same evaluation tasks. The literature context is in LITERATURE_REVIEW.md. A separate two-issue Flask follow-up was frozen before7B inference; its protocol is retained under reports/flask-frozen-v2-2026-12-11. The adaptive-verification-policy experiment above is still proposed.

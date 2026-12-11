@@ -1,0 +1,35 @@
+{
+  "attempted": 2,
+  "valid_model_patches": 0,
+  "abstained": 1,
+  "generation_errors": 1,
+  "resolved": 0,
+  "evaluable_candidates": 0,
+  "regression_rate": null,
+  "human_acceptance_rate": null,
+  "median_attempt_seconds": 15.911000000000001,
+  "api_cost_usd_per_attempt": 0,
+  "compute_cost_usd_per_attempt": null,
+  "official_reports": {
+    "model": {
+      "completed_instances": 0,
+      "resolved_instances": 0,
+      "empty_patch_instances": 2,
+      "error_instances": 0
+    },
+    "baseline": {
+      "completed_instances": 2,
+      "resolved_instances": 0,
+      "empty_patch_instances": 0,
+      "error_instances": 0
+    },
+    "positive_control": {
+      "completed_instances": 2,
+      "resolved_instances": 2,
+      "empty_patch_instances": 0,
+      "error_instances": 0
+    }
+  },
+  "causal_comparison_valid": false,
+  "limits": "New tasks, model and editing policy differ from v1. Do not pool scores or attribute causal improvement to model size."
+}

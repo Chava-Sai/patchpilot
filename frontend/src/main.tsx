@@ -56,6 +56,8 @@ const statuses: Record<string, string> = {
   execution_error: "Execution stopped",
   baseline_failed: "Baseline mismatch",
   interrupted: "Interrupted",
+  cancelled: "Cancelled",
+  integration_error: "Delivery stopped",
 };
 function original(run: Run) {
   return (

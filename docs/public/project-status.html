@@ -1,0 +1,54 @@
+<p class="lead">The controlled software-repair App, four-issue baseline and separate two-issue follow-up are implemented. General-purpose repair quality and independent human acceptance remain open.</p>
+<p>Updated 11 December 2026. <a href="https://github.com/Chava-Sai/patchpilot">Full source on GitHub</a>.</p>
+<h2>Verified engineering deliverables</h2>
+<ul>
+<li>Production signed webhook, selected-repository App installation and durable issue queue.</li>
+<li>Local model generation, Kubernetes verification with enforced network policy and namespace-limited controller credentials.</li>
+<li>Draft-only publication with exact-source GitHub Check summary and line annotation; no automatic merge.</li>
+<li>Persistent evidence, cooperative cancellation, heartbeat leases and explicit audited recovery.</li>
+<li>OTLP trace export, verified in a local Jaeger collector, and a macOS login worker service.</li>
+<li>Public source and hosted CI:42 Python, 12 browser and 10 webhook tests passed.</li>
+<li>Fresh real issue completed in 52.393 seconds from creation, including delivery and queue delay; repair execution 16.264 seconds. Draft remained unmerged.</li>
+<li>Frozen SWE-bench dataset/model/environment configuration, all four unsuccessful model attempts, unchanged-behavior control, official evaluator and failure analysis.</li>
+</ul>
+<h2>Research and operating limits</h2>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Current evidence and remaining boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Real-issue resolution</td>
+<td>V1: 0/4 successes. V2: 0/2 successes on new Flask issues. Neither model policy produced a usable patch. These different studies are not pooled.</td>
+</tr>
+<tr>
+<td>Regressions</td>
+<td>Unknown on the frozen set:0 evaluable model candidates. Zero coverage must not be described as zero regressions.</td>
+</tr>
+<tr>
+<td>Human acceptance</td>
+<td>Unmeasured. The owner delegated review to the assistant; the assistant's technical review is not a human study.</td>
+</tr>
+<tr>
+<td>Completion time</td>
+<td>One supported App issue measured end to end; the research report separately measures unsuccessful automated attempts. This is not a general latency estimate.</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td>$0 model API spend. Hardware and electricity attribution are unmeasured; compute cost remains unknown.</td>
+</tr>
+<tr>
+<td>Hosting</td>
+<td>The free Vercel link is hosted. Actual repairs require the local Mac to stay awake and connected. The login service improves restart behavior; it is not an always-on cloud cluster.</td>
+</tr>
+<tr>
+<td>Repository scope</td>
+<td>The installed App remains private and limited to the controlled sample. Self-hosting instructions support a separate owner App; public multi-user arbitrary-repository execution is not offered.</td>
+</tr>
+</tbody>
+</table>
+<p>
+<a href="/research-report.html">Read the real-issue research report</a>, <a href="/project-guide.html">follow the architecture</a>, or <a href="/testing-guide.html">prepare test cases</a>.</p>

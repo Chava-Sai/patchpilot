@@ -1,24 +1,34 @@
 {
-  "base": "https://patchpilot-chava-sai.vercel.app",
+  "base": "http://127.0.0.1:8765",
   "links": [
     {
       "text": "Skip to content",
-      "url": "https://patchpilot-chava-sai.vercel.app/?preview",
+      "url": "http://127.0.0.1:8765/?preview",
       "status": 200
     },
     {
       "text": "How the pipeline works",
-      "url": "https://patchpilot-chava-sai.vercel.app/project-guide.html",
+      "url": "http://127.0.0.1:8765/project-guide.html",
       "status": 200
     },
     {
       "text": "Completion audit",
-      "url": "https://patchpilot-chava-sai.vercel.app/project-status.html",
+      "url": "http://127.0.0.1:8765/project-status.html",
       "status": 200
     },
     {
       "text": "Testing guide",
-      "url": "https://patchpilot-chava-sai.vercel.app/testing-guide.html",
+      "url": "http://127.0.0.1:8765/testing-guide.html",
+      "status": 200
+    },
+    {
+      "text": "Research report",
+      "url": "http://127.0.0.1:8765/research-report.html",
+      "status": 200
+    },
+    {
+      "text": "Source code",
+      "url": "https://github.com/Chava-Sai/patchpilot",
       "status": 200
     },
     {
@@ -28,12 +38,17 @@
     },
     {
       "text": "PatchPilot",
-      "url": "https://patchpilot-chava-sai.vercel.app/",
+      "url": "http://127.0.0.1:8765/",
       "status": 200
     },
     {
-      "text": "Download the recorded pilot evidence",
-      "url": "https://patchpilot-chava-sai.vercel.app/evidence.json",
+      "text": "Read the full protocol, artifacts and failure analysis",
+      "url": "https://github.com/Chava-Sai/patchpilot/blob/main/reports/swebench-2026-12-11/REPORT.md",
+      "status": 200
+    },
+    {
+      "text": "Read the literature context",
+      "url": "https://github.com/Chava-Sai/patchpilot/blob/main/docs/LITERATURE_REVIEW.md",
       "status": 200
     }
   ],

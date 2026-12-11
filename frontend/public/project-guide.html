@@ -1,6 +1,56 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="How PatchPilot works — PatchPilot project documentation."><title>How PatchPilot works — PatchPilot</title><link rel="stylesheet" href="/project-docs.css"><link rel="icon" href="/favicon.svg"></head><body><header><a href="/">PatchPilot</a><a href="/#workbench">Inspect a repair</a></header><main><h1>How PatchPilot works</h1><p class="lead">A GitHub issue becomes a tested patch proposal. A person keeps the merge decision.</p>
-<h2>The repair path</h2><ol><li><strong>Receive and validate.</strong> GitHub sends an issue webhook to Vercel. The receiver checks its signature, installation, repository and issue author. Eligible issues receive a queue label.</li><li><strong>Pin the starting point.</strong> The worker reads the controlled sample module at a fixed GitHub commit. A repeated issue is not silently executed twice.</li><li><strong>Reproduce the bug.</strong> The original must fail the reproduction check and pass the regression baseline. An infrastructure crash does not count as reproducing the issue.</li><li><strong>Generate one proposal.</strong> A local Ollama model receives the issue and original source. Reference fixes and evaluation checks remain outside its prompt.</li><li><strong>Verify in isolation.</strong> Disposable Docker containers or Kubernetes Jobs run the candidate reproduction and regression checks. Generated code receives no repository credentials.</li><li><strong>Preserve the evidence.</strong> SQLite records the proposed source, diff, test output, model identity, timings, tokens, hashes and trace identifiers.</li><li><strong>Request human review.</strong> Passing proposals can become draft pull requests. Local acceptance records a review decision. There is no merge endpoint.</li></ol>
-<h2>Where each part runs</h2><table><thead><tr><th>Part</th><th>Location and purpose</th></tr></thead><tbody><tr><td>React interface</td><td>Vercel serves this public recorded demonstration; the local server adds private repair controls.</td></tr><tr><td>Webhook receiver</td><td>Vercel validates GitHub events and queues work through repository labels.</td></tr><tr><td>Worker and model</td><td>The owner's Mac runs the outbound worker and Ollama. A sleeping Mac does not process repairs.</td></tr><tr><td>Execution</td><td>Colima/Docker and a local kind Kubernetes cluster run bounded verification jobs.</td></tr><tr><td>Storage and traces</td><td>Local SQLite and JSON evidence. Credential-free OTLP JSON traces are exported and verified with a local Jaeger collector.</td></tr></tbody></table>
-<h2>Supported scope</h2><p>Three educational Python contracts and the private calculator sample adapter. This is not a general agent for arbitrary repositories or hostile code. Finite tests support a proposal; they do not prove correctness.</p>
-<h2>Technology</h2><p>React, TypeScript, Vite, Motion, Radix Dialog and Lucide; a Python standard-library backend; Ollama; Docker; Kubernetes; GitHub App authentication; Vercel; Playwright and Axe.</p>
-<p><a href="/project-status.html">See the completion audit</a> or <a href="/testing-guide.html">prepare a test case</a>.</p></main><footer><a href="/">Return to PatchPilot</a></footer></body></html>
+<h2>The repair path</h2>
+<ol>
+<li>
+<strong>Receive and validate.</strong> GitHub sends an issue webhook to Vercel. The receiver checks its signature, installation, repository and issue author. Eligible issues receive a queue label.</li>
+<li>
+<strong>Pin the starting point.</strong> The worker reads the controlled sample module at a fixed GitHub commit. A repeated issue is not silently executed twice.</li>
+<li>
+<strong>Reproduce the bug.</strong> The original must fail the reproduction check and pass the regression baseline. An infrastructure crash does not count as reproducing the issue.</li>
+<li>
+<strong>Generate one proposal.</strong> A local Ollama model receives the issue and original source. Reference fixes and evaluation checks remain outside its prompt.</li>
+<li>
+<strong>Verify in isolation.</strong> Disposable Docker containers or Kubernetes Jobs run the candidate reproduction and regression checks. Generated code receives no repository credentials.</li>
+<li>
+<strong>Preserve the evidence.</strong> SQLite records the proposed source, diff, test output, model identity, timings, tokens, hashes and trace identifiers.</li>
+<li>
+<strong>Request human review.</strong> Passing proposals can become draft pull requests. Local acceptance records a review decision. There is no merge endpoint.</li>
+</ol>
+<h2>Where each part runs</h2>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Location and purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>React interface</td>
+<td>Vercel serves this public recorded demonstration; the local server adds private repair controls.</td>
+</tr>
+<tr>
+<td>Webhook receiver</td>
+<td>Vercel validates GitHub events and queues work through repository labels.</td>
+</tr>
+<tr>
+<td>Worker and model</td>
+<td>The owner's Mac runs the outbound worker and Ollama. A sleeping Mac does not process repairs.</td>
+</tr>
+<tr>
+<td>Execution</td>
+<td>Colima/Docker and a local kind Kubernetes cluster run bounded verification jobs.</td>
+</tr>
+<tr>
+<td>Storage and traces</td>
+<td>Local SQLite and JSON evidence. Credential-free OTLP JSON traces are exported and verified with a local Jaeger collector.</td>
+</tr>
+</tbody>
+</table>
+<h2>Supported scope</h2>
+<p>Three educational Python contracts and the private calculator sample adapter. This is not a general agent for arbitrary repositories or hostile code. Finite tests support a proposal; they do not prove correctness.</p>
+<h2>Technology</h2>
+<p>React, TypeScript, Vite, Motion, Radix Dialog and Lucide; a Python standard-library backend; Ollama; Docker; Kubernetes; GitHub App authentication; Vercel; Playwright and Axe.</p>
+<p>
+<a href="/project-status.html">See the completion audit</a> or <a href="/testing-guide.html">prepare a test case</a>.</p>
+</main><footer><a href="/">Return to PatchPilot</a></footer></body></html>

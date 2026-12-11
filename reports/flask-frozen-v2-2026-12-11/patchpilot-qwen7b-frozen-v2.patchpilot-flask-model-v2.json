@@ -1,0 +1,23 @@
+{
+    "total_instances": 2,
+    "submitted_instances": 2,
+    "completed_instances": 0,
+    "resolved_instances": 0,
+    "unresolved_instances": 0,
+    "empty_patch_instances": 2,
+    "error_instances": 0,
+    "completed_ids": [],
+    "incomplete_ids": [],
+    "empty_patch_ids": [
+        "pallets__flask-4992",
+        "pallets__flask-5063"
+    ],
+    "submitted_ids": [
+        "pallets__flask-4992",
+        "pallets__flask-5063"
+    ],
+    "resolved_ids": [],
+    "unresolved_ids": [],
+    "error_ids": [],
+    "schema_version": 2
+}
