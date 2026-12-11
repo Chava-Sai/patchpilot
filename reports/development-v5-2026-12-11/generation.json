@@ -1,0 +1,45 @@
+[
+  {
+    "instance_id": "pallets__flask-4992",
+    "started_at": 1796979625.20368,
+    "api_cost_usd": 0,
+    "compute_cost_usd": null,
+    "status": "patch_generated",
+    "validation_error": null,
+    "changed_files": [
+      "src/flask/config.py"
+    ],
+    "input_tokens": 2466,
+    "output_tokens": 1875,
+    "model_calls": 2,
+    "seconds": 32.933
+  },
+  {
+    "instance_id": "pallets__flask-5063",
+    "started_at": 1796979658.13681,
+    "api_cost_usd": 0,
+    "compute_cost_usd": null,
+    "status": "patch_generated",
+    "validation_error": null,
+    "changed_files": [
+      "src/flask/cli.py"
+    ],
+    "input_tokens": 4370,
+    "output_tokens": 1261,
+    "model_calls": 2,
+    "seconds": 29.724
+  },
+  {
+    "instance_id": "psf__requests-3362",
+    "started_at": 1796979687.861593,
+    "api_cost_usd": 0,
+    "compute_cost_usd": null,
+    "status": "abstained",
+    "validation_error": null,
+    "changed_files": [],
+    "input_tokens": 5001,
+    "output_tokens": 7225,
+    "model_calls": 3,
+    "seconds": 98.823
+  }
+]

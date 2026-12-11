@@ -1,0 +1,516 @@
+{
+  "source_context": {
+    "src/flask/app.py": {
+      "sha256": "364930553c007864f26346d87d0e3b0d69330e186c574ccaad1bef332b08a840",
+      "total_lines": 2230,
+      "blocks": [
+        {
+          "start_line": 1,
+          "end_line": 40,
+          "source": "1: import functools\n2: import inspect\n3: import logging\n4: import os\n5: import sys\n6: import typing as t\n7: import weakref\n8: from collections.abc import Iterator as _abc_Iterator\n9: from datetime import timedelta\n10: from itertools import chain\n11: from types import TracebackType\n12: from urllib.parse import quote as _url_quote\n13: \n14: import click\n15: from werkzeug.datastructures import Headers\n16: from werkzeug.datastructures import ImmutableDict\n17: from werkzeug.exceptions import Aborter\n18: from werkzeug.exceptions import BadRequest\n19: from werkzeug.exceptions import BadRequestKeyError\n20: from werkzeug.exceptions import HTTPException\n21: from werkzeug.exceptions import InternalServerError\n22: from werkzeug.routing import BuildError\n23: from werkzeug.routing import Map\n24: from werkzeug.routing import MapAdapter\n25: from werkzeug.routing import RequestRedirect\n26: from werkzeug.routing import RoutingException\n27: from werkzeug.routing import Rule\n28: from werkzeug.serving import is_running_from_reloader\n29: from werkzeug.utils import cached_property\n30: from werkzeug.utils import redirect as _wz_redirect\n31: from werkzeug.wrappers import Response as BaseResponse\n32: \n33: from . import cli\n34: from . import typing as ft\n35: from .config import Config\n36: from .config import ConfigAttribute\n37: from .ctx import _AppCtxGlobals\n38: from .ctx import AppContext\n39: from .ctx import RequestContext\n40: from .globals import _cv_app"
+        },
+        {
+          "start_line": 357,
+          "end_line": 434,
+          "source": "357:     #:\n358:     #: .. versionadded:: 1.0\n359:     test_cli_runner_class: t.Optional[t.Type[\"FlaskCliRunner\"]] = None\n360: \n361:     #: the session interface to use.  By default an instance of\n362:     #: :class:`~flask.sessions.SecureCookieSessionInterface` is used here.\n363:     #:\n364:     #: .. versionadded:: 0.8\n365:     session_interface: SessionInterface = SecureCookieSessionInterface()\n366: \n367:     def __init__(\n368:         self,\n369:         import_name: str,\n370:         static_url_path: t.Optional[str] = None,\n371:         static_folder: t.Optional[t.Union[str, os.PathLike]] = \"static\",\n372:         static_host: t.Optional[str] = None,\n373:         host_matching: bool = False,\n374:         subdomain_matching: bool = False,\n375:         template_folder: t.Optional[t.Union[str, os.PathLike]] = \"templates\",\n376:         instance_path: t.Optional[str] = None,\n377:         instance_relative_config: bool = False,\n378:         root_path: t.Optional[str] = None,\n379:     ):\n380:         super().__init__(\n381:             import_name=import_name,\n382:             static_folder=static_folder,\n383:             static_url_path=static_url_path,\n384:             template_folder=template_folder,\n385:             root_path=root_path,\n386:         )\n387: \n388:         if instance_path is None:\n389:             instance_path = self.auto_find_instance_path()\n390:         elif not os.path.isabs(instance_path):\n391:             raise ValueError(\n392:                 \"If an instance path is provided it must be absolute.\"\n393:                 \" A relative path was given instead.\"\n394:             )\n395: \n396:         #: Holds the path to the instance folder.\n397:         #:\n398:         #: .. versionadded:: 0.8\n399:         self.instance_path = instance_path\n400: \n401:         #: The configuration dictionary as :class:`Config`.  This behaves\n402:         #: exactly like a regular dictionary but supports additional methods\n403:         #: to load a config from files.\n404:         self.config = self.make_config(instance_relative_config)\n405: \n406:         #: An instance of :attr:`aborter_class` created by\n407:         #: :meth:`make_aborter`. This is called by :func:`flask.abort`\n408:         #: to raise HTTP errors, and can be called directly as well.\n409:         #:\n410:         #: .. versionadded:: 2.2\n411:         #:     Moved from ``flask.abort``, which calls this object.\n412:         self.aborter = self.make_aborter()\n413: \n414:         self.json: JSONProvider = self.json_provider_class(self)\n415:         \"\"\"Provides access to JSON methods. Functions in ``flask.json``\n416:         will call methods on this provider when the application context\n417:         is active. Used for handling JSON requests and responses.\n418: \n419:         An instance of :attr:`json_provider_class`. Can be customized by\n420:         changing that attribute on a subclass, or by assigning to this\n421:         attribute afterwards.\n422: \n423:         The default, :class:`~flask.json.provider.DefaultJSONProvider`,\n424:         uses Python's built-in :mod:`json` library. A different provider\n425:         can use a different JSON library.\n426: \n427:         .. versionadded:: 2.2\n428:         \"\"\"\n429: \n430:         #: A list of functions that are called by\n431:         #: :meth:`handle_url_build_error` when :meth:`.url_for` raises a\n432:         #: :exc:`~werkzeug.routing.BuildError`. Each function is called\n433:         #: with ``error``, ``endpoint`` and ``values``. If a function\n434:         #: returns ``None`` or raises a ``BuildError``, it is skipped."
+        },
+        {
+          "start_line": 783,
+          "end_line": 909,
+          "source": "783:         if self.config[\"TEMPLATES_AUTO_RELOAD\"] is None:\n784:             self.jinja_env.auto_reload = value\n785: \n786:     def run(\n787:         self,\n788:         host: t.Optional[str] = None,\n789:         port: t.Optional[int] = None,\n790:         debug: t.Optional[bool] = None,\n791:         load_dotenv: bool = True,\n792:         **options: t.Any,\n793:     ) -> None:\n794:         \"\"\"Runs the application on a local development server.\n795: \n796:         Do not use ``run()`` in a production setting. It is not intended to\n797:         meet security and performance requirements for a production server.\n798:         Instead, see :doc:`/deploying/index` for WSGI server recommendations.\n799: \n800:         If the :attr:`debug` flag is set the server will automatically reload\n801:         for code changes and show a debugger in case an exception happened.\n802: \n803:         If you want to run the application in debug mode, but disable the\n804:         code execution on the interactive debugger, you can pass\n805:         ``use_evalex=False`` as parameter.  This will keep the debugger's\n806:         traceback screen active, but disable code execution.\n807: \n808:         It is not recommended to use this function for development with\n809:         automatic reloading as this is badly supported.  Instead you should\n810:         be using the :command:`flask` command line script's ``run`` support.\n811: \n812:         .. admonition:: Keep in Mind\n813: \n814:            Flask will suppress any server error with a generic error page\n815:            unless it is in debug mode.  As such to enable just the\n816:            interactive debugger without the code reloading, you have to\n817:            invoke :meth:`run` with ``debug=True`` and ``use_reloader=False``.\n818:            Setting ``use_debugger`` to ``True`` without being in debug mode\n819:            won't catch any exceptions because there won't be any to\n820:            catch.\n821: \n822:         :param host: the hostname to listen on. Set this to ``'0.0.0.0'`` to\n823:             have the server available externally as well. Defaults to\n824:             ``'127.0.0.1'`` or the host in the ``SERVER_NAME`` config variable\n825:             if present.\n826:         :param port: the port of the webserver. Defaults to ``5000`` or the\n827:             port defined in the ``SERVER_NAME`` config variable if present.\n828:         :param debug: if given, enable or disable debug mode. See\n829:             :attr:`debug`.\n830:         :param load_dotenv: Load the nearest :file:`.env` and :file:`.flaskenv`\n831:             files to set environment variables. Will also change the working\n832:             directory to the directory containing the first file found.\n833:         :param options: the options to be forwarded to the underlying Werkzeug\n834:             server. See :func:`werkzeug.serving.run_simple` for more\n835:             information.\n836: \n837:         .. versionchanged:: 1.0\n838:             If installed, python-dotenv will be used to load environment\n839:             variables from :file:`.env` and :file:`.flaskenv` files.\n840: \n841:             The :envvar:`FLASK_DEBUG` environment variable will override :attr:`debug`.\n842: \n843:             Threaded mode is enabled by default.\n844: \n845:         .. versionchanged:: 0.10\n846:             The default port is now picked from the ``SERVER_NAME``\n847:             variable.\n848:         \"\"\"\n849:         # Ignore this call so that it doesn't start another server if\n850:         # the 'flask run' command is used.\n851:         if os.environ.get(\"FLASK_RUN_FROM_CLI\") == \"true\":\n852:             if not is_running_from_reloader():\n853:                 click.secho(\n854:                     \" * Ignoring a call to 'app.run()' that would block\"\n855:                     \" the current 'flask' CLI command.\\n\"\n856:                     \"   Only call 'app.run()' in an 'if __name__ ==\"\n857:                     ' \"__main__\"\\' guard.',\n858:                     fg=\"red\",\n859:                 )\n860: \n861:             return\n862: \n863:         if get_load_dotenv(load_dotenv):\n864:             cli.load_dotenv()\n865: \n866:             # if set, env var overrides existing value\n867:             if \"FLASK_DEBUG\" in os.environ:\n868:                 self.debug = get_debug_flag()\n869: \n870:         # debug passed to method overrides all other sources\n871:         if debug is not None:\n872:             self.debug = bool(debug)\n873: \n874:         server_name = self.config.get(\"SERVER_NAME\")\n875:         sn_host = sn_port = None\n876: \n877:         if server_name:\n878:             sn_host, _, sn_port = server_name.partition(\":\")\n879: \n880:         if not host:\n881:             if sn_host:\n882:                 host = sn_host\n883:             else:\n884:                 host = \"127.0.0.1\"\n885: \n886:         if port or port == 0:\n887:             port = int(port)\n888:         elif sn_port:\n889:             port = int(sn_port)\n890:         else:\n891:             port = 5000\n892: \n893:         options.setdefault(\"use_reloader\", self.debug)\n894:         options.setdefault(\"use_debugger\", self.debug)\n895:         options.setdefault(\"threaded\", True)\n896: \n897:         cli.show_server_banner(self.debug, self.name)\n898: \n899:         from werkzeug.serving import run_simple\n900: \n901:         try:\n902:             run_simple(t.cast(str, host), port, self, **options)\n903:         finally:\n904:             # reset the first request information if the development server\n905:             # reset normally.  This makes it possible to restart the server\n906:             # without reloader and that stuff from an interactive shell.\n907:             self._got_first_request = False\n908: \n909:     def test_client(self, use_cookies: bool = True, **kwargs: t.Any) -> \"FlaskClient\":"
+        },
+        {
+          "start_line": 981,
+          "end_line": 1012,
+          "source": "981: \n982:         return cls(self, **kwargs)  # type: ignore\n983: \n984:     @setupmethod\n985:     def register_blueprint(self, blueprint: \"Blueprint\", **options: t.Any) -> None:\n986:         \"\"\"Register a :class:`~flask.Blueprint` on the application. Keyword\n987:         arguments passed to this method will override the defaults set on the\n988:         blueprint.\n989: \n990:         Calls the blueprint's :meth:`~flask.Blueprint.register` method after\n991:         recording the blueprint in the application's :attr:`blueprints`.\n992: \n993:         :param blueprint: The blueprint to register.\n994:         :param url_prefix: Blueprint routes will be prefixed with this.\n995:         :param subdomain: Blueprint routes will match on this subdomain.\n996:         :param url_defaults: Blueprint routes will use these default values for\n997:             view arguments.\n998:         :param options: Additional keyword arguments are passed to\n999:             :class:`~flask.blueprints.BlueprintSetupState`. They can be\n1000:             accessed in :meth:`~flask.Blueprint.record` callbacks.\n1001: \n1002:         .. versionchanged:: 2.0.1\n1003:             The ``name`` option can be used to change the (pre-dotted)\n1004:             name the blueprint is registered with. This allows the same\n1005:             blueprint to be registered multiple times with unique names\n1006:             for ``url_for``.\n1007: \n1008:         .. versionadded:: 0.7\n1009:         \"\"\"\n1010:         blueprint.register(self, options)\n1011: \n1012:     def iter_blueprints(self) -> t.ValuesView[\"Blueprint\"]:"
+        },
+        {
+          "start_line": 2118,
+          "end_line": 2177,
+          "source": "2118:         \"\"\"\n2119:         return RequestContext(self, environ)\n2120: \n2121:     def test_request_context(self, *args: t.Any, **kwargs: t.Any) -> RequestContext:\n2122:         \"\"\"Create a :class:`~flask.ctx.RequestContext` for a WSGI\n2123:         environment created from the given values. This is mostly useful\n2124:         during testing, where you may want to run a function that uses\n2125:         request data without dispatching a full request.\n2126: \n2127:         See :doc:`/reqcontext`.\n2128: \n2129:         Use a ``with`` block to push the context, which will make\n2130:         :data:`request` point at the request for the created\n2131:         environment. ::\n2132: \n2133:             with app.test_request_context(...):\n2134:                 generate_report()\n2135: \n2136:         When using the shell, it may be easier to push and pop the\n2137:         context manually to avoid indentation. ::\n2138: \n2139:             ctx = app.test_request_context(...)\n2140:             ctx.push()\n2141:             ...\n2142:             ctx.pop()\n2143: \n2144:         Takes the same arguments as Werkzeug's\n2145:         :class:`~werkzeug.test.EnvironBuilder`, with some defaults from\n2146:         the application. See the linked Werkzeug docs for most of the\n2147:         available arguments. Flask-specific behavior is listed here.\n2148: \n2149:         :param path: URL path being requested.\n2150:         :param base_url: Base URL where the app is being served, which\n2151:             ``path`` is relative to. If not given, built from\n2152:             :data:`PREFERRED_URL_SCHEME`, ``subdomain``,\n2153:             :data:`SERVER_NAME`, and :data:`APPLICATION_ROOT`.\n2154:         :param subdomain: Subdomain name to append to\n2155:             :data:`SERVER_NAME`.\n2156:         :param url_scheme: Scheme to use instead of\n2157:             :data:`PREFERRED_URL_SCHEME`.\n2158:         :param data: The request body, either as a string or a dict of\n2159:             form keys and values.\n2160:         :param json: If given, this is serialized as JSON and passed as\n2161:             ``data``. Also defaults ``content_type`` to\n2162:             ``application/json``.\n2163:         :param args: other positional arguments passed to\n2164:             :class:`~werkzeug.test.EnvironBuilder`.\n2165:         :param kwargs: other keyword arguments passed to\n2166:             :class:`~werkzeug.test.EnvironBuilder`.\n2167:         \"\"\"\n2168:         from .testing import EnvironBuilder\n2169: \n2170:         builder = EnvironBuilder(self, *args, **kwargs)\n2171: \n2172:         try:\n2173:             return self.request_context(builder.get_environ())\n2174:         finally:\n2175:             builder.close()\n2176: \n2177:     def wsgi_app(self, environ: dict, start_response: t.Callable) -> t.Any:"
+        }
+      ]
+    },
+    "src/flask/blueprints.py": {
+      "sha256": "d449d715d57276945d15de8d90baa199384a2a21b00bf10783d22805196d02df",
+      "total_lines": 624,
+      "blocks": [
+        {
+          "start_line": 1,
+          "end_line": 116,
+          "source": "1: import os\n2: import typing as t\n3: from collections import defaultdict\n4: from functools import update_wrapper\n5: \n6: from . import typing as ft\n7: from .scaffold import _endpoint_from_view_func\n8: from .scaffold import _sentinel\n9: from .scaffold import Scaffold\n10: from .scaffold import setupmethod\n11: \n12: if t.TYPE_CHECKING:  # pragma: no cover\n13:     from .app import Flask\n14: \n15: DeferredSetupFunction = t.Callable[[\"BlueprintSetupState\"], t.Callable]\n16: T_after_request = t.TypeVar(\"T_after_request\", bound=ft.AfterRequestCallable)\n17: T_before_request = t.TypeVar(\"T_before_request\", bound=ft.BeforeRequestCallable)\n18: T_error_handler = t.TypeVar(\"T_error_handler\", bound=ft.ErrorHandlerCallable)\n19: T_teardown = t.TypeVar(\"T_teardown\", bound=ft.TeardownCallable)\n20: T_template_context_processor = t.TypeVar(\n21:     \"T_template_context_processor\", bound=ft.TemplateContextProcessorCallable\n22: )\n23: T_template_filter = t.TypeVar(\"T_template_filter\", bound=ft.TemplateFilterCallable)\n24: T_template_global = t.TypeVar(\"T_template_global\", bound=ft.TemplateGlobalCallable)\n25: T_template_test = t.TypeVar(\"T_template_test\", bound=ft.TemplateTestCallable)\n26: T_url_defaults = t.TypeVar(\"T_url_defaults\", bound=ft.URLDefaultCallable)\n27: T_url_value_preprocessor = t.TypeVar(\n28:     \"T_url_value_preprocessor\", bound=ft.URLValuePreprocessorCallable\n29: )\n30: \n31: \n32: class BlueprintSetupState:\n33:     \"\"\"Temporary holder object for registering a blueprint with the\n34:     application.  An instance of this class is created by the\n35:     :meth:`~flask.Blueprint.make_setup_state` method and later passed\n36:     to all register callback functions.\n37:     \"\"\"\n38: \n39:     def __init__(\n40:         self,\n41:         blueprint: \"Blueprint\",\n42:         app: \"Flask\",\n43:         options: t.Any,\n44:         first_registration: bool,\n45:     ) -> None:\n46:         #: a reference to the current application\n47:         self.app = app\n48: \n49:         #: a reference to the blueprint that created this setup state.\n50:         self.blueprint = blueprint\n51: \n52:         #: a dictionary with all options that were passed to the\n53:         #: :meth:`~flask.Flask.register_blueprint` method.\n54:         self.options = options\n55: \n56:         #: as blueprints can be registered multiple times with the\n57:         #: application and not everything wants to be registered\n58:         #: multiple times on it, this attribute can be used to figure\n59:         #: out if the blueprint was registered in the past already.\n60:         self.first_registration = first_registration\n61: \n62:         subdomain = self.options.get(\"subdomain\")\n63:         if subdomain is None:\n64:             subdomain = self.blueprint.subdomain\n65: \n66:         #: The subdomain that the blueprint should be active for, ``None``\n67:         #: otherwise.\n68:         self.subdomain = subdomain\n69: \n70:         url_prefix = self.options.get(\"url_prefix\")\n71:         if url_prefix is None:\n72:             url_prefix = self.blueprint.url_prefix\n73:         #: The prefix that should be used for all URLs defined on the\n74:         #: blueprint.\n75:         self.url_prefix = url_prefix\n76: \n77:         self.name = self.options.get(\"name\", blueprint.name)\n78:         self.name_prefix = self.options.get(\"name_prefix\", \"\")\n79: \n80:         #: A dictionary with URL defaults that is added to each and every\n81:         #: URL that was defined with the blueprint.\n82:         self.url_defaults = dict(self.blueprint.url_values_defaults)\n83:         self.url_defaults.update(self.options.get(\"url_defaults\", ()))\n84: \n85:     def add_url_rule(\n86:         self,\n87:         rule: str,\n88:         endpoint: t.Optional[str] = None,\n89:         view_func: t.Optional[t.Callable] = None,\n90:         **options: t.Any,\n91:     ) -> None:\n92:         \"\"\"A helper method to register a rule (and optionally a view function)\n93:         to the application.  The endpoint is automatically prefixed with the\n94:         blueprint's name.\n95:         \"\"\"\n96:         if self.url_prefix is not None:\n97:             if rule:\n98:                 rule = \"/\".join((self.url_prefix.rstrip(\"/\"), rule.lstrip(\"/\")))\n99:             else:\n100:                 rule = self.url_prefix\n101:         options.setdefault(\"subdomain\", self.subdomain)\n102:         if endpoint is None:\n103:             endpoint = _endpoint_from_view_func(view_func)  # type: ignore\n104:         defaults = self.url_defaults\n105:         if \"defaults\" in options:\n106:             defaults = dict(defaults, **options.pop(\"defaults\"))\n107: \n108:         self.app.add_url_rule(\n109:             rule,\n110:             f\"{self.name_prefix}.{self.name}.{endpoint}\".lstrip(\".\"),\n111:             view_func,\n112:             defaults=defaults,\n113:             **options,\n114:         )\n115: \n116: "
+        },
+        {
+          "start_line": 169,
+          "end_line": 211,
+          "source": "169: \n170:     _got_registered_once = False\n171: \n172:     def __init__(\n173:         self,\n174:         name: str,\n175:         import_name: str,\n176:         static_folder: t.Optional[t.Union[str, os.PathLike]] = None,\n177:         static_url_path: t.Optional[str] = None,\n178:         template_folder: t.Optional[t.Union[str, os.PathLike]] = None,\n179:         url_prefix: t.Optional[str] = None,\n180:         subdomain: t.Optional[str] = None,\n181:         url_defaults: t.Optional[dict] = None,\n182:         root_path: t.Optional[str] = None,\n183:         cli_group: t.Optional[str] = _sentinel,  # type: ignore\n184:     ):\n185:         super().__init__(\n186:             import_name=import_name,\n187:             static_folder=static_folder,\n188:             static_url_path=static_url_path,\n189:             template_folder=template_folder,\n190:             root_path=root_path,\n191:         )\n192: \n193:         if not name:\n194:             raise ValueError(\"'name' may not be empty.\")\n195: \n196:         if \".\" in name:\n197:             raise ValueError(\"'name' may not contain a dot '.' character.\")\n198: \n199:         self.name = name\n200:         self.url_prefix = url_prefix\n201:         self.subdomain = subdomain\n202:         self.deferred_functions: t.List[DeferredSetupFunction] = []\n203: \n204:         if url_defaults is None:\n205:             url_defaults = {}\n206: \n207:         self.url_values_defaults = url_defaults\n208:         self.cli_group = cli_group\n209:         self._blueprints: t.List[t.Tuple[\"Blueprint\", dict]] = []\n210: \n211:     def _check_setup_finished(self, f_name: str) -> None:"
+        },
+        {
+          "start_line": 250,
+          "end_line": 271,
+          "source": "250:         \"\"\"\n251:         return BlueprintSetupState(self, app, options, first_registration)\n252: \n253:     @setupmethod\n254:     def register_blueprint(self, blueprint: \"Blueprint\", **options: t.Any) -> None:\n255:         \"\"\"Register a :class:`~flask.Blueprint` on this blueprint. Keyword\n256:         arguments passed to this method will override the defaults set\n257:         on the blueprint.\n258: \n259:         .. versionchanged:: 2.0.1\n260:             The ``name`` option can be used to change the (pre-dotted)\n261:             name the blueprint is registered with. This allows the same\n262:             blueprint to be registered multiple times with unique names\n263:             for ``url_for``.\n264: \n265:         .. versionadded:: 2.0\n266:         \"\"\"\n267:         if blueprint is self:\n268:             raise ValueError(\"Cannot register a blueprint on itself\")\n269:         self._blueprints.append((blueprint, options))\n270: \n271:     def register(self, app: \"Flask\", options: dict) -> None:"
+        }
+      ]
+    },
+    "src/flask/cli.py": {
+      "sha256": "a4b9a758e6defc6e3f640150761ee4830a8f3314579b8a1485a51206924c7aae",
+      "total_lines": 1054,
+      "blocks": [
+        {
+          "start_line": 1,
+          "end_line": 40,
+          "source": "1: from __future__ import annotations\n2: \n3: import ast\n4: import inspect\n5: import os\n6: import platform\n7: import re\n8: import sys\n9: import traceback\n10: import typing as t\n11: from functools import update_wrapper\n12: from operator import attrgetter\n13: \n14: import click\n15: from click.core import ParameterSource\n16: from werkzeug import run_simple\n17: from werkzeug.serving import is_running_from_reloader\n18: from werkzeug.utils import import_string\n19: \n20: from .globals import current_app\n21: from .helpers import get_debug_flag\n22: from .helpers import get_load_dotenv\n23: \n24: if t.TYPE_CHECKING:\n25:     from .app import Flask\n26: \n27: \n28: class NoAppException(click.UsageError):\n29:     \"\"\"Raised if an application cannot be found or loaded.\"\"\"\n30: \n31: \n32: def find_best_app(module):\n33:     \"\"\"Given a module instance this tries to find the best possible\n34:     application in the module or raises an exception.\n35:     \"\"\"\n36:     from . import Flask\n37: \n38:     # Search for the most common names first.\n39:     for attr_name in (\"app\", \"application\"):\n40:         app = getattr(module, attr_name, None)"
+        },
+        {
+          "start_line": 478,
+          "end_line": 646,
+          "source": "478: )\n479: \n480: \n481: class FlaskGroup(AppGroup):\n482:     \"\"\"Special subclass of the :class:`AppGroup` group that supports\n483:     loading more commands from the configured Flask app.  Normally a\n484:     developer does not have to interface with this class but there are\n485:     some very advanced use cases for which it makes sense to create an\n486:     instance of this. see :ref:`custom-scripts`.\n487: \n488:     :param add_default_commands: if this is True then the default run and\n489:         shell commands will be added.\n490:     :param add_version_option: adds the ``--version`` option.\n491:     :param create_app: an optional callback that is passed the script info and\n492:         returns the loaded app.\n493:     :param load_dotenv: Load the nearest :file:`.env` and :file:`.flaskenv`\n494:         files to set environment variables. Will also change the working\n495:         directory to the directory containing the first file found.\n496:     :param set_debug_flag: Set the app's debug flag.\n497: \n498:     .. versionchanged:: 2.2\n499:         Added the ``-A/--app``, ``--debug/--no-debug``, ``-e/--env-file`` options.\n500: \n501:     .. versionchanged:: 2.2\n502:         An app context is pushed when running ``app.cli`` commands, so\n503:         ``@with_appcontext`` is no longer required for those commands.\n504: \n505:     .. versionchanged:: 1.0\n506:         If installed, python-dotenv will be used to load environment variables\n507:         from :file:`.env` and :file:`.flaskenv` files.\n508:     \"\"\"\n509: \n510:     def __init__(\n511:         self,\n512:         add_default_commands: bool = True,\n513:         create_app: t.Callable[..., Flask] | None = None,\n514:         add_version_option: bool = True,\n515:         load_dotenv: bool = True,\n516:         set_debug_flag: bool = True,\n517:         **extra: t.Any,\n518:     ) -> None:\n519:         params = list(extra.pop(\"params\", None) or ())\n520:         # Processing is done with option callbacks instead of a group\n521:         # callback. This allows users to make a custom group callback\n522:         # without losing the behavior. --env-file must come first so\n523:         # that it is eagerly evaluated before --app.\n524:         params.extend((_env_file_option, _app_option, _debug_option))\n525: \n526:         if add_version_option:\n527:             params.append(version_option)\n528: \n529:         if \"context_settings\" not in extra:\n530:             extra[\"context_settings\"] = {}\n531: \n532:         extra[\"context_settings\"].setdefault(\"auto_envvar_prefix\", \"FLASK\")\n533: \n534:         super().__init__(params=params, **extra)\n535: \n536:         self.create_app = create_app\n537:         self.load_dotenv = load_dotenv\n538:         self.set_debug_flag = set_debug_flag\n539: \n540:         if add_default_commands:\n541:             self.add_command(run_command)\n542:             self.add_command(shell_command)\n543:             self.add_command(routes_command)\n544: \n545:         self._loaded_plugin_commands = False\n546: \n547:     def _load_plugin_commands(self):\n548:         if self._loaded_plugin_commands:\n549:             return\n550: \n551:         if sys.version_info >= (3, 10):\n552:             from importlib import metadata\n553:         else:\n554:             # Use a backport on Python < 3.10. We technically have\n555:             # importlib.metadata on 3.8+, but the API changed in 3.10,\n556:             # so use the backport for consistency.\n557:             import importlib_metadata as metadata\n558: \n559:         for ep in metadata.entry_points(group=\"flask.commands\"):\n560:             self.add_command(ep.load(), ep.name)\n561: \n562:         self._loaded_plugin_commands = True\n563: \n564:     def get_command(self, ctx, name):\n565:         self._load_plugin_commands()\n566:         # Look up built-in and plugin commands, which should be\n567:         # available even if the app fails to load.\n568:         rv = super().get_command(ctx, name)\n569: \n570:         if rv is not None:\n571:             return rv\n572: \n573:         info = ctx.ensure_object(ScriptInfo)\n574: \n575:         # Look up commands provided by the app, showing an error and\n576:         # continuing if the app couldn't be loaded.\n577:         try:\n578:             app = info.load_app()\n579:         except NoAppException as e:\n580:             click.secho(f\"Error: {e.format_message()}\\n\", err=True, fg=\"red\")\n581:             return None\n582: \n583:         # Push an app context for the loaded app unless it is already\n584:         # active somehow. This makes the context available to parameter\n585:         # and command callbacks without needing @with_appcontext.\n586:         if not current_app or current_app._get_current_object() is not app:\n587:             ctx.with_resource(app.app_context())\n588: \n589:         return app.cli.get_command(ctx, name)\n590: \n591:     def list_commands(self, ctx):\n592:         self._load_plugin_commands()\n593:         # Start with the built-in and plugin commands.\n594:         rv = set(super().list_commands(ctx))\n595:         info = ctx.ensure_object(ScriptInfo)\n596: \n597:         # Add commands provided by the app, showing an error and\n598:         # continuing if the app couldn't be loaded.\n599:         try:\n600:             rv.update(info.load_app().cli.list_commands(ctx))\n601:         except NoAppException as e:\n602:             # When an app couldn't be loaded, show the error message\n603:             # without the traceback.\n604:             click.secho(f\"Error: {e.format_message()}\\n\", err=True, fg=\"red\")\n605:         except Exception:\n606:             # When any other errors occurred during loading, show the\n607:             # full traceback.\n608:             click.secho(f\"{traceback.format_exc()}\\n\", err=True, fg=\"red\")\n609: \n610:         return sorted(rv)\n611: \n612:     def make_context(\n613:         self,\n614:         info_name: str | None,\n615:         args: list[str],\n616:         parent: click.Context | None = None,\n617:         **extra: t.Any,\n618:     ) -> click.Context:\n619:         # Set a flag to tell app.run to become a no-op. If app.run was\n620:         # not in a __name__ == __main__ guard, it would start the server\n621:         # when importing, blocking whatever command is being called.\n622:         os.environ[\"FLASK_RUN_FROM_CLI\"] = \"true\"\n623: \n624:         # Attempt to load .env and .flask env files. The --env-file\n625:         # option can cause another file to be loaded.\n626:         if get_load_dotenv(self.load_dotenv):\n627:             load_dotenv()\n628: \n629:         if \"obj\" not in extra and \"obj\" not in self.context_settings:\n630:             extra[\"obj\"] = ScriptInfo(\n631:                 create_app=self.create_app, set_debug_flag=self.set_debug_flag\n632:             )\n633: \n634:         return super().make_context(info_name, args, parent=parent, **extra)\n635: \n636:     def parse_args(self, ctx: click.Context, args: list[str]) -> list[str]:\n637:         if not args and self.no_args_is_help:\n638:             # Attempt to load --env-file and --app early in case they\n639:             # were given as env vars. Otherwise no_args_is_help will not\n640:             # see commands from app.cli.\n641:             _env_file_option.handle_parse_result(ctx, {}, [])\n642:             _app_option.handle_parse_result(ctx, {}, [])\n643: \n644:         return super().parse_args(ctx, args)\n645: \n646: "
+        },
+        {
+          "start_line": 651,
+          "end_line": 714,
+          "source": "651:     return os.path.join(path, other[len(path) :].lstrip(os.sep)) == other\n652: \n653: \n654: def load_dotenv(path: str | os.PathLike | None = None) -> bool:\n655:     \"\"\"Load \"dotenv\" files in order of precedence to set environment variables.\n656: \n657:     If an env var is already set it is not overwritten, so earlier files in the\n658:     list are preferred over later files.\n659: \n660:     This is a no-op if `python-dotenv`_ is not installed.\n661: \n662:     .. _python-dotenv: https://github.com/theskumar/python-dotenv#readme\n663: \n664:     :param path: Load the file at this location instead of searching.\n665:     :return: ``True`` if a file was loaded.\n666: \n667:     .. versionchanged:: 2.0\n668:         The current directory is not changed to the location of the\n669:         loaded file.\n670: \n671:     .. versionchanged:: 2.0\n672:         When loading the env files, set the default encoding to UTF-8.\n673: \n674:     .. versionchanged:: 1.1.0\n675:         Returns ``False`` when python-dotenv is not installed, or when\n676:         the given path isn't a file.\n677: \n678:     .. versionadded:: 1.0\n679:     \"\"\"\n680:     try:\n681:         import dotenv\n682:     except ImportError:\n683:         if path or os.path.isfile(\".env\") or os.path.isfile(\".flaskenv\"):\n684:             click.secho(\n685:                 \" * Tip: There are .env or .flaskenv files present.\"\n686:                 ' Do \"pip install python-dotenv\" to use them.',\n687:                 fg=\"yellow\",\n688:                 err=True,\n689:             )\n690: \n691:         return False\n692: \n693:     # Always return after attempting to load a given path, don't load\n694:     # the default files.\n695:     if path is not None:\n696:         if os.path.isfile(path):\n697:             return dotenv.load_dotenv(path, encoding=\"utf-8\")\n698: \n699:         return False\n700: \n701:     loaded = False\n702: \n703:     for name in (\".env\", \".flaskenv\"):\n704:         path = dotenv.find_dotenv(name, usecwd=True)\n705: \n706:         if not path:\n707:             continue\n708: \n709:         dotenv.load_dotenv(path, encoding=\"utf-8\")\n710:         loaded = True\n711: \n712:     return loaded  # True if at least one file was located and loaded.\n713: \n714: "
+        },
+        {
+          "start_line": 985,
+          "end_line": 1036,
+          "source": "985:     code.interact(banner=banner, local=ctx)\n986: \n987: \n988: @click.command(\"routes\", short_help=\"Show the routes for the app.\")\n989: @click.option(\n990:     \"--sort\",\n991:     \"-s\",\n992:     type=click.Choice((\"endpoint\", \"methods\", \"rule\", \"match\")),\n993:     default=\"endpoint\",\n994:     help=(\n995:         'Method to sort routes by. \"match\" is the order that Flask will match '\n996:         \"routes when dispatching a request.\"\n997:     ),\n998: )\n999: @click.option(\"--all-methods\", is_flag=True, help=\"Show HEAD and OPTIONS methods.\")\n1000: @with_appcontext\n1001: def routes_command(sort: str, all_methods: bool) -> None:\n1002:     \"\"\"Show all registered routes with endpoints and methods.\"\"\"\n1003: \n1004:     rules = list(current_app.url_map.iter_rules())\n1005:     if not rules:\n1006:         click.echo(\"No routes were registered.\")\n1007:         return\n1008: \n1009:     ignored_methods = set(() if all_methods else (\"HEAD\", \"OPTIONS\"))\n1010: \n1011:     if sort in (\"endpoint\", \"rule\"):\n1012:         rules = sorted(rules, key=attrgetter(sort))\n1013:     elif sort == \"methods\":\n1014:         rules = sorted(rules, key=lambda rule: sorted(rule.methods))  # type: ignore\n1015: \n1016:     rule_methods = [\n1017:         \", \".join(sorted(rule.methods - ignored_methods))  # type: ignore\n1018:         for rule in rules\n1019:     ]\n1020: \n1021:     headers = (\"Endpoint\", \"Methods\", \"Rule\")\n1022:     widths = (\n1023:         max(len(rule.endpoint) for rule in rules),\n1024:         max(len(methods) for methods in rule_methods),\n1025:         max(len(rule.rule) for rule in rules),\n1026:     )\n1027:     widths = [max(len(h), w) for h, w in zip(headers, widths)]\n1028:     row = \"{{0:<{0}}}  {{1:<{1}}}  {{2:<{2}}}\".format(*widths)\n1029: \n1030:     click.echo(row.format(*headers).strip())\n1031:     click.echo(row.format(*(\"-\" * width for width in widths)))\n1032: \n1033:     for rule, methods in zip(rules, rule_methods):\n1034:         click.echo(row.format(rule.endpoint, methods, rule.rule).rstrip())\n1035: \n1036: "
+        }
+      ]
+    }
+  },
+  "ranking": [
+    {
+      "path": "src/flask/app.py",
+      "score": 351.165,
+      "symbols": [
+        {
+          "name": "Flask.register_blueprint",
+          "start": 984,
+          "end": 1010,
+          "kind": "FunctionDef",
+          "score": 213.5652964050778
+        },
+        {
+          "name": "Flask.run",
+          "start": 786,
+          "end": 907,
+          "kind": "FunctionDef",
+          "score": 45.71319422618601
+        },
+        {
+          "name": "Flask.__init__",
+          "start": 367,
+          "end": 520,
+          "kind": "FunctionDef",
+          "score": 45.52251275755507
+        },
+        {
+          "name": "Flask.test_request_context",
+          "start": 2121,
+          "end": 2175,
+          "kind": "FunctionDef",
+          "score": 43.696580051011885
+        },
+        {
+          "name": "Flask.create_url_adapter",
+          "start": 1874,
+          "end": 1914,
+          "kind": "FunctionDef",
+          "score": 40.92275225625034
+        }
+      ]
+    },
+    {
+      "path": "src/flask/blueprints.py",
+      "score": 291.168,
+      "symbols": [
+        {
+          "name": "Blueprint.register_blueprint",
+          "start": 253,
+          "end": 269,
+          "kind": "FunctionDef",
+          "score": 175.27423316159334
+        },
+        {
+          "name": "Blueprint.__init__",
+          "start": 172,
+          "end": 209,
+          "kind": "FunctionDef",
+          "score": 65.80766227098961
+        },
+        {
+          "name": "BlueprintSetupState",
+          "start": 32,
+          "end": 114,
+          "kind": "ClassDef",
+          "score": 59.49306461515767
+        },
+        {
+          "name": "BlueprintSetupState.__init__",
+          "start": 39,
+          "end": 83,
+          "kind": "FunctionDef",
+          "score": 58.65147812173533
+        },
+        {
+          "name": "Blueprint.register",
+          "start": 271,
+          "end": 405,
+          "kind": "FunctionDef",
+          "score": 56.48687437916798
+        }
+      ]
+    },
+    {
+      "path": "src/flask/cli.py",
+      "score": 163.102,
+      "symbols": [
+        {
+          "name": "load_dotenv",
+          "start": 654,
+          "end": 712,
+          "kind": "FunctionDef",
+          "score": 63.77648488465002
+        },
+        {
+          "name": "routes_command",
+          "start": 988,
+          "end": 1034,
+          "kind": "FunctionDef",
+          "score": 37.86033491646468
+        },
+        {
+          "name": "FlaskGroup",
+          "start": 481,
+          "end": 644,
+          "kind": "ClassDef",
+          "score": 31.870281314364796
+        },
+        {
+          "name": "FlaskGroup.make_context",
+          "start": 612,
+          "end": 634,
+          "kind": "FunctionDef",
+          "score": 30.221198251119105
+        },
+        {
+          "name": "FlaskGroup.__init__",
+          "start": 510,
+          "end": 545,
+          "kind": "FunctionDef",
+          "score": 28.91173373593711
+        }
+      ]
+    },
+    {
+      "path": "src/flask/scaffold.py",
+      "score": 115.7,
+      "symbols": [
+        {
+          "name": "Scaffold.send_static_file",
+          "start": 302,
+          "end": 318,
+          "kind": "FunctionDef",
+          "score": 33.52789319577764
+        },
+        {
+          "name": "Scaffold.route",
+          "start": 407,
+          "end": 437,
+          "kind": "FunctionDef",
+          "score": 31.424097221492016
+        },
+        {
+          "name": "Scaffold.add_url_rule",
+          "start": 439,
+          "end": 505,
+          "kind": "FunctionDef",
+          "score": 29.257782053003684
+        },
+        {
+          "name": "Scaffold",
+          "start": 54,
+          "end": 770,
+          "kind": "ClassDef",
+          "score": 27.709289978412304
+        },
+        {
+          "name": "Scaffold.static_url_path",
+          "start": 255,
+          "end": 269,
+          "kind": "FunctionDef",
+          "score": 27.16687650198874
+        }
+      ]
+    },
+    {
+      "path": "src/flask/helpers.py",
+      "score": 100.742,
+      "symbols": [
+        {
+          "name": "send_file",
+          "start": 394,
+          "end": 519,
+          "kind": "FunctionDef",
+          "score": 24.55173547309205
+        },
+        {
+          "name": "send_from_directory",
+          "start": 522,
+          "end": 562,
+          "kind": "FunctionDef",
+          "score": 24.49786624140744
+        },
+        {
+          "name": "url_for",
+          "start": 180,
+          "end": 231,
+          "kind": "FunctionDef",
+          "score": 21.784433995280544
+        },
+        {
+          "name": "get_load_dotenv",
+          "start": 37,
+          "end": 49,
+          "kind": "FunctionDef",
+          "score": 21.666172977227493
+        },
+        {
+          "name": "get_root_path",
+          "start": 565,
+          "end": 611,
+          "kind": "FunctionDef",
+          "score": 18.09362034105662
+        }
+      ]
+    },
+    {
+      "path": "src/flask/sessions.py",
+      "score": 92.279,
+      "symbols": [
+        {
+          "name": "SessionInterface",
+          "start": 106,
+          "end": 273,
+          "kind": "ClassDef",
+          "score": 32.93051350726241
+        },
+        {
+          "name": "SessionInterface.get_cookie_domain",
+          "start": 181,
+          "end": 192,
+          "kind": "FunctionDef",
+          "score": 23.184923406113693
+        },
+        {
+          "name": "SecureCookieSessionInterface.save_session",
+          "start": 329,
+          "end": 372,
+          "kind": "FunctionDef",
+          "score": 22.935697360290717
+        },
+        {
+          "name": "SecureCookieSessionInterface",
+          "start": 279,
+          "end": 372,
+          "kind": "ClassDef",
+          "score": 17.53781528715745
+        },
+        {
+          "name": "SessionInterface.get_cookie_path",
+          "start": 194,
+          "end": 200,
+          "kind": "FunctionDef",
+          "score": 9.429409706732743
+        }
+      ]
+    },
+    {
+      "path": "src/flask/wrappers.py",
+      "score": 86.433,
+      "symbols": [
+        {
+          "name": "Request",
+          "start": 15,
+          "end": 133,
+          "kind": "ClassDef",
+          "score": 31.804068337622986
+        },
+        {
+          "name": "Request.blueprint",
+          "start": 75,
+          "end": 92,
+          "kind": "FunctionDef",
+          "score": 16.152567765251113
+        },
+        {
+          "name": "Request.blueprints",
+          "start": 94,
+          "end": 109,
+          "kind": "FunctionDef",
+          "score": 15.42946392321464
+        },
+        {
+          "name": "Request.endpoint",
+          "start": 60,
+          "end": 73,
+          "kind": "FunctionDef",
+          "score": 14.581155615308914
+        },
+        {
+          "name": "Response",
+          "start": 136,
+          "end": 171,
+          "kind": "ClassDef",
+          "score": 13.585632588891102
+        }
+      ]
+    },
+    {
+      "path": "src/flask/testing.py",
+      "score": 85.558,
+      "symbols": [
+        {
+          "name": "EnvironBuilder",
+          "start": 22,
+          "end": 90,
+          "kind": "ClassDef",
+          "score": 40.076329190658264
+        },
+        {
+          "name": "EnvironBuilder.__init__",
+          "start": 44,
+          "end": 82,
+          "kind": "FunctionDef",
+          "score": 30.07708334781974
+        },
+        {
+          "name": "FlaskClient.session_transaction",
+          "start": 119,
+          "end": 177,
+          "kind": "FunctionDef",
+          "score": 13.196210373353885
+        },
+        {
+          "name": "FlaskClient",
+          "start": 93,
+          "end": 254,
+          "kind": "ClassDef",
+          "score": 12.268589428286507
+        },
+        {
+          "name": "FlaskClient.open",
+          "start": 196,
+          "end": 239,
+          "kind": "FunctionDef",
+          "score": 11.882024251608403
+        }
+      ]
+    },
+    {
+      "path": "src/flask/config.py",
+      "score": 80.505,
+      "symbols": [
+        {
+          "name": "Config",
+          "start": 29,
+          "end": 343,
+          "kind": "ClassDef",
+          "score": 25.77220215189718
+        },
+        {
+          "name": "Config.from_prefixed_env",
+          "start": 101,
+          "end": 163,
+          "kind": "FunctionDef",
+          "score": 17.513838620564997
+        },
+        {
+          "name": "Config.from_pyfile",
+          "start": 165,
+          "end": 192,
+          "kind": "FunctionDef",
+          "score": 16.608579609974814
+        },
+        {
+          "name": "Config.from_file",
+          "start": 232,
+          "end": 278,
+          "kind": "FunctionDef",
+          "score": 14.434217432795599
+        },
+        {
+          "name": "Config.get_namespace",
+          "start": 299,
+          "end": 340,
+          "kind": "FunctionDef",
+          "score": 14.378247786107812
+        }
+      ]
+    },
+    {
+      "path": "src/flask/ctx.py",
+      "score": 65.323,
+      "symbols": [
+        {
+          "name": "_AppCtxGlobals",
+          "start": 25,
+          "end": 110,
+          "kind": "ClassDef",
+          "score": 18.303095236673045
+        },
+        {
+          "name": "RequestContext",
+          "start": 278,
+          "end": 438,
+          "kind": "ClassDef",
+          "score": 17.14912796012866
+        },
+        {
+          "name": "has_request_context",
+          "start": 187,
+          "end": 216,
+          "kind": "FunctionDef",
+          "score": 15.255806379049156
+        },
+        {
+          "name": "_AppCtxGlobals.setdefault",
+          "start": 88,
+          "end": 98,
+          "kind": "FunctionDef",
+          "score": 12.166574588430228
+        },
+        {
+          "name": "RequestContext.pop",
+          "start": 385,
+          "end": 420,
+          "kind": "FunctionDef",
+          "score": 10.045604577179603
+        }
+      ]
+    }
+  ],
+  "calls": [
+    {
+      "call": 1,
+      "prompt_sha256": "0f79831aec61378b003151f03dcbdc8fd01830abc6011e04d596fb48c014e881",
+      "input_tokens": 12290,
+      "output_tokens": 4096,
+      "seconds": 81.869,
+      "done_reason": "length",
+      "response": "{\"edits\": [{\"path\": \"src/flask/cli.py\", \"start_line\": 1021, \"end_line\": 1026, \"replacement\": \"    headers = (Domain, Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort in ('endpoint', 'rule') else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods, Rule) if sort == 'rule' else (Endpoint, Methods, Rule) if sort == 'methods' else (Endpoint, Methods, Rule) if sort == 'match' else (Endpoint, Methods, Rule) if sort == 'endpoint' else (Endpoint, Methods"
+    },
+    {
+      "call": 2,
+      "prompt_sha256": "5a64aa9cd6e17e387144d61e6ef749865b4a20e5fac113e51dd651a9e0645893",
+      "input_tokens": 16444,
+      "output_tokens": 6,
+      "seconds": 10.601,
+      "done_reason": "stop",
+      "response": "{\"edits\": []}"
+    }
+  ],
+  "validation_error": null,
+  "changed_files": []
+}

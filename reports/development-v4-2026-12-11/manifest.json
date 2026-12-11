@@ -1,0 +1,14 @@
+{
+  "scope": "Development on earlier exposed failures; not a fresh score",
+  "model": "qwen3.5:9b",
+  "prediction_label": "patchpilot-development-v4",
+  "max_model_calls": 3,
+  "options": {
+    "temperature": 0.2,
+    "seed": 42,
+    "num_ctx": 16384,
+    "num_predict": 6144,
+    "presence_penalty": 0,
+    "repeat_penalty": 1
+  }
+}

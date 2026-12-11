@@ -1,0 +1,469 @@
+{
+  "source_context": {
+    "src/_pytest/assertion/rewrite.py": {
+      "sha256": "6ef289ccf4a4ffc63535a4dbcc3e0369ae584a593b7c61d60c13c5d6d508f8cd",
+      "total_lines": 1171,
+      "blocks": [
+        {
+          "start_line": 1,
+          "end_line": 25,
+          "source": "\"\"\"Rewrite assertion AST to produce nice error messages.\"\"\"\nimport ast\nimport errno\nimport functools\nimport importlib.abc\nimport importlib.machinery\nimport importlib.util\nimport io\nimport itertools\nimport marshal\nimport os\nimport struct\nimport sys\nimport tokenize\nimport types\nfrom pathlib import Path\nfrom pathlib import PurePath\nfrom typing import Callable\nfrom typing import Dict\nfrom typing import IO\nfrom typing import Iterable\nfrom typing import Iterator\nfrom typing import List\nfrom typing import Optional\nfrom typing import Sequence\n"
+        },
+        {
+          "start_line": 332,
+          "end_line": 345,
+          "source": "    return True\n\n\ndef _rewrite_test(fn: Path, config: Config) -> Tuple[os.stat_result, types.CodeType]:\n    \"\"\"Read and rewrite *fn* and return the code object.\"\"\"\n    stat = os.stat(fn)\n    source = fn.read_bytes()\n    strfn = str(fn)\n    tree = ast.parse(source, filename=strfn)\n    rewrite_asserts(tree, source, strfn, config)\n    co = compile(tree, strfn, \"exec\", dont_inherit=True)\n    return stat, co\n\n\n"
+        },
+        {
+          "start_line": 741,
+          "end_line": 748,
+          "source": "                ):\n                    nodes.append(field)\n\n    @staticmethod\n    def is_rewrite_disabled(docstring: str) -> bool:\n        return \"PYTEST_DONT_REWRITE\" in docstring\n\n    def variable(self) -> str:\n"
+        }
+      ]
+    }
+  },
+  "targets": [
+    {
+      "path": "src/_pytest/assertion/rewrite.py",
+      "symbol": "is_rewrite_disabled"
+    }
+  ],
+  "ranking": [
+    {
+      "path": "src/_pytest/assertion/rewrite.py",
+      "score": 712.134,
+      "symbols": [
+        {
+          "name": "_rewrite_test",
+          "start": 335,
+          "end": 343,
+          "kind": "FunctionDef",
+          "score": 253.83145767246754
+        },
+        {
+          "name": "AssertionRewriter.run",
+          "start": 660,
+          "end": 742,
+          "kind": "FunctionDef",
+          "score": 248.4794000316386
+        },
+        {
+          "name": "rewrite_asserts",
+          "start": 395,
+          "end": 402,
+          "kind": "FunctionDef",
+          "score": 238.57723027050486
+        },
+        {
+          "name": "AssertionRewriter",
+          "start": 588,
+          "end": 1135,
+          "kind": "ClassDef",
+          "score": 224.3564572744683
+        },
+        {
+          "name": "AssertionRewriter.is_rewrite_disabled",
+          "start": 744,
+          "end": 746,
+          "kind": "FunctionDef",
+          "score": 196.78730481584913
+        }
+      ]
+    },
+    {
+      "path": "src/_pytest/python.py",
+      "score": 653.746,
+      "symbols": [
+        {
+          "name": "Module._inject_setup_module_fixture",
+          "start": 536,
+          "end": 577,
+          "kind": "FunctionDef",
+          "score": 236.7521233054277
+        },
+        {
+          "name": "Module._importtestmodule",
+          "start": 613,
+          "end": 658,
+          "kind": "FunctionDef",
+          "score": 235.58502064785256
+        },
+        {
+          "name": "Class.collect",
+          "start": 803,
+          "end": 832,
+          "kind": "FunctionDef",
+          "score": 212.04336111209727
+        },
+        {
+          "name": "Module.collect",
+          "start": 530,
+          "end": 534,
+          "kind": "FunctionDef",
+          "score": 194.66340803941927
+        },
+        {
+          "name": "PyCollector.collect",
+          "start": 430,
+          "end": 471,
+          "kind": "FunctionDef",
+          "score": 188.59105378817588
+        }
+      ]
+    },
+    {
+      "path": "src/_pytest/pathlib.py",
+      "score": 594.337,
+      "symbols": [
+        {
+          "name": "import_path",
+          "start": 486,
+          "end": 592,
+          "kind": "FunctionDef",
+          "score": 230.11741034695436
+        },
+        {
+          "name": "insert_missing_modules",
+          "start": 629,
+          "end": 667,
+          "kind": "FunctionDef",
+          "score": 82.33089842540475
+        },
+        {
+          "name": "on_rm_rf_error",
+          "start": 70,
+          "end": 130,
+          "kind": "FunctionDef",
+          "score": 29.42261030762686
+        },
+        {
+          "name": "ImportPathMismatchError",
+          "start": 477,
+          "end": 483,
+          "kind": "ClassDef",
+          "score": 29.072084913441167
+        },
+        {
+          "name": "cleanup_candidates",
+          "start": 345,
+          "end": 354,
+          "kind": "FunctionDef",
+          "score": 27.52868598594355
+        }
+      ]
+    },
+    {
+      "path": "src/_pytest/config/__init__.py",
+      "score": 578.669,
+      "symbols": [
+        {
+          "name": "Config.rootpath",
+          "start": 1025,
+          "end": 1033,
+          "kind": "FunctionDef",
+          "score": 162.5493222843497
+        },
+        {
+          "name": "_iter_rewritable_modules",
+          "start": 833,
+          "end": 895,
+          "kind": "FunctionDef",
+          "score": 81.86681061952014
+        },
+        {
+          "name": "PytestPluginManager",
+          "start": 378,
+          "end": 793,
+          "kind": "ClassDef",
+          "score": 70.77950869947581
+        },
+        {
+          "name": "Config",
+          "start": 898,
+          "end": 1659,
+          "kind": "ClassDef",
+          "score": 70.23783873664105
+        },
+        {
+          "name": "PytestPluginManager.__init__",
+          "start": 388,
+          "end": 439,
+          "kind": "FunctionDef",
+          "score": 64.22164303334276
+        }
+      ]
+    },
+    {
+      "path": "src/_pytest/runner.py",
+      "score": 530.082,
+      "symbols": [
+        {
+          "name": "CallInfo.from_call",
+          "start": 318,
+          "end": 359,
+          "kind": "FunctionDef",
+          "score": 200.84152504557244
+        },
+        {
+          "name": "pytest_make_collect_report",
+          "start": 371,
+          "end": 399,
+          "kind": "FunctionDef",
+          "score": 51.92393399958376
+        },
+        {
+          "name": "CallInfo",
+          "start": 269,
+          "end": 364,
+          "kind": "ClassDef",
+          "score": 50.95968760132922
+        },
+        {
+          "name": "runtestprotocol",
+          "start": 119,
+          "end": 140,
+          "kind": "FunctionDef",
+          "score": 37.05729181411885
+        },
+        {
+          "name": "call_runtest_hook",
+          "start": 247,
+          "end": 263,
+          "kind": "FunctionDef",
+          "score": 35.649242373158735
+        }
+      ]
+    },
+    {
+      "path": "src/_pytest/doctest.py",
+      "score": 391.828,
+      "symbols": [
+        {
+          "name": "DoctestModule.collect",
+          "start": 498,
+          "end": 571,
+          "kind": "FunctionDef",
+          "score": 233.07194771780496
+        },
+        {
+          "name": "DoctestTextfile.collect",
+          "start": 420,
+          "end": 445,
+          "kind": "FunctionDef",
+          "score": 187.6123185509379
+        },
+        {
+          "name": "_setup_fixtures.func",
+          "start": 577,
+          "end": 578,
+          "kind": "FunctionDef",
+          "score": 151.10465460312406
+        },
+        {
+          "name": "DoctestModule",
+          "start": 497,
+          "end": 571,
+          "kind": "ClassDef",
+          "score": 82.66837945706796
+        },
+        {
+          "name": "DoctestItem",
+          "start": 252,
+          "end": 379,
+          "kind": "ClassDef",
+          "score": 57.67920410007107
+        }
+      ]
+    },
+    {
+      "path": "src/_pytest/assertion/__init__.py",
+      "score": 371.794,
+      "symbols": [
+        {
+          "name": "register_assert_rewrite",
+          "start": 47,
+          "end": 70,
+          "kind": "FunctionDef",
+          "score": 57.05740047393827
+        },
+        {
+          "name": "pytest_runtest_protocol",
+          "start": 115,
+          "end": 168,
+          "kind": "FunctionDef",
+          "score": 55.69239957209395
+        },
+        {
+          "name": "install_importhook",
+          "start": 89,
+          "end": 102,
+          "kind": "FunctionDef",
+          "score": 54.54862210434339
+        },
+        {
+          "name": "pytest_addoption",
+          "start": 22,
+          "end": 44,
+          "kind": "FunctionDef",
+          "score": 44.03318478849836
+        },
+        {
+          "name": "AssertionState",
+          "start": 80,
+          "end": 86,
+          "kind": "ClassDef",
+          "score": 35.27374482473147
+        }
+      ]
+    },
+    {
+      "path": "src/_pytest/main.py",
+      "score": 353.514,
+      "symbols": [
+        {
+          "name": "Session.collect",
+          "start": 681,
+          "end": 825,
+          "kind": "FunctionDef",
+          "score": 198.7118302816674
+        },
+        {
+          "name": "pytest_addoption",
+          "start": 50,
+          "end": 229,
+          "kind": "FunctionDef",
+          "score": 48.52780272179008
+        },
+        {
+          "name": "Session",
+          "start": 463,
+          "end": 840,
+          "kind": "ClassDef",
+          "score": 47.46305900509274
+        },
+        {
+          "name": "search_pypath",
+          "start": 843,
+          "end": 857,
+          "kind": "FunctionDef",
+          "score": 38.94292485106852
+        },
+        {
+          "name": "Session.perform_collect",
+          "start": 610,
+          "end": 679,
+          "kind": "FunctionDef",
+          "score": 36.66367743384055
+        }
+      ]
+    },
+    {
+      "path": "src/_pytest/unittest.py",
+      "score": 336.543,
+      "symbols": [
+        {
+          "name": "UnitTestCase.collect",
+          "start": 65,
+          "end": 94,
+          "kind": "FunctionDef",
+          "score": 208.354522760947
+        },
+        {
+          "name": "TestCaseFunction._getobj",
+          "start": 188,
+          "end": 195,
+          "kind": "FunctionDef",
+          "score": 178.68743448220917
+        },
+        {
+          "name": "UnitTestCase",
+          "start": 60,
+          "end": 119,
+          "kind": "ClassDef",
+          "score": 61.93412339022264
+        },
+        {
+          "name": "TestCaseFunction",
+          "start": 183,
+          "end": 346,
+          "kind": "ClassDef",
+          "score": 40.02925308798176
+        },
+        {
+          "name": "TestCaseFunction.runtest",
+          "start": 304,
+          "end": 335,
+          "kind": "FunctionDef",
+          "score": 38.890559995748234
+        }
+      ]
+    },
+    {
+      "path": "src/_pytest/pytester.py",
+      "score": 325.212,
+      "symbols": [
+        {
+          "name": "Pytester.run",
+          "start": 1381,
+          "end": 1465,
+          "kind": "FunctionDef",
+          "score": 164.1804549650012
+        },
+        {
+          "name": "Pytester.path",
+          "start": 719,
+          "end": 722,
+          "kind": "FunctionDef",
+          "score": 158.33304874007877
+        },
+        {
+          "name": "Pytester.inline_run",
+          "start": 1085,
+          "end": 1154,
+          "kind": "FunctionDef",
+          "score": 45.40067370633786
+        },
+        {
+          "name": "Pytester",
+          "start": 657,
+          "end": 1543,
+          "kind": "ClassDef",
+          "score": 44.588664346488216
+        },
+        {
+          "name": "Pytester.getmodulecol",
+          "start": 1291,
+          "end": 1323,
+          "kind": "FunctionDef",
+          "score": 43.49136342195954
+        }
+      ]
+    }
+  ],
+  "calls": [
+    {
+      "prompt_sha256": "620c0589f0f3f3d9fb6f418937256753a36ddb06405f8a1859bba341e1b15e10",
+      "input_tokens": 2912,
+      "output_tokens": 478,
+      "seconds": 15.288,
+      "done_reason": "stop",
+      "response": "{\n  \"targets\": [\n    {\n      \"path\": \"src/_pytest/assertion/rewrite.py\",\n      \"symbol\": \"is_rewrite_disabled\"\n    }\n  ]\n}",
+      "call": 1,
+      "stage": "localization"
+    },
+    {
+      "prompt_sha256": "fa66c6d292002e01ba9c315d6a4ff326dc97258c7b80b864e4bef4fff10259a6",
+      "input_tokens": 2405,
+      "output_tokens": 600,
+      "seconds": 16.548,
+      "done_reason": "stop",
+      "response": "FILE: src/_pytest/assertion/rewrite.py\n<<<<<<< SEARCH\n    @staticmethod\n    def is_rewrite_disabled(docstring: str) -> bool:\n        return \"PYTEST_DONT_REWRITE\" in docstring\n=======\n    @staticmethod\n    def is_rewrite_disabled(docstring: str) -> bool:\n        if not isinstance(docstring, str):\n            return False\n        return \"PYTEST_DONT_REWRITE\" in docstring\n>>>>>>> REPLACE",
+      "call": 2,
+      "stage": "editing"
+    }
+  ],
+  "validation_error": null,
+  "changed_files": [
+    "src/_pytest/assertion/rewrite.py"
+  ]
+}

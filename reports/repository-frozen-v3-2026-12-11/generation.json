@@ -1,0 +1,62 @@
+[
+  {
+    "instance_id": "sympy__sympy-24102",
+    "started_at": 1796979791.737175,
+    "api_cost_usd": 0,
+    "compute_cost_usd": null,
+    "status": "patch_generated",
+    "validation_error": null,
+    "changed_files": [
+      "sympy/parsing/mathematica.py"
+    ],
+    "input_tokens": 4029,
+    "output_tokens": 1313,
+    "model_calls": 2,
+    "seconds": 47.881
+  },
+  {
+    "instance_id": "sympy__sympy-20442",
+    "started_at": 1796979839.6189241,
+    "api_cost_usd": 0,
+    "compute_cost_usd": null,
+    "status": "patch_generated",
+    "validation_error": null,
+    "changed_files": [
+      "sympy/physics/units/util.py"
+    ],
+    "input_tokens": 4956,
+    "output_tokens": 1459,
+    "model_calls": 2,
+    "seconds": 55.522
+  },
+  {
+    "instance_id": "pytest-dev__pytest-8906",
+    "started_at": 1796979895.1411898,
+    "api_cost_usd": 0,
+    "compute_cost_usd": null,
+    "status": "patch_generated",
+    "validation_error": null,
+    "changed_files": [
+      "src/_pytest/outcomes.py"
+    ],
+    "input_tokens": 3940,
+    "output_tokens": 1865,
+    "model_calls": 2,
+    "seconds": 41.943
+  },
+  {
+    "instance_id": "pytest-dev__pytest-11143",
+    "started_at": 1796979937.084513,
+    "api_cost_usd": 0,
+    "compute_cost_usd": null,
+    "status": "patch_generated",
+    "validation_error": null,
+    "changed_files": [
+      "src/_pytest/assertion/rewrite.py"
+    ],
+    "input_tokens": 5317,
+    "output_tokens": 1078,
+    "model_calls": 2,
+    "seconds": 36.55
+  }
+]

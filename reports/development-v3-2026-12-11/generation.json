@@ -1,0 +1,28 @@
+[
+  {
+    "instance_id": "pallets__flask-4992",
+    "started_at": 1796979150.988543,
+    "api_cost_usd": 0,
+    "compute_cost_usd": null,
+    "status": "edit_error",
+    "validation_error": "SyntaxError: unterminated triple-quoted string literal (detected at line 328) (config.py, line 313)",
+    "changed_files": [],
+    "input_tokens": 16431,
+    "output_tokens": 268,
+    "model_calls": 2,
+    "seconds": 29.273
+  },
+  {
+    "instance_id": "pallets__flask-5063",
+    "started_at": 1796979180.261811,
+    "api_cost_usd": 0,
+    "compute_cost_usd": null,
+    "status": "abstained",
+    "validation_error": null,
+    "changed_files": [],
+    "input_tokens": 28734,
+    "output_tokens": 4102,
+    "model_calls": 2,
+    "seconds": 92.594
+  }
+]

@@ -1,0 +1,491 @@
+{
+  "source_context": {
+    "src/flask/config.py": {
+      "sha256": "51ba3f8eecd262c00aa83daf0f7be6ea68ec3e8dc43890dd484cd8abc94a4c92",
+      "total_lines": 338,
+      "blocks": [
+        {
+          "start_line": 1,
+          "end_line": 94,
+          "source": "1: import errno\n2: import json\n3: import os\n4: import types\n5: import typing as t\n6: \n7: from werkzeug.utils import import_string\n8: \n9: \n10: class ConfigAttribute:\n11:     \"\"\"Makes an attribute forward to the config\"\"\"\n12: \n13:     def __init__(self, name: str, get_converter: t.Optional[t.Callable] = None) -> None:\n14:         self.__name__ = name\n15:         self.get_converter = get_converter\n16: \n17:     def __get__(self, obj: t.Any, owner: t.Any = None) -> t.Any:\n18:         if obj is None:\n19:             return self\n20:         rv = obj.config[self.__name__]\n21:         if self.get_converter is not None:\n22:             rv = self.get_converter(rv)\n23:         return rv\n24: \n25:     def __set__(self, obj: t.Any, value: t.Any) -> None:\n26:         obj.config[self.__name__] = value\n27: \n28: \n29: class Config(dict):\n30:     \"\"\"Works exactly like a dict but provides ways to fill it from files\n31:     or special dictionaries.  There are two common patterns to populate the\n32:     config.\n33: \n34:     Either you can fill the config from a config file::\n35: \n36:         app.config.from_pyfile('yourconfig.cfg')\n37: \n38:     Or alternatively you can define the configuration options in the\n39:     module that calls :meth:`from_object` or provide an import path to\n40:     a module that should be loaded.  It is also possible to tell it to\n41:     use the same module and with that provide the configuration values\n42:     just before the call::\n43: \n44:         DEBUG = True\n45:         SECRET_KEY = 'development key'\n46:         app.config.from_object(__name__)\n47: \n48:     In both cases (loading from any Python file or loading from modules),\n49:     only uppercase keys are added to the config.  This makes it possible to use\n50:     lowercase values in the config file for temporary values that are not added\n51:     to the config or to define the config keys in the same file that implements\n52:     the application.\n53: \n54:     Probably the most interesting way to load configurations is from an\n55:     environment variable pointing to a file::\n56: \n57:         app.config.from_envvar('YOURAPPLICATION_SETTINGS')\n58: \n59:     In this case before launching the application you have to set this\n60:     environment variable to the file you want to use.  On Linux and OS X\n61:     use the export statement::\n62: \n63:         export YOURAPPLICATION_SETTINGS='/path/to/config/file'\n64: \n65:     On windows use `set` instead.\n66: \n67:     :param root_path: path to which files are read relative from.  When the\n68:                       config object is created by the application, this is\n69:                       the application's :attr:`~flask.Flask.root_path`.\n70:     :param defaults: an optional dictionary of default values\n71:     \"\"\"\n72: \n73:     def __init__(self, root_path: str, defaults: t.Optional[dict] = None) -> None:\n74:         super().__init__(defaults or {})\n75:         self.root_path = root_path\n76: \n77:     def from_envvar(self, variable_name: str, silent: bool = False) -> bool:\n78:         \"\"\"Loads a configuration from an environment variable pointing to\n79:         a configuration file.  This is basically just a shortcut with nicer\n80:         error messages for this line of code::\n81: \n82:             app.config.from_pyfile(os.environ['YOURAPPLICATION_SETTINGS'])\n83: \n84:         :param variable_name: name of the environment variable\n85:         :param silent: set to ``True`` if you want silent failure for missing\n86:                        files.\n87:         :return: ``True`` if the file was loaded successfully.\n88:         \"\"\"\n89:         rv = os.environ.get(variable_name)\n90:         if not rv:\n91:             if silent:\n92:                 return False\n93:             raise RuntimeError(\n94:                 f\"The environment variable {variable_name!r} is not set\""
+        },
+        {
+          "start_line": 162,
+          "end_line": 194,
+          "source": "162: \n163:         return True\n164: \n165:     def from_pyfile(self, filename: str, silent: bool = False) -> bool:\n166:         \"\"\"Updates the values in the config from a Python file.  This function\n167:         behaves as if the file was imported as module with the\n168:         :meth:`from_object` function.\n169: \n170:         :param filename: the filename of the config.  This can either be an\n171:                          absolute filename or a filename relative to the\n172:                          root path.\n173:         :param silent: set to ``True`` if you want silent failure for missing\n174:                        files.\n175:         :return: ``True`` if the file was loaded successfully.\n176: \n177:         .. versionadded:: 0.7\n178:            `silent` parameter.\n179:         \"\"\"\n180:         filename = os.path.join(self.root_path, filename)\n181:         d = types.ModuleType(\"config\")\n182:         d.__file__ = filename\n183:         try:\n184:             with open(filename, mode=\"rb\") as config_file:\n185:                 exec(compile(config_file.read(), filename, \"exec\"), d.__dict__)\n186:         except OSError as e:\n187:             if silent and e.errno in (errno.ENOENT, errno.EISDIR, errno.ENOTDIR):\n188:                 return False\n189:             e.strerror = f\"Unable to load configuration file ({e.strerror})\"\n190:             raise\n191:         self.from_object(d)\n192:         return True\n193: \n194:     def from_object(self, obj: t.Union[object, str]) -> None:"
+        },
+        {
+          "start_line": 229,
+          "end_line": 294,
+          "source": "229:             if key.isupper():\n230:                 self[key] = getattr(obj, key)\n231: \n232:     def from_file(\n233:         self,\n234:         filename: str,\n235:         load: t.Callable[[t.IO[t.Any]], t.Mapping],\n236:         silent: bool = False,\n237:     ) -> bool:\n238:         \"\"\"Update the values in the config from a file that is loaded\n239:         using the ``load`` parameter. The loaded data is passed to the\n240:         :meth:`from_mapping` method.\n241: \n242:         .. code-block:: python\n243: \n244:             import json\n245:             app.config.from_file(\"config.json\", load=json.load)\n246: \n247:             import toml\n248:             app.config.from_file(\"config.toml\", load=toml.load)\n249: \n250:         :param filename: The path to the data file. This can be an\n251:             absolute path or relative to the config root path.\n252:         :param load: A callable that takes a file handle and returns a\n253:             mapping of loaded data from the file.\n254:         :type load: ``Callable[[Reader], Mapping]`` where ``Reader``\n255:             implements a ``read`` method.\n256:         :param silent: Ignore the file if it doesn't exist.\n257:         :return: ``True`` if the file was loaded successfully.\n258: \n259:         .. versionadded:: 2.0\n260:         \"\"\"\n261:         filename = os.path.join(self.root_path, filename)\n262: \n263:         try:\n264:             with open(filename) as f:\n265:                 obj = load(f)\n266:         except OSError as e:\n267:             if silent and e.errno in (errno.ENOENT, errno.EISDIR):\n268:                 return False\n269: \n270:             e.strerror = f\"Unable to load configuration file ({e.strerror})\"\n271:             raise\n272: \n273:         return self.from_mapping(obj)\n274: \n275:     def from_mapping(\n276:         self, mapping: t.Optional[t.Mapping[str, t.Any]] = None, **kwargs: t.Any\n277:     ) -> bool:\n278:         \"\"\"Updates the config like :meth:`update` ignoring items with\n279:         non-upper keys.\n280: \n281:         :return: Always returns ``True``.\n282: \n283:         .. versionadded:: 0.11\n284:         \"\"\"\n285:         mappings: t.Dict[str, t.Any] = {}\n286:         if mapping is not None:\n287:             mappings.update(mapping)\n288:         mappings.update(kwargs)\n289:         for key, value in mappings.items():\n290:             if key.isupper():\n291:                 self[key] = value\n292:         return True\n293: \n294:     def get_namespace("
+        }
+      ]
+    },
+    "src/flask/json/__init__.py": {
+      "sha256": "a5db69a0ad9bd1bd6eed2c5bc777de33b55686c236d25d72180bdb616c5ac6f7",
+      "total_lines": 170,
+      "blocks": [
+        {
+          "start_line": 1,
+          "end_line": 40,
+          "source": "1: from __future__ import annotations\n2: \n3: import json as _json\n4: import typing as t\n5: \n6: from ..globals import current_app\n7: from .provider import _default\n8: \n9: if t.TYPE_CHECKING:  # pragma: no cover\n10:     from ..wrappers import Response\n11: \n12: \n13: def dumps(obj: t.Any, **kwargs: t.Any) -> str:\n14:     \"\"\"Serialize data as JSON.\n15: \n16:     If :data:`~flask.current_app` is available, it will use its\n17:     :meth:`app.json.dumps() <flask.json.provider.JSONProvider.dumps>`\n18:     method, otherwise it will use :func:`json.dumps`.\n19: \n20:     :param obj: The data to serialize.\n21:     :param kwargs: Arguments passed to the ``dumps`` implementation.\n22: \n23:     .. versionchanged:: 2.3\n24:         The ``app`` parameter was removed.\n25: \n26:     .. versionchanged:: 2.2\n27:         Calls ``current_app.json.dumps``, allowing an app to override\n28:         the behavior.\n29: \n30:     .. versionchanged:: 2.0.2\n31:         :class:`decimal.Decimal` is supported by converting to a string.\n32: \n33:     .. versionchanged:: 2.0\n34:         ``encoding`` will be removed in Flask 2.1.\n35: \n36:     .. versionchanged:: 1.0.3\n37:         ``app`` can be passed directly, rather than requiring an app\n38:         context for configuration.\n39:     \"\"\"\n40:     if current_app:"
+        },
+        {
+          "start_line": 44,
+          "end_line": 170,
+          "source": "44:     return _json.dumps(obj, **kwargs)\n45: \n46: \n47: def dump(obj: t.Any, fp: t.IO[str], **kwargs: t.Any) -> None:\n48:     \"\"\"Serialize data as JSON and write to a file.\n49: \n50:     If :data:`~flask.current_app` is available, it will use its\n51:     :meth:`app.json.dump() <flask.json.provider.JSONProvider.dump>`\n52:     method, otherwise it will use :func:`json.dump`.\n53: \n54:     :param obj: The data to serialize.\n55:     :param fp: A file opened for writing text. Should use the UTF-8\n56:         encoding to be valid JSON.\n57:     :param kwargs: Arguments passed to the ``dump`` implementation.\n58: \n59:     .. versionchanged:: 2.3\n60:         The ``app`` parameter was removed.\n61: \n62:     .. versionchanged:: 2.2\n63:         Calls ``current_app.json.dump``, allowing an app to override\n64:         the behavior.\n65: \n66:     .. versionchanged:: 2.0\n67:         Writing to a binary file, and the ``encoding`` argument, will be\n68:         removed in Flask 2.1.\n69:     \"\"\"\n70:     if current_app:\n71:         current_app.json.dump(obj, fp, **kwargs)\n72:     else:\n73:         kwargs.setdefault(\"default\", _default)\n74:         _json.dump(obj, fp, **kwargs)\n75: \n76: \n77: def loads(s: str | bytes, **kwargs: t.Any) -> t.Any:\n78:     \"\"\"Deserialize data as JSON.\n79: \n80:     If :data:`~flask.current_app` is available, it will use its\n81:     :meth:`app.json.loads() <flask.json.provider.JSONProvider.loads>`\n82:     method, otherwise it will use :func:`json.loads`.\n83: \n84:     :param s: Text or UTF-8 bytes.\n85:     :param kwargs: Arguments passed to the ``loads`` implementation.\n86: \n87:     .. versionchanged:: 2.3\n88:         The ``app`` parameter was removed.\n89: \n90:     .. versionchanged:: 2.2\n91:         Calls ``current_app.json.loads``, allowing an app to override\n92:         the behavior.\n93: \n94:     .. versionchanged:: 2.0\n95:         ``encoding`` will be removed in Flask 2.1. The data must be a\n96:         string or UTF-8 bytes.\n97: \n98:     .. versionchanged:: 1.0.3\n99:         ``app`` can be passed directly, rather than requiring an app\n100:         context for configuration.\n101:     \"\"\"\n102:     if current_app:\n103:         return current_app.json.loads(s, **kwargs)\n104: \n105:     return _json.loads(s, **kwargs)\n106: \n107: \n108: def load(fp: t.IO[t.AnyStr], **kwargs: t.Any) -> t.Any:\n109:     \"\"\"Deserialize data as JSON read from a file.\n110: \n111:     If :data:`~flask.current_app` is available, it will use its\n112:     :meth:`app.json.load() <flask.json.provider.JSONProvider.load>`\n113:     method, otherwise it will use :func:`json.load`.\n114: \n115:     :param fp: A file opened for reading text or UTF-8 bytes.\n116:     :param kwargs: Arguments passed to the ``load`` implementation.\n117: \n118:     .. versionchanged:: 2.3\n119:         The ``app`` parameter was removed.\n120: \n121:     .. versionchanged:: 2.2\n122:         Calls ``current_app.json.load``, allowing an app to override\n123:         the behavior.\n124: \n125:     .. versionchanged:: 2.2\n126:         The ``app`` parameter will be removed in Flask 2.3.\n127: \n128:     .. versionchanged:: 2.0\n129:         ``encoding`` will be removed in Flask 2.1. The file must be text\n130:         mode, or binary mode with UTF-8 bytes.\n131:     \"\"\"\n132:     if current_app:\n133:         return current_app.json.load(fp, **kwargs)\n134: \n135:     return _json.load(fp, **kwargs)\n136: \n137: \n138: def jsonify(*args: t.Any, **kwargs: t.Any) -> Response:\n139:     \"\"\"Serialize the given arguments as JSON, and return a\n140:     :class:`~flask.Response` object with the ``application/json``\n141:     mimetype. A dict or list returned from a view will be converted to a\n142:     JSON response automatically without needing to call this.\n143: \n144:     This requires an active request or application context, and calls\n145:     :meth:`app.json.response() <flask.json.provider.JSONProvider.response>`.\n146: \n147:     In debug mode, the output is formatted with indentation to make it\n148:     easier to read. This may also be controlled by the provider.\n149: \n150:     Either positional or keyword arguments can be given, not both.\n151:     If no arguments are given, ``None`` is serialized.\n152: \n153:     :param args: A single value to serialize, or multiple values to\n154:         treat as a list to serialize.\n155:     :param kwargs: Treat as a dict to serialize.\n156: \n157:     .. versionchanged:: 2.2\n158:         Calls ``current_app.json.response``, allowing an app to override\n159:         the behavior.\n160: \n161:     .. versionchanged:: 2.0.2\n162:         :class:`decimal.Decimal` is supported by converting to a string.\n163: \n164:     .. versionchanged:: 0.11\n165:         Added support for serializing top-level arrays. This was a\n166:         security risk in ancient browsers. See :ref:`security-json`.\n167: \n168:     .. versionadded:: 0.2\n169:     \"\"\"\n170:     return current_app.json.response(*args, **kwargs)"
+        }
+      ]
+    },
+    "src/flask/json/provider.py": {
+      "sha256": "43324b473bce7096def0847139f97a4f53f763326983a58f5a91f56cc83b04ea",
+      "total_lines": 216,
+      "blocks": [
+        {
+          "start_line": 1,
+          "end_line": 106,
+          "source": "1: from __future__ import annotations\n2: \n3: import dataclasses\n4: import decimal\n5: import json\n6: import typing as t\n7: import uuid\n8: import weakref\n9: from datetime import date\n10: \n11: from werkzeug.http import http_date\n12: \n13: if t.TYPE_CHECKING:  # pragma: no cover\n14:     from ..app import Flask\n15:     from ..wrappers import Response\n16: \n17: \n18: class JSONProvider:\n19:     \"\"\"A standard set of JSON operations for an application. Subclasses\n20:     of this can be used to customize JSON behavior or use different\n21:     JSON libraries.\n22: \n23:     To implement a provider for a specific library, subclass this base\n24:     class and implement at least :meth:`dumps` and :meth:`loads`. All\n25:     other methods have default implementations.\n26: \n27:     To use a different provider, either subclass ``Flask`` and set\n28:     :attr:`~flask.Flask.json_provider_class` to a provider class, or set\n29:     :attr:`app.json <flask.Flask.json>` to an instance of the class.\n30: \n31:     :param app: An application instance. This will be stored as a\n32:         :class:`weakref.proxy` on the :attr:`_app` attribute.\n33: \n34:     .. versionadded:: 2.2\n35:     \"\"\"\n36: \n37:     def __init__(self, app: Flask) -> None:\n38:         self._app = weakref.proxy(app)\n39: \n40:     def dumps(self, obj: t.Any, **kwargs: t.Any) -> str:\n41:         \"\"\"Serialize data as JSON.\n42: \n43:         :param obj: The data to serialize.\n44:         :param kwargs: May be passed to the underlying JSON library.\n45:         \"\"\"\n46:         raise NotImplementedError\n47: \n48:     def dump(self, obj: t.Any, fp: t.IO[str], **kwargs: t.Any) -> None:\n49:         \"\"\"Serialize data as JSON and write to a file.\n50: \n51:         :param obj: The data to serialize.\n52:         :param fp: A file opened for writing text. Should use the UTF-8\n53:             encoding to be valid JSON.\n54:         :param kwargs: May be passed to the underlying JSON library.\n55:         \"\"\"\n56:         fp.write(self.dumps(obj, **kwargs))\n57: \n58:     def loads(self, s: str | bytes, **kwargs: t.Any) -> t.Any:\n59:         \"\"\"Deserialize data as JSON.\n60: \n61:         :param s: Text or UTF-8 bytes.\n62:         :param kwargs: May be passed to the underlying JSON library.\n63:         \"\"\"\n64:         raise NotImplementedError\n65: \n66:     def load(self, fp: t.IO[t.AnyStr], **kwargs: t.Any) -> t.Any:\n67:         \"\"\"Deserialize data as JSON read from a file.\n68: \n69:         :param fp: A file opened for reading text or UTF-8 bytes.\n70:         :param kwargs: May be passed to the underlying JSON library.\n71:         \"\"\"\n72:         return self.loads(fp.read(), **kwargs)\n73: \n74:     def _prepare_response_obj(\n75:         self, args: t.Tuple[t.Any, ...], kwargs: t.Dict[str, t.Any]\n76:     ) -> t.Any:\n77:         if args and kwargs:\n78:             raise TypeError(\"app.json.response() takes either args or kwargs, not both\")\n79: \n80:         if not args and not kwargs:\n81:             return None\n82: \n83:         if len(args) == 1:\n84:             return args[0]\n85: \n86:         return args or kwargs\n87: \n88:     def response(self, *args: t.Any, **kwargs: t.Any) -> Response:\n89:         \"\"\"Serialize the given arguments as JSON, and return a\n90:         :class:`~flask.Response` object with the ``application/json``\n91:         mimetype.\n92: \n93:         The :func:`~flask.json.jsonify` function calls this method for\n94:         the current application.\n95: \n96:         Either positional or keyword arguments can be given, not both.\n97:         If no arguments are given, ``None`` is serialized.\n98: \n99:         :param args: A single value to serialize, or multiple values to\n100:             treat as a list to serialize.\n101:         :param kwargs: Treat as a dict to serialize.\n102:         \"\"\"\n103:         obj = self._prepare_response_obj(args, kwargs)\n104:         return self._app.response_class(self.dumps(obj), mimetype=\"application/json\")\n105: \n106: "
+        },
+        {
+          "start_line": 120,
+          "end_line": 216,
+          "source": "120:     raise TypeError(f\"Object of type {type(o).__name__} is not JSON serializable\")\n121: \n122: \n123: class DefaultJSONProvider(JSONProvider):\n124:     \"\"\"Provide JSON operations using Python's built-in :mod:`json`\n125:     library. Serializes the following additional data types:\n126: \n127:     -   :class:`datetime.datetime` and :class:`datetime.date` are\n128:         serialized to :rfc:`822` strings. This is the same as the HTTP\n129:         date format.\n130:     -   :class:`uuid.UUID` is serialized to a string.\n131:     -   :class:`dataclasses.dataclass` is passed to\n132:         :func:`dataclasses.asdict`.\n133:     -   :class:`~markupsafe.Markup` (or any object with a ``__html__``\n134:         method) will call the ``__html__`` method to get a string.\n135:     \"\"\"\n136: \n137:     default: t.Callable[[t.Any], t.Any] = staticmethod(\n138:         _default\n139:     )  # type: ignore[assignment]\n140:     \"\"\"Apply this function to any object that :meth:`json.dumps` does\n141:     not know how to serialize. It should return a valid JSON type or\n142:     raise a ``TypeError``.\n143:     \"\"\"\n144: \n145:     ensure_ascii = True\n146:     \"\"\"Replace non-ASCII characters with escape sequences. This may be\n147:     more compatible with some clients, but can be disabled for better\n148:     performance and size.\n149:     \"\"\"\n150: \n151:     sort_keys = True\n152:     \"\"\"Sort the keys in any serialized dicts. This may be useful for\n153:     some caching situations, but can be disabled for better performance.\n154:     When enabled, keys must all be strings, they are not converted\n155:     before sorting.\n156:     \"\"\"\n157: \n158:     compact: bool | None = None\n159:     \"\"\"If ``True``, or ``None`` out of debug mode, the :meth:`response`\n160:     output will not add indentation, newlines, or spaces. If ``False``,\n161:     or ``None`` in debug mode, it will use a non-compact representation.\n162:     \"\"\"\n163: \n164:     mimetype = \"application/json\"\n165:     \"\"\"The mimetype set in :meth:`response`.\"\"\"\n166: \n167:     def dumps(self, obj: t.Any, **kwargs: t.Any) -> str:\n168:         \"\"\"Serialize data as JSON to a string.\n169: \n170:         Keyword arguments are passed to :func:`json.dumps`. Sets some\n171:         parameter defaults from the :attr:`default`,\n172:         :attr:`ensure_ascii`, and :attr:`sort_keys` attributes.\n173: \n174:         :param obj: The data to serialize.\n175:         :param kwargs: Passed to :func:`json.dumps`.\n176:         \"\"\"\n177:         kwargs.setdefault(\"default\", self.default)\n178:         kwargs.setdefault(\"ensure_ascii\", self.ensure_ascii)\n179:         kwargs.setdefault(\"sort_keys\", self.sort_keys)\n180:         return json.dumps(obj, **kwargs)\n181: \n182:     def loads(self, s: str | bytes, **kwargs: t.Any) -> t.Any:\n183:         \"\"\"Deserialize data as JSON from a string or bytes.\n184: \n185:         :param s: Text or UTF-8 bytes.\n186:         :param kwargs: Passed to :func:`json.loads`.\n187:         \"\"\"\n188:         return json.loads(s, **kwargs)\n189: \n190:     def response(self, *args: t.Any, **kwargs: t.Any) -> Response:\n191:         \"\"\"Serialize the given arguments as JSON, and return a\n192:         :class:`~flask.Response` object with it. The response mimetype\n193:         will be \"application/json\" and can be changed with\n194:         :attr:`mimetype`.\n195: \n196:         If :attr:`compact` is ``False`` or debug mode is enabled, the\n197:         output will be formatted to be easier to read.\n198: \n199:         Either positional or keyword arguments can be given, not both.\n200:         If no arguments are given, ``None`` is serialized.\n201: \n202:         :param args: A single value to serialize, or multiple values to\n203:             treat as a list to serialize.\n204:         :param kwargs: Treat as a dict to serialize.\n205:         \"\"\"\n206:         obj = self._prepare_response_obj(args, kwargs)\n207:         dump_args: t.Dict[str, t.Any] = {}\n208: \n209:         if (self.compact is None and self._app.debug) or self.compact is False:\n210:             dump_args.setdefault(\"indent\", 2)\n211:         else:\n212:             dump_args.setdefault(\"separators\", (\",\", \":\"))\n213: \n214:         return self._app.response_class(\n215:             f\"{self.dumps(obj, **dump_args)}\\n\", mimetype=self.mimetype\n216:         )"
+        }
+      ]
+    }
+  },
+  "ranking": [
+    {
+      "path": "src/flask/config.py",
+      "score": 362.628,
+      "symbols": [
+        {
+          "name": "Config.from_file",
+          "start": 232,
+          "end": 273,
+          "kind": "FunctionDef",
+          "score": 260.25463004180455
+        },
+        {
+          "name": "Config.from_mapping",
+          "start": 275,
+          "end": 292,
+          "kind": "FunctionDef",
+          "score": 167.6080128741591
+        },
+        {
+          "name": "Config",
+          "start": 29,
+          "end": 338,
+          "kind": "ClassDef",
+          "score": 56.32221100222163
+        },
+        {
+          "name": "Config.from_pyfile",
+          "start": 165,
+          "end": 192,
+          "kind": "FunctionDef",
+          "score": 39.668256308630376
+        },
+        {
+          "name": "Config.get_namespace",
+          "start": 294,
+          "end": 335,
+          "kind": "FunctionDef",
+          "score": 23.306898384134435
+        }
+      ]
+    },
+    {
+      "path": "src/flask/json/__init__.py",
+      "score": 219.143,
+      "symbols": [
+        {
+          "name": "load",
+          "start": 108,
+          "end": 135,
+          "kind": "FunctionDef",
+          "score": 183.46277587155924
+        },
+        {
+          "name": "dump",
+          "start": 47,
+          "end": 74,
+          "kind": "FunctionDef",
+          "score": 17.017137363073587
+        },
+        {
+          "name": "loads",
+          "start": 77,
+          "end": 105,
+          "kind": "FunctionDef",
+          "score": 6.120603062885515
+        },
+        {
+          "name": "jsonify",
+          "start": 138,
+          "end": 170,
+          "kind": "FunctionDef",
+          "score": 5.918408116930813
+        },
+        {
+          "name": "dumps",
+          "start": 13,
+          "end": 44,
+          "kind": "FunctionDef",
+          "score": 3.805654521872136
+        }
+      ]
+    },
+    {
+      "path": "src/flask/json/provider.py",
+      "score": 193.548,
+      "symbols": [
+        {
+          "name": "JSONProvider.load",
+          "start": 66,
+          "end": 72,
+          "kind": "FunctionDef",
+          "score": 159.9690805077682
+        },
+        {
+          "name": "JSONProvider",
+          "start": 18,
+          "end": 104,
+          "kind": "ClassDef",
+          "score": 16.28257351431489
+        },
+        {
+          "name": "DefaultJSONProvider",
+          "start": 123,
+          "end": 216,
+          "kind": "ClassDef",
+          "score": 13.221145242833062
+        },
+        {
+          "name": "JSONProvider.dump",
+          "start": 48,
+          "end": 56,
+          "kind": "FunctionDef",
+          "score": 7.616723631471206
+        },
+        {
+          "name": "DefaultJSONProvider.response",
+          "start": 190,
+          "end": 216,
+          "kind": "FunctionDef",
+          "score": 4.375448232756974
+        }
+      ]
+    },
+    {
+      "path": "src/flask/testing.py",
+      "score": 192.909,
+      "symbols": [
+        {
+          "name": "FlaskClient.open",
+          "start": 192,
+          "end": 235,
+          "kind": "FunctionDef",
+          "score": 159.0437467078942
+        },
+        {
+          "name": "EnvironBuilder.__init__",
+          "start": 45,
+          "end": 83,
+          "kind": "FunctionDef",
+          "score": 20.7886582434178
+        },
+        {
+          "name": "EnvironBuilder",
+          "start": 23,
+          "end": 91,
+          "kind": "ClassDef",
+          "score": 18.426768478335966
+        },
+        {
+          "name": "FlaskClient.session_transaction",
+          "start": 120,
+          "end": 173,
+          "kind": "FunctionDef",
+          "score": 13.121796105502566
+        },
+        {
+          "name": "FlaskClient",
+          "start": 94,
+          "end": 250,
+          "kind": "ClassDef",
+          "score": 9.97172941276126
+        }
+      ]
+    },
+    {
+      "path": "src/flask/helpers.py",
+      "score": 98.218,
+      "symbols": [
+        {
+          "name": "send_file",
+          "start": 391,
+          "end": 516,
+          "kind": "FunctionDef",
+          "score": 32.3996955567092
+        },
+        {
+          "name": "send_from_directory",
+          "start": 519,
+          "end": 559,
+          "kind": "FunctionDef",
+          "score": 27.259799659501176
+        },
+        {
+          "name": "get_root_path",
+          "start": 562,
+          "end": 608,
+          "kind": "FunctionDef",
+          "score": 18.882297840047986
+        },
+        {
+          "name": "_prepare_send_file_kwargs",
+          "start": 378,
+          "end": 388,
+          "kind": "FunctionDef",
+          "score": 17.203347151785856
+        },
+        {
+          "name": "make_response",
+          "start": 130,
+          "end": 176,
+          "kind": "FunctionDef",
+          "score": 10.23356231702231
+        }
+      ]
+    },
+    {
+      "path": "src/flask/app.py",
+      "score": 97.277,
+      "symbols": [
+        {
+          "name": "Flask.open_instance_resource",
+          "start": 648,
+          "end": 658,
+          "kind": "FunctionDef",
+          "score": 34.39058692320937
+        },
+        {
+          "name": "Flask.make_config",
+          "start": 607,
+          "end": 621,
+          "kind": "FunctionDef",
+          "score": 26.233724807303666
+        },
+        {
+          "name": "Flask.__init__",
+          "start": 367,
+          "end": 520,
+          "kind": "FunctionDef",
+          "score": 24.08386212987281
+        },
+        {
+          "name": "Flask.run",
+          "start": 786,
+          "end": 907,
+          "kind": "FunctionDef",
+          "score": 22.405697960261
+        },
+        {
+          "name": "Flask",
+          "start": 105,
+          "end": 2227,
+          "kind": "ClassDef",
+          "score": 18.683467496892014
+        }
+      ]
+    },
+    {
+      "path": "src/flask/scaffold.py",
+      "score": 96.875,
+      "symbols": [
+        {
+          "name": "Scaffold.open_resource",
+          "start": 333,
+          "end": 354,
+          "kind": "FunctionDef",
+          "score": 46.55617353405742
+        },
+        {
+          "name": "Scaffold",
+          "start": 54,
+          "end": 770,
+          "kind": "ClassDef",
+          "score": 20.46561674135316
+        },
+        {
+          "name": "_find_package_path",
+          "start": 815,
+          "end": 880,
+          "kind": "FunctionDef",
+          "score": 15.946455073138804
+        },
+        {
+          "name": "Scaffold.jinja_loader",
+          "start": 320,
+          "end": 331,
+          "kind": "FunctionDef",
+          "score": 14.859687354992419
+        },
+        {
+          "name": "Scaffold.__init__",
+          "start": 76,
+          "end": 222,
+          "kind": "FunctionDef",
+          "score": 13.908315339862753
+        }
+      ]
+    },
+    {
+      "path": "src/flask/cli.py",
+      "score": 76.136,
+      "symbols": [
+        {
+          "name": "load_dotenv",
+          "start": 654,
+          "end": 712,
+          "kind": "FunctionDef",
+          "score": 22.731362112277733
+        },
+        {
+          "name": "run_command",
+          "start": 824,
+          "end": 933,
+          "kind": "FunctionDef",
+          "score": 17.38891116061645
+        },
+        {
+          "name": "CertParamType",
+          "start": 729,
+          "end": 772,
+          "kind": "ClassDef",
+          "score": 16.82762320849369
+        },
+        {
+          "name": "find_app_by_string",
+          "start": 111,
+          "end": 184,
+          "kind": "FunctionDef",
+          "score": 16.266140650938585
+        },
+        {
+          "name": "ScriptInfo.load_app",
+          "start": 292,
+          "end": 331,
+          "kind": "FunctionDef",
+          "score": 15.175955372673034
+        }
+      ]
+    },
+    {
+      "path": "src/flask/sessions.py",
+      "score": 73.194,
+      "symbols": [
+        {
+          "name": "SessionInterface",
+          "start": 108,
+          "end": 320,
+          "kind": "ClassDef",
+          "score": 25.954593612716994
+        },
+        {
+          "name": "SessionInterface.get_cookie_domain",
+          "start": 183,
+          "end": 239,
+          "kind": "FunctionDef",
+          "score": 21.12673738525884
+        },
+        {
+          "name": "SessionInterface.get_cookie_path",
+          "start": 241,
+          "end": 247,
+          "kind": "FunctionDef",
+          "score": 19.668067048030917
+        },
+        {
+          "name": "SecureCookieSessionInterface",
+          "start": 326,
+          "end": 419,
+          "kind": "ClassDef",
+          "score": 12.366678302521755
+        },
+        {
+          "name": "SecureCookieSessionInterface.save_session",
+          "start": 376,
+          "end": 419,
+          "kind": "FunctionDef",
+          "score": 11.683042858008852
+        }
+      ]
+    },
+    {
+      "path": "src/flask/wrappers.py",
+      "score": 41.937,
+      "symbols": [
+        {
+          "name": "Request",
+          "start": 15,
+          "end": 133,
+          "kind": "ClassDef",
+          "score": 14.059099047180874
+        },
+        {
+          "name": "Response",
+          "start": 136,
+          "end": 171,
+          "kind": "ClassDef",
+          "score": 12.332603777198614
+        },
+        {
+          "name": "Request._load_form_data",
+          "start": 111,
+          "end": 124,
+          "kind": "FunctionDef",
+          "score": 10.038593088136478
+        },
+        {
+          "name": "Response.max_cookie_size",
+          "start": 160,
+          "end": 171,
+          "kind": "FunctionDef",
+          "score": 6.4559078017838
+        },
+        {
+          "name": "Request.max_content_length",
+          "start": 52,
+          "end": 58,
+          "kind": "FunctionDef",
+          "score": 6.110699812429438
+        }
+      ]
+    }
+  ],
+  "calls": [
+    {
+      "call": 1,
+      "prompt_sha256": "43f47a568064b0220c44a9797527bb054ee03a8c7332f6293b3295f2a22badc3",
+      "input_tokens": 8111,
+      "output_tokens": 144,
+      "seconds": 26.761,
+      "done_reason": "stop",
+      "response": "{\"edits\": [{\"path\": \"src/flask/config.py\", \"start_line\": 232, \"end_line\": 237, \"replacement\": \"    def from_file(self, filename: str, load: t.Callable[[t.IO[t.Any]], t.Mapping], silent: bool = False, *, mode: str = 'r') -> bool:\"}, {\"path\": \"src/flask/config.py\", \"start_line\": 260, \"end_line\": 265, \"replacement\": \"        filename = os.path.join(self.root_path, filename) if not os.path.isabs(filename) else filename  # type: ignore[assignment, misc]\"}]}"
+    },
+    {
+      "call": 2,
+      "prompt_sha256": "e68a4b75b661351e35568b4c7175026b15b58b65e37478bfe24fba9c97456064",
+      "input_tokens": 8320,
+      "output_tokens": 124,
+      "seconds": 2.401,
+      "done_reason": "stop",
+      "response": "{\"edits\": [{\"path\": \"src/flask/config.py\", \"start_line\": 232, \"end_line\": 237, \"replacement\": \"    def from_file(self, filename: str, load: t.Callable[[t.IO[t.Any]], t.Mapping], silent: bool = False, *, mode: str = 'r') -> bool:\"}, {\"path\": \"src/flask/config.py\", \"start_line\": 260, \"end_line\": 265, \"replacement\": \"        filename = os.path.join(self.root_path, filename)\"}]}"
+    }
+  ],
+  "validation_error": "SyntaxError: unterminated triple-quoted string literal (detected at line 328) (config.py, line 313)",
+  "changed_files": []
+}

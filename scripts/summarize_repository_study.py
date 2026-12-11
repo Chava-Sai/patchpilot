@@ -1,0 +1,154 @@
+"""Archive official evaluator evidence without reference source or test inputs."""
+import argparse
+from datetime import datetime
+import hashlib
+import json
+import math
+from pathlib import Path
+import re
+import shutil
+import statistics
+
+
+def summarize(study, round_number):
+    manifest = json.loads((study / 'manifest.json').read_text())
+    generation = json.loads((study / 'generation.json').read_text())
+    by_id = {r['instance_id']: r for r in generation}
+    count = len(manifest['instances'])
+    if len(by_id) != count:
+        raise ValueError('Incomplete generation evidence')
+    runs = {
+        'model': (manifest['prediction_label'], f'patchpilot-repository-v{round_number}-model'),
+        'baseline': (f'unchanged-baseline-v{round_number}', f'patchpilot-repository-v{round_number}-baseline'),
+        'reference': ('gold', f'patchpilot-repository-v{round_number}-positive-control'),
+    }
+    aggregates = {}
+    details = {}
+    for kind, (label, run_id) in runs.items():
+        filename = f'{label}.{run_id}.json'
+        source = Path(filename)
+        if not source.exists():
+            raise ValueError(f'Wait for completed evaluator report: {filename}')
+        aggregates[kind] = json.loads(source.read_text())
+        shutil.copyfile(source, study / filename)
+        details[kind] = {}
+        destination = study / 'official-reports' / kind
+        destination.mkdir(parents=True, exist_ok=True)
+        for item in manifest['instances']:
+            instance_id = item['instance_id']
+            directory = Path('logs/run_evaluation') / run_id / label / instance_id
+            report = directory / 'report.json'
+            if not report.exists():
+                details[kind][instance_id] = None
+                continue
+            result = json.loads(report.read_text())[instance_id]
+            details[kind][instance_id] = result
+            shutil.copyfile(report, destination / f'{instance_id}.json')
+            if kind == 'model':
+                # Only timing metadata is exported; logs contain evaluation-only test code.
+                log = (directory / 'run_instance.log').read_text()
+                times = re.findall(r'^([\d-]+ [\d:,]+) - INFO -', log, re.M)
+                runtime = re.search(r'Test runtime: ([\d.]+) seconds', log)
+                by_id[instance_id]['official_test_seconds'] = float(runtime[1]) if runtime else None
+                if times:
+                    start, end = [datetime.strptime(t, '%Y-%m-%d %H:%M:%S,%f') for t in (times[0], times[-1])]
+                    by_id[instance_id]['evaluator_wall_seconds'] = (end - start).total_seconds()
+    cases = []
+    for item in manifest['instances']:
+        instance_id = item['instance_id']
+        model, baseline, reference = [details[k][instance_id] for k in ('model', 'baseline', 'reference')]
+        status = model.get('tests_status', {}) if model else {}
+        ftp = status.get('FAIL_TO_PASS', {})
+        ptp = status.get('PASS_TO_PASS', {})
+        regression_coverage = len(ptp.get('success', [])) + len(ptp.get('failure', []))
+        record = by_id[instance_id]
+        cases.append({
+            'instance_id': instance_id, 'generation_status': record['status'],
+            'resolved': bool(model and model['resolved']),
+            'environment_valid': bool(reference and reference['resolved']),
+            'unchanged_control_resolved': bool(baseline and baseline['resolved']),
+            'official_model_completed': model is not None,
+            'fail_to_pass_passed': len(ftp.get('success', [])),
+            'fail_to_pass_failed': len(ftp.get('failure', [])),
+            'pass_to_pass_total': regression_coverage,
+            'pass_to_pass_failed': len(ptp.get('failure', [])),
+            'generation_seconds': record['seconds'],
+            'official_test_seconds': record.get('official_test_seconds'),
+            'generation_plus_evaluator_seconds': record['seconds'] + record['evaluator_wall_seconds'] if record.get('evaluator_wall_seconds') is not None else None,
+        })
+    resolved = sum(c['resolved'] for c in cases)
+    covered = [c for c in cases if c['pass_to_pass_total']]
+    regressed = sum(bool(c['pass_to_pass_failed']) for c in covered)
+    p = resolved / count; z = 1.959963984540054; d = 1 + z * z / count
+    center = (p + z * z / (2 * count)) / d
+    radius = z * math.sqrt(p * (1 - p) / count + z * z / (4 * count * count)) / d
+    summary = {
+        'attempted': count, 'resolved': resolved, 'resolution_rate': p,
+        'wilson_95_interval': [max(0, center-radius), min(1, center+radius)],
+        'generated_valid_patches': sum(r['status'] == 'patch_generated' for r in generation),
+        'official_model_instances_completed': sum(c['official_model_completed'] for c in cases),
+        'environment_valid_instances': sum(c['environment_valid'] for c in cases),
+        'unchanged_control_resolved': sum(c['unchanged_control_resolved'] for c in cases),
+        'candidate_regression_rate': regressed / len(covered) if covered else None,
+        'candidates_with_pass_to_pass_coverage': len(covered), 'candidates_with_regression': regressed,
+        'regression_scope': 'Only official PASS_TO_PASS tests; empty test lists provide no regression evidence. Not full-repository suites.',
+        'human_reviewed': 0, 'human_acceptance_rate': None,
+        'median_generation_seconds': statistics.median(r['seconds'] for r in generation),
+        'median_generation_plus_evaluator_seconds': statistics.median(c['generation_plus_evaluator_seconds'] for c in cases) if all(c['generation_plus_evaluator_seconds'] is not None for c in cases) else None,
+        'timing_scope': 'Generation includes retrieval, model calls and static edit validation. Combined timing adds the official per-instance evaluator wall time, including instance build/cleanup; excludes shared environment builds, download and queue time. Not hosted service latency.',
+        'api_cost_usd_per_attempt': 0, 'attributable_hardware_energy_cost_usd': None,
+        'input_tokens': sum(r.get('input_tokens', 0) for r in generation),
+        'output_tokens': sum(r.get('output_tokens', 0) for r in generation),
+        'manifest_sha256': hashlib.sha256((study / 'manifest.json').read_bytes()).hexdigest(),
+        'cases': cases,
+    }
+    (study / 'summary.json').write_text(json.dumps(summary, indent=2)+'\n')
+    rows = ['| Issue | Valid patch | Official resolved | Failing issue tests | Existing tests preserved | Reference control |', '| --- | --- | --- | --- | --- | --- |']
+    for c in cases:
+        ftp_total = c['fail_to_pass_passed'] + c['fail_to_pass_failed']
+        ptp = f"{c['pass_to_pass_total'] - c['pass_to_pass_failed']}/{c['pass_to_pass_total']}" if c['pass_to_pass_total'] else 'No designated tests'
+        rows.append(f"| {c['instance_id']} | {c['generation_status']} | {c['resolved']} | {c['fail_to_pass_passed']}/{ftp_total} | {ptp} | {c['environment_valid']} |")
+    report = f'''# Repository repair study v{round_number} — 11 December 2026
+
+{resolved}/{count} fresh issue attempts resolved under the official SWE-bench harness. All attempts remain in the denominator. This is a small, metadata-selected study, not a representative leaderboard score or a private training holdout.
+
+## Results
+
+'''+ '\n'.join(rows) + f'''
+
+- Valid source patches: {summary['generated_valid_patches']}/{count}; completed official model evaluations: {summary['official_model_instances_completed']}/{count}.
+- Reference environment controls: {summary['environment_valid_instances']}/{count} resolved. Unchanged-code controls: {summary['unchanged_control_resolved']}/{count} resolved. Reference fixes are controls only and never count as model repairs.
+- Detected regressions: {regressed}/{len(covered)} candidates with designated PASS_TO_PASS coverage. Cases without designated existing tests are unmeasured. Coverage is limited to official tests, not all possible behavior.
+- Independent human patch acceptance: unmeasured (0 reviews). AI review does not count as human acceptance. No patch was merged.
+- Median generation: {summary['median_generation_seconds']:.3f} seconds. Combined generation/evaluator timing and its exact scope are in summary.json; shared builds, downloads and queue delay are excluded.
+- Local model API spend: $0.00 per attempt. Existing hardware and electricity are not assigned a monetary cost.
+- Descriptive Wilson 95% interval: [{center-radius:.3f}, {center+radius:.3f}]. Metadata selection and tiny scope limit generalization.
+
+## Frozen protocol and input separation
+
+The manifest pins dataset revision/checksum, task IDs, base commits, local model digest, inference settings, agent/runner code hashes and budget before inference. Canonical-input audit verifies that only issue text, repository name, ID and base commit reach generation. Reference patches and evaluation tests are kept in the ignored evaluator directory and are not supplied to the agent. See input-audit.json, generation-provenance.json and predictions.jsonl.
+
+The agent reads pinned Git blobs without executing repository code on the host. BM25 and Python symbols retrieve implementations; a model call selects source targets. Raw SEARCH/REPLACE blocks preserve Python quotes and newlines. Edits must match a unique visible source anchor, respect source boundaries and parse as Python. At most one static-validation correction is permitted. No official test feedback is used to retry a candidate in this study. Tests execute in the official harness's disposable Docker containers inside the local Linux VM. This research evaluator is separate from the controlled Kubernetes App runner.
+
+Source excerpts retain upstream license notices in upstream-licenses/. Full model final outputs are retained in *.agent.json; hidden model reasoning is not exported.
+
+## Interpretation and limitations
+
+Earlier 3B four-issue and 7B two-issue studies produced no usable patches and remain published. Development replays of those known issues are labeled development and never counted as fresh evidence. Changing model, context policy and task set together does not establish which change caused improvement. These public issues may have been included in model training. Further cohorts and independent review are needed before claiming dependable general-purpose repair.
+
+The production App's supported repository adapter and permissions are unchanged. This study does not establish safe arbitrary-repository execution, multi-tenant service readiness or an always-on free cloud worker.
+
+## Reproduce
+
+Install the recorded research environment and local Ollama model. Obtain the dataset revision and verify the parquet checksum in manifest.json. For a new experiment, run freeze_repository_study.py with a new output directory and round, then validate_study_inputs.py and repository_experiment.py. Existing runs refuse overwrite. The official swebench==3.0.15 evaluator uses one worker, namespace empty for local ARM builds, 600-second test timeout and the separately stored selected canonical dataset. Run model, unchanged and reference controls with separate IDs. summarize_repository_study.py archives per-case grading results; it never exports reference fixes or test patches.
+'''
+    (study / 'REPORT.md').write_text(report)
+    print(json.dumps({k: v for k, v in summary.items() if k != 'cases'}, indent=2))
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--study', type=Path, required=True)
+    parser.add_argument('--round', type=int, required=True)
+    args = parser.parse_args()
+    summarize(args.study, args.round)

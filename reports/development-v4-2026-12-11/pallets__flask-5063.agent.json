@@ -1,0 +1,502 @@
+{
+  "source_context": {
+    "src/flask/cli.py": {
+      "sha256": "a4b9a758e6defc6e3f640150761ee4830a8f3314579b8a1485a51206924c7aae",
+      "total_lines": 1054,
+      "blocks": [
+        {
+          "start_line": 1,
+          "end_line": 25,
+          "source": "from __future__ import annotations\n\nimport ast\nimport inspect\nimport os\nimport platform\nimport re\nimport sys\nimport traceback\nimport typing as t\nfrom functools import update_wrapper\nfrom operator import attrgetter\n\nimport click\nfrom click.core import ParameterSource\nfrom werkzeug import run_simple\nfrom werkzeug.serving import is_running_from_reloader\nfrom werkzeug.utils import import_string\n\nfrom .globals import current_app\nfrom .helpers import get_debug_flag\nfrom .helpers import get_load_dotenv\n\nif t.TYPE_CHECKING:\n    from .app import Flask\n"
+        },
+        {
+          "start_line": 651,
+          "end_line": 714,
+          "source": "    return os.path.join(path, other[len(path) :].lstrip(os.sep)) == other\n\n\ndef load_dotenv(path: str | os.PathLike | None = None) -> bool:\n    \"\"\"Load \"dotenv\" files in order of precedence to set environment variables.\n\n    If an env var is already set it is not overwritten, so earlier files in the\n    list are preferred over later files.\n\n    This is a no-op if `python-dotenv`_ is not installed.\n\n    .. _python-dotenv: https://github.com/theskumar/python-dotenv#readme\n\n    :param path: Load the file at this location instead of searching.\n    :return: ``True`` if a file was loaded.\n\n    .. versionchanged:: 2.0\n        The current directory is not changed to the location of the\n        loaded file.\n\n    .. versionchanged:: 2.0\n        When loading the env files, set the default encoding to UTF-8.\n\n    .. versionchanged:: 1.1.0\n        Returns ``False`` when python-dotenv is not installed, or when\n        the given path isn't a file.\n\n    .. versionadded:: 1.0\n    \"\"\"\n    try:\n        import dotenv\n    except ImportError:\n        if path or os.path.isfile(\".env\") or os.path.isfile(\".flaskenv\"):\n            click.secho(\n                \" * Tip: There are .env or .flaskenv files present.\"\n                ' Do \"pip install python-dotenv\" to use them.',\n                fg=\"yellow\",\n                err=True,\n            )\n\n        return False\n\n    # Always return after attempting to load a given path, don't load\n    # the default files.\n    if path is not None:\n        if os.path.isfile(path):\n            return dotenv.load_dotenv(path, encoding=\"utf-8\")\n\n        return False\n\n    loaded = False\n\n    for name in (\".env\", \".flaskenv\"):\n        path = dotenv.find_dotenv(name, usecwd=True)\n\n        if not path:\n            continue\n\n        dotenv.load_dotenv(path, encoding=\"utf-8\")\n        loaded = True\n\n    return loaded  # True if at least one file was located and loaded.\n\n\n"
+        },
+        {
+          "start_line": 985,
+          "end_line": 1036,
+          "source": "    code.interact(banner=banner, local=ctx)\n\n\n@click.command(\"routes\", short_help=\"Show the routes for the app.\")\n@click.option(\n    \"--sort\",\n    \"-s\",\n    type=click.Choice((\"endpoint\", \"methods\", \"rule\", \"match\")),\n    default=\"endpoint\",\n    help=(\n        'Method to sort routes by. \"match\" is the order that Flask will match '\n        \"routes when dispatching a request.\"\n    ),\n)\n@click.option(\"--all-methods\", is_flag=True, help=\"Show HEAD and OPTIONS methods.\")\n@with_appcontext\ndef routes_command(sort: str, all_methods: bool) -> None:\n    \"\"\"Show all registered routes with endpoints and methods.\"\"\"\n\n    rules = list(current_app.url_map.iter_rules())\n    if not rules:\n        click.echo(\"No routes were registered.\")\n        return\n\n    ignored_methods = set(() if all_methods else (\"HEAD\", \"OPTIONS\"))\n\n    if sort in (\"endpoint\", \"rule\"):\n        rules = sorted(rules, key=attrgetter(sort))\n    elif sort == \"methods\":\n        rules = sorted(rules, key=lambda rule: sorted(rule.methods))  # type: ignore\n\n    rule_methods = [\n        \", \".join(sorted(rule.methods - ignored_methods))  # type: ignore\n        for rule in rules\n    ]\n\n    headers = (\"Endpoint\", \"Methods\", \"Rule\")\n    widths = (\n        max(len(rule.endpoint) for rule in rules),\n        max(len(methods) for methods in rule_methods),\n        max(len(rule.rule) for rule in rules),\n    )\n    widths = [max(len(h), w) for h, w in zip(headers, widths)]\n    row = \"{{0:<{0}}}  {{1:<{1}}}  {{2:<{2}}}\".format(*widths)\n\n    click.echo(row.format(*headers).strip())\n    click.echo(row.format(*(\"-\" * width for width in widths)))\n\n    for rule, methods in zip(rules, rule_methods):\n        click.echo(row.format(rule.endpoint, methods, rule.rule).rstrip())\n\n\n"
+        }
+      ]
+    },
+    "src/flask/app.py": {
+      "sha256": "364930553c007864f26346d87d0e3b0d69330e186c574ccaad1bef332b08a840",
+      "total_lines": 2230,
+      "blocks": [
+        {
+          "start_line": 1,
+          "end_line": 25,
+          "source": "import functools\nimport inspect\nimport logging\nimport os\nimport sys\nimport typing as t\nimport weakref\nfrom collections.abc import Iterator as _abc_Iterator\nfrom datetime import timedelta\nfrom itertools import chain\nfrom types import TracebackType\nfrom urllib.parse import quote as _url_quote\n\nimport click\nfrom werkzeug.datastructures import Headers\nfrom werkzeug.datastructures import ImmutableDict\nfrom werkzeug.exceptions import Aborter\nfrom werkzeug.exceptions import BadRequest\nfrom werkzeug.exceptions import BadRequestKeyError\nfrom werkzeug.exceptions import HTTPException\nfrom werkzeug.exceptions import InternalServerError\nfrom werkzeug.routing import BuildError\nfrom werkzeug.routing import Map\nfrom werkzeug.routing import MapAdapter\nfrom werkzeug.routing import RequestRedirect\n"
+        },
+        {
+          "start_line": 981,
+          "end_line": 1012,
+          "source": "\n        return cls(self, **kwargs)  # type: ignore\n\n    @setupmethod\n    def register_blueprint(self, blueprint: \"Blueprint\", **options: t.Any) -> None:\n        \"\"\"Register a :class:`~flask.Blueprint` on the application. Keyword\n        arguments passed to this method will override the defaults set on the\n        blueprint.\n\n        Calls the blueprint's :meth:`~flask.Blueprint.register` method after\n        recording the blueprint in the application's :attr:`blueprints`.\n\n        :param blueprint: The blueprint to register.\n        :param url_prefix: Blueprint routes will be prefixed with this.\n        :param subdomain: Blueprint routes will match on this subdomain.\n        :param url_defaults: Blueprint routes will use these default values for\n            view arguments.\n        :param options: Additional keyword arguments are passed to\n            :class:`~flask.blueprints.BlueprintSetupState`. They can be\n            accessed in :meth:`~flask.Blueprint.record` callbacks.\n\n        .. versionchanged:: 2.0.1\n            The ``name`` option can be used to change the (pre-dotted)\n            name the blueprint is registered with. This allows the same\n            blueprint to be registered multiple times with unique names\n            for ``url_for``.\n\n        .. versionadded:: 0.7\n        \"\"\"\n        blueprint.register(self, options)\n\n    def iter_blueprints(self) -> t.ValuesView[\"Blueprint\"]:\n"
+        },
+        {
+          "start_line": 1871,
+          "end_line": 1916,
+          "source": "\n        return rv\n\n    def create_url_adapter(\n        self, request: t.Optional[Request]\n    ) -> t.Optional[MapAdapter]:\n        \"\"\"Creates a URL adapter for the given request. The URL adapter\n        is created at a point where the request context is not yet set\n        up so the request is passed explicitly.\n\n        .. versionadded:: 0.6\n\n        .. versionchanged:: 0.9\n           This can now also be called without a request object when the\n           URL adapter is created for the application context.\n\n        .. versionchanged:: 1.0\n            :data:`SERVER_NAME` no longer implicitly enables subdomain\n            matching. Use :attr:`subdomain_matching` instead.\n        \"\"\"\n        if request is not None:\n            # If subdomain matching is disabled (the default), use the\n            # default subdomain in all cases. This should be the default\n            # in Werkzeug but it currently does not have that feature.\n            if not self.subdomain_matching:\n                subdomain = self.url_map.default_subdomain or None\n            else:\n                subdomain = None\n\n            return self.url_map.bind_to_environ(\n                request.environ,\n                server_name=self.config[\"SERVER_NAME\"],\n                subdomain=subdomain,\n            )\n        # We need at the very least the server name to be set for this\n        # to work.\n        if self.config[\"SERVER_NAME\"] is not None:\n            return self.url_map.bind(\n                self.config[\"SERVER_NAME\"],\n                script_name=self.config[\"APPLICATION_ROOT\"],\n                url_scheme=self.config[\"PREFERRED_URL_SCHEME\"],\n            )\n\n        return None\n\n    def inject_url_defaults(self, endpoint: str, values: dict) -> None:\n"
+        }
+      ]
+    }
+  },
+  "targets": [
+    {
+      "path": "src/flask/cli.py",
+      "symbol": "routes_command"
+    },
+    {
+      "path": "src/flask/app.py",
+      "symbol": "Flask.create_url_adapter"
+    }
+  ],
+  "ranking": [
+    {
+      "path": "src/flask/app.py",
+      "score": 351.165,
+      "symbols": [
+        {
+          "name": "Flask.register_blueprint",
+          "start": 984,
+          "end": 1010,
+          "kind": "FunctionDef",
+          "score": 213.5652964050778
+        },
+        {
+          "name": "Flask.run",
+          "start": 786,
+          "end": 907,
+          "kind": "FunctionDef",
+          "score": 45.71319422618601
+        },
+        {
+          "name": "Flask.__init__",
+          "start": 367,
+          "end": 520,
+          "kind": "FunctionDef",
+          "score": 45.52251275755507
+        },
+        {
+          "name": "Flask.test_request_context",
+          "start": 2121,
+          "end": 2175,
+          "kind": "FunctionDef",
+          "score": 43.696580051011885
+        },
+        {
+          "name": "Flask.create_url_adapter",
+          "start": 1874,
+          "end": 1914,
+          "kind": "FunctionDef",
+          "score": 40.92275225625034
+        }
+      ]
+    },
+    {
+      "path": "src/flask/blueprints.py",
+      "score": 291.168,
+      "symbols": [
+        {
+          "name": "Blueprint.register_blueprint",
+          "start": 253,
+          "end": 269,
+          "kind": "FunctionDef",
+          "score": 175.27423316159334
+        },
+        {
+          "name": "Blueprint.__init__",
+          "start": 172,
+          "end": 209,
+          "kind": "FunctionDef",
+          "score": 65.80766227098961
+        },
+        {
+          "name": "BlueprintSetupState",
+          "start": 32,
+          "end": 114,
+          "kind": "ClassDef",
+          "score": 59.49306461515767
+        },
+        {
+          "name": "BlueprintSetupState.__init__",
+          "start": 39,
+          "end": 83,
+          "kind": "FunctionDef",
+          "score": 58.65147812173533
+        },
+        {
+          "name": "Blueprint.register",
+          "start": 271,
+          "end": 405,
+          "kind": "FunctionDef",
+          "score": 56.48687437916798
+        }
+      ]
+    },
+    {
+      "path": "src/flask/cli.py",
+      "score": 163.102,
+      "symbols": [
+        {
+          "name": "load_dotenv",
+          "start": 654,
+          "end": 712,
+          "kind": "FunctionDef",
+          "score": 63.77648488465002
+        },
+        {
+          "name": "routes_command",
+          "start": 988,
+          "end": 1034,
+          "kind": "FunctionDef",
+          "score": 37.86033491646468
+        },
+        {
+          "name": "FlaskGroup",
+          "start": 481,
+          "end": 644,
+          "kind": "ClassDef",
+          "score": 31.870281314364796
+        },
+        {
+          "name": "FlaskGroup.make_context",
+          "start": 612,
+          "end": 634,
+          "kind": "FunctionDef",
+          "score": 30.221198251119105
+        },
+        {
+          "name": "FlaskGroup.__init__",
+          "start": 510,
+          "end": 545,
+          "kind": "FunctionDef",
+          "score": 28.91173373593711
+        }
+      ]
+    },
+    {
+      "path": "src/flask/scaffold.py",
+      "score": 115.7,
+      "symbols": [
+        {
+          "name": "Scaffold.send_static_file",
+          "start": 302,
+          "end": 318,
+          "kind": "FunctionDef",
+          "score": 33.52789319577764
+        },
+        {
+          "name": "Scaffold.route",
+          "start": 407,
+          "end": 437,
+          "kind": "FunctionDef",
+          "score": 31.424097221492016
+        },
+        {
+          "name": "Scaffold.add_url_rule",
+          "start": 439,
+          "end": 505,
+          "kind": "FunctionDef",
+          "score": 29.257782053003684
+        },
+        {
+          "name": "Scaffold",
+          "start": 54,
+          "end": 770,
+          "kind": "ClassDef",
+          "score": 27.709289978412304
+        },
+        {
+          "name": "Scaffold.static_url_path",
+          "start": 255,
+          "end": 269,
+          "kind": "FunctionDef",
+          "score": 27.16687650198874
+        }
+      ]
+    },
+    {
+      "path": "src/flask/helpers.py",
+      "score": 100.742,
+      "symbols": [
+        {
+          "name": "send_file",
+          "start": 394,
+          "end": 519,
+          "kind": "FunctionDef",
+          "score": 24.55173547309205
+        },
+        {
+          "name": "send_from_directory",
+          "start": 522,
+          "end": 562,
+          "kind": "FunctionDef",
+          "score": 24.49786624140744
+        },
+        {
+          "name": "url_for",
+          "start": 180,
+          "end": 231,
+          "kind": "FunctionDef",
+          "score": 21.784433995280544
+        },
+        {
+          "name": "get_load_dotenv",
+          "start": 37,
+          "end": 49,
+          "kind": "FunctionDef",
+          "score": 21.666172977227493
+        },
+        {
+          "name": "get_root_path",
+          "start": 565,
+          "end": 611,
+          "kind": "FunctionDef",
+          "score": 18.09362034105662
+        }
+      ]
+    },
+    {
+      "path": "src/flask/sessions.py",
+      "score": 92.279,
+      "symbols": [
+        {
+          "name": "SessionInterface",
+          "start": 106,
+          "end": 273,
+          "kind": "ClassDef",
+          "score": 32.93051350726241
+        },
+        {
+          "name": "SessionInterface.get_cookie_domain",
+          "start": 181,
+          "end": 192,
+          "kind": "FunctionDef",
+          "score": 23.184923406113693
+        },
+        {
+          "name": "SecureCookieSessionInterface.save_session",
+          "start": 329,
+          "end": 372,
+          "kind": "FunctionDef",
+          "score": 22.935697360290717
+        },
+        {
+          "name": "SecureCookieSessionInterface",
+          "start": 279,
+          "end": 372,
+          "kind": "ClassDef",
+          "score": 17.53781528715745
+        },
+        {
+          "name": "SessionInterface.get_cookie_path",
+          "start": 194,
+          "end": 200,
+          "kind": "FunctionDef",
+          "score": 9.429409706732743
+        }
+      ]
+    },
+    {
+      "path": "src/flask/wrappers.py",
+      "score": 86.433,
+      "symbols": [
+        {
+          "name": "Request",
+          "start": 15,
+          "end": 133,
+          "kind": "ClassDef",
+          "score": 31.804068337622986
+        },
+        {
+          "name": "Request.blueprint",
+          "start": 75,
+          "end": 92,
+          "kind": "FunctionDef",
+          "score": 16.152567765251113
+        },
+        {
+          "name": "Request.blueprints",
+          "start": 94,
+          "end": 109,
+          "kind": "FunctionDef",
+          "score": 15.42946392321464
+        },
+        {
+          "name": "Request.endpoint",
+          "start": 60,
+          "end": 73,
+          "kind": "FunctionDef",
+          "score": 14.581155615308914
+        },
+        {
+          "name": "Response",
+          "start": 136,
+          "end": 171,
+          "kind": "ClassDef",
+          "score": 13.585632588891102
+        }
+      ]
+    },
+    {
+      "path": "src/flask/testing.py",
+      "score": 85.558,
+      "symbols": [
+        {
+          "name": "EnvironBuilder",
+          "start": 22,
+          "end": 90,
+          "kind": "ClassDef",
+          "score": 40.076329190658264
+        },
+        {
+          "name": "EnvironBuilder.__init__",
+          "start": 44,
+          "end": 82,
+          "kind": "FunctionDef",
+          "score": 30.07708334781974
+        },
+        {
+          "name": "FlaskClient.session_transaction",
+          "start": 119,
+          "end": 177,
+          "kind": "FunctionDef",
+          "score": 13.196210373353885
+        },
+        {
+          "name": "FlaskClient",
+          "start": 93,
+          "end": 254,
+          "kind": "ClassDef",
+          "score": 12.268589428286507
+        },
+        {
+          "name": "FlaskClient.open",
+          "start": 196,
+          "end": 239,
+          "kind": "FunctionDef",
+          "score": 11.882024251608403
+        }
+      ]
+    },
+    {
+      "path": "src/flask/config.py",
+      "score": 80.505,
+      "symbols": [
+        {
+          "name": "Config",
+          "start": 29,
+          "end": 343,
+          "kind": "ClassDef",
+          "score": 25.77220215189718
+        },
+        {
+          "name": "Config.from_prefixed_env",
+          "start": 101,
+          "end": 163,
+          "kind": "FunctionDef",
+          "score": 17.513838620564997
+        },
+        {
+          "name": "Config.from_pyfile",
+          "start": 165,
+          "end": 192,
+          "kind": "FunctionDef",
+          "score": 16.608579609974814
+        },
+        {
+          "name": "Config.from_file",
+          "start": 232,
+          "end": 278,
+          "kind": "FunctionDef",
+          "score": 14.434217432795599
+        },
+        {
+          "name": "Config.get_namespace",
+          "start": 299,
+          "end": 340,
+          "kind": "FunctionDef",
+          "score": 14.378247786107812
+        }
+      ]
+    },
+    {
+      "path": "src/flask/ctx.py",
+      "score": 65.323,
+      "symbols": [
+        {
+          "name": "_AppCtxGlobals",
+          "start": 25,
+          "end": 110,
+          "kind": "ClassDef",
+          "score": 18.303095236673045
+        },
+        {
+          "name": "RequestContext",
+          "start": 278,
+          "end": 438,
+          "kind": "ClassDef",
+          "score": 17.14912796012866
+        },
+        {
+          "name": "has_request_context",
+          "start": 187,
+          "end": 216,
+          "kind": "FunctionDef",
+          "score": 15.255806379049156
+        },
+        {
+          "name": "_AppCtxGlobals.setdefault",
+          "start": 88,
+          "end": 98,
+          "kind": "FunctionDef",
+          "score": 12.166574588430228
+        },
+        {
+          "name": "RequestContext.pop",
+          "start": 385,
+          "end": 420,
+          "kind": "FunctionDef",
+          "score": 10.045604577179603
+        }
+      ]
+    }
+  ],
+  "calls": [
+    {
+      "prompt_sha256": "93480009f00f77f0246a526557ec3738e8617a48f908da9a68be974d40f7c8fe",
+      "input_tokens": 1729,
+      "output_tokens": 910,
+      "seconds": 19.585,
+      "done_reason": "stop",
+      "response": "{\"targets\": [{\"path\": \"src/flask/cli.py\", \"symbol\": \"routes_command\"}, {\"path\": \"src/flask/app.py\", \"symbol\": \"Flask.create_url_adapter\"}]}",
+      "call": 1,
+      "stage": "localization"
+    },
+    {
+      "prompt_sha256": "42238875f97a2be17817a6b406f60f57b0bbd4fbb18703c3a8f73831669b6fd5",
+      "input_tokens": 2917,
+      "output_tokens": 1456,
+      "seconds": 29.035,
+      "done_reason": "stop",
+      "response": "{\"edits\": [{\"path\": \"src/flask/cli.py\", \"old\": \"    headers = (    Endpoint    ,    Methods    ,    Rule    )\", \"new\": \"    headers = (    Domain    ,    Endpoint    ,    Methods    ,    Rule    )\"}, {\"path\": \"src/flask/cli.py\", \"old\": \"    widths = (        max(len(rule.endpoint) for rule in rules),        max(len(methods) for methods in rule_methods),        max(len(rule.rule) for rule in rules),    )\", \"new\": \"    widths = (        max(len(rule.subdomain or current_app.config[    SERVER_NAME    ]) for rule in rules),        max(len(rule.endpoint) for rule in rules),        max(len(methods) for methods in rule_methods),        max(len(rule.rule) for rule in rules),    )\"}, {\"path\": \"src/flask/cli.py\", \"old\": \"    row =    {{0:<{0}}}  {{1:<{1}}}  {{2:<{2}}}    .format(*widths)\", \"new\": \"    row =    {{0:<{0}}}  {{1:<{1}}}  {{2:<{2}}}  {{3:<{3}}}    .format(*widths)\"}, {\"path\": \"src/flask/cli.py\", \"old\": \"    for rule, methods in zip(rules, rule_methods):        click.echo(row.format(rule.endpoint, methods, rule.rule).rstrip())\", \"new\": \"    for rule, methods in zip(rules, rule_methods):        domain = rule.subdomain or current_app.config[    SERVER_NAME    ]        click.echo(row.format(domain, rule.endpoint, methods, rule.rule).rstrip())\"}]}",
+      "call": 2,
+      "stage": "editing"
+    },
+    {
+      "prompt_sha256": "a9698eb1ec117bafa46fa65fa3616f063851db95df8576b014c716d28ae666da",
+      "input_tokens": 3329,
+      "output_tokens": 974,
+      "seconds": 15.191,
+      "done_reason": "stop",
+      "response": "{\"edits\": [{\"path\": \"src/flask/cli.py\", \"old\": \"    headers = (    Endpoint    ,    Methods    ,    Rule    )\", \"new\": \"    headers = (    Domain    ,    Endpoint    ,    Methods    ,    Rule    )\"}, {\"path\": \"src/flask/cli.py\", \"old\": \"    widths = (        max(len(rule.endpoint) for rule in rules),        max(len(methods) for methods in rule_methods),        max(len(rule.rule) for rule in rules),    )\", \"new\": \"    widths = (        max(len(rule.subdomain or current_app.config[    SERVER_NAME    ]) for rule in rules),        max(len(rule.endpoint) for rule in rules),        max(len(methods) for methods in rule_methods),        max(len(rule.rule) for rule in rules),    )\"}, {\"path\": \"src/flask/cli.py\", \"old\": \"    row =    {{0:<{0}}}  {{1:<{1}}}  {{2:<{2}}}    .format(*widths)\", \"new\": \"    row =    {{0:<{0}}}  {{1:<{1}}}  {{2:<{2}}}  {{3:<{3}}}    .format(*widths)\"}, {\"path\": \"src/flask/cli.py\", \"old\": \"    for rule, methods in zip(rules, rule_methods):        click.echo(row.format(rule.endpoint, methods, rule.rule).rstrip())\", \"new\": \"    for rule, methods in zip(rules, rule_methods):        domain = rule.subdomain or current_app.config[    SERVER_NAME    ]        click.echo(row.format(domain, rule.endpoint, methods, rule.rule).rstrip())\"}]}",
+      "call": 3,
+      "stage": "editing"
+    }
+  ],
+  "validation_error": "ValueError: Source anchor must match exactly once, including indentation",
+  "changed_files": []
+}

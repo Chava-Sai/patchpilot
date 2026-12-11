@@ -1,0 +1,473 @@
+{
+  "source_context": {
+    "sympy/parsing/mathematica.py": {
+      "sha256": "165814ad79acaf6c4d2f91671a1b7b98ba4e5dd002af92523070f96b57c460db",
+      "total_lines": 1079,
+      "blocks": [
+        {
+          "start_line": 1,
+          "end_line": 25,
+          "source": "import re\nimport typing\nfrom itertools import product\nfrom typing import Any, Dict as tDict, Tuple as tTuple, List, Optional, Union as tUnion, Callable\n\nimport sympy\nfrom sympy import Mul, Add, Pow, log, exp, sqrt, cos, sin, tan, asin, acos, acot, asec, acsc, sinh, cosh, tanh, asinh, \\\n    acosh, atanh, acoth, asech, acsch, expand, im, flatten, polylog, cancel, expand_trig, sign, simplify, \\\n    UnevaluatedExpr, S, atan, atan2, Mod, Max, Min, rf, Ei, Si, Ci, airyai, airyaiprime, airybi, primepi, prime, \\\n    isprime, cot, sec, csc, csch, sech, coth, Function, I, pi, Tuple, GreaterThan, StrictGreaterThan, StrictLessThan, \\\n    LessThan, Equality, Or, And, Lambda, Integer, Dummy, symbols\nfrom sympy.core.sympify import sympify, _sympify\nfrom sympy.functions.special.bessel import airybiprime\nfrom sympy.functions.special.error_functions import li\nfrom sympy.utilities.exceptions import sympy_deprecation_warning\n\n\ndef mathematica(s, additional_translations=None):\n    sympy_deprecation_warning(\n        \"\"\"The ``mathematica`` function for the Mathematica parser is now\ndeprecated. Use ``parse_mathematica`` instead.\nThe parameter ``additional_translation`` can be replaced by SymPy's\n.replace( ) or .subs( ) methods on the output expression instead.\"\"\",\n        deprecated_since_version=\"1.11\",\n        active_deprecations_target=\"mathematica-parser-new\",\n"
+        },
+        {
+          "start_line": 28,
+          "end_line": 84,
+          "source": "    return sympify(parser._parse_old(s))\n\n\ndef parse_mathematica(s):\n    \"\"\"\n    Translate a string containing a Wolfram Mathematica expression to a SymPy\n    expression.\n\n    If the translator is unable to find a suitable SymPy expression, the\n    ``FullForm`` of the Mathematica expression will be output, using SymPy\n    ``Function`` objects as nodes of the syntax tree.\n\n    Examples\n    ========\n\n    >>> from sympy.parsing.mathematica import parse_mathematica\n    >>> parse_mathematica(\"Sin[x]^2 Tan[y]\")\n    sin(x)**2*tan(y)\n    >>> e = parse_mathematica(\"F[7,5,3]\")\n    >>> e\n    F(7, 5, 3)\n    >>> from sympy import Function, Max, Min\n    >>> e.replace(Function(\"F\"), lambda *x: Max(*x)*Min(*x))\n    21\n\n    Both standard input form and Mathematica full form are supported:\n\n    >>> parse_mathematica(\"x*(a + b)\")\n    x*(a + b)\n    >>> parse_mathematica(\"Times[x, Plus[a, b]]\")\n    x*(a + b)\n\n    To get a matrix from Wolfram's code:\n\n    >>> m = parse_mathematica(\"{{a, b}, {c, d}}\")\n    >>> m\n    ((a, b), (c, d))\n    >>> from sympy import Matrix\n    >>> Matrix(m)\n    Matrix([\n    [a, b],\n    [c, d]])\n\n    If the translation into equivalent SymPy expressions fails, an SymPy\n    expression equivalent to Wolfram Mathematica's \"FullForm\" will be created:\n\n    >>> parse_mathematica(\"x_.\")\n    Optional(Pattern(x, Blank()))\n    >>> parse_mathematica(\"Plus @@ {x, y, z}\")\n    Apply(Plus, (x, y, z))\n    >>> parse_mathematica(\"f[x_, 3] := x^3 /; x > 0\")\n    SetDelayed(f(Pattern(x, Blank()), 3), Condition(x**3, x > 0))\n    \"\"\"\n    parser = MathematicaParser()\n    return parser.parse(s)\n\n\n"
+        },
+        {
+          "start_line": 98,
+          "end_line": 175,
+          "source": "        body = args[1]\n        return Lambda(variables, body)\n    else:\n        raise SyntaxError(\"Function node expects 1 or 2 arguments\")\n\n\ndef _deco(cls):\n    cls._initialize_class()\n    return cls\n\n\n@_deco\nclass MathematicaParser:\n    \"\"\"\n    An instance of this class converts a string of a Wolfram Mathematica\n    expression to a SymPy expression.\n\n    The main parser acts internally in three stages:\n\n    1. tokenizer: tokenizes the Mathematica expression and adds the missing *\n        operators. Handled by ``_from_mathematica_to_tokens(...)``\n    2. full form list: sort the list of strings output by the tokenizer into a\n        syntax tree of nested lists and strings, equivalent to Mathematica's\n        ``FullForm`` expression output. This is handled by the function\n        ``_from_tokens_to_fullformlist(...)``.\n    3. SymPy expression: the syntax tree expressed as full form list is visited\n        and the nodes with equivalent classes in SymPy are replaced. Unknown\n        syntax tree nodes are cast to SymPy ``Function`` objects. This is\n        handled by ``_from_fullformlist_to_sympy(...)``.\n\n    \"\"\"\n\n    # left: Mathematica, right: SymPy\n    CORRESPONDENCES = {\n        'Sqrt[x]': 'sqrt(x)',\n        'Exp[x]': 'exp(x)',\n        'Log[x]': 'log(x)',\n        'Log[x,y]': 'log(y,x)',\n        'Log2[x]': 'log(x,2)',\n        'Log10[x]': 'log(x,10)',\n        'Mod[x,y]': 'Mod(x,y)',\n        'Max[*x]': 'Max(*x)',\n        'Min[*x]': 'Min(*x)',\n        'Pochhammer[x,y]':'rf(x,y)',\n        'ArcTan[x,y]':'atan2(y,x)',\n        'ExpIntegralEi[x]': 'Ei(x)',\n        'SinIntegral[x]': 'Si(x)',\n        'CosIntegral[x]': 'Ci(x)',\n        'AiryAi[x]': 'airyai(x)',\n        'AiryAiPrime[x]': 'airyaiprime(x)',\n        'AiryBi[x]' :'airybi(x)',\n        'AiryBiPrime[x]' :'airybiprime(x)',\n        'LogIntegral[x]':' li(x)',\n        'PrimePi[x]': 'primepi(x)',\n        'Prime[x]': 'prime(x)',\n        'PrimeQ[x]': 'isprime(x)'\n    }\n\n    # trigonometric, e.t.c.\n    for arc, tri, h in product(('', 'Arc'), (\n            'Sin', 'Cos', 'Tan', 'Cot', 'Sec', 'Csc'), ('', 'h')):\n        fm = arc + tri + h + '[x]'\n        if arc:  # arc func\n            fs = 'a' + tri.lower() + h + '(x)'\n        else:    # non-arc func\n            fs = tri.lower() + h + '(x)'\n        CORRESPONDENCES.update({fm: fs})\n\n    REPLACEMENTS = {\n        ' ': '',\n        '^': '**',\n        '{': '[',\n        '}': ']',\n    }\n\n    RULES = {\n        # a single whitespace to '*'\n        'whitespace': (\n"
+        }
+      ]
+    }
+  },
+  "targets": [
+    {
+      "path": "sympy/parsing/mathematica.py",
+      "symbol": "parse_mathematica"
+    },
+    {
+      "path": "sympy/parsing/mathematica.py",
+      "symbol": "MathematicaParser"
+    }
+  ],
+  "ranking": [
+    {
+      "path": "sympy/parsing/mathematica.py",
+      "score": 562.177,
+      "symbols": [
+        {
+          "name": "parse_mathematica",
+          "start": 31,
+          "end": 82,
+          "kind": "FunctionDef",
+          "score": 338.68163957234697
+        },
+        {
+          "name": "mathematica",
+          "start": 18,
+          "end": 28,
+          "kind": "FunctionDef",
+          "score": 269.46925683334126
+        },
+        {
+          "name": "MathematicaParser._convert_function",
+          "start": 339,
+          "end": 376,
+          "kind": "FunctionDef",
+          "score": 65.48885870964932
+        },
+        {
+          "name": "MathematicaParser._from_tokens_to_fullformlist",
+          "start": 688,
+          "end": 740,
+          "kind": "FunctionDef",
+          "score": 60.41134925744644
+        },
+        {
+          "name": "MathematicaParser._compile_dictionary",
+          "start": 275,
+          "end": 337,
+          "kind": "FunctionDef",
+          "score": 54.3638199384205
+        }
+      ]
+    },
+    {
+      "path": "sympy/core/sympify.py",
+      "score": 292.684,
+      "symbols": [
+        {
+          "name": "sympify",
+          "start": 102,
+          "end": 500,
+          "kind": "FunctionDef",
+          "score": 93.45148319664506
+        },
+        {
+          "name": "_sympify",
+          "start": 503,
+          "end": 529,
+          "kind": "FunctionDef",
+          "score": 24.841344975103965
+        },
+        {
+          "name": "CantSympify",
+          "start": 39,
+          "end": 65,
+          "kind": "ClassDef",
+          "score": 21.09238970735651
+        },
+        {
+          "name": "kernS",
+          "start": 532,
+          "end": 631,
+          "kind": "FunctionDef",
+          "score": 18.467860383865737
+        },
+        {
+          "name": "_convert_numpy_types",
+          "start": 78,
+          "end": 99,
+          "kind": "FunctionDef",
+          "score": 4.686647333782213
+        }
+      ]
+    },
+    {
+      "path": "sympy/parsing/sympy_parser.py",
+      "score": 238.042,
+      "symbols": [
+        {
+          "name": "parse_expr",
+          "start": 911,
+          "end": 1087,
+          "kind": "FunctionDef",
+          "score": 82.89842638556341
+        },
+        {
+          "name": "convert_equals_signs",
+          "start": 837,
+          "end": 870,
+          "kind": "FunctionDef",
+          "score": 56.276625266954575
+        },
+        {
+          "name": "implicit_multiplication_application",
+          "start": 503,
+          "end": 531,
+          "kind": "FunctionDef",
+          "score": 43.27489504907739
+        },
+        {
+          "name": "evaluateFalse",
+          "start": 1090,
+          "end": 1099,
+          "kind": "FunctionDef",
+          "score": 36.243799500797365
+        },
+        {
+          "name": "implicit_multiplication",
+          "start": 455,
+          "end": 476,
+          "kind": "FunctionDef",
+          "score": 35.660727814963984
+        }
+      ]
+    },
+    {
+      "path": "sympy/parsing/c/c_parser.py",
+      "score": 199.844,
+      "symbols": [
+        {
+          "name": "CCodeConverter.parse_str",
+          "start": 159,
+          "end": 200,
+          "kind": "FunctionDef",
+          "score": 86.65695948036034
+        },
+        {
+          "name": "CCodeConverter.parse",
+          "start": 119,
+          "end": 157,
+          "kind": "FunctionDef",
+          "score": 84.33363433903385
+        },
+        {
+          "name": "BaseParser",
+          "start": 60,
+          "end": 82,
+          "kind": "ClassDef",
+          "score": 62.723811985683966
+        },
+        {
+          "name": "parse_c",
+          "start": 1072,
+          "end": 1090,
+          "kind": "FunctionDef",
+          "score": 41.28966581323868
+        },
+        {
+          "name": "CCodeConverter",
+          "start": 84,
+          "end": 1062,
+          "kind": "ClassDef",
+          "score": 33.68843722713793
+        }
+      ]
+    },
+    {
+      "path": "sympy/interactive/session.py",
+      "score": 196.328,
+      "symbols": [
+        {
+          "name": "enable_automatic_int_sympification",
+          "start": 137,
+          "end": 158,
+          "kind": "FunctionDef",
+          "score": 56.995646297021004
+        },
+        {
+          "name": "enable_automatic_int_sympification.my_run_cell",
+          "start": 144,
+          "end": 156,
+          "kind": "FunctionDef",
+          "score": 45.943102644262034
+        },
+        {
+          "name": "init_session",
+          "start": 300,
+          "end": 463,
+          "kind": "FunctionDef",
+          "score": 30.834911620517328
+        },
+        {
+          "name": "init_python_session",
+          "start": 265,
+          "end": 297,
+          "kind": "FunctionDef",
+          "score": 26.71658676618582
+        },
+        {
+          "name": "init_python_session.SymPyConsole",
+          "start": 269,
+          "end": 295,
+          "kind": "ClassDef",
+          "score": 24.77789815989616
+        }
+      ]
+    },
+    {
+      "path": "sympy/crypto/crypto.py",
+      "score": 185.238,
+      "symbols": [
+        {
+          "name": "check_and_join",
+          "start": 117,
+          "end": 158,
+          "kind": "FunctionDef",
+          "score": 62.34651656556598
+        },
+        {
+          "name": "encipher_substitution",
+          "start": 531,
+          "end": 587,
+          "kind": "FunctionDef",
+          "score": 61.029181971108976
+        },
+        {
+          "name": "padded_key",
+          "start": 84,
+          "end": 114,
+          "kind": "FunctionDef",
+          "score": 59.30403420127049
+        },
+        {
+          "name": "decipher_bifid",
+          "start": 1018,
+          "end": 1115,
+          "kind": "FunctionDef",
+          "score": 54.743550108545165
+        },
+        {
+          "name": "decipher_bifid5",
+          "start": 1266,
+          "end": 1310,
+          "kind": "FunctionDef",
+          "score": 49.636381874572216
+        }
+      ]
+    },
+    {
+      "path": "sympy/utilities/misc.py",
+      "score": 182.809,
+      "symbols": [
+        {
+          "name": "strlines",
+          "start": 38,
+          "end": 87,
+          "kind": "FunctionDef",
+          "score": 54.31025832643126
+        },
+        {
+          "name": "translate",
+          "start": 399,
+          "end": 469,
+          "kind": "FunctionDef",
+          "score": 43.62645235663296
+        },
+        {
+          "name": "as_int",
+          "start": 491,
+          "end": 555,
+          "kind": "FunctionDef",
+          "score": 38.113229451582406
+        },
+        {
+          "name": "rawlines",
+          "start": 90,
+          "end": 170,
+          "kind": "FunctionDef",
+          "score": 29.922734582981914
+        },
+        {
+          "name": "find_executable",
+          "start": 252,
+          "end": 292,
+          "kind": "FunctionDef",
+          "score": 21.393438752557635
+        }
+      ]
+    },
+    {
+      "path": "sympy/codegen/ast.py",
+      "score": 181.438,
+      "symbols": [
+        {
+          "name": "Type.cast_check",
+          "start": 1071,
+          "end": 1136,
+          "kind": "FunctionDef",
+          "score": 67.33271265991019
+        },
+        {
+          "name": "Type",
+          "start": 963,
+          "end": 1142,
+          "kind": "ClassDef",
+          "score": 52.61812225766945
+        },
+        {
+          "name": "Type.from_expr",
+          "start": 1025,
+          "end": 1066,
+          "kind": "FunctionDef",
+          "score": 33.96628503425594
+        },
+        {
+          "name": "Stream",
+          "start": 1694,
+          "end": 1717,
+          "kind": "ClassDef",
+          "score": 31.174614021247244
+        },
+        {
+          "name": "Print",
+          "start": 1723,
+          "end": 1747,
+          "kind": "ClassDef",
+          "score": 31.174614021247244
+        }
+      ]
+    },
+    {
+      "path": "sympy/series/formal.py",
+      "score": 180.258,
+      "symbols": [
+        {
+          "name": "FiniteFormalPowerSeries.g",
+          "start": 1516,
+          "end": 1518,
+          "kind": "FunctionDef",
+          "score": 151.90982331043284
+        },
+        {
+          "name": "FormalPowerSeriesInverse.g",
+          "start": 1732,
+          "end": 1735,
+          "kind": "FunctionDef",
+          "score": 151.90982331043284
+        },
+        {
+          "name": "hyper_algorithm",
+          "start": 741,
+          "end": 791,
+          "kind": "FunctionDef",
+          "score": 18.226466961820083
+        },
+        {
+          "name": "simpleDE",
+          "start": 202,
+          "end": 244,
+          "kind": "FunctionDef",
+          "score": 9.526001814900564
+        },
+        {
+          "name": "FormalPowerSeriesInverse",
+          "start": 1696,
+          "end": 1784,
+          "kind": "ClassDef",
+          "score": 8.559723565256345
+        }
+      ]
+    },
+    {
+      "path": "sympy/utilities/lambdify.py",
+      "score": 177.6,
+      "symbols": [
+        {
+          "name": "lambdify",
+          "start": 181,
+          "end": 911,
+          "kind": "FunctionDef",
+          "score": 51.617767124792884
+        },
+        {
+          "name": "implemented_function",
+          "start": 1343,
+          "end": 1396,
+          "kind": "FunctionDef",
+          "score": 22.437742381603034
+        },
+        {
+          "name": "_recursive_to_string",
+          "start": 936,
+          "end": 956,
+          "kind": "FunctionDef",
+          "score": 22.393999027616058
+        },
+        {
+          "name": "_import",
+          "start": 119,
+          "end": 173,
+          "kind": "FunctionDef",
+          "score": 18.034614901254972
+        },
+        {
+          "name": "_imp_namespace",
+          "start": 1275,
+          "end": 1340,
+          "kind": "FunctionDef",
+          "score": 15.34789309526341
+        }
+      ]
+    }
+  ],
+  "calls": [
+    {
+      "prompt_sha256": "643fd94fb926488cb1c3dc1986a0f2500706e6ec1bb5afb3ad2ced9069220576",
+      "input_tokens": 1654,
+      "output_tokens": 419,
+      "seconds": 11.84,
+      "done_reason": "stop",
+      "response": "{\"targets\": [{\"path\": \"sympy/parsing/mathematica.py\", \"symbol\": \"parse_mathematica\"}, {\"path\": \"sympy/parsing/mathematica.py\", \"symbol\": \"MathematicaParser\"}]}",
+      "call": 1,
+      "stage": "localization"
+    },
+    {
+      "prompt_sha256": "86d7285c49c231e54c35cf37a7fbe9cca2352faa98ea5cf848573517d88d9efc",
+      "input_tokens": 2375,
+      "output_tokens": 894,
+      "seconds": 20.675,
+      "done_reason": "stop",
+      "response": "FILE: sympy/parsing/mathematica.py\n<<<<<<< SEARCH\n    REPLACEMENTS = {\n        ' ': '',\n        '^': '**',\n        '{': '[',\n        '}': ']',\n    }\n=======\n    REPLACEMENTS = {\n        ' ': '',\n        '^': '**',\n        '{': '[',\n        '}': ']',\n        '\u03bb': 'lambda',\n        '\u03b1': 'alpha',\n        '\u03b2': 'beta',\n        '\u03b3': 'gamma',\n        '\u03b4': 'delta',\n        '\u03b5': 'epsilon',\n        '\u03b6': 'zeta',\n        '\u03b7': 'eta',\n        '\u03b8': 'theta',\n        '\u03b9': 'iota',\n        '\u03ba': 'kappa',\n        '\u03bb': 'lambda',\n        '\u03bc': 'mu',\n        '\u03bd': 'nu',\n        '\u03be': 'xi',\n        '\u03c0': 'pi',\n        '\u03c1': 'rho',\n        '\u03c3': 'sigma',\n        '\u03c4': 'tau',\n        '\u03c5': 'upsilon',\n        '\u03c6': 'phi',\n        '\u03c7': 'chi',\n        '\u03c8': 'psi',\n        '\u03c9': 'omega',\n    }\n>>>>>>> REPLACE",
+      "call": 2,
+      "stage": "editing"
+    }
+  ],
+  "validation_error": null,
+  "changed_files": [
+    "sympy/parsing/mathematica.py"
+  ]
+}

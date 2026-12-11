@@ -1,0 +1,33 @@
+--- a/sympy/parsing/mathematica.py
++++ b/sympy/parsing/mathematica.py
+@@ -168,6 +168,30 @@
+         '^': '**',
+         '{': '[',
+         '}': ']',
++        'λ': 'lambda',
++        'α': 'alpha',
++        'β': 'beta',
++        'γ': 'gamma',
++        'δ': 'delta',
++        'ε': 'epsilon',
++        'ζ': 'zeta',
++        'η': 'eta',
++        'θ': 'theta',
++        'ι': 'iota',
++        'κ': 'kappa',
++        'λ': 'lambda',
++        'μ': 'mu',
++        'ν': 'nu',
++        'ξ': 'xi',
++        'π': 'pi',
++        'ρ': 'rho',
++        'σ': 'sigma',
++        'τ': 'tau',
++        'υ': 'upsilon',
++        'φ': 'phi',
++        'χ': 'chi',
++        'ψ': 'psi',
++        'ω': 'omega',
+     }
+ 
+     RULES = {

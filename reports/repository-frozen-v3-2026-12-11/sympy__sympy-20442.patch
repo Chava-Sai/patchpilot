@@ -1,0 +1,15 @@
+--- a/sympy/physics/units/util.py
++++ b/sympy/physics/units/util.py
+@@ -22,6 +22,12 @@
+     canon_expr_units = {i for i in dim_dependencies}
+ 
+     if not canon_expr_units.issubset(set(canon_dim_units)):
++        return None
++    
++    # Check if expression dimension is compatible with target units
++    # The expression's dimension must be representable by the target units
++    # If the expression has dimensions not in target units, return None
++    if not canon_dim_units.issuperset(canon_expr_units):
+         return None
+ 
+     seen = set()

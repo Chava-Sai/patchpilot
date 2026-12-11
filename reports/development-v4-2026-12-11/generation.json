@@ -1,0 +1,43 @@
+[
+  {
+    "instance_id": "pallets__flask-4992",
+    "started_at": 1796979353.4650528,
+    "api_cost_usd": 0,
+    "compute_cost_usd": null,
+    "status": "patch_generated",
+    "validation_error": null,
+    "changed_files": [
+      "src/flask/config.py"
+    ],
+    "input_tokens": 4441,
+    "output_tokens": 1798,
+    "model_calls": 3,
+    "seconds": 37.591
+  },
+  {
+    "instance_id": "pallets__flask-5063",
+    "started_at": 1796979391.0564559,
+    "api_cost_usd": 0,
+    "compute_cost_usd": null,
+    "status": "edit_error",
+    "validation_error": "ValueError: Source anchor must match exactly once, including indentation",
+    "changed_files": [],
+    "input_tokens": 7975,
+    "output_tokens": 3340,
+    "model_calls": 3,
+    "seconds": 64.028
+  },
+  {
+    "instance_id": "psf__requests-3362",
+    "started_at": 1796979455.084992,
+    "api_cost_usd": 0,
+    "compute_cost_usd": null,
+    "status": "edit_error",
+    "validation_error": "ValueError: Source anchor must match exactly once, including indentation",
+    "changed_files": [],
+    "input_tokens": 5781,
+    "output_tokens": 2437,
+    "model_calls": 3,
+    "seconds": 48.822
+  }
+]

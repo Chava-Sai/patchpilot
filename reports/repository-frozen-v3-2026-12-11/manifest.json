@@ -1,0 +1,62 @@
+{
+  "scope": "Fresh project-held-out four-issue repository repair evaluation; public-training exposure unknown",
+  "dataset": "princeton-nlp/SWE-bench_Lite",
+  "dataset_revision": "6ec7bb89b9342f664a54a6e0a6ea6501d3437cc2",
+  "parquet_sha256": "7a21f37b8bc179c7db5beeb14e88ac538ba283455c776e6b2535bbfb6e3551b4",
+  "selection": "Two lowest SHA256(patchpilot-v3:frozen:instance_id) per eligible repository; Sympy>=1.8, pytest>=6.0; all prior evaluation IDs excluded",
+  "excluded_prior_ids": [
+    "pallets__flask-4045",
+    "pallets__flask-4992",
+    "pallets__flask-5063",
+    "psf__requests-2148",
+    "psf__requests-2317",
+    "psf__requests-3362"
+  ],
+  "eligible_pool": 27,
+  "frozen_at": 1796979655.819752,
+  "model": "qwen3.5:9b",
+  "model_digest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911",
+  "prediction_label": "patchpilot-repository-v3",
+  "max_model_calls": 3,
+  "options": {
+    "temperature": 0.2,
+    "seed": 42,
+    "num_ctx": 16384,
+    "num_predict": 6144,
+    "presence_penalty": 0,
+    "repeat_penalty": 1
+  },
+  "runner_sha256": "a91dfed5b61863222c137de4b2bced0a76b5d88b910e2fdb3449662453162517",
+  "agent_sha256": "9808ad3cf437aceb41cacdc9bad55efc6481118c6720b739e715b8355aabb10f",
+  "generation_policy": "Symbol-aware BM25 and model localization;2files/22000source characters; raw SEARCH/REPLACE source anchors; one static-validation-only correction. No evaluator feedback or gold/test input.",
+  "harness": "swebench==3.0.15",
+  "evaluation_workers": 1,
+  "evaluation_timeout_seconds": 600,
+  "environment_policy": "Reference-patch controls required. Retain failed controls in the frozen denominator and mark environment-invalid; never replace them silently.",
+  "instances": [
+    {
+      "instance_id": "sympy__sympy-24102",
+      "repo": "sympy/sympy",
+      "base_commit": "58598660a3f6ab3d918781c4988c2e4b2bdd9297",
+      "version": "1.12"
+    },
+    {
+      "instance_id": "sympy__sympy-20442",
+      "repo": "sympy/sympy",
+      "base_commit": "1abbc0ac3e552cb184317194e5d5c5b9dd8fb640",
+      "version": "1.8"
+    },
+    {
+      "instance_id": "pytest-dev__pytest-8906",
+      "repo": "pytest-dev/pytest",
+      "base_commit": "69356d20cfee9a81972dcbf93d8caf9eabe113e8",
+      "version": "7.0"
+    },
+    {
+      "instance_id": "pytest-dev__pytest-11143",
+      "repo": "pytest-dev/pytest",
+      "base_commit": "6995257cf470d2143ad1683824962de4071c0eb7",
+      "version": "8.0"
+    }
+  ]
+}

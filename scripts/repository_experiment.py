@@ -1,0 +1,50 @@
+"""Run a predeclared repository repair policy; evaluator data is never an input."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import sys
+import time
+import urllib.request
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from patchpilot.repository_agent import read_sources,generate_patch
+
+
+def run(output):
+    manifest_path=output/'manifest.json';manifest=json.loads(manifest_path.read_text())
+    if (output/'predictions.jsonl').exists() or (output/'generation-provenance.json').exists():raise ValueError('Run already started; preserve partial evidence and declare a new run')
+    with urllib.request.urlopen('http://127.0.0.1:11434/api/tags') as response:models=json.load(response)['models']
+    model=next(m for m in models if m['name']==manifest['model'])
+    if model.get('remote_host') or model.get('remote_model'):raise ValueError('Only installed local models are allowed')
+    provenance={'model_digest':model['digest'],'manifest_sha256':hashlib.sha256(manifest_path.read_bytes()).hexdigest(),
+        'agent_sha256':hashlib.sha256((Path(__file__).resolve().parents[1]/'patchpilot/repository_agent.py').read_bytes()).hexdigest(),'started_at':time.time()}
+    if manifest.get('agent_sha256') and manifest['agent_sha256']!=provenance['agent_sha256']:raise ValueError('Policy code differs from frozen protocol')
+    runner_digest=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+    if manifest.get('runner_sha256') and manifest['runner_sha256']!=runner_digest:raise ValueError('Runner differs from frozen protocol')
+    provenance['runner_sha256']=runner_digest
+    with (output/'generation-provenance.json').open('x') as handle:handle.write(json.dumps(provenance,indent=2)+'\n')
+    items=json.loads((output/'agent-inputs.json').read_text());predictions=[];records=[]
+    for item in items:
+        started=time.monotonic();record={'instance_id':item['instance_id'],'started_at':time.time(),'api_cost_usd':0,'compute_cost_usd':None}
+        patch=''
+        try:
+            directory=Path('.patchpilot/research/repos')/item['repo'].replace('/','__');directory.parent.mkdir(parents=True,exist_ok=True)
+            if not directory.exists():subprocess.run(['git','init','--bare',str(directory)],capture_output=True,check=True)
+            result=subprocess.run(['git','--git-dir',str(directory),'cat-file','-e',item['base_commit']],capture_output=True)
+            if result.returncode:subprocess.run(['git','--git-dir',str(directory),'fetch','--depth=1','https://github.com/'+item['repo']+'.git',item['base_commit']],capture_output=True,check=True,timeout=120)
+            sources=read_sources(directory,item['base_commit'])
+            patch,metadata=generate_patch(item,sources,manifest['model'],manifest['options'],max_calls=manifest['max_model_calls'],output=output/(item['instance_id']+'.agent.json'))
+            record.update(status='patch_generated' if patch else 'edit_error' if metadata['validation_error'] else 'abstained',
+                          validation_error=metadata['validation_error'],changed_files=metadata['changed_files'],
+                          input_tokens=sum(c.get('input_tokens',0) or 0 for c in metadata['calls']),output_tokens=sum(c.get('output_tokens',0) or 0 for c in metadata['calls']),model_calls=len(metadata['calls']))
+        except Exception as error:record.update(status='generation_error',error=type(error).__name__+': '+str(error)[:500])
+        record['seconds']=round(time.monotonic()-started,3);records.append(record)
+        predictions.append({'instance_id':item['instance_id'],'model_name_or_path':manifest['prediction_label'],'model_patch':patch})
+        (output/'generation.json').write_text(json.dumps(records,indent=2)+'\n')
+        (output/(item['instance_id']+'.patch')).write_text(patch)
+        print(item['instance_id'],record['status'],record['seconds'],flush=True)
+    (output/'predictions.jsonl').write_text(''.join(json.dumps(p)+'\n' for p in predictions))
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser();parser.add_argument('--output',required=True,type=Path);args=parser.parse_args();run(args.output)

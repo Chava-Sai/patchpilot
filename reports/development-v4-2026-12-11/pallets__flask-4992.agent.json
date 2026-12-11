@@ -1,0 +1,474 @@
+{
+  "source_context": {
+    "src/flask/config.py": {
+      "sha256": "51ba3f8eecd262c00aa83daf0f7be6ea68ec3e8dc43890dd484cd8abc94a4c92",
+      "total_lines": 338,
+      "blocks": [
+        {
+          "start_line": 1,
+          "end_line": 25,
+          "source": "import errno\nimport json\nimport os\nimport types\nimport typing as t\n\nfrom werkzeug.utils import import_string\n\n\nclass ConfigAttribute:\n    \"\"\"Makes an attribute forward to the config\"\"\"\n\n    def __init__(self, name: str, get_converter: t.Optional[t.Callable] = None) -> None:\n        self.__name__ = name\n        self.get_converter = get_converter\n\n    def __get__(self, obj: t.Any, owner: t.Any = None) -> t.Any:\n        if obj is None:\n            return self\n        rv = obj.config[self.__name__]\n        if self.get_converter is not None:\n            rv = self.get_converter(rv)\n        return rv\n\n    def __set__(self, obj: t.Any, value: t.Any) -> None:\n"
+        },
+        {
+          "start_line": 229,
+          "end_line": 294,
+          "source": "            if key.isupper():\n                self[key] = getattr(obj, key)\n\n    def from_file(\n        self,\n        filename: str,\n        load: t.Callable[[t.IO[t.Any]], t.Mapping],\n        silent: bool = False,\n    ) -> bool:\n        \"\"\"Update the values in the config from a file that is loaded\n        using the ``load`` parameter. The loaded data is passed to the\n        :meth:`from_mapping` method.\n\n        .. code-block:: python\n\n            import json\n            app.config.from_file(\"config.json\", load=json.load)\n\n            import toml\n            app.config.from_file(\"config.toml\", load=toml.load)\n\n        :param filename: The path to the data file. This can be an\n            absolute path or relative to the config root path.\n        :param load: A callable that takes a file handle and returns a\n            mapping of loaded data from the file.\n        :type load: ``Callable[[Reader], Mapping]`` where ``Reader``\n            implements a ``read`` method.\n        :param silent: Ignore the file if it doesn't exist.\n        :return: ``True`` if the file was loaded successfully.\n\n        .. versionadded:: 2.0\n        \"\"\"\n        filename = os.path.join(self.root_path, filename)\n\n        try:\n            with open(filename) as f:\n                obj = load(f)\n        except OSError as e:\n            if silent and e.errno in (errno.ENOENT, errno.EISDIR):\n                return False\n\n            e.strerror = f\"Unable to load configuration file ({e.strerror})\"\n            raise\n\n        return self.from_mapping(obj)\n\n    def from_mapping(\n        self, mapping: t.Optional[t.Mapping[str, t.Any]] = None, **kwargs: t.Any\n    ) -> bool:\n        \"\"\"Updates the config like :meth:`update` ignoring items with\n        non-upper keys.\n\n        :return: Always returns ``True``.\n\n        .. versionadded:: 0.11\n        \"\"\"\n        mappings: t.Dict[str, t.Any] = {}\n        if mapping is not None:\n            mappings.update(mapping)\n        mappings.update(kwargs)\n        for key, value in mappings.items():\n            if key.isupper():\n                self[key] = value\n        return True\n\n    def get_namespace(\n"
+        }
+      ]
+    }
+  },
+  "targets": [
+    {
+      "path": "src/flask/config.py",
+      "symbol": "Config.from_file"
+    }
+  ],
+  "ranking": [
+    {
+      "path": "src/flask/config.py",
+      "score": 362.628,
+      "symbols": [
+        {
+          "name": "Config.from_file",
+          "start": 232,
+          "end": 273,
+          "kind": "FunctionDef",
+          "score": 260.25463004180455
+        },
+        {
+          "name": "Config.from_mapping",
+          "start": 275,
+          "end": 292,
+          "kind": "FunctionDef",
+          "score": 167.6080128741591
+        },
+        {
+          "name": "Config",
+          "start": 29,
+          "end": 338,
+          "kind": "ClassDef",
+          "score": 56.32221100222163
+        },
+        {
+          "name": "Config.from_pyfile",
+          "start": 165,
+          "end": 192,
+          "kind": "FunctionDef",
+          "score": 39.668256308630376
+        },
+        {
+          "name": "Config.get_namespace",
+          "start": 294,
+          "end": 335,
+          "kind": "FunctionDef",
+          "score": 23.306898384134435
+        }
+      ]
+    },
+    {
+      "path": "src/flask/json/__init__.py",
+      "score": 219.143,
+      "symbols": [
+        {
+          "name": "load",
+          "start": 108,
+          "end": 135,
+          "kind": "FunctionDef",
+          "score": 183.46277587155924
+        },
+        {
+          "name": "dump",
+          "start": 47,
+          "end": 74,
+          "kind": "FunctionDef",
+          "score": 17.017137363073587
+        },
+        {
+          "name": "loads",
+          "start": 77,
+          "end": 105,
+          "kind": "FunctionDef",
+          "score": 6.120603062885515
+        },
+        {
+          "name": "jsonify",
+          "start": 138,
+          "end": 170,
+          "kind": "FunctionDef",
+          "score": 5.918408116930813
+        },
+        {
+          "name": "dumps",
+          "start": 13,
+          "end": 44,
+          "kind": "FunctionDef",
+          "score": 3.805654521872136
+        }
+      ]
+    },
+    {
+      "path": "src/flask/json/provider.py",
+      "score": 193.548,
+      "symbols": [
+        {
+          "name": "JSONProvider.load",
+          "start": 66,
+          "end": 72,
+          "kind": "FunctionDef",
+          "score": 159.9690805077682
+        },
+        {
+          "name": "JSONProvider",
+          "start": 18,
+          "end": 104,
+          "kind": "ClassDef",
+          "score": 16.28257351431489
+        },
+        {
+          "name": "DefaultJSONProvider",
+          "start": 123,
+          "end": 216,
+          "kind": "ClassDef",
+          "score": 13.221145242833062
+        },
+        {
+          "name": "JSONProvider.dump",
+          "start": 48,
+          "end": 56,
+          "kind": "FunctionDef",
+          "score": 7.616723631471206
+        },
+        {
+          "name": "DefaultJSONProvider.response",
+          "start": 190,
+          "end": 216,
+          "kind": "FunctionDef",
+          "score": 4.375448232756974
+        }
+      ]
+    },
+    {
+      "path": "src/flask/testing.py",
+      "score": 192.909,
+      "symbols": [
+        {
+          "name": "FlaskClient.open",
+          "start": 192,
+          "end": 235,
+          "kind": "FunctionDef",
+          "score": 159.0437467078942
+        },
+        {
+          "name": "EnvironBuilder.__init__",
+          "start": 45,
+          "end": 83,
+          "kind": "FunctionDef",
+          "score": 20.7886582434178
+        },
+        {
+          "name": "EnvironBuilder",
+          "start": 23,
+          "end": 91,
+          "kind": "ClassDef",
+          "score": 18.426768478335966
+        },
+        {
+          "name": "FlaskClient.session_transaction",
+          "start": 120,
+          "end": 173,
+          "kind": "FunctionDef",
+          "score": 13.121796105502566
+        },
+        {
+          "name": "FlaskClient",
+          "start": 94,
+          "end": 250,
+          "kind": "ClassDef",
+          "score": 9.97172941276126
+        }
+      ]
+    },
+    {
+      "path": "src/flask/helpers.py",
+      "score": 98.218,
+      "symbols": [
+        {
+          "name": "send_file",
+          "start": 391,
+          "end": 516,
+          "kind": "FunctionDef",
+          "score": 32.3996955567092
+        },
+        {
+          "name": "send_from_directory",
+          "start": 519,
+          "end": 559,
+          "kind": "FunctionDef",
+          "score": 27.259799659501176
+        },
+        {
+          "name": "get_root_path",
+          "start": 562,
+          "end": 608,
+          "kind": "FunctionDef",
+          "score": 18.882297840047986
+        },
+        {
+          "name": "_prepare_send_file_kwargs",
+          "start": 378,
+          "end": 388,
+          "kind": "FunctionDef",
+          "score": 17.203347151785856
+        },
+        {
+          "name": "make_response",
+          "start": 130,
+          "end": 176,
+          "kind": "FunctionDef",
+          "score": 10.23356231702231
+        }
+      ]
+    },
+    {
+      "path": "src/flask/app.py",
+      "score": 97.277,
+      "symbols": [
+        {
+          "name": "Flask.open_instance_resource",
+          "start": 648,
+          "end": 658,
+          "kind": "FunctionDef",
+          "score": 34.39058692320937
+        },
+        {
+          "name": "Flask.make_config",
+          "start": 607,
+          "end": 621,
+          "kind": "FunctionDef",
+          "score": 26.233724807303666
+        },
+        {
+          "name": "Flask.__init__",
+          "start": 367,
+          "end": 520,
+          "kind": "FunctionDef",
+          "score": 24.08386212987281
+        },
+        {
+          "name": "Flask.run",
+          "start": 786,
+          "end": 907,
+          "kind": "FunctionDef",
+          "score": 22.405697960261
+        },
+        {
+          "name": "Flask",
+          "start": 105,
+          "end": 2227,
+          "kind": "ClassDef",
+          "score": 18.683467496892014
+        }
+      ]
+    },
+    {
+      "path": "src/flask/scaffold.py",
+      "score": 96.875,
+      "symbols": [
+        {
+          "name": "Scaffold.open_resource",
+          "start": 333,
+          "end": 354,
+          "kind": "FunctionDef",
+          "score": 46.55617353405742
+        },
+        {
+          "name": "Scaffold",
+          "start": 54,
+          "end": 770,
+          "kind": "ClassDef",
+          "score": 20.46561674135316
+        },
+        {
+          "name": "_find_package_path",
+          "start": 815,
+          "end": 880,
+          "kind": "FunctionDef",
+          "score": 15.946455073138804
+        },
+        {
+          "name": "Scaffold.jinja_loader",
+          "start": 320,
+          "end": 331,
+          "kind": "FunctionDef",
+          "score": 14.859687354992419
+        },
+        {
+          "name": "Scaffold.__init__",
+          "start": 76,
+          "end": 222,
+          "kind": "FunctionDef",
+          "score": 13.908315339862753
+        }
+      ]
+    },
+    {
+      "path": "src/flask/cli.py",
+      "score": 76.136,
+      "symbols": [
+        {
+          "name": "load_dotenv",
+          "start": 654,
+          "end": 712,
+          "kind": "FunctionDef",
+          "score": 22.731362112277733
+        },
+        {
+          "name": "run_command",
+          "start": 824,
+          "end": 933,
+          "kind": "FunctionDef",
+          "score": 17.38891116061645
+        },
+        {
+          "name": "CertParamType",
+          "start": 729,
+          "end": 772,
+          "kind": "ClassDef",
+          "score": 16.82762320849369
+        },
+        {
+          "name": "find_app_by_string",
+          "start": 111,
+          "end": 184,
+          "kind": "FunctionDef",
+          "score": 16.266140650938585
+        },
+        {
+          "name": "ScriptInfo.load_app",
+          "start": 292,
+          "end": 331,
+          "kind": "FunctionDef",
+          "score": 15.175955372673034
+        }
+      ]
+    },
+    {
+      "path": "src/flask/sessions.py",
+      "score": 73.194,
+      "symbols": [
+        {
+          "name": "SessionInterface",
+          "start": 108,
+          "end": 320,
+          "kind": "ClassDef",
+          "score": 25.954593612716994
+        },
+        {
+          "name": "SessionInterface.get_cookie_domain",
+          "start": 183,
+          "end": 239,
+          "kind": "FunctionDef",
+          "score": 21.12673738525884
+        },
+        {
+          "name": "SessionInterface.get_cookie_path",
+          "start": 241,
+          "end": 247,
+          "kind": "FunctionDef",
+          "score": 19.668067048030917
+        },
+        {
+          "name": "SecureCookieSessionInterface",
+          "start": 326,
+          "end": 419,
+          "kind": "ClassDef",
+          "score": 12.366678302521755
+        },
+        {
+          "name": "SecureCookieSessionInterface.save_session",
+          "start": 376,
+          "end": 419,
+          "kind": "FunctionDef",
+          "score": 11.683042858008852
+        }
+      ]
+    },
+    {
+      "path": "src/flask/wrappers.py",
+      "score": 41.937,
+      "symbols": [
+        {
+          "name": "Request",
+          "start": 15,
+          "end": 133,
+          "kind": "ClassDef",
+          "score": 14.059099047180874
+        },
+        {
+          "name": "Response",
+          "start": 136,
+          "end": 171,
+          "kind": "ClassDef",
+          "score": 12.332603777198614
+        },
+        {
+          "name": "Request._load_form_data",
+          "start": 111,
+          "end": 124,
+          "kind": "FunctionDef",
+          "score": 10.038593088136478
+        },
+        {
+          "name": "Response.max_cookie_size",
+          "start": 160,
+          "end": 171,
+          "kind": "FunctionDef",
+          "score": 6.4559078017838
+        },
+        {
+          "name": "Request.max_content_length",
+          "start": 52,
+          "end": 58,
+          "kind": "FunctionDef",
+          "score": 6.110699812429438
+        }
+      ]
+    }
+  ],
+  "calls": [
+    {
+      "prompt_sha256": "74fd2bbd02afad36cb33d3ffa32e7588502b401d97f7813a2112d7f92da50992",
+      "input_tokens": 1630,
+      "output_tokens": 411,
+      "seconds": 10.782,
+      "done_reason": "stop",
+      "response": "{\"targets\": [{\"path\": \"src/flask/config.py\", \"symbol\": \"Config.from_file\"}]}",
+      "call": 1,
+      "stage": "localization"
+    },
+    {
+      "prompt_sha256": "15d977a664759bf73a423bcac4d0182894cc540a8943e2a46c74307cc0b4b796",
+      "input_tokens": 1306,
+      "output_tokens": 654,
+      "seconds": 13.824,
+      "done_reason": "stop",
+      "response": "{\"edits\": [{\"path\": \"src/flask/config.py\", \"old\": \"    def from_file(        self,        filename: str,        load: t.Callable[[t.IO[t.Any]], t.Mapping],        silent: bool = False,    ) -> bool:\", \"new\": \"    def from_file(        self,        filename: str,        load: t.Callable[[t.IO[t.Any]], t.Mapping],        silent: bool = False,        mode: str = 'r',    ) -> bool:\"}, {\"path\": \"src/flask/config.py\", \"old\": \"        with open(filename) as f:\", \"new\": \"        with open(filename, mode) as f:\"}]}",
+      "call": 2,
+      "stage": "editing"
+    },
+    {
+      "prompt_sha256": "6717afba1280def7831faf4b1339bfd35ee8e7198487ecbfae7521585ff616f7",
+      "input_tokens": 1505,
+      "output_tokens": 733,
+      "seconds": 12.774,
+      "done_reason": "stop",
+      "response": "{\"edits\": [{\"path\": \"src/flask/config.py\", \"old\": \"        silent: bool = False,\", \"new\": \"        silent: bool = False,        mode: str = 'r',\"}, {\"path\": \"src/flask/config.py\", \"old\": \"        with open(filename) as f:\", \"new\": \"        with open(filename, mode) as f:\"}]}",
+      "call": 3,
+      "stage": "editing"
+    }
+  ],
+  "validation_error": null,
+  "changed_files": [
+    "src/flask/config.py"
+  ]
+}

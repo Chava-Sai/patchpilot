@@ -1,0 +1,11 @@
+--- a/src/_pytest/assertion/rewrite.py
++++ b/src/_pytest/assertion/rewrite.py
+@@ -743,6 +743,8 @@
+ 
+     @staticmethod
+     def is_rewrite_disabled(docstring: str) -> bool:
++        if not isinstance(docstring, str):
++            return False
+         return "PYTEST_DONT_REWRITE" in docstring
+ 
+     def variable(self) -> str:

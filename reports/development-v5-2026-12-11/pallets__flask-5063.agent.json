@@ -1,0 +1,494 @@
+{
+  "source_context": {
+    "src/flask/cli.py": {
+      "sha256": "a4b9a758e6defc6e3f640150761ee4830a8f3314579b8a1485a51206924c7aae",
+      "total_lines": 1054,
+      "blocks": [
+        {
+          "start_line": 1,
+          "end_line": 25,
+          "source": "from __future__ import annotations\n\nimport ast\nimport inspect\nimport os\nimport platform\nimport re\nimport sys\nimport traceback\nimport typing as t\nfrom functools import update_wrapper\nfrom operator import attrgetter\n\nimport click\nfrom click.core import ParameterSource\nfrom werkzeug import run_simple\nfrom werkzeug.serving import is_running_from_reloader\nfrom werkzeug.utils import import_string\n\nfrom .globals import current_app\nfrom .helpers import get_debug_flag\nfrom .helpers import get_load_dotenv\n\nif t.TYPE_CHECKING:\n    from .app import Flask\n"
+        },
+        {
+          "start_line": 651,
+          "end_line": 714,
+          "source": "    return os.path.join(path, other[len(path) :].lstrip(os.sep)) == other\n\n\ndef load_dotenv(path: str | os.PathLike | None = None) -> bool:\n    \"\"\"Load \"dotenv\" files in order of precedence to set environment variables.\n\n    If an env var is already set it is not overwritten, so earlier files in the\n    list are preferred over later files.\n\n    This is a no-op if `python-dotenv`_ is not installed.\n\n    .. _python-dotenv: https://github.com/theskumar/python-dotenv#readme\n\n    :param path: Load the file at this location instead of searching.\n    :return: ``True`` if a file was loaded.\n\n    .. versionchanged:: 2.0\n        The current directory is not changed to the location of the\n        loaded file.\n\n    .. versionchanged:: 2.0\n        When loading the env files, set the default encoding to UTF-8.\n\n    .. versionchanged:: 1.1.0\n        Returns ``False`` when python-dotenv is not installed, or when\n        the given path isn't a file.\n\n    .. versionadded:: 1.0\n    \"\"\"\n    try:\n        import dotenv\n    except ImportError:\n        if path or os.path.isfile(\".env\") or os.path.isfile(\".flaskenv\"):\n            click.secho(\n                \" * Tip: There are .env or .flaskenv files present.\"\n                ' Do \"pip install python-dotenv\" to use them.',\n                fg=\"yellow\",\n                err=True,\n            )\n\n        return False\n\n    # Always return after attempting to load a given path, don't load\n    # the default files.\n    if path is not None:\n        if os.path.isfile(path):\n            return dotenv.load_dotenv(path, encoding=\"utf-8\")\n\n        return False\n\n    loaded = False\n\n    for name in (\".env\", \".flaskenv\"):\n        path = dotenv.find_dotenv(name, usecwd=True)\n\n        if not path:\n            continue\n\n        dotenv.load_dotenv(path, encoding=\"utf-8\")\n        loaded = True\n\n    return loaded  # True if at least one file was located and loaded.\n\n\n"
+        },
+        {
+          "start_line": 985,
+          "end_line": 1036,
+          "source": "    code.interact(banner=banner, local=ctx)\n\n\n@click.command(\"routes\", short_help=\"Show the routes for the app.\")\n@click.option(\n    \"--sort\",\n    \"-s\",\n    type=click.Choice((\"endpoint\", \"methods\", \"rule\", \"match\")),\n    default=\"endpoint\",\n    help=(\n        'Method to sort routes by. \"match\" is the order that Flask will match '\n        \"routes when dispatching a request.\"\n    ),\n)\n@click.option(\"--all-methods\", is_flag=True, help=\"Show HEAD and OPTIONS methods.\")\n@with_appcontext\ndef routes_command(sort: str, all_methods: bool) -> None:\n    \"\"\"Show all registered routes with endpoints and methods.\"\"\"\n\n    rules = list(current_app.url_map.iter_rules())\n    if not rules:\n        click.echo(\"No routes were registered.\")\n        return\n\n    ignored_methods = set(() if all_methods else (\"HEAD\", \"OPTIONS\"))\n\n    if sort in (\"endpoint\", \"rule\"):\n        rules = sorted(rules, key=attrgetter(sort))\n    elif sort == \"methods\":\n        rules = sorted(rules, key=lambda rule: sorted(rule.methods))  # type: ignore\n\n    rule_methods = [\n        \", \".join(sorted(rule.methods - ignored_methods))  # type: ignore\n        for rule in rules\n    ]\n\n    headers = (\"Endpoint\", \"Methods\", \"Rule\")\n    widths = (\n        max(len(rule.endpoint) for rule in rules),\n        max(len(methods) for methods in rule_methods),\n        max(len(rule.rule) for rule in rules),\n    )\n    widths = [max(len(h), w) for h, w in zip(headers, widths)]\n    row = \"{{0:<{0}}}  {{1:<{1}}}  {{2:<{2}}}\".format(*widths)\n\n    click.echo(row.format(*headers).strip())\n    click.echo(row.format(*(\"-\" * width for width in widths)))\n\n    for rule, methods in zip(rules, rule_methods):\n        click.echo(row.format(rule.endpoint, methods, rule.rule).rstrip())\n\n\n"
+        }
+      ]
+    },
+    "src/flask/blueprints.py": {
+      "sha256": "d449d715d57276945d15de8d90baa199384a2a21b00bf10783d22805196d02df",
+      "total_lines": 624,
+      "blocks": [
+        {
+          "start_line": 1,
+          "end_line": 25,
+          "source": "import os\nimport typing as t\nfrom collections import defaultdict\nfrom functools import update_wrapper\n\nfrom . import typing as ft\nfrom .scaffold import _endpoint_from_view_func\nfrom .scaffold import _sentinel\nfrom .scaffold import Scaffold\nfrom .scaffold import setupmethod\n\nif t.TYPE_CHECKING:  # pragma: no cover\n    from .app import Flask\n\nDeferredSetupFunction = t.Callable[[\"BlueprintSetupState\"], t.Callable]\nT_after_request = t.TypeVar(\"T_after_request\", bound=ft.AfterRequestCallable)\nT_before_request = t.TypeVar(\"T_before_request\", bound=ft.BeforeRequestCallable)\nT_error_handler = t.TypeVar(\"T_error_handler\", bound=ft.ErrorHandlerCallable)\nT_teardown = t.TypeVar(\"T_teardown\", bound=ft.TeardownCallable)\nT_template_context_processor = t.TypeVar(\n    \"T_template_context_processor\", bound=ft.TemplateContextProcessorCallable\n)\nT_template_filter = t.TypeVar(\"T_template_filter\", bound=ft.TemplateFilterCallable)\nT_template_global = t.TypeVar(\"T_template_global\", bound=ft.TemplateGlobalCallable)\nT_template_test = t.TypeVar(\"T_template_test\", bound=ft.TemplateTestCallable)\n"
+        },
+        {
+          "start_line": 105,
+          "end_line": 182,
+          "source": "        if \"defaults\" in options:\n            defaults = dict(defaults, **options.pop(\"defaults\"))\n\n        self.app.add_url_rule(\n            rule,\n            f\"{self.name_prefix}.{self.name}.{endpoint}\".lstrip(\".\"),\n            view_func,\n            defaults=defaults,\n            **options,\n        )\n\n\nclass Blueprint(Scaffold):\n    \"\"\"Represents a blueprint, a collection of routes and other\n    app-related functions that can be registered on a real application\n    later.\n\n    A blueprint is an object that allows defining application functions\n    without requiring an application object ahead of time. It uses the\n    same decorators as :class:`~flask.Flask`, but defers the need for an\n    application by recording them for later registration.\n\n    Decorating a function with a blueprint creates a deferred function\n    that is called with :class:`~flask.blueprints.BlueprintSetupState`\n    when the blueprint is registered on an application.\n\n    See :doc:`/blueprints` for more information.\n\n    :param name: The name of the blueprint. Will be prepended to each\n        endpoint name.\n    :param import_name: The name of the blueprint package, usually\n        ``__name__``. This helps locate the ``root_path`` for the\n        blueprint.\n    :param static_folder: A folder with static files that should be\n        served by the blueprint's static route. The path is relative to\n        the blueprint's root path. Blueprint static files are disabled\n        by default.\n    :param static_url_path: The url to serve static files from.\n        Defaults to ``static_folder``. If the blueprint does not have\n        a ``url_prefix``, the app's static route will take precedence,\n        and the blueprint's static files won't be accessible.\n    :param template_folder: A folder with templates that should be added\n        to the app's template search path. The path is relative to the\n        blueprint's root path. Blueprint templates are disabled by\n        default. Blueprint templates have a lower precedence than those\n        in the app's templates folder.\n    :param url_prefix: A path to prepend to all of the blueprint's URLs,\n        to make them distinct from the rest of the app's routes.\n    :param subdomain: A subdomain that blueprint routes will match on by\n        default.\n    :param url_defaults: A dict of default values that blueprint routes\n        will receive by default.\n    :param root_path: By default, the blueprint will automatically set\n        this based on ``import_name``. In certain situations this\n        automatic detection can fail, so the path can be specified\n        manually instead.\n\n    .. versionchanged:: 1.1.0\n        Blueprints have a ``cli`` group to register nested CLI commands.\n        The ``cli_group`` parameter controls the name of the group under\n        the ``flask`` command.\n\n    .. versionadded:: 0.7\n    \"\"\"\n\n    _got_registered_once = False\n\n    def __init__(\n        self,\n        name: str,\n        import_name: str,\n        static_folder: t.Optional[t.Union[str, os.PathLike]] = None,\n        static_url_path: t.Optional[str] = None,\n        template_folder: t.Optional[t.Union[str, os.PathLike]] = None,\n        url_prefix: t.Optional[str] = None,\n        subdomain: t.Optional[str] = None,\n        url_defaults: t.Optional[dict] = None,\n        root_path: t.Optional[str] = None,\n"
+        },
+        {
+          "start_line": 250,
+          "end_line": 271,
+          "source": "        \"\"\"\n        return BlueprintSetupState(self, app, options, first_registration)\n\n    @setupmethod\n    def register_blueprint(self, blueprint: \"Blueprint\", **options: t.Any) -> None:\n        \"\"\"Register a :class:`~flask.Blueprint` on this blueprint. Keyword\n        arguments passed to this method will override the defaults set\n        on the blueprint.\n\n        .. versionchanged:: 2.0.1\n            The ``name`` option can be used to change the (pre-dotted)\n            name the blueprint is registered with. This allows the same\n            blueprint to be registered multiple times with unique names\n            for ``url_for``.\n\n        .. versionadded:: 2.0\n        \"\"\"\n        if blueprint is self:\n            raise ValueError(\"Cannot register a blueprint on itself\")\n        self._blueprints.append((blueprint, options))\n\n    def register(self, app: \"Flask\", options: dict) -> None:\n"
+        }
+      ]
+    }
+  },
+  "targets": [
+    {
+      "path": "src/flask/cli.py",
+      "symbol": "routes_command"
+    },
+    {
+      "path": "src/flask/blueprints.py",
+      "symbol": "Blueprint"
+    }
+  ],
+  "ranking": [
+    {
+      "path": "src/flask/app.py",
+      "score": 351.165,
+      "symbols": [
+        {
+          "name": "Flask.register_blueprint",
+          "start": 984,
+          "end": 1010,
+          "kind": "FunctionDef",
+          "score": 213.5652964050778
+        },
+        {
+          "name": "Flask.run",
+          "start": 786,
+          "end": 907,
+          "kind": "FunctionDef",
+          "score": 45.71319422618601
+        },
+        {
+          "name": "Flask.__init__",
+          "start": 367,
+          "end": 520,
+          "kind": "FunctionDef",
+          "score": 45.52251275755507
+        },
+        {
+          "name": "Flask.test_request_context",
+          "start": 2121,
+          "end": 2175,
+          "kind": "FunctionDef",
+          "score": 43.696580051011885
+        },
+        {
+          "name": "Flask.create_url_adapter",
+          "start": 1874,
+          "end": 1914,
+          "kind": "FunctionDef",
+          "score": 40.92275225625034
+        }
+      ]
+    },
+    {
+      "path": "src/flask/blueprints.py",
+      "score": 291.168,
+      "symbols": [
+        {
+          "name": "Blueprint.register_blueprint",
+          "start": 253,
+          "end": 269,
+          "kind": "FunctionDef",
+          "score": 175.27423316159334
+        },
+        {
+          "name": "Blueprint.__init__",
+          "start": 172,
+          "end": 209,
+          "kind": "FunctionDef",
+          "score": 65.80766227098961
+        },
+        {
+          "name": "BlueprintSetupState",
+          "start": 32,
+          "end": 114,
+          "kind": "ClassDef",
+          "score": 59.49306461515767
+        },
+        {
+          "name": "BlueprintSetupState.__init__",
+          "start": 39,
+          "end": 83,
+          "kind": "FunctionDef",
+          "score": 58.65147812173533
+        },
+        {
+          "name": "Blueprint.register",
+          "start": 271,
+          "end": 405,
+          "kind": "FunctionDef",
+          "score": 56.48687437916798
+        }
+      ]
+    },
+    {
+      "path": "src/flask/cli.py",
+      "score": 163.102,
+      "symbols": [
+        {
+          "name": "load_dotenv",
+          "start": 654,
+          "end": 712,
+          "kind": "FunctionDef",
+          "score": 63.77648488465002
+        },
+        {
+          "name": "routes_command",
+          "start": 988,
+          "end": 1034,
+          "kind": "FunctionDef",
+          "score": 37.86033491646468
+        },
+        {
+          "name": "FlaskGroup",
+          "start": 481,
+          "end": 644,
+          "kind": "ClassDef",
+          "score": 31.870281314364796
+        },
+        {
+          "name": "FlaskGroup.make_context",
+          "start": 612,
+          "end": 634,
+          "kind": "FunctionDef",
+          "score": 30.221198251119105
+        },
+        {
+          "name": "FlaskGroup.__init__",
+          "start": 510,
+          "end": 545,
+          "kind": "FunctionDef",
+          "score": 28.91173373593711
+        }
+      ]
+    },
+    {
+      "path": "src/flask/scaffold.py",
+      "score": 115.7,
+      "symbols": [
+        {
+          "name": "Scaffold.send_static_file",
+          "start": 302,
+          "end": 318,
+          "kind": "FunctionDef",
+          "score": 33.52789319577764
+        },
+        {
+          "name": "Scaffold.route",
+          "start": 407,
+          "end": 437,
+          "kind": "FunctionDef",
+          "score": 31.424097221492016
+        },
+        {
+          "name": "Scaffold.add_url_rule",
+          "start": 439,
+          "end": 505,
+          "kind": "FunctionDef",
+          "score": 29.257782053003684
+        },
+        {
+          "name": "Scaffold",
+          "start": 54,
+          "end": 770,
+          "kind": "ClassDef",
+          "score": 27.709289978412304
+        },
+        {
+          "name": "Scaffold.static_url_path",
+          "start": 255,
+          "end": 269,
+          "kind": "FunctionDef",
+          "score": 27.16687650198874
+        }
+      ]
+    },
+    {
+      "path": "src/flask/helpers.py",
+      "score": 100.742,
+      "symbols": [
+        {
+          "name": "send_file",
+          "start": 394,
+          "end": 519,
+          "kind": "FunctionDef",
+          "score": 24.55173547309205
+        },
+        {
+          "name": "send_from_directory",
+          "start": 522,
+          "end": 562,
+          "kind": "FunctionDef",
+          "score": 24.49786624140744
+        },
+        {
+          "name": "url_for",
+          "start": 180,
+          "end": 231,
+          "kind": "FunctionDef",
+          "score": 21.784433995280544
+        },
+        {
+          "name": "get_load_dotenv",
+          "start": 37,
+          "end": 49,
+          "kind": "FunctionDef",
+          "score": 21.666172977227493
+        },
+        {
+          "name": "get_root_path",
+          "start": 565,
+          "end": 611,
+          "kind": "FunctionDef",
+          "score": 18.09362034105662
+        }
+      ]
+    },
+    {
+      "path": "src/flask/sessions.py",
+      "score": 92.279,
+      "symbols": [
+        {
+          "name": "SessionInterface",
+          "start": 106,
+          "end": 273,
+          "kind": "ClassDef",
+          "score": 32.93051350726241
+        },
+        {
+          "name": "SessionInterface.get_cookie_domain",
+          "start": 181,
+          "end": 192,
+          "kind": "FunctionDef",
+          "score": 23.184923406113693
+        },
+        {
+          "name": "SecureCookieSessionInterface.save_session",
+          "start": 329,
+          "end": 372,
+          "kind": "FunctionDef",
+          "score": 22.935697360290717
+        },
+        {
+          "name": "SecureCookieSessionInterface",
+          "start": 279,
+          "end": 372,
+          "kind": "ClassDef",
+          "score": 17.53781528715745
+        },
+        {
+          "name": "SessionInterface.get_cookie_path",
+          "start": 194,
+          "end": 200,
+          "kind": "FunctionDef",
+          "score": 9.429409706732743
+        }
+      ]
+    },
+    {
+      "path": "src/flask/wrappers.py",
+      "score": 86.433,
+      "symbols": [
+        {
+          "name": "Request",
+          "start": 15,
+          "end": 133,
+          "kind": "ClassDef",
+          "score": 31.804068337622986
+        },
+        {
+          "name": "Request.blueprint",
+          "start": 75,
+          "end": 92,
+          "kind": "FunctionDef",
+          "score": 16.152567765251113
+        },
+        {
+          "name": "Request.blueprints",
+          "start": 94,
+          "end": 109,
+          "kind": "FunctionDef",
+          "score": 15.42946392321464
+        },
+        {
+          "name": "Request.endpoint",
+          "start": 60,
+          "end": 73,
+          "kind": "FunctionDef",
+          "score": 14.581155615308914
+        },
+        {
+          "name": "Response",
+          "start": 136,
+          "end": 171,
+          "kind": "ClassDef",
+          "score": 13.585632588891102
+        }
+      ]
+    },
+    {
+      "path": "src/flask/testing.py",
+      "score": 85.558,
+      "symbols": [
+        {
+          "name": "EnvironBuilder",
+          "start": 22,
+          "end": 90,
+          "kind": "ClassDef",
+          "score": 40.076329190658264
+        },
+        {
+          "name": "EnvironBuilder.__init__",
+          "start": 44,
+          "end": 82,
+          "kind": "FunctionDef",
+          "score": 30.07708334781974
+        },
+        {
+          "name": "FlaskClient.session_transaction",
+          "start": 119,
+          "end": 177,
+          "kind": "FunctionDef",
+          "score": 13.196210373353885
+        },
+        {
+          "name": "FlaskClient",
+          "start": 93,
+          "end": 254,
+          "kind": "ClassDef",
+          "score": 12.268589428286507
+        },
+        {
+          "name": "FlaskClient.open",
+          "start": 196,
+          "end": 239,
+          "kind": "FunctionDef",
+          "score": 11.882024251608403
+        }
+      ]
+    },
+    {
+      "path": "src/flask/config.py",
+      "score": 80.505,
+      "symbols": [
+        {
+          "name": "Config",
+          "start": 29,
+          "end": 343,
+          "kind": "ClassDef",
+          "score": 25.77220215189718
+        },
+        {
+          "name": "Config.from_prefixed_env",
+          "start": 101,
+          "end": 163,
+          "kind": "FunctionDef",
+          "score": 17.513838620564997
+        },
+        {
+          "name": "Config.from_pyfile",
+          "start": 165,
+          "end": 192,
+          "kind": "FunctionDef",
+          "score": 16.608579609974814
+        },
+        {
+          "name": "Config.from_file",
+          "start": 232,
+          "end": 278,
+          "kind": "FunctionDef",
+          "score": 14.434217432795599
+        },
+        {
+          "name": "Config.get_namespace",
+          "start": 299,
+          "end": 340,
+          "kind": "FunctionDef",
+          "score": 14.378247786107812
+        }
+      ]
+    },
+    {
+      "path": "src/flask/ctx.py",
+      "score": 65.323,
+      "symbols": [
+        {
+          "name": "_AppCtxGlobals",
+          "start": 25,
+          "end": 110,
+          "kind": "ClassDef",
+          "score": 18.303095236673045
+        },
+        {
+          "name": "RequestContext",
+          "start": 278,
+          "end": 438,
+          "kind": "ClassDef",
+          "score": 17.14912796012866
+        },
+        {
+          "name": "has_request_context",
+          "start": 187,
+          "end": 216,
+          "kind": "FunctionDef",
+          "score": 15.255806379049156
+        },
+        {
+          "name": "_AppCtxGlobals.setdefault",
+          "start": 88,
+          "end": 98,
+          "kind": "FunctionDef",
+          "score": 12.166574588430228
+        },
+        {
+          "name": "RequestContext.pop",
+          "start": 385,
+          "end": 420,
+          "kind": "FunctionDef",
+          "score": 10.045604577179603
+        }
+      ]
+    }
+  ],
+  "calls": [
+    {
+      "prompt_sha256": "b256a38fa013561f8361bdd9f032c9700a1dfb16fe34ec16c9d988e1d17040de",
+      "input_tokens": 1302,
+      "output_tokens": 413,
+      "seconds": 9.468,
+      "done_reason": "stop",
+      "response": "{\n  \"targets\": [\n    {\n      \"path\": \"src/flask/cli.py\",\n      \"symbol\": \"routes_command\"\n    },\n    {\n      \"path\": \"src/flask/blueprints.py\",\n      \"symbol\": \"Blueprint\"\n    }\n  ]\n}",
+      "call": 1,
+      "stage": "localization"
+    },
+    {
+      "prompt_sha256": "140ac46525986435de827c4bfad33037e72c782e1850bc50832b5a389f4a68f6",
+      "input_tokens": 3068,
+      "output_tokens": 848,
+      "seconds": 20.027,
+      "done_reason": "stop",
+      "response": "FILE: src/flask/cli.py\n<<<<<<< SEARCH\n    headers = (\"Endpoint\", \"Methods\", \"Rule\")\n    widths = (\n        max(len(rule.endpoint) for rule in rules),\n        max(len(methods) for methods in rule_methods),\n        max(len(rule.rule) for rule in rules),\n    )\n    widths = [max(len(h), w) for h, w in zip(headers, widths)]\n    row = \"{{0:<{0}}}  {{1:<{1}}}  {{2:<{2}}}\".format(*widths)\n\n    click.echo(row.format(*headers).strip())\n    click.echo(row.format(*(\"-\" * width for width in widths)))\n\n    for rule, methods in zip(rules, rule_methods):\n        click.echo(row.format(rule.endpoint, methods, rule.rule).rstrip())\n=======\n    # Get the server name (domain) from the app\n    server_name = current_app.config.get(\"SERVER_NAME\", \"localhost\")\n    \n    headers = (\"Domain\", \"Endpoint\", \"Methods\", \"Rule\")\n    widths = (\n        max(len(server_name), 10),  # Domain column width\n        max(len(rule.endpoint) for rule in rules),\n        max(len(methods) for methods in rule_methods),\n        max(len(rule.rule) for rule in rules),\n    )\n    widths = [max(len(h), w) for h, w in zip(headers, widths)]\n    row = \"{{0:<{0}}}  {{1:<{1}}}  {{2:<{2}}}  {{3:<{3}}}\".format(*widths)\n\n    click.echo(row.format(*headers).strip())\n    click.echo(row.format(*(\"-\" * width for width in widths)))\n\n    for rule, methods in zip(rules, rule_methods):\n        # Get subdomain from the rule if available\n        subdomain = rule.subdomain\n        if subdomain:\n            domain = f\"{subdomain}.{server_name}\"\n        else:\n            domain = server_name\n        click.echo(row.format(domain, rule.endpoint, methods, rule.rule).rstrip())\n>>>>>>> REPLACE",
+      "call": 2,
+      "stage": "editing"
+    }
+  ],
+  "validation_error": null,
+  "changed_files": [
+    "src/flask/cli.py"
+  ]
+}

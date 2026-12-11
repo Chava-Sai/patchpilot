@@ -1,0 +1,7 @@
+{
+  "canonical_fields_match": true,
+  "reference_or_test_fields_in_agent_input": false,
+  "agent_input_sha256": "483d466d7b25c78c5f4ed3143c3808a71337a607f2a74ec86820680c3d993f04",
+  "manifest_sha256": "01866219f0c3589bb7a8c930e6f0411922a0f638c44dc18b0952accb20c0a53f",
+  "issues": 4
+}

@@ -1,0 +1,452 @@
+{
+  "source_context": {
+    "src/_pytest/outcomes.py": {
+      "sha256": "42a1532f74336a4b14bce6f59cec19c33fad0316be84e7dd74144aced4745033",
+      "total_lines": 232,
+      "blocks": [
+        {
+          "start_line": 1,
+          "end_line": 25,
+          "source": "\"\"\"Exception classes and constants handling test outcomes as well as\nfunctions creating them.\"\"\"\nimport sys\nfrom typing import Any\nfrom typing import Callable\nfrom typing import cast\nfrom typing import Optional\nfrom typing import Type\nfrom typing import TypeVar\n\nTYPE_CHECKING = False  # Avoid circular import through compat.\n\nif TYPE_CHECKING:\n    from typing import NoReturn\n    from typing_extensions import Protocol\nelse:\n    # typing.Protocol is only available starting from Python 3.8. It is also\n    # available from typing_extensions, but we don't want a runtime dependency\n    # on that. So use a dummy runtime implementation.\n    from typing import Generic\n\n    Protocol = Generic\n\n\nclass OutcomeException(BaseException):\n"
+        },
+        {
+          "start_line": 48,
+          "end_line": 70,
+          "source": "TEST_OUTCOME = (OutcomeException, Exception)\n\n\nclass Skipped(OutcomeException):\n    # XXX hackish: on 3k we fake to live in the builtins\n    # in order to have Skipped exception printing shorter/nicer\n    __module__ = \"builtins\"\n\n    def __init__(\n        self,\n        msg: Optional[str] = None,\n        pytrace: bool = True,\n        allow_module_level: bool = False,\n        *,\n        _use_item_location: bool = False,\n    ) -> None:\n        OutcomeException.__init__(self, msg=msg, pytrace=pytrace)\n        self.allow_module_level = allow_module_level\n        # If true, the skip location is reported as the item's location,\n        # instead of the place that raises the exception/calls skip().\n        self._use_item_location = _use_item_location\n\n\n"
+        },
+        {
+          "start_line": 120,
+          "end_line": 146,
+          "source": "    raise Exit(msg, returncode)\n\n\n@_with_exception(Skipped)\ndef skip(msg: str = \"\", *, allow_module_level: bool = False) -> \"NoReturn\":\n    \"\"\"Skip an executing test with the given message.\n\n    This function should be called only during testing (setup, call or teardown) or\n    during collection by using the ``allow_module_level`` flag.  This function can\n    be called in doctests as well.\n\n    :param bool allow_module_level:\n        Allows this function to be called at module level, skipping the rest\n        of the module. Defaults to False.\n\n    .. note::\n        It is better to use the :ref:`pytest.mark.skipif ref` marker when\n        possible to declare a test to be skipped under certain conditions\n        like mismatching platforms or dependencies.\n        Similarly, use the ``# doctest: +SKIP`` directive (see `doctest.SKIP\n        <https://docs.python.org/3/library/how-to/doctest.html#doctest.SKIP>`_)\n        to skip a doctest statically.\n    \"\"\"\n    __tracebackhide__ = True\n    raise Skipped(msg=msg, allow_module_level=allow_module_level)\n\n\n"
+        }
+      ]
+    },
+    "src/_pytest/skipping.py": {
+      "sha256": "3368efe1afb4c30a19ec9456a8b50442150f1969c42b516da2540940c7410cfe",
+      "total_lines": 296,
+      "blocks": [
+        {
+          "start_line": 1,
+          "end_line": 25,
+          "source": "\"\"\"Support for skip/xfail functions and markers.\"\"\"\nimport os\nimport platform\nimport sys\nimport traceback\nfrom collections.abc import Mapping\nfrom typing import Generator\nfrom typing import Optional\nfrom typing import Tuple\nfrom typing import Type\n\nimport attr\n\nfrom _pytest.config import Config\nfrom _pytest.config import hookimpl\nfrom _pytest.config.argparsing import Parser\nfrom _pytest.mark.structures import Mark\nfrom _pytest.nodes import Item\nfrom _pytest.outcomes import fail\nfrom _pytest.outcomes import skip\nfrom _pytest.outcomes import xfail\nfrom _pytest.reports import BaseReport\nfrom _pytest.runner import CallInfo\nfrom _pytest.store import StoreKey\n\n"
+        },
+        {
+          "start_line": 43,
+          "end_line": 84,
+          "source": "    )\n\n\ndef pytest_configure(config: Config) -> None:\n    if config.option.runxfail:\n        # yay a hack\n        import pytest\n\n        old = pytest.xfail\n        config._cleanup.append(lambda: setattr(pytest, \"xfail\", old))\n\n        def nop(*args, **kwargs):\n            pass\n\n        nop.Exception = xfail.Exception  # type: ignore[attr-defined]\n        setattr(pytest, \"xfail\", nop)\n\n    config.addinivalue_line(\n        \"markers\",\n        \"skip(reason=None): skip the given test function with an optional reason. \"\n        'Example: skip(reason=\"no way of currently testing this\") skips the '\n        \"test.\",\n    )\n    config.addinivalue_line(\n        \"markers\",\n        \"skipif(condition, ..., *, reason=...): \"\n        \"skip the given test function if any of the conditions evaluate to True. \"\n        \"Example: skipif(sys.platform == 'win32') skips the test if we are on the win32 platform. \"\n        \"See https://docs.pytest.org/en/stable/reference/reference.html#pytest-mark-skipif\",\n    )\n    config.addinivalue_line(\n        \"markers\",\n        \"xfail(condition, ..., *, reason=..., run=True, raises=None, strict=xfail_strict): \"\n        \"mark the test function as an expected failure if any of the conditions \"\n        \"evaluate to True. Optionally specify a reason for better reporting \"\n        \"and run=False if you don't even want to execute the test function. \"\n        \"If only specific exception(s) are expected, you can list them in \"\n        \"raises, and if the test fails in other ways, it will be reported as \"\n        \"a true failure. See https://docs.pytest.org/en/stable/reference/reference.html#pytest-mark-xfail\",\n    )\n\n\n"
+        },
+        {
+          "start_line": 164,
+          "end_line": 194,
+          "source": "    reason = attr.ib(type=str, default=\"unconditional skip\")\n\n\ndef evaluate_skip_marks(item: Item) -> Optional[Skip]:\n    \"\"\"Evaluate skip and skipif marks on item, returning Skip if triggered.\"\"\"\n    for mark in item.iter_markers(name=\"skipif\"):\n        if \"condition\" not in mark.kwargs:\n            conditions = mark.args\n        else:\n            conditions = (mark.kwargs[\"condition\"],)\n\n        # Unconditional.\n        if not conditions:\n            reason = mark.kwargs.get(\"reason\", \"\")\n            return Skip(reason)\n\n        # If any of the conditions are true.\n        for condition in conditions:\n            result, reason = evaluate_condition(item, mark, condition)\n            if result:\n                return Skip(reason)\n\n    for mark in item.iter_markers(name=\"skip\"):\n        try:\n            return Skip(*mark.args, **mark.kwargs)\n        except TypeError as e:\n            raise TypeError(str(e) + \" - maybe you meant pytest.mark.skipif?\") from None\n\n    return None\n\n\n"
+        }
+      ]
+    }
+  },
+  "targets": [
+    {
+      "path": "src/_pytest/outcomes.py",
+      "symbol": "skip"
+    },
+    {
+      "path": "src/_pytest/skipping.py",
+      "symbol": "pytest_configure"
+    }
+  ],
+  "ranking": [
+    {
+      "path": "src/_pytest/outcomes.py",
+      "score": 432.057,
+      "symbols": [
+        {
+          "name": "skip",
+          "start": 123,
+          "end": 144,
+          "kind": "FunctionDef",
+          "score": 268.7627348229283
+        },
+        {
+          "name": "Skipped",
+          "start": 51,
+          "end": 68,
+          "kind": "ClassDef",
+          "score": 87.19120942656707
+        },
+        {
+          "name": "Skipped.__init__",
+          "start": 56,
+          "end": 68,
+          "kind": "FunctionDef",
+          "score": 86.307543922009
+        },
+        {
+          "name": "importorskip",
+          "start": 180,
+          "end": 232,
+          "kind": "FunctionDef",
+          "score": 77.03483016616897
+        },
+        {
+          "name": "OutcomeException",
+          "start": 25,
+          "end": 45,
+          "kind": "ClassDef",
+          "score": 24.39364596702062
+        }
+      ]
+    },
+    {
+      "path": "src/_pytest/python_api.py",
+      "score": 299.769,
+      "symbols": [
+        {
+          "name": "raises",
+          "start": 779,
+          "end": 926,
+          "kind": "FunctionDef",
+          "score": 196.47534776733335
+        },
+        {
+          "name": "raises",
+          "start": 760,
+          "end": 766,
+          "kind": "FunctionDef",
+          "score": 156.8511599115861
+        },
+        {
+          "name": "raises",
+          "start": 769,
+          "end": 776,
+          "kind": "FunctionDef",
+          "score": 156.29105843110355
+        },
+        {
+          "name": "approx",
+          "start": 512,
+          "end": 725,
+          "kind": "FunctionDef",
+          "score": 37.177461327194614
+        },
+        {
+          "name": "RaisesContext",
+          "start": 933,
+          "end": 967,
+          "kind": "ClassDef",
+          "score": 25.59434318187032
+        }
+      ]
+    },
+    {
+      "path": "src/_pytest/python.py",
+      "score": 202.083,
+      "symbols": [
+        {
+          "name": "Module._importtestmodule",
+          "start": 572,
+          "end": 617,
+          "kind": "FunctionDef",
+          "score": 91.85110408283391
+        },
+        {
+          "name": "Module",
+          "start": 494,
+          "end": 617,
+          "kind": "ClassDef",
+          "score": 61.776716864028955
+        },
+        {
+          "name": "Metafunc",
+          "start": 949,
+          "end": 1259,
+          "kind": "ClassDef",
+          "score": 28.30785551843876
+        },
+        {
+          "name": "pytest_pycollect_makeitem",
+          "start": 217,
+          "end": 249,
+          "kind": "FunctionDef",
+          "score": 27.146505456633594
+        },
+        {
+          "name": "Metafunc._validate_ids",
+          "start": 1152,
+          "end": 1187,
+          "kind": "FunctionDef",
+          "score": 26.745488644507216
+        }
+      ]
+    },
+    {
+      "path": "bench/skip.py",
+      "score": 201.539,
+      "symbols": [
+        {
+          "name": "test_foo",
+          "start": 6,
+          "end": 9,
+          "kind": "FunctionDef",
+          "score": 170.97391640092235
+        }
+      ]
+    },
+    {
+      "path": "bench/manyparam.py",
+      "score": 177.152,
+      "symbols": [
+        {
+          "name": "foo",
+          "start": 4,
+          "end": 6,
+          "kind": "FunctionDef",
+          "score": 158.33505157320303
+        },
+        {
+          "name": "test_it",
+          "start": 9,
+          "end": 10,
+          "kind": "FunctionDef",
+          "score": 6.999762184959418
+        },
+        {
+          "name": "test_it2",
+          "start": 13,
+          "end": 14,
+          "kind": "FunctionDef",
+          "score": 6.999762184959418
+        }
+      ]
+    },
+    {
+      "path": "src/_pytest/config/__init__.py",
+      "score": 170.225,
+      "symbols": [
+        {
+          "name": "PytestPluginManager",
+          "start": 334,
+          "end": 736,
+          "kind": "ClassDef",
+          "score": 47.529954618871464
+        },
+        {
+          "name": "Config",
+          "start": 844,
+          "end": 1553,
+          "kind": "ClassDef",
+          "score": 40.46151791673516
+        },
+        {
+          "name": "PytestPluginManager._check_non_top_pytest_plugins",
+          "start": 606,
+          "end": 625,
+          "kind": "FunctionDef",
+          "score": 30.093082005392468
+        },
+        {
+          "name": "PytestPluginManager.__init__",
+          "start": 344,
+          "end": 385,
+          "kind": "FunctionDef",
+          "score": 26.687617614961848
+        },
+        {
+          "name": "PytestPluginManager.import_plugin",
+          "start": 701,
+          "end": 736,
+          "kind": "FunctionDef",
+          "score": 25.983619630705018
+        }
+      ]
+    },
+    {
+      "path": "src/_pytest/mark/structures.py",
+      "score": 168.091,
+      "symbols": [
+        {
+          "name": "MarkGenerator",
+          "start": 469,
+          "end": 538,
+          "kind": "ClassDef",
+          "score": 60.21960123028499
+        },
+        {
+          "name": "MarkGenerator.__getattr__",
+          "start": 499,
+          "end": 538,
+          "kind": "FunctionDef",
+          "score": 44.88906543959562
+        },
+        {
+          "name": "store_mark",
+          "start": 392,
+          "end": 400,
+          "kind": "FunctionDef",
+          "score": 39.63909936528335
+        },
+        {
+          "name": "MarkDecorator",
+          "start": 272,
+          "end": 366,
+          "kind": "ClassDef",
+          "score": 33.81119856187064
+        },
+        {
+          "name": "get_empty_parameterset_mark",
+          "start": 49,
+          "end": 75,
+          "kind": "FunctionDef",
+          "score": 28.154707080925988
+        }
+      ]
+    },
+    {
+      "path": "src/_pytest/skipping.py",
+      "score": 159.618,
+      "symbols": [
+        {
+          "name": "pytest_configure",
+          "start": 46,
+          "end": 82,
+          "kind": "FunctionDef",
+          "score": 74.31872131340799
+        },
+        {
+          "name": "evaluate_skip_marks",
+          "start": 167,
+          "end": 192,
+          "kind": "FunctionDef",
+          "score": 57.305939018949566
+        },
+        {
+          "name": "evaluate_condition",
+          "start": 85,
+          "end": 157,
+          "kind": "FunctionDef",
+          "score": 47.44394754981651
+        },
+        {
+          "name": "evaluate_xfail_marks",
+          "start": 205,
+          "end": 227,
+          "kind": "FunctionDef",
+          "score": 28.131295148955388
+        },
+        {
+          "name": "pytest_runtest_makereport",
+          "start": 262,
+          "end": 287,
+          "kind": "FunctionDef",
+          "score": 26.834076514242845
+        }
+      ]
+    },
+    {
+      "path": "src/_pytest/assertion/rewrite.py",
+      "score": 132.967,
+      "symbols": [
+        {
+          "name": "AssertionRewriter.run",
+          "start": 682,
+          "end": 764,
+          "kind": "FunctionDef",
+          "score": 38.95312979759464
+        },
+        {
+          "name": "AssertionRewritingHook",
+          "start": 56,
+          "end": 276,
+          "kind": "ClassDef",
+          "score": 29.69686969415837
+        },
+        {
+          "name": "AssertionRewriter",
+          "start": 611,
+          "end": 1100,
+          "kind": "ClassDef",
+          "score": 28.082377326176484
+        },
+        {
+          "name": "AssertionRewritingHook.exec_module",
+          "start": 130,
+          "end": 170,
+          "kind": "FunctionDef",
+          "score": 27.59646045714314
+        },
+        {
+          "name": "get_cache_dir",
+          "start": 1125,
+          "end": 1136,
+          "kind": "FunctionDef",
+          "score": 23.560471832814276
+        }
+      ]
+    },
+    {
+      "path": "src/_pytest/pathlib.py",
+      "score": 123.045,
+      "symbols": [
+        {
+          "name": "insert_missing_modules",
+          "start": 593,
+          "end": 610,
+          "kind": "FunctionDef",
+          "score": 40.6156842646818
+        },
+        {
+          "name": "module_name_from_path",
+          "start": 572,
+          "end": 590,
+          "kind": "FunctionDef",
+          "score": 26.54829353996114
+        },
+        {
+          "name": "fnmatch_ex",
+          "start": 388,
+          "end": 421,
+          "kind": "FunctionDef",
+          "score": 23.8336436691403
+        },
+        {
+          "name": "import_path",
+          "start": 454,
+          "end": 555,
+          "kind": "FunctionDef",
+          "score": 23.215411905727898
+        },
+        {
+          "name": "ImportPathMismatchError",
+          "start": 445,
+          "end": 451,
+          "kind": "ClassDef",
+          "score": 20.371814462066144
+        }
+      ]
+    }
+  ],
+  "calls": [
+    {
+      "prompt_sha256": "300b1d72c47e16ce00b1aabd00b020f5bead74f54ad8977040cbe3b20617514c",
+      "input_tokens": 1640,
+      "output_tokens": 538,
+      "seconds": 12.967,
+      "done_reason": "stop",
+      "response": "{\n  \"targets\": [\n    {\n      \"path\": \"src/_pytest/outcomes.py\",\n      \"symbol\": \"skip\"\n    },\n    {\n      \"path\": \"src/_pytest/skipping.py\",\n      \"symbol\": \"pytest_configure\"\n    }\n  ]\n}",
+      "call": 1,
+      "stage": "localization"
+    },
+    {
+      "prompt_sha256": "5642a817c495e0309bf845e0f7420a8964a16602b0129dbb6947e085ea0d2580",
+      "input_tokens": 2300,
+      "output_tokens": 1327,
+      "seconds": 26.768,
+      "done_reason": "stop",
+      "response": "FILE: src/_pytest/outcomes.py\n<<<<<<< SEARCH\n@_with_exception(Skipped)\ndef skip(msg: str = \"\", *, allow_module_level: bool = False) -> \"NoReturn\":\n    \"\"\"Skip an executing test with the given message.\n\n    This function should be called only during testing (setup, call or teardown) or\n    during collection by using the ``allow_module_level`` flag.  This function can\n    be called in doctests as well.\n\n    :param bool allow_module_level:\n        Allows this function to be called at module level, skipping the rest\n        of the module. Defaults to False.\n\n    .. note::\n        It is better to use the :ref:`pytest.mark.skipif ref` marker when\n        possible to declare a test to be skipped under certain conditions\n        like mismatching platforms or dependencies.\n        Similarly, use the ``# doctest: +SKIP`` directive (see `doctest.SKIP\n        <https://docs.python.org/3/library/how-to/doctest.html#doctest.SKIP>`_)\n        to skip a doctest statically.\n    \"\"\"\n    __tracebackhide__ = True\n    raise Skipped(msg=msg, allow_module_level=allow_module_level)\n=======\n@_with_exception(Skipped)\ndef skip(msg: str = \"\", *, allow_module_level: bool = False) -> \"NoReturn\":\n    \"\"\"Skip an executing test with the given message.\n\n    This function should be called only during testing (setup, call or teardown) or\n    during collection by using the ``allow_module_level`` flag.  This function can\n    be called in doctests as well.\n\n    :param bool allow_module_level:\n        Allows this function to be called at module level, skipping the rest\n        of the module. Defaults to False.\n\n    .. note::\n        It is better to use the :ref:`pytest.mark.skipif ref` marker when\n        possible to declare a test to be skipped under certain conditions\n        like mismatching platforms or dependencies.\n        Similarly, use the ``# doctest: +SKIP`` directive (see `doctest.SKIP\n        <https://docs.python.org/3/library/how-to/doctest.html#doctest.SKIP>`_)\n        to skip a doctest statically.\n    \"\"\"\n    __tracebackhide__ = True\n    raise Skipped(msg=msg, allow_module_level=allow_module_level)\n\n\ndef skip_module(msg: str = \"\", *, reason: Optional[str] = None) -> \"NoReturn\":\n    \"\"\"Skip the entire module with the given message.\n\n    This is a convenience function for skipping at module level.\n    It is equivalent to calling :func:`skip` with ``allow_module_level=True``.\n\n    :param msg:\n        The message to display when the module is skipped.\n    :param reason:\n        An optional reason for the skip (deprecated, use msg instead).\n\n    .. note::\n        It is better to use the :ref:`pytest.mark.skipif ref` marker when\n        possible to declare a test to be skipped under certain conditions\n        like mismatching platforms or dependencies.\n        Similarly, use the ``# doctest: +SKIP`` directive (see `doctest.SKIP\n        <https://docs.python.org/3/library/how-to/doctest.html#doctest.SKIP>`_)\n        to skip a doctest statically.\n    \"\"\"\n    __tracebackhide__ = True\n    raise Skipped(msg=msg, allow_module_level=True)\n>>>>>>> REPLACE",
+      "call": 2,
+      "stage": "editing"
+    }
+  ],
+  "validation_error": null,
+  "changed_files": [
+    "src/_pytest/outcomes.py"
+  ]
+}
