@@ -1150,8 +1150,7 @@ function App() {
                 ))}
               </dl>
               <p className="results-limit">
-                Development tasks, not a held-out benchmark. The full research
-                project is unfinished.
+                Development tasks, separate from the frozen real-issue study.
               </p>
               <div className="details-links">
                 <a className="quiet-link" href="/project-status.html">
@@ -1177,6 +1176,8 @@ function App() {
           <div>
             <a href="/project-guide.html">Project guide</a>
             <a href="/project-status.html">Project status</a>
+            <a href="/research-report.html">Research report</a>
+            <a href="https://github.com/Chava-Sai/patchpilot">Source code</a>
             <a href="https://github.com/SWE-bench/SWE-bench">SWE-bench</a>
           </div>
         </div>

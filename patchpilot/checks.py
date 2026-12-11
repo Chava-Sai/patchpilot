@@ -1,6 +1,7 @@
 """Publish finite verification evidence on the exact draft commit, never merge."""
 import hashlib
 import re
+import os
 from datetime import datetime, timezone
 from . import github
 
@@ -30,9 +31,11 @@ def publish_checks(run):
     source = base64.b64decode(file['content']).decode()
     if source != run['candidate_source'] or hashlib.sha256(source.encode()).hexdigest() != run['candidate_sha256']:
         raise ValueError('Draft source differs from the verified candidate')
-    existing = github.api(f'/repos/{repo}/commits/{sha}/check-runs?check_name=PatchPilot%20%2F%20independent%20verification&per_page=100')
+    app_id=os.environ.get('GITHUB_APP_ID')
+    suffix=('&app_id='+app_id) if app_id else ''
+    existing = github.api(f'/repos/{repo}/commits/{sha}/check-runs?check_name=PatchPilot%20%2F%20independent%20verification&per_page=100'+suffix)
     for check in existing.get('check_runs', []):
-        if check.get('external_id') == run['id']:
+        if check.get('external_id') == run['id'] and (not app_id or str(check.get('app',{}).get('id')) == app_id):
             run['check_run_url'] = check['html_url']
             return run
     rows = '\n'.join(f'- {e["label"]}: ' + ('expected failure' if i == 0 else 'passed') for i, e in enumerate(events))

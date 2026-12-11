@@ -14,7 +14,9 @@ config={'apiVersion':'v1','kind':'Config','clusters':[{'name':'patchpilot','clus
     'contexts':[{'name':'patchpilot-controller','context':{'cluster':'patchpilot','user':'controller','namespace':'patchpilot'}}],
     'current-context':'patchpilot-controller'}
 path=Path('.patchpilot/controller.kubeconfig')
-fd=os.open(path,os.O_WRONLY|os.O_CREAT|os.O_TRUNC,0o600)
+temporary=path.with_suffix('.tmp')
+fd=os.open(temporary,os.O_WRONLY|os.O_CREAT|os.O_TRUNC,0o600)
 with os.fdopen(fd,'w') as f:json.dump(config,f)
-path.chmod(0o600)
+temporary.chmod(0o600)
+temporary.replace(path)
 print('Created namespace-only controller credentials, valid for up to 24 hours.')

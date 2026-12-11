@@ -32,10 +32,8 @@ def label(number, terminal):
 def heartbeat(identifier, stop):
     while not stop.wait(15):
         with connect() as con:
-            row=con.execute('SELECT data FROM runs WHERE id=?',(identifier,)).fetchone()
-            if row:
-                run=json.loads(row[0]);run['heartbeat_at']=time.time()
-                con.execute('UPDATE runs SET data=? WHERE id=?',(json.dumps(run),identifier))
+            # Atomic field update cannot overwrite a newer terminal snapshot.
+            con.execute("UPDATE runs SET data=json_set(data,'$.heartbeat_at',?) WHERE id=? AND json_extract(data,'$.status')='running'",(time.time(),identifier))
 
 
 def recover(number, reason):

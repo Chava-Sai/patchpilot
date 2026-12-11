@@ -38,7 +38,7 @@ The current three fixtures are development material. A frozen list of familiar t
 
 ## Remaining milestones
 
-1. **Installed controlled App:** registration, repository-only installation, real Vercel webhook delivery, App authentication and bot-created draft PR are verified. Checks publishing is still future work; see DEPLOYMENT.md.
+1. **Installed controlled App:** registration, repository-only installation, real Vercel webhook delivery, App authentication and bot-created draft PR are verified. Exact-source Check runs and annotations are verified; see DEPLOYMENT.md.
 2. **Execution boundary:** network-policy enforcement, namespace-only controller RBAC, bounded host capture, runner termination and controlled-source rejection tests are implemented. Expand adversarial evaluation before broadening beyond the controlled language; hostile arbitrary repositories remain disabled.
 3. **Reliable service:** durable task claims, retry and cancellation policy, authentication, HTTPS ingress, rate limits, secret rotation, and OpenTelemetry export. The current loopback server is a development tool.
 4. **Repository breadth:** isolated checkout/build adapters, immutable environments, validated repository-specific commands and official SWE-bench evaluation. Do not let issue text choose arbitrary host commands.
@@ -50,3 +50,7 @@ The current three fixtures are development material. A frozen list of familiar t
 Built a local AI software repair workbench using Ollama, signed GitHub webhook intake, Docker and Kubernetes verification, persistent patch evidence, and draft PR publication with mandatory human review. Validated a controlled three-task development pilot and a real private GitHub sample issue.
 
 The public site and installed controlled App are deployed; do not claim an always-on cloud repair worker, human acceptance, broad repository repair, or SWE-bench performance.
+
+## Completed engineering and frozen study
+
+See PROJECT_STATUS.md for the current implementation audit and reports/swebench-2026-12-11/REPORT.md for the separate real-issue evaluation. The source is public at https://github.com/Chava-Sai/patchpilot; hosted CI is verified. OTLP traces, cooperative cancellation, heartbeat leases, explicit recovery and a macOS login service are implemented. A source-checked literature review is in LITERATURE_REVIEW.md.

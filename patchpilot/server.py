@@ -164,7 +164,7 @@ class Handler(BaseHTTPRequestHandler):
         # Serve only the compiled UI and its public assets. Never resolve workspace files.
         ui = ROOT / 'web' / 'dist'
         route = unquote(urlsplit(self.path).path)
-        if ui.exists() and (route == '/' or route.startswith(('/assets/','/fonts/','/images/','/taste/')) or route in ('/evidence.json','/favicon.svg','/project-guide.html','/project-status.html','/testing-guide.html','/project-docs.css','/social-card.png')):
+        if ui.exists() and (route == '/' or route.startswith(('/assets/','/fonts/','/images/','/taste/')) or route in ('/evidence.json','/favicon.svg','/project-guide.html','/project-status.html','/testing-guide.html','/research-report.html','/project-docs.css','/social-card.png')):
             target = (ui / ('index.html' if route == '/' else route.lstrip('/'))).resolve()
             if target.is_relative_to(ui.resolve()) and target.is_file():
                 mime = mimetypes.guess_type(target.name)[0] or 'application/octet-stream'

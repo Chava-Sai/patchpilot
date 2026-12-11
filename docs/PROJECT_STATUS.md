@@ -1,38 +1,38 @@
-# Project status — 10 December 2026
+# Project status — 11 December 2026
 
-The controlled prototype works; the complete original research product remains unfinished.
+The controlled App engineering milestone is implemented and deployed. The broader goal of a dependable general software-repair agent is not complete. The frozen study records negative results and evaluator-control limitations rather than claiming successful general repair.
 
-- Public demonstration: https://patchpilot-chava-sai.vercel.app/
-- Detailed completion audit: https://patchpilot-chava-sai.vercel.app/project-status.html
-- Complete system explanation: https://patchpilot-chava-sai.vercel.app/project-guide.html
-- Test-case preparation: https://patchpilot-chava-sai.vercel.app/testing-guide.html
+- Live demonstration: https://patchpilot-chava-sai.vercel.app/
+- Full source: https://github.com/Chava-Sai/patchpilot
+- Completion audit: https://patchpilot-chava-sai.vercel.app/project-status.html
+- Research report: reports/swebench-2026-12-11/REPORT.md
 
-## Where the source lives
+## Completed and verified
 
-The full source is in the local Patch Pilot workspace. It is not currently a Git repository. GitHub contains the private patchpilot-sample demonstration repository, not the full project source.
-
-| Part | Location |
+| Deliverable | Evidence |
 | --- | --- |
-| React interface | frontend/src |
-| Public guide generator | scripts/build_project_pages.py |
-| Repair pipeline, App client and local service | patchpilot |
-| Hosted receiver and curated deployment assets | deploy/vercel |
-| Container and Kubernetes configuration | deploy |
-| Sample repository source | examples/sample_repo |
-| Verification scripts and pilot runner | scripts |
-| Automated tests and CI workflow | tests, .github/workflows/ci.yml |
-| Raw measurements and reports | reports |
-| Product and research documentation | docs, PRODUCT.md, DESIGN.md |
-| Private credentials and local state | Ignored .patchpilot directory; never deploy or publish it |
+| Installable private GitHub App and sample | Selected-repository installation; real signed production webhook |
+| Container repair path | Local Ollama → Kubernetes; original reproduction failure, passing baseline and candidate checks |
+| Human-controlled delivery | Draft-only PR; exact-source Check run and line annotation; unmerged |
+| Recovery | Durable cancellation, heartbeat leases, single-worker lock and explicit audited recovery |
+| Traces | OTLP JSON export received by local Jaeger with five linked spans |
+| Deployment | Free Vercel frontend/receiver; supervised macOS login worker |
+| Source and CI | Public source, credential scan, pinned CI actions and verified hosted workflow |
+| Timing | Fresh issue:52.393s from issue creation to terminal, including delivery/queue;16.264s repair execution |
+| Research artifacts | Frozen four-issue selection, model digest/configuration, official evaluator, baseline/positive controls, retained failures and literature context |
+| Review preparation | Owner review sheet and separate AI technical review; no fabricated human judgments |
 
-## Still required
+## What remains a real limitation
 
-1. Publish full source after a secret/publication review and verify hosted CI.
-2. Add GitHub Checks integration and public installation/onboarding if broader availability is intended.
-3. Extend beyond the controlled sample using repository-specific isolated environments and stronger adversarial evaluation.
-4. Freeze a separate official evaluation set and compare predeclared repair/verification policies with uncertainty and retained failures.
-5. Obtain independent patch reviews and measure acceptance with pending counts.
-6. Measure complete receipt-to-terminal latency and attributable execution costs.
-7. Provision or choose a persistent worker strategy; current free operation depends on the owner's Mac.
+1. The frozen model produced no valid patch on four real issues. Localization, structured editing and output reliability need further development on separate development issues, followed by a new evaluation. This cannot be replaced by another prompt on the same frozen tasks and labelled fresh evidence.
+2. Historical Requests tests exhibit certificate/environment failures even for reference fixes. Evaluator controls must be healthy before a comparative accuracy claim. See the report's control outcomes.
+3. Human acceptance is unmeasured. The owner delegated decisions to the assistant; an assistant review is not a human study. There are zero human-reviewed patches.
+4. Local inference API spend is$0. Hardware and electricity attribution are unknown; resource proxies are recorded, not called total cost.
+5. The login worker requires an awake connected Mac. Vercel does not run Ollama or Kubernetes. No always-on cloud host or paid service was provisioned.
+6. Production execution remains a controlled single-module contract. General hostile repositories, public multi-user compute and arbitrary installation scope remain disabled.
 
-The real local services were available during the audit: Ollama, Docker, Kubernetes and App authentication. Both sample pull requests remained open drafts and unmerged. A later service interruption can change availability; these are observations, not an uptime guarantee.
+The original research idea of adaptive verification remains a hypothesis. This implementation supplies a reproducible baseline and evidence pipeline; it does not establish novelty or the policy's benefit.
+
+## Source map
+
+React/TypeScript:frontend/src. Python pipeline/App/operations:patchpilot. Production receiver:deploy/vercel. Isolation/RBAC:deploy. Setup/evaluation/operation tools:scripts. Tests:tests. Reports:reports. Private keys, SQLite, controller credentials and raw private repository records stay in ignored local files.

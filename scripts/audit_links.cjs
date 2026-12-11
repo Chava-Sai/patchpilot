@@ -12,6 +12,7 @@ const fs = require("node:fs");
       "/project-guide.html",
       "/project-status.html",
       "/testing-guide.html",
+      "/research-report.html",
     ]) {
       const page = await context.newPage();
       page.on("pageerror", (e) => report.errors.push(e.message));

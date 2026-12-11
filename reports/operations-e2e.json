@@ -1,0 +1,23 @@
+{
+  "verified_at": 1796969986.72666,
+  "source": "real owner-opened issue through production Vercel webhook, login worker and Kubernetes",
+  "status": "ready_for_review",
+  "backend": "kubernetes",
+  "execution_seconds": 16.264,
+  "completion_seconds": 52.393,
+  "timing_scope": "issue creation to terminal; includes delivery and queue delay",
+  "test_outcomes": [
+    false,
+    true,
+    true,
+    true
+  ],
+  "draft": true,
+  "merged": false,
+  "check_conclusion": "success",
+  "check_commit_matches_draft": true,
+  "trace_spans_received": 5,
+  "human_review": "pending",
+  "api_cost_usd": 0,
+  "compute_cost_usd": null
+}

@@ -1,0 +1,54 @@
+{
+  "scope": "Frozen, metadata-selected four-issue real-software engineering study; not representative of all SWE-bench",
+  "manifest_sha256": "a9b1d29a0cfb1bb827babc0f84bf4b9fbc22a63817c86dee38107f0312b7fbb7",
+  "attempted": 4,
+  "resolved": 0,
+  "end_to_end_resolution_rate": 0.0,
+  "resolution_wilson_95_interval": [
+    0,
+    0.4898908364545973
+  ],
+  "generated_valid_patches": 0,
+  "generation_errors": 4,
+  "official_model_instances_completed": 0,
+  "regression_rate": null,
+  "evaluable_model_candidates": 0,
+  "unevaluable_model_attempts": 4,
+  "human_acceptance_rate": null,
+  "human_reviewed": 0,
+  "ai_technical_review_is_human": false,
+  "median_attempt_seconds": 35.820499999999996,
+  "timing_scope": "serial source retrieval + local generation + edit validation to terminal failure; excludes first-time environment builds and queue",
+  "api_cost_usd_per_attempt": 0,
+  "compute_cost_usd_per_attempt": null,
+  "resource_proxy": {
+    "input_tokens": 19716,
+    "output_tokens": 8435,
+    "total_attempt_wall_seconds": 144.033
+  },
+  "official_reports": {
+    "model": {
+      "total_instances": 4,
+      "completed_instances": 0,
+      "resolved_instances": 0,
+      "empty_patch_instances": 4,
+      "error_instances": 0
+    },
+    "baseline": {
+      "total_instances": 4,
+      "completed_instances": 4,
+      "resolved_instances": 0,
+      "empty_patch_instances": 0,
+      "error_instances": 0
+    },
+    "positive_control": {
+      "total_instances": 4,
+      "completed_instances": 4,
+      "resolved_instances": 2,
+      "empty_patch_instances": 0,
+      "error_instances": 0
+    }
+  },
+  "clean_accuracy_evaluation_valid": false,
+  "positive_control_scope": "Reference patches evaluate environment only; they are not PatchPilot model results and were never inference inputs"
+}

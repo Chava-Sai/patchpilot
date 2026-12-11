@@ -47,3 +47,15 @@ class OperationsTests(unittest.TestCase):
             self.assertEqual(span['parentSpanId'],spans[0]['spanId'])
             self.assertGreaterEqual(int(span['endTimeUnixNano']),int(span['startTimeUnixNano']))
         text=json.dumps(data);self.assertNotIn('PRIVATE_SOURCE',text);self.assertNotIn('PRIVATE_REPO',text)
+
+    def test_cancellation_during_final_check_cannot_become_ready(self):
+        calls=[]
+        def cancellation():
+            calls.append(1);return len(calls)>=10
+        run=attempt('mean-empty',should_cancel=cancellation)
+        self.assertEqual(len(run['events']),4)
+        self.assertEqual(run['status'],'cancelled')
+
+    def test_collector_cannot_send_trace_to_external_host(self):
+        from patchpilot.telemetry import send_trace
+        with self.assertRaises(ValueError):send_trace({},'https://example.com/v1/traces')

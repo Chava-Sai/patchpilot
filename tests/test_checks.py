@@ -37,3 +37,11 @@ class CheckTests(unittest.TestCase):
         run=self.record();responses=self.responses(run);responses[2]={'check_runs':[{'external_id':'run1','html_url':'https://github.com/check/1'}]}
         with patch('patchpilot.checks.github.api',side_effect=responses) as api:publish_checks(run)
         self.assertEqual(api.call_count,3)
+
+    @patch.dict(os.environ, {'GITHUB_APP_ID':'99'})
+    def test_same_external_id_from_other_app_is_not_reused(self):
+        run=self.record();responses=self.responses(run)
+        responses[2]={'check_runs':[{'external_id':'run1','html_url':'https://github.com/other/check','app':{'id':100}}]}
+        with patch('patchpilot.checks.github.api',side_effect=responses+[{'html_url':'https://github.com/own/check'}]) as api:publish_checks(run)
+        self.assertEqual(api.call_count,4)
+        self.assertEqual(run['check_run_url'],'https://github.com/own/check')
