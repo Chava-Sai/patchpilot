@@ -1,0 +1,10 @@
+{
+  "social-card.png": {
+    "type": "browser screenshot",
+    "source": "http://127.0.0.1:8765/?preview",
+    "subject": "Compact graphite PatchPilot review workspace with public controlled-development evidence",
+    "viewport": "1440x1000",
+    "date": "2026-12-11",
+    "contains_private_records": false
+  }
+}

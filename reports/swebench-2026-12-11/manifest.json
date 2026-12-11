@@ -1,0 +1,60 @@
+{
+  "dataset": "princeton-nlp/SWE-bench_Lite",
+  "dataset_revision": "6ec7bb89b9342f664a54a6e0a6ea6501d3437cc2",
+  "parquet_sha256": "7a21f37b8bc179c7db5beeb14e88ac538ba283455c776e6b2535bbfb6e3551b4",
+  "harness": "swebench==3.0.15",
+  "frozen_at": 1796968776.256214,
+  "selection": "first four sha256(patchpilot-eval-v1:instance_id) sorted from requests/flask repositories, chosen for bounded local dependency footprint",
+  "eligible_pool": 9,
+  "total_dataset": 300,
+  "excluded_by_scope": 291,
+  "attempts_per_issue": 1,
+  "model": "qwen2.5-coder:3b",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 8192,
+    "num_predict": 4096
+  },
+  "policies": [
+    "unchanged-source baseline",
+    "single-shot lexical-localization repair"
+  ],
+  "max_files": 3,
+  "max_source_characters": 18000,
+  "test_timeout_seconds": 600,
+  "max_parallel_evaluations": 1,
+  "gold_or_test_feedback_to_agent": false,
+  "issue_exposure": "Public issues may occur in model training; no private holdout claim",
+  "compute_cost": "unknown; API $0; report elapsed time and tokens as resource proxies",
+  "instances": [
+    {
+      "instance_id": "psf__requests-2317",
+      "repo": "psf/requests",
+      "base_commit": "091991be0da19de9108dbe5e3752917fea3d7fdc",
+      "problem_sha256": "9fdbda259c2e75551a5282e979edf4ca93ba378bee22df393fe02998991cfd1a",
+      "evaluation_test_patch_sha256": "ff283039874db19ea594bda54c2aa6812eb25fea9881e2517c4a143805cdb552"
+    },
+    {
+      "instance_id": "psf__requests-3362",
+      "repo": "psf/requests",
+      "base_commit": "36453b95b13079296776d11b09cab2567ea3e703",
+      "problem_sha256": "c892f19e423f708b6b873b60423fee993d206cb4813a408e3031c8ea494e51d6",
+      "evaluation_test_patch_sha256": "cbb63761e0d50033c347fb0847126632ba4c8848db8bd7f598e21d3998d5c260"
+    },
+    {
+      "instance_id": "psf__requests-2148",
+      "repo": "psf/requests",
+      "base_commit": "fe693c492242ae532211e0c173324f09ca8cf227",
+      "problem_sha256": "68364fcb5e168c51619a74fe0026d874a7f62dda4c796e61c9f9a9c808c56a6d",
+      "evaluation_test_patch_sha256": "ad6a641480a841a4e54349518842cde8e7562813178057e5cd8b44e9e8af8e27"
+    },
+    {
+      "instance_id": "pallets__flask-4045",
+      "repo": "pallets/flask",
+      "base_commit": "d8c37f43724cd9fb0870f77877b7c4c7e38a19e0",
+      "problem_sha256": "8a196755a30b6e9575830574d9ea5b392bbe7685ffd7fb91acba6d604f198fb0",
+      "evaluation_test_patch_sha256": "def1da53a3857f67b571f108abde6fcdac61da5c7820c0749fa7c487fe87a62a"
+    }
+  ]
+}

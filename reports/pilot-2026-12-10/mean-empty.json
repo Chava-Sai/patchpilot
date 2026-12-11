@@ -1,0 +1,62 @@
+{
+  "id": "12a1ae5a9772",
+  "case_id": "mean-empty",
+  "title": "Empty averages silently return zero",
+  "issue": "mean([]) must raise ValueError; nonempty inputs return their arithmetic mean.",
+  "strategy": "ollama",
+  "backend": "docker",
+  "model": "qwen2.5-coder:3b",
+  "kind": "ai",
+  "created_at": 1796893639.7440698,
+  "status": "ready_for_review",
+  "events": [
+    {
+      "label": "Original: reproduction test",
+      "span_id": "99f7e2c9d86e4235",
+      "offset_seconds": 0.017,
+      "passed": false,
+      "output": "test_0 (__main__.Checks.test_0) ... FAIL\n\n======================================================================\nFAIL: test_0 (__main__.Checks.test_0)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/work/checks.py\", line 5, in test_0\n    with self.assertRaises(ValueError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+      "seconds": 0.273
+    },
+    {
+      "label": "Original: regression tests",
+      "span_id": "58675bc4393c4deb",
+      "offset_seconds": 0.306,
+      "passed": true,
+      "output": "test_0 (__main__.Checks.test_0) ... ok\ntest_1 (__main__.Checks.test_1) ... ok\ntest_2 (__main__.Checks.test_2) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n",
+      "seconds": 0.235
+    },
+    {
+      "label": "Candidate: reproduction test",
+      "span_id": "f938d9a39e1a45e3",
+      "offset_seconds": 2.648,
+      "passed": true,
+      "output": "test_0 (__main__.Checks.test_0) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "seconds": 0.245
+    },
+    {
+      "label": "Candidate: regression tests",
+      "span_id": "9ba52b7d734a4efe",
+      "offset_seconds": 2.908,
+      "passed": true,
+      "output": "test_0 (__main__.Checks.test_0) ... ok\ntest_1 (__main__.Checks.test_1) ... ok\ntest_2 (__main__.Checks.test_2) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n",
+      "seconds": 0.232
+    }
+  ],
+  "patch": "--- a/candidate.py\n+++ b/candidate.py\n@@ -1,2 +1,4 @@\n def mean(values):\n-    return sum(values) / len(values) if values else 0\n+    if not values:\n+        raise ValueError('Input list is empty')\n+    return sum(values) / len(values)\n",
+  "api_cost_usd": 0,
+  "compute_cost_usd": null,
+  "review": "pending",
+  "tokens": {
+    "model_digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+    "input_tokens": 77,
+    "output_tokens": 39
+  },
+  "trace_id": "616afe793fc94ddba6f57c8da6f137e6",
+  "stage": "Completed",
+  "source_sha256": "50a825ee574abf95dd1ba5bb3a70bbb55a7fd307449dfe67a724b68f0718648b",
+  "seconds": 3.14,
+  "candidate_source": "def mean(values):\n    if not values:\n        raise ValueError('Input list is empty')\n    return sum(values) / len(values)\n",
+  "candidate_sha256": "938c4c5162565c7e14f245ede66f7094f69ce683971d42cb2c2a124c23103f65",
+  "regression": false
+}

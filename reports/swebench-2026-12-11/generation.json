@@ -1,0 +1,98 @@
+[
+  {
+    "instance_id": "psf__requests-2317",
+    "started_at": 1796968827.900217,
+    "api_cost_usd": 0,
+    "compute_cost_usd": null,
+    "source_paths": [
+      "requests/packages/urllib3/connectionpool.py",
+      "requests/utils.py",
+      "requests/cookies.py"
+    ],
+    "source_hashes": {
+      "requests/packages/urllib3/connectionpool.py": "5f9b156ed5e963800e8a9b481d2af1bbc80b868a506613b65d0e2c8813c4a089",
+      "requests/utils.py": "873b3ca5e33fee4a5bc9c01b135835a7ee1c01667eee7e84d7b5ada531ba5460",
+      "requests/cookies.py": "06330ab6b23c4d7403e68415793a18b64441175e3d788f395215ac046c2c25a7"
+    },
+    "prompt_sha256": "37d12f0924f9bc9a4b116f2ecfb257aed7e22a05d100aa64db6227dd8857ebfc",
+    "tokens": {
+      "input": 5008,
+      "output": 29
+    },
+    "status": "generation_error",
+    "error": "ValueError: Edit outside selected source or invalid edit",
+    "seconds": 8.915
+  },
+  {
+    "instance_id": "psf__requests-3362",
+    "started_at": 1796968836.815598,
+    "api_cost_usd": 0,
+    "compute_cost_usd": null,
+    "source_paths": [
+      "requests/models.py",
+      "requests/utils.py",
+      "requests/sessions.py"
+    ],
+    "source_hashes": {
+      "requests/models.py": "447c4c88c36404663d652cd03c245502bf463ec25bbfc8dd5222e143517ca385",
+      "requests/utils.py": "73f536050a87f728576476c65a4fd1c6fbbbcdef964b2cf36fbce85a4a289efc",
+      "requests/sessions.py": "072e810fcdf3a058b88456d01e70b3fc55de1febaa1d2608a63f4789af3064bf"
+    },
+    "prompt_sha256": "4efcf05d4b1e9beb46e0357e7e1dde52e92a8793881e996fbf28253090323284",
+    "tokens": {
+      "input": 4904,
+      "output": 214
+    },
+    "status": "generation_error",
+    "error": "ValueError: Old text must match exactly once",
+    "seconds": 9.402
+  },
+  {
+    "instance_id": "psf__requests-2148",
+    "started_at": 1796968846.217948,
+    "api_cost_usd": 0,
+    "compute_cost_usd": null,
+    "source_paths": [
+      "requests/models.py",
+      "requests/packages/urllib3/connectionpool.py",
+      "requests/packages/urllib3/response.py"
+    ],
+    "source_hashes": {
+      "requests/models.py": "a56519b3a70f58154854333495a74d0c8ca21e82b0a96ab618468a0de3837706",
+      "requests/packages/urllib3/connectionpool.py": "336c306890e14c95a857ad9c269a7be61412c1a867e8f88eb7d7e2f706153b86",
+      "requests/packages/urllib3/response.py": "3f9590c9d4b30a95b27c5b08b018ef76aa04e03981d4ed0990dff650e68da09f"
+    },
+    "prompt_sha256": "7374df868ac8607e589103eb041bd3abb1760b9088bb961b2dc544aead0f8eee",
+    "tokens": {
+      "input": 5328,
+      "output": 4096
+    },
+    "status": "generation_error",
+    "error": "JSONDecodeError: Unterminated string starting at: line 1 column 24 (char 23)",
+    "seconds": 62.239
+  },
+  {
+    "instance_id": "pallets__flask-4045",
+    "started_at": 1796968908.4565299,
+    "api_cost_usd": 0,
+    "compute_cost_usd": null,
+    "source_paths": [
+      "src/flask/scaffold.py",
+      "src/flask/helpers.py",
+      "src/flask/blueprints.py"
+    ],
+    "source_hashes": {
+      "src/flask/scaffold.py": "71cf79a0a66ff57fbce26eae9921a31f8453f8c653b9509e021e4da6b43cbaa0",
+      "src/flask/helpers.py": "1200d03393e11f6eb165b7708b822b4e978afce046e5fa2a822891559a9a0593",
+      "src/flask/blueprints.py": "4491da7637d5d262c95fb1992fccf5d8236a9608b8934e6f607821098436569c"
+    },
+    "prompt_sha256": "e0b72533e956e59dc73f7caf76b7924fe8ed67dd0c36e8c267ad2f7ca3f1936e",
+    "tokens": {
+      "input": 4476,
+      "output": 4096
+    },
+    "status": "generation_error",
+    "error": "JSONDecodeError: Unterminated string starting at: line 1 column 51 (char 50)",
+    "seconds": 63.477
+  }
+]

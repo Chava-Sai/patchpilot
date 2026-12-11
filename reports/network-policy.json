@@ -1,0 +1,10 @@
+{
+  "target": "same namespace pod TCP/8080",
+  "positive_control_connected": true,
+  "runner_blocked": true,
+  "connection_results": {
+    "policy-test-control": 0,
+    "policy-test-denied": 11
+  },
+  "checked_at": 1796968555.2740312
+}

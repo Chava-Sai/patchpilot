@@ -1,0 +1,8 @@
+{
+  "collector": "Jaeger2.23.0",
+  "trace_id": "eb7b1cfeb6674760839f38466729d878",
+  "span_count": 5,
+  "export_status": 200,
+  "source": "scripted pipeline verification, not an AI benchmark",
+  "verified_at": 1796969135.9835782
+}

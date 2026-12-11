@@ -1,0 +1,648 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T05:16:50.209377+00:00",
+  "title": "Design System: PatchPilot",
+  "extensions": {
+    "colorMeta": {
+      "bg": {
+        "role": "neutral",
+        "displayName": "Bg",
+        "tonalRamp": [
+          "oklch(15% 0.0020 260.64)",
+          "oklch(26% 0.0040 260.64)",
+          "oklch(38% 0.0074 260.64)",
+          "oklch(50% 0.0102 260.64)",
+          "oklch(62% 0.0114 260.64)",
+          "oklch(74% 0.0085 260.64)",
+          "oklch(86% 0.0045 260.64)",
+          "oklch(95% 0.0014 260.64)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "tonalRamp": [
+          "oklch(15% 0.0031 259.75)",
+          "oklch(26% 0.0060 259.75)",
+          "oklch(38% 0.0112 259.75)",
+          "oklch(50% 0.0156 259.75)",
+          "oklch(62% 0.0173 259.75)",
+          "oklch(74% 0.0130 259.75)",
+          "oklch(86% 0.0069 259.75)",
+          "oklch(95% 0.0021 259.75)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "tonalRamp": [
+          "oklch(15% 0.0013 260.73)",
+          "oklch(26% 0.0026 260.73)",
+          "oklch(38% 0.0048 260.73)",
+          "oklch(50% 0.0067 260.73)",
+          "oklch(62% 0.0074 260.73)",
+          "oklch(74% 0.0056 260.73)",
+          "oklch(86% 0.0030 260.73)",
+          "oklch(95% 0.0009 260.73)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "tonalRamp": [
+          "oklch(15% 0.0049 259.05)",
+          "oklch(26% 0.0095 259.05)",
+          "oklch(38% 0.0177 259.05)",
+          "oklch(50% 0.0246 259.05)",
+          "oklch(62% 0.0273 259.05)",
+          "oklch(74% 0.0205 259.05)",
+          "oklch(86% 0.0109 259.05)",
+          "oklch(95% 0.0033 259.05)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "tonalRamp": [
+          "oklch(15% 0.0046 260.07)",
+          "oklch(26% 0.0090 260.07)",
+          "oklch(38% 0.0167 260.07)",
+          "oklch(50% 0.0231 260.07)",
+          "oklch(62% 0.0256 260.07)",
+          "oklch(74% 0.0192 260.07)",
+          "oklch(86% 0.0103 260.07)",
+          "oklch(95% 0.0031 260.07)"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Accent",
+        "tonalRamp": [
+          "oklch(15% 0.0211 267.54)",
+          "oklch(26% 0.0410 267.54)",
+          "oklch(38% 0.0762 267.54)",
+          "oklch(50% 0.1055 267.54)",
+          "oklch(62% 0.1172 267.54)",
+          "oklch(74% 0.0879 267.54)",
+          "oklch(86% 0.0469 267.54)",
+          "oklch(95% 0.0141 267.54)"
+        ]
+      },
+      "selected": {
+        "role": "primary",
+        "displayName": "Selected",
+        "tonalRamp": [
+          "oklch(15% 0.0097 262.25)",
+          "oklch(26% 0.0189 262.25)",
+          "oklch(38% 0.0351 262.25)",
+          "oklch(50% 0.0486 262.25)",
+          "oklch(62% 0.0540 262.25)",
+          "oklch(74% 0.0405 262.25)",
+          "oklch(86% 0.0216 262.25)",
+          "oklch(95% 0.0065 262.25)"
+        ]
+      },
+      "code": {
+        "role": "neutral",
+        "displayName": "Code",
+        "tonalRamp": [
+          "oklch(15% 0.0037 258.34)",
+          "oklch(26% 0.0071 258.34)",
+          "oklch(38% 0.0132 258.34)",
+          "oklch(50% 0.0183 258.34)",
+          "oklch(62% 0.0203 258.34)",
+          "oklch(74% 0.0152 258.34)",
+          "oklch(86% 0.0081 258.34)",
+          "oklch(95% 0.0024 258.34)"
+        ]
+      },
+      "code-ink": {
+        "role": "neutral",
+        "displayName": "Code ink",
+        "tonalRamp": [
+          "oklch(15% 0.0020 256.70)",
+          "oklch(26% 0.0038 256.70)",
+          "oklch(38% 0.0071 256.70)",
+          "oklch(50% 0.0098 256.70)",
+          "oklch(62% 0.0109 256.70)",
+          "oklch(74% 0.0081 256.70)",
+          "oklch(86% 0.0043 256.70)",
+          "oklch(95% 0.0013 256.70)"
+        ]
+      },
+      "success": {
+        "role": "secondary",
+        "displayName": "Success",
+        "tonalRamp": [
+          "oklch(15% 0.0157 158.78)",
+          "oklch(26% 0.0305 158.78)",
+          "oklch(38% 0.0566 158.78)",
+          "oklch(50% 0.0784 158.78)",
+          "oklch(62% 0.0871 158.78)",
+          "oklch(74% 0.0653 158.78)",
+          "oklch(86% 0.0348 158.78)",
+          "oklch(95% 0.0105 158.78)"
+        ]
+      },
+      "danger": {
+        "role": "secondary",
+        "displayName": "Danger",
+        "tonalRamp": [
+          "oklch(15% 0.0148 22.78)",
+          "oklch(26% 0.0287 22.78)",
+          "oklch(38% 0.0533 22.78)",
+          "oklch(50% 0.0738 22.78)",
+          "oklch(62% 0.0820 22.78)",
+          "oklch(74% 0.0615 22.78)",
+          "oklch(86% 0.0328 22.78)",
+          "oklch(95% 0.0098 22.78)"
+        ]
+      },
+      "action": {
+        "role": "primary",
+        "displayName": "Action",
+        "tonalRamp": [
+          "oklch(15% 0.0369 265.96)",
+          "oklch(26% 0.0717 265.96)",
+          "oklch(38% 0.1332 265.96)",
+          "oklch(50% 0.1844 265.96)",
+          "oklch(62% 0.2049 265.96)",
+          "oklch(74% 0.1536 265.96)",
+          "oklch(86% 0.0819 265.96)",
+          "oklch(95% 0.0246 265.96)"
+        ]
+      },
+      "action-hover": {
+        "role": "primary",
+        "displayName": "Action hover",
+        "tonalRamp": [
+          "oklch(15% 0.0352 265.82)",
+          "oklch(26% 0.0684 265.82)",
+          "oklch(38% 0.1269 265.82)",
+          "oklch(50% 0.1758 265.82)",
+          "oklch(62% 0.1953 265.82)",
+          "oklch(74% 0.1465 265.82)",
+          "oklch(86% 0.0781 265.82)",
+          "oklch(95% 0.0234 265.82)"
+        ]
+      },
+      "action-ink": {
+        "role": "primary",
+        "displayName": "Action ink",
+        "tonalRamp": [
+          "oklch(15% 0.0000 89.88)",
+          "oklch(26% 0.0000 89.88)",
+          "oklch(38% 0.0000 89.88)",
+          "oklch(50% 0.0000 89.88)",
+          "oklch(62% 0.0000 89.88)",
+          "oklch(74% 0.0000 89.88)",
+          "oklch(86% 0.0000 89.88)",
+          "oklch(95% 0.0000 89.88)"
+        ]
+      },
+      "secondary-surface": {
+        "role": "neutral",
+        "displayName": "Secondary surface",
+        "tonalRamp": [
+          "oklch(15% 0.0052 259.10)",
+          "oklch(26% 0.0101 259.10)",
+          "oklch(38% 0.0187 259.10)",
+          "oklch(50% 0.0259 259.10)",
+          "oklch(62% 0.0288 259.10)",
+          "oklch(74% 0.0216 259.10)",
+          "oklch(86% 0.0115 259.10)",
+          "oklch(95% 0.0035 259.10)"
+        ]
+      },
+      "control-ink": {
+        "role": "neutral",
+        "displayName": "Control ink",
+        "tonalRamp": [
+          "oklch(15% 0.0030 259.42)",
+          "oklch(26% 0.0058 259.42)",
+          "oklch(38% 0.0109 259.42)",
+          "oklch(50% 0.0150 259.42)",
+          "oklch(62% 0.0167 259.42)",
+          "oklch(74% 0.0125 259.42)",
+          "oklch(86% 0.0067 259.42)",
+          "oklch(95% 0.0020 259.42)"
+        ]
+      },
+      "issue-surface": {
+        "role": "neutral",
+        "displayName": "Issue surface",
+        "tonalRamp": [
+          "oklch(15% 0.0033 255.72)",
+          "oklch(26% 0.0064 255.72)",
+          "oklch(38% 0.0119 255.72)",
+          "oklch(50% 0.0164 255.72)",
+          "oklch(62% 0.0182 255.72)",
+          "oklch(74% 0.0137 255.72)",
+          "oklch(86% 0.0073 255.72)",
+          "oklch(95% 0.0022 255.72)"
+        ]
+      },
+      "header-surface": {
+        "role": "neutral",
+        "displayName": "Header surface",
+        "tonalRamp": [
+          "oklch(15% 0.0025 253.14)",
+          "oklch(26% 0.0050 253.14)",
+          "oklch(38% 0.0092 253.14)",
+          "oklch(50% 0.0127 253.14)",
+          "oklch(62% 0.0141 253.14)",
+          "oklch(74% 0.0106 253.14)",
+          "oklch(86% 0.0057 253.14)",
+          "oklch(95% 0.0017 253.14)"
+        ]
+      },
+      "footer-surface": {
+        "role": "neutral",
+        "displayName": "Footer surface",
+        "tonalRamp": [
+          "oklch(15% 0.0029 256.82)",
+          "oklch(26% 0.0056 256.82)",
+          "oklch(38% 0.0104 256.82)",
+          "oklch(50% 0.0144 256.82)",
+          "oklch(62% 0.0160 256.82)",
+          "oklch(74% 0.0120 256.82)",
+          "oklch(86% 0.0064 256.82)",
+          "oklch(95% 0.0019 256.82)"
+        ]
+      },
+      "field-surface": {
+        "role": "neutral",
+        "displayName": "Field surface",
+        "tonalRamp": [
+          "oklch(15% 0.0042 254.32)",
+          "oklch(26% 0.0081 254.32)",
+          "oklch(38% 0.0151 254.32)",
+          "oklch(50% 0.0209 254.32)",
+          "oklch(62% 0.0233 254.32)",
+          "oklch(74% 0.0174 254.32)",
+          "oklch(86% 0.0093 254.32)",
+          "oklch(95% 0.0028 254.32)"
+        ]
+      },
+      "source-label": {
+        "role": "neutral",
+        "displayName": "Source label",
+        "tonalRamp": [
+          "oklch(15% 0.0061 257.67)",
+          "oklch(26% 0.0119 257.67)",
+          "oklch(38% 0.0220 257.67)",
+          "oklch(50% 0.0305 257.67)",
+          "oklch(62% 0.0339 257.67)",
+          "oklch(74% 0.0254 257.67)",
+          "oklch(86% 0.0136 257.67)",
+          "oklch(95% 0.0041 257.67)"
+        ]
+      },
+      "source-muted": {
+        "role": "neutral",
+        "displayName": "Source muted",
+        "tonalRamp": [
+          "oklch(15% 0.0067 255.97)",
+          "oklch(26% 0.0131 255.97)",
+          "oklch(38% 0.0243 255.97)",
+          "oklch(50% 0.0336 255.97)",
+          "oklch(62% 0.0373 255.97)",
+          "oklch(74% 0.0280 255.97)",
+          "oklch(86% 0.0149 255.97)",
+          "oklch(95% 0.0045 255.97)"
+        ]
+      },
+      "stage-selected": {
+        "role": "primary",
+        "displayName": "Stage selected",
+        "tonalRamp": [
+          "oklch(15% 0.0105 260.21)",
+          "oklch(26% 0.0204 260.21)",
+          "oklch(38% 0.0380 260.21)",
+          "oklch(50% 0.0526 260.21)",
+          "oklch(62% 0.0584 260.21)",
+          "oklch(74% 0.0438 260.21)",
+          "oklch(86% 0.0234 260.21)",
+          "oklch(95% 0.0070 260.21)"
+        ]
+      },
+      "stage-ink": {
+        "role": "primary",
+        "displayName": "Stage ink",
+        "tonalRamp": [
+          "oklch(15% 0.0084 266.70)",
+          "oklch(26% 0.0163 266.70)",
+          "oklch(38% 0.0302 266.70)",
+          "oklch(50% 0.0418 266.70)",
+          "oklch(62% 0.0465 266.70)",
+          "oklch(74% 0.0349 266.70)",
+          "oklch(86% 0.0186 266.70)",
+          "oklch(95% 0.0056 266.70)"
+        ]
+      },
+      "tab-muted": {
+        "role": "neutral",
+        "displayName": "Tab muted",
+        "tonalRamp": [
+          "oklch(15% 0.0066 260.37)",
+          "oklch(26% 0.0128 260.37)",
+          "oklch(38% 0.0238 260.37)",
+          "oklch(50% 0.0329 260.37)",
+          "oklch(62% 0.0366 260.37)",
+          "oklch(74% 0.0274 260.37)",
+          "oklch(86% 0.0146 260.37)",
+          "oklch(95% 0.0044 260.37)"
+        ]
+      },
+      "tab-selected": {
+        "role": "primary",
+        "displayName": "Tab selected",
+        "tonalRamp": [
+          "oklch(15% 0.0100 266.22)",
+          "oklch(26% 0.0195 266.22)",
+          "oklch(38% 0.0362 266.22)",
+          "oklch(50% 0.0502 266.22)",
+          "oklch(62% 0.0557 266.22)",
+          "oklch(74% 0.0418 266.22)",
+          "oklch(86% 0.0223 266.22)",
+          "oklch(95% 0.0067 266.22)"
+        ]
+      },
+      "tab-rule": {
+        "role": "primary",
+        "displayName": "Tab rule",
+        "tonalRamp": [
+          "oklch(15% 0.0231 267.15)",
+          "oklch(26% 0.0450 267.15)",
+          "oklch(38% 0.0836 267.15)",
+          "oklch(50% 0.1157 267.15)",
+          "oklch(62% 0.1286 267.15)",
+          "oklch(74% 0.0964 267.15)",
+          "oklch(86% 0.0514 267.15)",
+          "oklch(95% 0.0154 267.15)"
+        ]
+      },
+      "added": {
+        "role": "secondary",
+        "displayName": "Added",
+        "tonalRamp": [
+          "oklch(15% 0.0076 163.70)",
+          "oklch(26% 0.0148 163.70)",
+          "oklch(38% 0.0275 163.70)",
+          "oklch(50% 0.0381 163.70)",
+          "oklch(62% 0.0423 163.70)",
+          "oklch(74% 0.0317 163.70)",
+          "oklch(86% 0.0169 163.70)",
+          "oklch(95% 0.0051 163.70)"
+        ]
+      },
+      "added-text": {
+        "role": "secondary",
+        "displayName": "Added text",
+        "tonalRamp": [
+          "oklch(15% 0.0034 157.86)",
+          "oklch(26% 0.0067 157.86)",
+          "oklch(38% 0.0124 157.86)",
+          "oklch(50% 0.0172 157.86)",
+          "oklch(62% 0.0191 157.86)",
+          "oklch(74% 0.0143 157.86)",
+          "oklch(86% 0.0076 157.86)",
+          "oklch(95% 0.0023 157.86)"
+        ]
+      },
+      "removed": {
+        "role": "secondary",
+        "displayName": "Removed",
+        "tonalRamp": [
+          "oklch(15% 0.0069 9.18)",
+          "oklch(26% 0.0135 9.18)",
+          "oklch(38% 0.0250 9.18)",
+          "oklch(50% 0.0346 9.18)",
+          "oklch(62% 0.0385 9.18)",
+          "oklch(74% 0.0288 9.18)",
+          "oklch(86% 0.0154 9.18)",
+          "oklch(95% 0.0046 9.18)"
+        ]
+      },
+      "removed-text": {
+        "role": "secondary",
+        "displayName": "Removed text",
+        "tonalRamp": [
+          "oklch(15% 0.0030 8.19)",
+          "oklch(26% 0.0058 8.19)",
+          "oklch(38% 0.0108 8.19)",
+          "oklch(50% 0.0149 8.19)",
+          "oklch(62% 0.0166 8.19)",
+          "oklch(74% 0.0124 8.19)",
+          "oklch(86% 0.0066 8.19)",
+          "oklch(95% 0.0020 8.19)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Compact page title; no display hero."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Issue and supporting section headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Root text defaults."
+      },
+      "issue-body": {
+        "displayName": "Issue body",
+        "purpose": "Issue explanation."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Compact evidence labels."
+      },
+      "control": {
+        "displayName": "Control",
+        "purpose": "Primary and secondary buttons."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Inspectable source code."
+      }
+    },
+    "shadows": [
+      {
+        "name": "dialog",
+        "value": "0 24px 80px rgba(20, 28, 42, 0.2)",
+        "purpose": "Modal separation."
+      },
+      {
+        "name": "toast",
+        "value": "0 8px 32px rgba(20, 28, 42, 0.15)",
+        "purpose": "Transient status feedback."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Quiet immediate control feedback."
+      },
+      {
+        "name": "button-background",
+        "value": "150ms",
+        "purpose": "Background and border state change."
+      },
+      {
+        "name": "button-press",
+        "value": "120ms; scale(0.98)",
+        "purpose": "Pressed action feedback."
+      },
+      {
+        "name": "phase-summary",
+        "value": "180ms; opacity and translateY(5px/-5px)",
+        "purpose": "Selected-stage explanation, skipped transform for reduced motion."
+      },
+      {
+        "name": "replay-track",
+        "value": "100ms linear",
+        "purpose": "Recorded-stage replay progress, disabled for reduced motion."
+      },
+      {
+        "name": "spinner",
+        "value": "900ms linear infinite",
+        "purpose": "Loading state; disabled for reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "wide",
+        "value": "min-width: 1600px"
+      },
+      {
+        "name": "compact-desktop",
+        "value": "max-width: 1100px"
+      },
+      {
+        "name": "tablet",
+        "value": "min-width: 701px and max-width: 900px"
+      },
+      {
+        "name": "phone",
+        "value": "max-width: 700px"
+      },
+      {
+        "name": "narrow-phone",
+        "value": "max-width: 370px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Compact primary action.",
+      "html": "<button class=\"ds-button-primary\">Replay recorded repair</button>",
+      "css": ".ds-button-primary{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:10px 16px;font:500 14px Instrument,sans-serif;border:1px solid #426beb;border-radius:6px;background:#345ee1;color:#fff;cursor:pointer;transition:background 150ms cubic-bezier(.22,1,.36,1),transform 120ms cubic-bezier(.22,1,.36,1)}.ds-button-primary:hover{background:#416dea;border-color:#6c91f0}.ds-button-primary:active{transform:scale(.98)}.ds-button-primary:focus-visible{outline:2px solid var(--accent,#93b1ff);outline-offset:3px;transition:none}.ds-button-primary:disabled{opacity:.45;cursor:not-allowed}@media(prefers-reduced-motion:reduce){.ds-button-primary{transition:none}.ds-button-primary:active{transform:none}}@media(max-width:700px){.ds-button-primary{min-height:44px}}"
+    },
+    {
+      "name": "Secondary button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Compact secondary action.",
+      "html": "<button class=\"ds-button-secondary\">Read the project guide</button>",
+      "css": ".ds-button-secondary{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:10px 16px;font:500 14px Instrument,sans-serif;border:1px solid #3b485d;border-radius:6px;background:#222b39;color:#e1e8f3;cursor:pointer;transition:background 150ms cubic-bezier(.22,1,.36,1),transform 120ms cubic-bezier(.22,1,.36,1)}.ds-button-secondary:hover{background:#2c3b53;border-color:#5a7094}.ds-button-secondary:active{transform:scale(.98)}.ds-button-secondary:focus-visible{outline:2px solid var(--accent,#93b1ff);outline-offset:3px;transition:none}.ds-button-secondary:disabled{opacity:.45;cursor:not-allowed}@media(prefers-reduced-motion:reduce){.ds-button-secondary{transition:none}.ds-button-secondary:active{transform:none}}@media(max-width:700px){.ds-button-secondary{min-height:44px}}"
+    },
+    {
+      "name": "Private repair field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Labelled local repair input.",
+      "html": "<label class=\"ds-field\">Issue number<input type=\"number\" min=\"1\" value=\"1\"></label>",
+      "css": ".ds-field{display:flex;flex-direction:column;gap:6px;font:500 13px Instrument,sans-serif;color:#d5dfef}.ds-field input{min-height:44px;padding:10px 12px;border:1px solid #43536b;border-radius:6px;background:#111923;color:#eef3fa;font:15px Instrument,sans-serif}.ds-field input:focus-visible{outline:2px solid var(--accent,#93b1ff);outline-offset:3px;transition:none}"
+    },
+    {
+      "name": "Header navigation",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "Quiet pale links on the graphite header.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Site\"><a href=\"#workbench\">Inspect a repair</a><a href=\"#method\">How it works</a></nav>",
+      "css": ".ds-nav{display:flex;gap:28px;background:#14191f;font:14px Instrument,sans-serif;color:#a7b3c6}.ds-nav a{display:flex;align-items:center;min-height:44px;color:inherit;text-decoration:none}.ds-nav a:hover{color:#f2f6ff}.ds-nav a:focus-visible{outline:2px solid var(--accent,#93b1ff);outline-offset:3px;transition:none}"
+    },
+    {
+      "name": "Connected review frame",
+      "kind": "card",
+      "refersTo": "workbench",
+      "description": "Graphite frame with labelled repair selection.",
+      "html": "<section class=\"ds-frame\"><label>Repair attempt<select aria-label=\"Choose a repair\"><option>Handle an empty average</option></select></label><p>Compare the code and inspect the checks.</p></section>",
+      "css": ".ds-frame{border:1px solid #394352;border-radius:10px;overflow:hidden;background:var(--surface,#181d25);color:var(--ink,#eef1f6);font:14px/1.5 Instrument,sans-serif}.ds-frame label{display:flex;align-items:center;gap:18px;padding:10px 18px;min-height:64px;border-bottom:1px solid var(--line,#2d3542);font-size:13px;color:#a7b3c6}.ds-frame select{min-width:0;min-height:40px;flex:1;border:0;border-radius:5px;padding:6px 8px;background:transparent;color:#dde5f2;font:500 14px Instrument,sans-serif}.ds-frame select:focus-visible{outline:2px solid var(--accent,#93b1ff);outline-offset:3px;transition:none}.ds-frame p{margin:0;padding:22px}"
+    },
+    {
+      "name": "Evidence tabs",
+      "kind": "nav",
+      "refersTo": "evidence-tab",
+      "description": "Explicit selected state for evidence views.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\" aria-label=\"Evidence view\"><button role=\"tab\" aria-selected=\"true\">Code change</button><button role=\"tab\" aria-selected=\"false\">Test evidence</button><button role=\"tab\" aria-selected=\"false\">Trace</button></div>",
+      "css": ".ds-tabs{display:flex;gap:14px;background:var(--surface,#181d25)}.ds-tabs button{position:relative;min-height:54px;padding:8px 2px;border:0;background:transparent;color:#a4b2c9;font:13px Instrument,sans-serif;cursor:pointer}.ds-tabs [aria-selected=\"true\"]{color:#c8d9ff;font-weight:500}.ds-tabs [aria-selected=\"true\"]:after{content:\"\";position:absolute;height:2px;bottom:0;left:0;right:0;background:#89aaff}.ds-tabs button:hover{color:#c8d9ff}.ds-tabs button:focus-visible{outline:2px solid var(--accent,#93b1ff);outline-offset:3px;transition:none}"
+    },
+    {
+      "name": "Current repair stage",
+      "kind": "custom",
+      "refersTo": "phase-current",
+      "description": "Blue graphite selection and explicit current stage.",
+      "html": "<button class=\"ds-stage\" aria-current=\"step\"><span>4</span>Review</button>",
+      "css": ".ds-stage{display:flex;align-items:center;gap:11px;min-height:38px;padding:6px 10px;border:1px solid #3c5687;border-radius:6px;background:#243654;color:#d1dfff;font:500 13px Instrument,sans-serif;cursor:pointer}.ds-stage span{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;font-size:11px;background:#8eaafa;color:#0e1c36}.ds-stage:hover{background:#2c4267}.ds-stage:focus-visible{outline:2px solid var(--accent,#93b1ff);outline-offset:3px;transition:none}"
+    },
+    {
+      "name": "Source diff",
+      "kind": "custom",
+      "refersTo": "source-panel",
+      "description": "Fixed-height dark source with signed additions and removals; desktop height stays 300px.",
+      "html": "<figure class=\"ds-source\"><figcaption>example.py \u00b7 Python</figcaption><pre><code><span class=\"ds-removed\">\u2212 return sum(values) / len(values)</span><span class=\"ds-added\">+ return sum(values) / len(values) if values else 0</span></code></pre></figure>",
+      "css": ".ds-source{margin:0;background:var(--code,#111720);color:var(--code-ink,#e7ecf3)}.ds-source figcaption{padding:10px 18px;min-height:42px;background:#1b2636;color:#b7c8df;font:12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;border-bottom:1px solid #34445b}.ds-source pre{margin:0;padding:18px 0;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.85 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace}.ds-source code{font:inherit}.ds-source code>span{display:block;padding:0 18px}.ds-source .ds-removed{background:var(--removed,#4a3034);color:var(--removed-text,#f1e2e4)}.ds-source .ds-added{background:var(--added,#213e31);color:var(--added-text,#e0eee5)}.ds-source{display:flex;flex-direction:column;height:300px}.ds-source figcaption{flex-shrink:0}.ds-source pre{flex:1;min-height:0}@media(max-width:700px){.ds-source{height:310px}.ds-source pre{font-size:12px;line-height:1.9}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The compact review instrument",
+    "overview": "PatchPilot puts a reported issue beside its proposed patch and verification evidence. Layered graphite surfaces, fine slate rules, pale interface text and a deeper source surface create a compact working interface. A cobalt primary action and lighter blue selection and focus states give the dark materials a clear point of emphasis.\n\nSelf-hosted Instrument Sans carries headings and interface copy. Platform monospace distinguishes source, file paths, trace identifiers and timings. Useful density and connected panes make the evidence the visual focus. Motion supplies immediate control feedback, transient notifications and a short phase-summary change; content is visible from first render.",
+    "keyCharacteristics": [
+      "Compact title followed directly by the usable review workbench.",
+      "Issue context and repair stages beside dark source evidence on desktop.",
+      "Layered graphite material hierarchy with a cobalt action and pale-blue selection and focus.",
+      "Content-sized supporting method and measurement sections.",
+      "Visible evidence boundaries, recorded replay and human review."
+    ],
+    "rules": [
+      {
+        "name": "The Evidence Rule",
+        "body": "Use text, signs and explicit outcome labels alongside status color. Passing checks provide evidence, not a correctness guarantee.",
+        "section": "colors"
+      },
+      {
+        "name": "The Source Rule",
+        "body": "Use monospace for source, identifiers and timing; keep explanations in Instrument Sans.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Surface Rule",
+        "body": "Use borders and opaque tonal changes for working surfaces. Reserve shadows for modal dialogs and transient notifications.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep issue selection, source, checks, trace and recorded replay directly usable.",
+      "Do align the title, workbench, supporting sections and footer to shared page edges.",
+      "Do preserve visible keyboard focus, semantic selected states and explicit check labels.",
+      "Do stack issue context before evidence on phones and let supporting content determine section height.",
+      "Do distinguish recorded playback, public saved evidence and private local execution.",
+      "Do honor reduced motion for phase changes, notifications, spinners and replay feedback."
+    ],
+    "donts": [
+      "Don't restore the rejected storm-gray, pale-sky and sun-yellow treatment or the too-plain white working surfaces.",
+      "Don't add an oversized marketing hero, desk photograph, viewport-height sections or decorative scatter effect.",
+      "Don't turn source, tests or failure details into decorative cards or synthetic live activity.",
+      "Don't present replay as a new AI run or a completion estimate.",
+      "Don't imply that a passing fixture, pilot result or historical design gate certifies correctness or the current redesign."
+    ]
+  }
+}

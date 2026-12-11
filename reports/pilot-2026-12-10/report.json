@@ -1,0 +1,206 @@
+{
+  "claim": "Development pilot, not held-out evaluation or SWE-bench. Tasks were visible during development.",
+  "manifest_sha256": "a69d3487be8a58cabc5f2df405a96b0044ac0c295401eb455d5478da68da6b60",
+  "attempts": 3,
+  "resolved": 3,
+  "resolution_rate": 1.0,
+  "evaluable_candidates": 3,
+  "regressions": 0,
+  "regression_rate": 0.0,
+  "unevaluable": 0,
+  "human_acceptance_rate": null,
+  "human_reviews": 0,
+  "pending_reviews": 3,
+  "median_execution_seconds": 1.609,
+  "timing_scope": "serial CLI attempt; includes baseline, generation, verification; excludes install/download/queue and human review",
+  "api_cost_usd_per_attempt": 0,
+  "compute_cost_usd_per_attempt": null,
+  "runs": [
+    {
+      "id": "12a1ae5a9772",
+      "case_id": "mean-empty",
+      "title": "Empty averages silently return zero",
+      "issue": "mean([]) must raise ValueError; nonempty inputs return their arithmetic mean.",
+      "strategy": "ollama",
+      "backend": "docker",
+      "model": "qwen2.5-coder:3b",
+      "kind": "ai",
+      "created_at": 1796893639.7440698,
+      "status": "ready_for_review",
+      "events": [
+        {
+          "label": "Original: reproduction test",
+          "span_id": "99f7e2c9d86e4235",
+          "offset_seconds": 0.017,
+          "passed": false,
+          "output": "test_0 (__main__.Checks.test_0) ... FAIL\n\n======================================================================\nFAIL: test_0 (__main__.Checks.test_0)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/work/checks.py\", line 5, in test_0\n    with self.assertRaises(ValueError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+          "seconds": 0.273
+        },
+        {
+          "label": "Original: regression tests",
+          "span_id": "58675bc4393c4deb",
+          "offset_seconds": 0.306,
+          "passed": true,
+          "output": "test_0 (__main__.Checks.test_0) ... ok\ntest_1 (__main__.Checks.test_1) ... ok\ntest_2 (__main__.Checks.test_2) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n",
+          "seconds": 0.235
+        },
+        {
+          "label": "Candidate: reproduction test",
+          "span_id": "f938d9a39e1a45e3",
+          "offset_seconds": 2.648,
+          "passed": true,
+          "output": "test_0 (__main__.Checks.test_0) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+          "seconds": 0.245
+        },
+        {
+          "label": "Candidate: regression tests",
+          "span_id": "9ba52b7d734a4efe",
+          "offset_seconds": 2.908,
+          "passed": true,
+          "output": "test_0 (__main__.Checks.test_0) ... ok\ntest_1 (__main__.Checks.test_1) ... ok\ntest_2 (__main__.Checks.test_2) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n",
+          "seconds": 0.232
+        }
+      ],
+      "patch": "--- a/candidate.py\n+++ b/candidate.py\n@@ -1,2 +1,4 @@\n def mean(values):\n-    return sum(values) / len(values) if values else 0\n+    if not values:\n+        raise ValueError('Input list is empty')\n+    return sum(values) / len(values)\n",
+      "api_cost_usd": 0,
+      "compute_cost_usd": null,
+      "review": "pending",
+      "tokens": {
+        "model_digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+        "input_tokens": 77,
+        "output_tokens": 39
+      },
+      "trace_id": "616afe793fc94ddba6f57c8da6f137e6",
+      "stage": "Completed",
+      "source_sha256": "50a825ee574abf95dd1ba5bb3a70bbb55a7fd307449dfe67a724b68f0718648b",
+      "seconds": 3.14,
+      "candidate_source": "def mean(values):\n    if not values:\n        raise ValueError('Input list is empty')\n    return sum(values) / len(values)\n",
+      "candidate_sha256": "938c4c5162565c7e14f245ede66f7094f69ce683971d42cb2c2a124c23103f65",
+      "regression": false
+    },
+    {
+      "id": "9e022fae0d92",
+      "case_id": "slug-whitespace",
+      "title": "Repeated spaces produce broken slugs",
+      "issue": "slug(text) must lowercase and join whitespace-separated words with one hyphen, stripping surrounding whitespace.",
+      "strategy": "ollama",
+      "backend": "docker",
+      "model": "qwen2.5-coder:3b",
+      "kind": "ai",
+      "created_at": 1796893642.885392,
+      "status": "ready_for_review",
+      "events": [
+        {
+          "label": "Original: reproduction test",
+          "span_id": "c2e338a973cd48dc",
+          "offset_seconds": 0.014,
+          "passed": false,
+          "output": "test_0 (__main__.Checks.test_0) ... FAIL\n\n======================================================================\nFAIL: test_0 (__main__.Checks.test_0)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/work/checks.py\", line 5, in test_0\n    self.assertEqual(module.slug('  Hello   World  '), 'hello-world')\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: '--hello---world--' != 'hello-world'\n- --hello---world--\n? --      --     --\n+ hello-world\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+          "seconds": 0.216
+        },
+        {
+          "label": "Original: regression tests",
+          "span_id": "4ea9a221f0f64866",
+          "offset_seconds": 0.245,
+          "passed": true,
+          "output": "test_0 (__main__.Checks.test_0) ... ok\ntest_1 (__main__.Checks.test_1) ... ok\ntest_2 (__main__.Checks.test_2) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n",
+          "seconds": 0.217
+        },
+        {
+          "label": "Candidate: reproduction test",
+          "span_id": "dc380df6db634e72",
+          "offset_seconds": 0.836,
+          "passed": true,
+          "output": "test_0 (__main__.Checks.test_0) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+          "seconds": 0.242
+        },
+        {
+          "label": "Candidate: regression tests",
+          "span_id": "e9d97397e01449c4",
+          "offset_seconds": 1.091,
+          "passed": true,
+          "output": "test_0 (__main__.Checks.test_0) ... ok\ntest_1 (__main__.Checks.test_1) ... ok\ntest_2 (__main__.Checks.test_2) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n",
+          "seconds": 0.223
+        }
+      ],
+      "patch": "--- a/candidate.py\n+++ b/candidate.py\n@@ -1,2 +1,2 @@\n def slug(text):\n-    return text.lower().replace(' ', '-')\n+    return '-'.join(text.lower().split())\n",
+      "api_cost_usd": 0,
+      "compute_cost_usd": null,
+      "review": "pending",
+      "tokens": {
+        "model_digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+        "input_tokens": 75,
+        "output_tokens": 24
+      },
+      "trace_id": "45eaf385da76453b91624da3c846c812",
+      "stage": "Completed",
+      "source_sha256": "a4792bee5bd01e1cef3b591c2fa124aad3c1a5943ccbe33402f3b35426cc0925",
+      "seconds": 1.314,
+      "candidate_source": "def slug(text):\n    return '-'.join(text.lower().split())\n",
+      "candidate_sha256": "c3f7daea4859f084a5aec8d48b86fa1106340339124b4997792ce999497e0e79",
+      "regression": false
+    },
+    {
+      "id": "88c77f098203",
+      "case_id": "chunk-tail",
+      "title": "Chunking drops the final partial batch",
+      "issue": "chunks(values, size) must preserve the final partial chunk. A non-positive size must raise ValueError.",
+      "strategy": "ollama",
+      "backend": "docker",
+      "model": "qwen2.5-coder:3b",
+      "kind": "ai",
+      "created_at": 1796893644.200674,
+      "status": "ready_for_review",
+      "events": [
+        {
+          "label": "Original: reproduction test",
+          "span_id": "c86a2f25b68e4a81",
+          "offset_seconds": 0.014,
+          "passed": false,
+          "output": "test_0 (__main__.Checks.test_0) ... FAIL\n\n======================================================================\nFAIL: test_0 (__main__.Checks.test_0)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/work/checks.py\", line 5, in test_0\n    self.assertEqual(module.chunks([1, 2, 3], 2), [[1, 2], [3]])\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Lists differ: [[1, 2]] != [[1, 2], [3]]\n\nSecond list contains 1 additional elements.\nFirst extra element 1:\n[3]\n\n- [[1, 2]]\n+ [[1, 2], [3]]\n?        ++++ +\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nFAILED (failures=1)\n",
+          "seconds": 0.219
+        },
+        {
+          "label": "Original: regression tests",
+          "span_id": "7cd73bb4f8fc491f",
+          "offset_seconds": 0.247,
+          "passed": true,
+          "output": "test_0 (__main__.Checks.test_0) ... ok\ntest_1 (__main__.Checks.test_1) ... ok\ntest_2 (__main__.Checks.test_2) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n",
+          "seconds": 0.217
+        },
+        {
+          "label": "Candidate: reproduction test",
+          "span_id": "0f760e17321f4077",
+          "offset_seconds": 1.164,
+          "passed": true,
+          "output": "test_0 (__main__.Checks.test_0) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+          "seconds": 0.215
+        },
+        {
+          "label": "Candidate: regression tests",
+          "span_id": "5c27f24c67e94bd4",
+          "offset_seconds": 1.394,
+          "passed": true,
+          "output": "test_0 (__main__.Checks.test_0) ... ok\ntest_1 (__main__.Checks.test_1) ... ok\ntest_2 (__main__.Checks.test_2) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n",
+          "seconds": 0.215
+        }
+      ],
+      "patch": "--- a/candidate.py\n+++ b/candidate.py\n@@ -1,4 +1,4 @@\n def chunks(values, size):\n     if size <= 0:\n         raise ValueError('size')\n-    return [values[i:i+size] for i in range(0, len(values)-size+1, size)]\n+    return [values[i:i+size] for i in range(0, len(values), size)]\n",
+      "api_cost_usd": 0,
+      "compute_cost_usd": null,
+      "review": "pending",
+      "tokens": {
+        "model_digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+        "input_tokens": 107,
+        "output_tokens": 53
+      },
+      "trace_id": "87ac023105b04f91bd87cfa648bfd4f5",
+      "stage": "Completed",
+      "source_sha256": "0af381e96a6334c2e3625ea7bc5dbc2bd2d0289f0081c0b45d1478090b540510",
+      "seconds": 1.609,
+      "candidate_source": "def chunks(values, size):\n    if size <= 0:\n        raise ValueError('size')\n    return [values[i:i+size] for i in range(0, len(values), size)]\n",
+      "candidate_sha256": "e061621766401e5988d3e7ba1f5a2498a68971b12b32dd4d83937197623eaf28",
+      "regression": false
+    }
+  ]
+}

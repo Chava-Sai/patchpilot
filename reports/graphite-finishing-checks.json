@@ -1,0 +1,62 @@
+[
+  {
+    "width": 1440,
+    "empty": {
+      "color": "rgb(168, 179, 196)",
+      "background": "rgb(23, 30, 40)"
+    },
+    "placeholder": {
+      "color": "rgb(168, 179, 196)",
+      "opacity": "1"
+    },
+    "axeViolations": 0
+  },
+  {
+    "width": 320,
+    "empty": {
+      "color": "rgb(168, 179, 196)",
+      "background": "rgb(23, 30, 40)"
+    },
+    "placeholder": {
+      "color": "rgb(168, 179, 196)",
+      "opacity": "1"
+    },
+    "axeViolations": 0
+  },
+  {
+    "path": "/project-guide.html",
+    "width": 1440,
+    "axeViolations": 0,
+    "overflow": false
+  },
+  {
+    "path": "/project-status.html",
+    "width": 1440,
+    "axeViolations": 0,
+    "overflow": false
+  },
+  {
+    "path": "/testing-guide.html",
+    "width": 1440,
+    "axeViolations": 0,
+    "overflow": false
+  },
+  {
+    "path": "/project-guide.html",
+    "width": 390,
+    "axeViolations": 0,
+    "overflow": false
+  },
+  {
+    "path": "/project-status.html",
+    "width": 390,
+    "axeViolations": 0,
+    "overflow": false
+  },
+  {
+    "path": "/testing-guide.html",
+    "width": 390,
+    "axeViolations": 0,
+    "overflow": false
+  }
+]

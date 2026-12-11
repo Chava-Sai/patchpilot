@@ -1,0 +1,32 @@
+{
+    "total_instances": 4,
+    "submitted_instances": 4,
+    "completed_instances": 4,
+    "resolved_instances": 0,
+    "unresolved_instances": 4,
+    "empty_patch_instances": 0,
+    "error_instances": 0,
+    "completed_ids": [
+        "pallets__flask-4045",
+        "psf__requests-2148",
+        "psf__requests-2317",
+        "psf__requests-3362"
+    ],
+    "incomplete_ids": [],
+    "empty_patch_ids": [],
+    "submitted_ids": [
+        "pallets__flask-4045",
+        "psf__requests-2148",
+        "psf__requests-2317",
+        "psf__requests-3362"
+    ],
+    "resolved_ids": [],
+    "unresolved_ids": [
+        "pallets__flask-4045",
+        "psf__requests-2148",
+        "psf__requests-2317",
+        "psf__requests-3362"
+    ],
+    "error_ids": [],
+    "schema_version": 2
+}

@@ -1,0 +1,12 @@
+{
+  "name": "patchpilot-public",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "build": "node --test test/*.test.mjs && node build.mjs",
+    "test": "node --test test/*.test.mjs"
+  }
+}

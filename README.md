@@ -1,0 +1,105 @@
+# PatchPilot
+
+A local AI software repair workbench: reproduce an issue, generate a patch, verify it in disposable containers, and send a draft for human review. **Never auto-merge.**
+
+**Status: deployed controlled-sample prototype.** [Live evidence site](https://patchpilot-chava-sai.vercel.app/) and a private installed GitHub App. Vercel receives signed issues; an outbound worker on the owner’s Mac runs Ollama and Kubernetes. General-purpose repository repair remains out of scope. See [deployment and operation](docs/DEPLOYMENT.md) and [self-hosting onboarding](docs/ONBOARDING.md).
+
+The compact review interface puts issue context beside source and verification, with layered graphite surfaces and cobalt controls. [Completion audit](https://patchpilot-chava-sai.vercel.app/project-status.html) · [Project explanation](https://patchpilot-chava-sai.vercel.app/project-guide.html) · [Testing guide](https://patchpilot-chava-sai.vercel.app/testing-guide.html). The earlier Figma capture is a previous visual iteration; current source and DESIGN.md define the shipped UI.
+
+## Try it
+
+```sh
+npm ci
+npm run build
+python3 -m patchpilot serve
+```
+
+Open **http://127.0.0.1:8765/**. Scripted demonstrations need only Python 3.11+. For genuine AI repairs, follow [setup](docs/SETUP.md) to start Ollama and the container runtime. The dashboard shows actual service status, async repair stages, diffs, test logs, trace identifiers, review decisions, and downloadable evidence.
+
+No runtime Python packages or paid API are required for local development. The deployed receiver uses the owner’s free Vercel Hobby account. The interface uses React 19, TypeScript and Vite, with Motion interactions and Radix dialogs. Fonts are self-hosted; the interface renders real source and verification evidence. Node builds the interface and runs browser tests. Electricity, storage and hardware costs are unmeasured, not zero.
+
+## Verified results — 10 December 2026
+
+| Experiment | Result | Timing |
+| --- | --- | --- |
+| First local AI repair in Docker | Empty-average reproduction and regression checks pass | 2.379 s |
+| Real GitHub issue in Kubernetes | Pinned source → local model → four disposable Jobs → draft PR | 15.679 s |
+| Installed GitHub App → Vercel → Kubernetes → bot draft PR | Issue #3 produced draft PR #4; no merge | 15.157 s repair execution |
+| Signed local HTTP webhook replay | Queue → GitHub source → Kubernetes repair; replay deduplicated | 14.407 s repair execution |
+| Three-task educational AI pilot | 3/3 pass; 0/3 detected regressions; 0 human reviews | 1.609 s median |
+
+These tasks were visible during development. **These are exploratory engineering results, not held-out AI accuracy or a SWE-bench score.** The pilot freezes a manifest before running, but known development tasks remain known. Timings exclude installation, downloads and human review. See the [pilot report](reports/PILOT.md) and [raw evidence](reports/pilot-2026-12-10/report.json).
+
+Installed App demonstration: issue #3 (private sample; owner access), bot draft PR #4 (private sample; owner access). Raw evidence: [sanitized integration summary](reports/integration-summary.json).
+
+Earlier private demonstration: sample repository (private sample; owner access), issue #1 (private sample; owner access), draft PR #2 (private sample; owner access). Human review is pending; nothing was merged.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  UI[Local repair desk] --> Q[Bounded queue + SQLite records]
+  W[Signed issue webhook] --> A[Allowlist + semantic deduplication]
+  A --> Q
+  Q --> R[Read source at pinned GitHub commit]
+  R --> B[Original reproduction + regression checks]
+  B --> L[Local Ollama model]
+  L --> V[Candidate checks in Docker or Kubernetes Jobs]
+  V --> E[Diff + logs + trace + hashes]
+  E --> H[Human review]
+  E --> P[Explicit draft PR action]
+```
+
+Fixtures use bundled source instead of GitHub. The model receives the issue and original source, excluding reference fixes and evaluation tests. Each attempt generates once, without automatic retries. Evaluation checks stay outside the patch. No merge endpoint exists.
+
+## Capability boundary
+
+| Capability | Current state |
+| --- | --- |
+| Local Ollama repair | Verified with qwen2.5-coder:3b, cloud mode disabled |
+| Docker execution | Verified; no network, read-only mount, non-root, resource limits |
+| Kubernetes Jobs | Verified on kind; non-root, no service token, deadlines, quota |
+| Kubernetes egress isolation | kube-router enforcement installed; active positive-control/denial test passed |
+| GitHub source and draft PR | Verified with the private App installation; bot created draft PR #4 |
+| Signed webhook → repair | Real external GitHub issue delivery verified through Vercel |
+| App JWT authentication | Private App registered and installed on the sample only; installation authentication verified |
+| Repository support | Controlled `calculator.py` / mean-contract adapter, plus three fixtures |
+| Queue | Local UI queue: eight waiting jobs; App queue: durable GitHub labels + local semantic deduplication |
+| Traces | Local JSON trace/span identifiers; no OpenTelemetry exporter yet |
+| CI | Python and Playwright workflow supplied; local checks executed, hosted CI not run |
+| Public site / Figma | Vercel public evidence + signed webhook deployed; Mac worker private; [earlier editable Figma iteration](https://www.figma.com/design/VCcFm0LqA4aQjagehcewih?node-id=2-2) |
+
+## Tests and experiments
+
+```sh
+python3 -m unittest discover -s tests -v
+npm ci
+npx playwright install chromium
+npm run build
+npm run test:browser
+python3 -m patchpilot benchmark  # scripted validation only
+python3 scripts/pilot.py --output reports/my-new-pilot  # real AI, containers required
+```
+
+The pilot refuses to overwrite an existing result directory. Browser tests use a separate database and port 8766. They do not approve real patches or write to GitHub. Tests cover stale-base refusal, draft-only publication, queue replay deduplication, local-model restrictions, reference-fix exclusion, abnormal runner exits, regression rejection, keyboard tabs, export, review states, responsive layouts and automated accessibility checks.
+
+## Learn and extend
+
+- [Current completion audit](docs/PROJECT_STATUS.md)
+- [Latest UI verification](reports/GRAPHITE_REVIEW.md)
+- [Live deployment and operation](docs/DEPLOYMENT.md)
+- [Setup and restart](docs/SETUP.md)
+- [Concepts, architecture, and next milestones](docs/PROJECT_GUIDE.md)
+- [GitHub App activation](docs/GITHUB_APP.md)
+- [Research protocol](docs/RESEARCH.md)
+- [Security boundaries](docs/SECURITY.md)
+- [Free primary resources](docs/RESOURCES.md)
+- [UI design system](DESIGN.md)
+
+For frontend development, run `npm run dev` alongside the Python server. Vite proxies private API calls to localhost:8765. `/?preview` shows the recorded public experience locally. To package a production update: `npm run build`, then `python3 scripts/prepare_public.py`. Deploy only `deploy/vercel`, which contains compiled public assets and the signed webhook receiver.
+
+MIT licensed. Instrument Sans retains its OFL license in `frontend/public/fonts/`. The abandoned photograph and prior visual iterations are archived under `.impeccable/archive/`. No paid design library is required.
+
+## Operational and research completion work
+
+The worker now supports durable cancellation, heartbeat leases, explicit audited recovery, exact-source draft Check runs and OTLP trace export. A macOS login service is available; it still requires an awake connected Mac. The frozen real-issue evaluation and its negative outcomes are retained under reports/swebench-2026-12-11. See [research context](docs/LITERATURE_REVIEW.md) and the [owner review sheet](reports/OWNER_REVIEW.md).

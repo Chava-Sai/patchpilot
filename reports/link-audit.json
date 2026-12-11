@@ -1,0 +1,74 @@
+{
+  "base": "https://patchpilot-chava-sai.vercel.app",
+  "links": [
+    {
+      "text": "Skip to content",
+      "url": "https://patchpilot-chava-sai.vercel.app/?preview",
+      "status": 200
+    },
+    {
+      "text": "How the pipeline works",
+      "url": "https://patchpilot-chava-sai.vercel.app/project-guide.html",
+      "status": 200
+    },
+    {
+      "text": "Completion audit",
+      "url": "https://patchpilot-chava-sai.vercel.app/project-status.html",
+      "status": 200
+    },
+    {
+      "text": "Testing guide",
+      "url": "https://patchpilot-chava-sai.vercel.app/testing-guide.html",
+      "status": 200
+    },
+    {
+      "text": "SWE-bench",
+      "url": "https://github.com/SWE-bench/SWE-bench",
+      "status": 200
+    },
+    {
+      "text": "PatchPilot",
+      "url": "https://patchpilot-chava-sai.vercel.app/",
+      "status": 200
+    },
+    {
+      "text": "Download the recorded pilot evidence",
+      "url": "https://patchpilot-chava-sai.vercel.app/evidence.json",
+      "status": 200
+    }
+  ],
+  "anchors": [
+    {
+      "from": "/?preview",
+      "target": "#main",
+      "passed": true
+    },
+    {
+      "from": "/?preview",
+      "target": "#top",
+      "passed": true
+    },
+    {
+      "from": "/?preview",
+      "target": "#workbench",
+      "passed": true
+    },
+    {
+      "from": "/?preview",
+      "target": "#method",
+      "passed": true
+    },
+    {
+      "from": "/?preview",
+      "target": "#research",
+      "passed": true
+    },
+    {
+      "from": "/?preview",
+      "target": "#top",
+      "passed": true
+    }
+  ],
+  "assets": [],
+  "errors": []
+}

@@ -1,0 +1,62 @@
+{
+  "id": "9e022fae0d92",
+  "case_id": "slug-whitespace",
+  "title": "Repeated spaces produce broken slugs",
+  "issue": "slug(text) must lowercase and join whitespace-separated words with one hyphen, stripping surrounding whitespace.",
+  "strategy": "ollama",
+  "backend": "docker",
+  "model": "qwen2.5-coder:3b",
+  "kind": "ai",
+  "created_at": 1796893642.885392,
+  "status": "ready_for_review",
+  "events": [
+    {
+      "label": "Original: reproduction test",
+      "span_id": "c2e338a973cd48dc",
+      "offset_seconds": 0.014,
+      "passed": false,
+      "output": "test_0 (__main__.Checks.test_0) ... FAIL\n\n======================================================================\nFAIL: test_0 (__main__.Checks.test_0)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/work/checks.py\", line 5, in test_0\n    self.assertEqual(module.slug('  Hello   World  '), 'hello-world')\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: '--hello---world--' != 'hello-world'\n- --hello---world--\n? --      --     --\n+ hello-world\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+      "seconds": 0.216
+    },
+    {
+      "label": "Original: regression tests",
+      "span_id": "4ea9a221f0f64866",
+      "offset_seconds": 0.245,
+      "passed": true,
+      "output": "test_0 (__main__.Checks.test_0) ... ok\ntest_1 (__main__.Checks.test_1) ... ok\ntest_2 (__main__.Checks.test_2) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n",
+      "seconds": 0.217
+    },
+    {
+      "label": "Candidate: reproduction test",
+      "span_id": "dc380df6db634e72",
+      "offset_seconds": 0.836,
+      "passed": true,
+      "output": "test_0 (__main__.Checks.test_0) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "seconds": 0.242
+    },
+    {
+      "label": "Candidate: regression tests",
+      "span_id": "e9d97397e01449c4",
+      "offset_seconds": 1.091,
+      "passed": true,
+      "output": "test_0 (__main__.Checks.test_0) ... ok\ntest_1 (__main__.Checks.test_1) ... ok\ntest_2 (__main__.Checks.test_2) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n",
+      "seconds": 0.223
+    }
+  ],
+  "patch": "--- a/candidate.py\n+++ b/candidate.py\n@@ -1,2 +1,2 @@\n def slug(text):\n-    return text.lower().replace(' ', '-')\n+    return '-'.join(text.lower().split())\n",
+  "api_cost_usd": 0,
+  "compute_cost_usd": null,
+  "review": "pending",
+  "tokens": {
+    "model_digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+    "input_tokens": 75,
+    "output_tokens": 24
+  },
+  "trace_id": "45eaf385da76453b91624da3c846c812",
+  "stage": "Completed",
+  "source_sha256": "a4792bee5bd01e1cef3b591c2fa124aad3c1a5943ccbe33402f3b35426cc0925",
+  "seconds": 1.314,
+  "candidate_source": "def slug(text):\n    return '-'.join(text.lower().split())\n",
+  "candidate_sha256": "c3f7daea4859f084a5aec8d48b86fa1106340339124b4997792ce999497e0e79",
+  "regression": false
+}

@@ -1,0 +1,1 @@
+{"edits":[{"path":"requests/sessions.py","old":"method = builtin_str(method)","new":"method = str(method)"}]}

@@ -1,0 +1,37 @@
+{
+  "url": "https://patchpilot-chava-sai.vercel.app",
+  "widths": [
+    1440,
+    390
+  ],
+  "checks": [
+    {
+      "path": "/api/state",
+      "status": 404
+    },
+    {
+      "path": "/api/review",
+      "status": 404
+    },
+    {
+      "path": "/api/attempt",
+      "status": 404
+    },
+    {
+      "path": "/.patchpilot/github-app.json",
+      "status": 404
+    },
+    {
+      "path": "/.env",
+      "status": 404
+    },
+    {
+      "test": "unsigned webhook denied",
+      "status": 401
+    },
+    {
+      "test": "evidence has no session token",
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "checked_at": 1796899212.697908,
+  "python_tests": {
+    "passed": 27,
+    "command": "python3 -m unittest discover -s tests -q"
+  },
+  "browser_tests": {
+    "passed": 5,
+    "command": "npm run test:browser",
+    "widths": [
+      1440,
+      1024,
+      768,
+      390
+    ],
+    "checks": [
+      "keyboard tabs",
+      "evidence export",
+      "local accepted/rejected states",
+      "scripted attribution",
+      "regression rejection",
+      "axe WCAG A/AA",
+      "page overflow"
+    ]
+  },
+  "real_runs": [
+    "first-ai-docker.json",
+    "github-repair.json",
+    "webhook-replay.json",
+    "pilot-2026-12-10/report.json"
+  ],
+  "design_review": "Ship at correction scope. All five prior findings resolved. Reviewer inspected final source and four screenshots; live tests parent-reported.",
+  "documentation": "Written manually after documenter agent failed; design launcher unavailable and not retried. No automated design gate claim.",
+  "deployment": {
+    "url": "https://patchpilot-chava-sai.vercel.app",
+    "provider": "Vercel Hobby",
+    "deployment_id": "dpl_62QgRrwKyYzU19WCRwm5rTfzobXq",
+    "receiver": "configured",
+    "worker": "local outbound App installation identity",
+    "public_dashboard": "read-only recorded fixture evidence"
+  },
+  "github_pr": {
+    "url": "https://github.com/Chava-Sai/patchpilot-sample/pull/2",
+    "draft": true,
+    "state": "OPEN",
+    "merged": false
+  },
+  "webhook_security_tests": {
+    "passed": 10,
+    "command": "node --test deploy/vercel/test/*.test.mjs"
+  },
+  "github_app": {
+    "slug": "patchpilot-chava-sai",
+    "repository_scope": [
+      "Chava-Sai/patchpilot-sample"
+    ],
+    "real_delivery": 202,
+    "bot_draft_pr": "https://github.com/Chava-Sai/patchpilot-sample/pull/4",
+    "merged": false
+  },
+  "security_reports": [
+    "network-policy.json",
+    "security-kubernetes-repair.json",
+    "app-activation.json",
+    "public-verification.json"
+  ],
+  "public_browser_verification": {
+    "url": "https://patchpilot-chava-sai.vercel.app",
+    "widths": [
+      1440,
+      390
+    ],
+    "checks": [
+      {
+        "path": "/api/state",
+        "status": 404
+      },
+      {
+        "path": "/api/review",
+        "status": 404
+      },
+      {
+        "path": "/api/attempt",
+        "status": 404
+      },
+      {
+        "path": "/.patchpilot/github-app.json",
+        "status": 404
+      },
+      {
+        "path": "/.env",
+        "status": 404
+      },
+      {
+        "test": "unsigned webhook denied",
+        "status": 401
+      },
+      {
+        "test": "evidence has no session token",
+        "passed": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "mode": "normal",
+  "frames": [
+    {
+      "file": "frame-0.png",
+      "scrollY": 1020
+    },
+    {
+      "file": "frame-1.png",
+      "scrollY": 1200
+    },
+    {
+      "file": "frame-2.png",
+      "scrollY": 1300
+    },
+    {
+      "file": "frame-3.png",
+      "scrollY": 1400
+    },
+    {
+      "file": "frame-4.png",
+      "scrollY": 1500
+    },
+    {
+      "file": "frame-5.png",
+      "scrollY": 1620
+    }
+  ],
+  "transforms": [
+    {
+      "transform": "none",
+      "opacity": "1"
+    },
+    {
+      "transform": "none",
+      "opacity": "1"
+    },
+    {
+      "transform": "none",
+      "opacity": "1"
+    },
+    {
+      "transform": "none",
+      "opacity": "1"
+    },
+    {
+      "transform": "none",
+      "opacity": "1"
+    },
+    {
+      "transform": "none",
+      "opacity": "1"
+    },
+    {
+      "transform": "none",
+      "opacity": "1"
+    },
+    {
+      "transform": "none",
+      "opacity": "1"
+    },
+    {
+      "transform": "none",
+      "opacity": "1"
+    },
+    {
+      "transform": "none",
+      "opacity": "1"
+    },
+    {
+      "transform": "none",
+      "opacity": "1"
+    },
+    {
+      "transform": "none",
+      "opacity": "1"
+    },
+    {
+      "transform": "none",
+      "opacity": "1"
+    },
+    {
+      "transform": "none",
+      "opacity": "1"
+    },
+    {
+      "transform": "none",
+      "opacity": "1"
+    },
+    {
+      "transform": "none",
+      "opacity": "1"
+    },
+    {
+      "transform": "none",
+      "opacity": "1"
+    },
+    {
+      "transform": "none",
+      "opacity": "1"
+    },
+    {
+      "transform": "none",
+      "opacity": "1"
+    },
+    {
+      "transform": "none",
+      "opacity": "1"
+    }
+  ],
+  "limits": "Six sampled scroll positions; not a frame-rate measurement. Touch view uses the static fallback."
+}

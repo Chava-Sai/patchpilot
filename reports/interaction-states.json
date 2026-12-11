@@ -1,0 +1,23 @@
+{
+  "checks": [
+    {
+      "mode": "1440px desktop",
+      "dialogAccessibility": "passed",
+      "dialogFocus": "passed",
+      "splitOverflow": "none"
+    },
+    {
+      "mode": "320px touch",
+      "dialogAccessibility": "passed",
+      "dialogFocus": "passed",
+      "splitOverflow": "none"
+    },
+    {
+      "mode": "private repair form",
+      "accessibility": "passed",
+      "focusRestored": true
+    }
+  ],
+  "consoleErrors": [],
+  "policyViolations": []
+}

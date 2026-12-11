@@ -1,0 +1,37 @@
+{
+  "dataset": "patchpilot-educational-v1",
+  "claim": "Development pilot, not held-out evaluation or SWE-bench. Tasks were visible during development.",
+  "frozen_at": 1796893639.706021,
+  "model": "qwen2.5-coder:3b",
+  "backend": "docker",
+  "generation": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "attempts_per_issue": 1,
+  "retry_policy": "none; retain errors in denominator",
+  "cases": [
+    {
+      "id": "mean-empty",
+      "source_sha256": "50a825ee574abf95dd1ba5bb3a70bbb55a7fd307449dfe67a724b68f0718648b",
+      "reproduction_sha256": "a4d14642cddb6e75b802efa49ef39ffadfc1b5c2cba2ed6767b2d5d232b3974a",
+      "regressions_sha256": "5493ae79bebb85a3fc34e58c229711969047e526ce31693ef57a9b36b55d66c0"
+    },
+    {
+      "id": "slug-whitespace",
+      "source_sha256": "a4792bee5bd01e1cef3b591c2fa124aad3c1a5943ccbe33402f3b35426cc0925",
+      "reproduction_sha256": "320adbfa10ee2d9589cccb029ee0df5bb43ee153f476636e3e553d5ba77a27ee",
+      "regressions_sha256": "409a2a36bb3283d0475553e9763231167e2428847d95d2ce31fc894553db98aa"
+    },
+    {
+      "id": "chunk-tail",
+      "source_sha256": "0af381e96a6334c2e3625ea7bc5dbc2bd2d0289f0081c0b45d1478090b540510",
+      "reproduction_sha256": "1b9d548f55dea0b0551e3e07cf5b10236df1ac1c5f434628d81c602e510ce13d",
+      "regressions_sha256": "2d083c57eb536b9609f9680a0f2b95e18c43961c15561c1811b515b395c47d45"
+    }
+  ],
+  "runner_image": "patchpilot-runner:local",
+  "runner_image_id": "sha256:d9adeee10bc94a08ecdf4d088897bfa2e30ca61775a7c6d4a5bffb636829beeb"
+}
