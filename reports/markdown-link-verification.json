@@ -1,0 +1,157 @@
+{
+  "checked": [
+    {
+      "from": "README.md",
+      "target": "frontend/public/social-card.png"
+    },
+    {
+      "from": "README.md",
+      "target": "docs/DEPLOYMENT.md"
+    },
+    {
+      "from": "README.md",
+      "target": "docs/ONBOARDING.md"
+    },
+    {
+      "from": "README.md",
+      "target": "docs/SETUP.md"
+    },
+    {
+      "from": "README.md",
+      "target": "reports/PILOT.md"
+    },
+    {
+      "from": "README.md",
+      "target": "reports/pilot-2026-12-10/report.json"
+    },
+    {
+      "from": "README.md",
+      "target": "reports/integration-summary.json"
+    },
+    {
+      "from": "README.md",
+      "target": "docs/PROJECT_STATUS.md"
+    },
+    {
+      "from": "README.md",
+      "target": "reports/GRAPHITE_REVIEW.md"
+    },
+    {
+      "from": "README.md",
+      "target": "docs/DEPLOYMENT.md"
+    },
+    {
+      "from": "README.md",
+      "target": "docs/SETUP.md"
+    },
+    {
+      "from": "README.md",
+      "target": "docs/PROJECT_GUIDE.md"
+    },
+    {
+      "from": "README.md",
+      "target": "docs/GITHUB_APP.md"
+    },
+    {
+      "from": "README.md",
+      "target": "docs/RESEARCH.md"
+    },
+    {
+      "from": "README.md",
+      "target": "docs/SECURITY.md"
+    },
+    {
+      "from": "README.md",
+      "target": "docs/RESOURCES.md"
+    },
+    {
+      "from": "README.md",
+      "target": "DESIGN.md"
+    },
+    {
+      "from": "README.md",
+      "target": "reports/swebench-2026-12-11/REPORT.md"
+    },
+    {
+      "from": "README.md",
+      "target": "docs/LITERATURE_REVIEW.md"
+    },
+    {
+      "from": "README.md",
+      "target": "reports/OWNER_REVIEW.md"
+    },
+    {
+      "from": "README.md",
+      "target": "reports/flask-frozen-v2-2026-12-11/REPORT.md"
+    },
+    {
+      "from": "README.md",
+      "target": "reports/operations-e2e.json"
+    },
+    {
+      "from": "README.md",
+      "target": "reports/REPAIR_QUALITY.md"
+    },
+    {
+      "from": "README.md",
+      "target": "docs/REPOSITORY_REPAIR.md"
+    },
+    {
+      "from": "reports/REPAIR_QUALITY.md",
+      "target": "repository-frozen-v3-2026-12-11/pytest-dev__pytest-11143.patch"
+    },
+    {
+      "from": "reports/REPAIR_QUALITY.md",
+      "target": "repository-frozen-v4-2026-12-11/sympy__sympy-23262.patch"
+    },
+    {
+      "from": "reports/REPAIR_QUALITY.md",
+      "target": "repository-frozen-v4-2026-12-11/sympy__sympy-22714.patch"
+    },
+    {
+      "from": "reports/REPAIR_QUALITY.md",
+      "target": "repository-frozen-v5-2026-12-12/sympy__sympy-21847.patch"
+    },
+    {
+      "from": "reports/REPAIR_QUALITY.md",
+      "target": "point-contract-revision-2026-12-12/REPORT.md"
+    },
+    {
+      "from": "reports/REPAIR_QUALITY.md",
+      "target": "extended-contracts-2026-12-12/REPORT.md"
+    },
+    {
+      "from": "reports/REPAIR_QUALITY.md",
+      "target": "repository-frozen-v5-2026-12-12/REPORT.md"
+    },
+    {
+      "from": "reports/REPAIR_QUALITY.md",
+      "target": "namespace-compat-diagnostic-2026-12-12/REPORT.md"
+    },
+    {
+      "from": "reports/REPAIR_QUALITY.md",
+      "target": "../docs/REPOSITORY_REPAIR.md"
+    },
+    {
+      "from": "reports/REPAIR_QUALITY.md",
+      "target": "repository-frozen-v5-2026-12-12/ANALYSIS.md"
+    },
+    {
+      "from": "reports/REPAIR_QUALITY.md",
+      "target": "../docs/PROJECT_STATUS.md"
+    },
+    {
+      "from": "docs/RESEARCH.md",
+      "target": "../reports/PILOT.md"
+    },
+    {
+      "from": "docs/RESEARCH.md",
+      "target": "../reports/REPAIR_QUALITY.md"
+    },
+    {
+      "from": "docs/RESEARCH.md",
+      "target": "REPOSITORY_REPAIR.md"
+    }
+  ],
+  "broken": []
+}

@@ -102,7 +102,7 @@ The pilot refuses to overwrite an existing result directory. Browser tests use a
 
 For frontend development, run `npm run dev` alongside the Python server. Vite proxies private API calls to localhost:8765. `/?preview` shows the recorded public experience locally. To package a production update: `npm run build`, then `python3 scripts/prepare_public.py`. Deploy only `deploy/vercel`, which contains compiled public assets and the signed webhook receiver.
 
-MIT licensed. Instrument Sans retains its OFL license in `frontend/public/fonts/`. The abandoned photograph and prior visual iterations are archived under `.impeccable/archive/`. No paid design library is required.
+Application code is MIT licensed. Upstream source excerpts retain their notices under each study’s upstream-licenses directory. Instrument Sans retains its OFL license in `frontend/public/fonts/`. The abandoned photograph and prior visual iterations are archived under `.impeccable/archive/`. No paid design library is required.
 
 ## Operational and research evidence
 

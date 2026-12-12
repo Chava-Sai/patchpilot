@@ -42,43 +42,55 @@
       "status": 200
     },
     {
-      "text": "Read the generated patch",
+      "text": "pytest docstring repair",
       "url": "https://github.com/Chava-Sai/patchpilot/blob/main/reports/repository-frozen-v3-2026-12-11/pytest-dev__pytest-11143.patch",
       "status": 200
     },
     {
-      "text": "its official grading evidence",
-      "url": "https://github.com/Chava-Sai/patchpilot/blob/main/reports/repository-frozen-v3-2026-12-11/official-reports/model/pytest-dev__pytest-11143.json",
-      "status": 200
-    },
-    {
-      "text": "SymPy one-element tuple repair",
+      "text": "SymPy tuple-printing repair",
       "url": "https://github.com/Chava-Sai/patchpilot/blob/main/reports/repository-frozen-v4-2026-12-11/sympy__sympy-23262.patch",
       "status": 200
     },
     {
-      "text": "SymPy evaluation-flag repair",
-      "url": "https://github.com/Chava-Sai/patchpilot/blob/main/reports/repository-frozen-v4-2026-12-11/sympy__sympy-22714.patch",
+      "text": "SymPy monomial repair",
+      "url": "https://github.com/Chava-Sai/patchpilot/blob/main/reports/repository-frozen-v5-2026-12-12/sympy__sympy-21847.patch",
       "status": 200
     },
     {
-      "text": "The full V4 report includes both unsuccessful candidates and all control results",
-      "url": "https://github.com/Chava-Sai/patchpilot/blob/main/reports/repository-frozen-v4-2026-12-11/REPORT.md",
+      "text": "Read the separately tested assistant-authored revision",
+      "url": "https://github.com/Chava-Sai/patchpilot/blob/main/reports/point-contract-revision-2026-12-12/REPORT.md",
+      "status": 429,
+      "verificationMethod": "GitHub REST resource; HTML temporarily rate-limited",
+      "verificationStatus": 200
+    },
+    {
+      "text": "Inspect all additional contract programs and results",
+      "url": "https://github.com/Chava-Sai/patchpilot/blob/main/reports/extended-contracts-2026-12-12/REPORT.md",
+      "status": 429,
+      "verificationMethod": "GitHub REST resource; HTML temporarily rate-limited",
+      "verificationStatus": 200
+    },
+    {
+      "text": "Read the compatibility diagnostic",
+      "url": "https://github.com/Chava-Sai/patchpilot/blob/main/reports/namespace-compat-diagnostic-2026-12-12/REPORT.md",
+      "status": 429,
+      "verificationMethod": "GitHub REST resource; HTML temporarily rate-limited",
+      "verificationStatus": 200
+    },
+    {
+      "text": "the full V5 report",
+      "url": "https://github.com/Chava-Sai/patchpilot/blob/main/reports/repository-frozen-v5-2026-12-12/REPORT.md",
       "status": 200
     },
     {
-      "text": "Read all results and failure analysis",
+      "text": "Full results and failure analysis",
       "url": "https://github.com/Chava-Sai/patchpilot/blob/main/reports/REPAIR_QUALITY.md",
-      "status": 429,
-      "verificationMethod": "GitHub REST resource; HTML temporarily rate-limited",
-      "verificationStatus": 200
+      "status": 200
     },
     {
-      "text": "reproduce the local experiment",
+      "text": "Reproduce the local studies",
       "url": "https://github.com/Chava-Sai/patchpilot/blob/main/docs/REPOSITORY_REPAIR.md",
-      "status": 429,
-      "verificationMethod": "GitHub REST resource; HTML temporarily rate-limited",
-      "verificationStatus": 200
+      "status": 200
     },
     {
       "text": "Read the full protocol, artifacts and failure analysis",
@@ -93,7 +105,9 @@
     {
       "text": "Read the follow-up protocol, controls and results",
       "url": "https://github.com/Chava-Sai/patchpilot/blob/main/reports/flask-frozen-v2-2026-12-11/REPORT.md",
-      "status": 200
+      "status": 429,
+      "verificationMethod": "GitHub REST resource; HTML temporarily rate-limited",
+      "verificationStatus": 200
     }
   ],
   "anchors": [

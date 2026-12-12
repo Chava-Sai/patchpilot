@@ -1,13 +1,13 @@
 {
-  "date": "2026-12-11",
-  "source_commit": "503889eb78642ae3aa751ca4a9eba6567e82761c",
+  "date": "2026-12-12",
+  "source_commit": "381180b4a0d2d29186ea25a130dbeb8c0013bf0c",
   "live_url": "https://patchpilot-chava-sai.vercel.app/",
   "research_url": "https://patchpilot-chava-sai.vercel.app/research-report.html",
-  "deployment_id": "dpl_CyuheXHMfsjp6HGoEzE7jGxa6FhR",
+  "deployment_id": "dpl_BA6AkP5ze3JupPovS3JhGEFjx85c",
   "hosted_ci": {
-    "url": "https://github.com/Chava-Sai/patchpilot/actions/runs/48757695497",
+    "url": "https://github.com/Chava-Sai/patchpilot/actions/runs/48946215306",
     "conclusion": "success",
-    "python_tests": 53,
+    "python_tests": 75,
     "browser_tests": 12,
     "webhook_tests": 10,
     "known_fixture_container_checks": 12
@@ -23,36 +23,57 @@
     "horizontal_overflow": false,
     "public_security_report": "public-verification.json",
     "links_report": "link-audit.json",
-    "verified_link_destinations": 18,
-    "verified_anchors": 6
+    "verified_link_destinations": 20,
+    "verified_anchors": 6,
+    "local_document_links": 38
   },
   "studies": [
     {
       "study": "repository-frozen-v3-2026-12-11",
       "attempted": 4,
       "resolved": 1,
-      "manifest_sha256": "01866219f0c3589bb7a8c930e6f0411922a0f638c44dc18b0952accb20c0a53f",
-      "summary_sha256": "cd5a3be49e315e8e474e8c85de8d66db7d39d9f5990018206348c1a65abea21c",
       "reference_controls_resolved": 4,
-      "candidate_regression_rate": 0.3333333333333333,
-      "regression_covered_candidates": 3
+      "manifest_sha256": "01866219f0c3589bb7a8c930e6f0411922a0f638c44dc18b0952accb20c0a53f",
+      "summary_sha256": "cd5a3be49e315e8e474e8c85de8d66db7d39d9f5990018206348c1a65abea21c"
     },
     {
       "study": "repository-frozen-v4-2026-12-11",
       "attempted": 4,
       "resolved": 2,
-      "manifest_sha256": "13d534ec39bd3a7bc26cd51d3edfef3ab1aa9a0852efefc5b435e466bdb0c8bd",
-      "summary_sha256": "51ac2d35f738d55278cf1a88fa585dee10ec017d7fbecd1a4d2ae8b59a33145e",
       "reference_controls_resolved": 4,
-      "candidate_regression_rate": 0.0,
-      "regression_covered_candidates": 4
+      "manifest_sha256": "13d534ec39bd3a7bc26cd51d3edfef3ab1aa9a0852efefc5b435e466bdb0c8bd",
+      "summary_sha256": "51ac2d35f738d55278cf1a88fa585dee10ec017d7fbecd1a4d2ae8b59a33145e"
+    },
+    {
+      "study": "repository-frozen-v5-2026-12-12",
+      "attempted": 4,
+      "resolved": 1,
+      "reference_controls_resolved": 3,
+      "manifest_sha256": "2073d33143f33f4694afb3e2a987ffaef86adfd5715d9f82802ce03aa119cae9",
+      "summary_sha256": "7257d1ed2a530cfd051b6357d73c2432e118334f5e6fa09efaa641f7b78b207c"
     }
   ],
-  "all_historical_attempts": 14,
-  "total_verified_real_issue_repairs": 3,
+  "all_historical_frozen_attempts": 18,
+  "official_local_model_resolutions": 4,
+  "additional_contract_review": {
+    "exposed_official_passing_proposals_checked": 4,
+    "original_proposals_with_detected_regressions": 1,
+    "request_changes": [
+      "sympy__sympy-22714"
+    ],
+    "assistant_authored_revision_officially_resolved": true,
+    "revision_additional_coordinate_checks": 26,
+    "revision_is_a_new_frozen_model_success": false
+  },
+  "compatibility_diagnostic": {
+    "reference_control_restored": true,
+    "unchanged_model_candidate_still_unresolved": true,
+    "production_dependencies_changed": false,
+    "original_frozen_score_replaced": false
+  },
   "human_reviewed": 0,
   "auto_merges": 0,
-  "model_api_spend_usd": 0,
-  "compute_cost_usd": null,
-  "scope": "Small public issue cohorts under adaptive development; not a general accuracy estimate. Research Docker evaluator remains separate from the controlled Kubernetes App adapter."
+  "local_model_api_spend_usd": 0,
+  "attributable_hardware_energy_cost_usd": null,
+  "scope": "Different small public cohorts under adaptive development; not a pooled general accuracy estimate. Additional contract checks and the assistant revision are post-hoc development. The installed Kubernetes App remains controlled-sample-only."
 }
