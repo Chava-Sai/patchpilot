@@ -1,0 +1,598 @@
+{
+  "issue_preprocessing": {
+    "raw_sha256": "73b11b4c0bfb6a3212304f282d67eb116cfa2f55f936fd5c5d66c55756aaa81e",
+    "focused_sha256": "4e267ac310256c0f13cd8f7b82a0af130927f29341b28dc441009142cc565e00",
+    "raw_characters": 1873,
+    "focused_characters": 1843,
+    "omissions": []
+  },
+  "related_targets": [
+    {
+      "path": "src/_pytest/tmpdir.py",
+      "symbol": "TempPathFactory.getbasetemp",
+      "relation": "caller of get_user"
+    }
+  ],
+  "source_context": {
+    "src/_pytest/tmpdir.py": {
+      "sha256": "f9bc97fde997b783de72f311bbe0c53d4240b4498dff6b23620c65a88c35eac4",
+      "total_lines": 231,
+      "blocks": [
+        {
+          "start_line": 1,
+          "end_line": 25,
+          "source": "\"\"\"Support for providing temporary directories to test functions.\"\"\"\nimport os\nimport re\nimport tempfile\nfrom pathlib import Path\nfrom typing import Optional\n\nimport attr\nimport py\n\nfrom .pathlib import ensure_reset_dir\nfrom .pathlib import LOCK_TIMEOUT\nfrom .pathlib import make_numbered_dir\nfrom .pathlib import make_numbered_dir_with_cleanup\nfrom _pytest.compat import final\nfrom _pytest.config import Config\nfrom _pytest.deprecated import check_ispytest\nfrom _pytest.fixtures import fixture\nfrom _pytest.fixtures import FixtureRequest\nfrom _pytest.monkeypatch import MonkeyPatch\n\n\n@final\n@attr.s(init=False)\nclass TempPathFactory:\n"
+        },
+        {
+          "start_line": 31,
+          "end_line": 33,
+          "source": "    _given_basetemp = attr.ib(type=Optional[Path])\n    _trace = attr.ib()\n    _basetemp = attr.ib(type=Optional[Path])\n"
+        },
+        {
+          "start_line": 73,
+          "end_line": 73,
+          "source": "        basename = os.path.normpath(basename)\n"
+        },
+        {
+          "start_line": 93,
+          "end_line": 93,
+          "source": "        basename = self._ensure_relative_to_basetemp(basename)\n"
+        },
+        {
+          "start_line": 95,
+          "end_line": 95,
+          "source": "            p = self.getbasetemp().joinpath(basename)\n"
+        },
+        {
+          "start_line": 98,
+          "end_line": 98,
+          "source": "            p = make_numbered_dir(root=self.getbasetemp(), prefix=basename)\n"
+        },
+        {
+          "start_line": 100,
+          "end_line": 126,
+          "source": "        return p\n\n    def getbasetemp(self) -> Path:\n        \"\"\"Return base temporary directory.\"\"\"\n        if self._basetemp is not None:\n            return self._basetemp\n\n        if self._given_basetemp is not None:\n            basetemp = self._given_basetemp\n            ensure_reset_dir(basetemp)\n            basetemp = basetemp.resolve()\n        else:\n            from_env = os.environ.get(\"PYTEST_DEBUG_TEMPROOT\")\n            temproot = Path(from_env or tempfile.gettempdir()).resolve()\n            user = get_user() or \"unknown\"\n            # use a sub-directory in the temproot to speed-up\n            # make_numbered_dir() call\n            rootdir = temproot.joinpath(f\"pytest-of-{user}\")\n            rootdir.mkdir(exist_ok=True)\n            basetemp = make_numbered_dir_with_cleanup(\n                prefix=\"pytest-\", root=rootdir, keep=3, lock_timeout=LOCK_TIMEOUT\n            )\n        assert basetemp is not None, basetemp\n        self._basetemp = t = basetemp\n        self._trace(\"new basetemp\", t)\n        return t\n\n"
+        },
+        {
+          "start_line": 134,
+          "end_line": 134,
+          "source": "    _tmppath_factory = attr.ib(type=TempPathFactory)\n"
+        },
+        {
+          "start_line": 144,
+          "end_line": 160,
+          "source": "        return py.path.local(self._tmppath_factory.mktemp(basename, numbered).resolve())\n\n    def getbasetemp(self) -> py.path.local:\n        \"\"\"Backward compat wrapper for ``_tmppath_factory.getbasetemp``.\"\"\"\n        return py.path.local(self._tmppath_factory.getbasetemp().resolve())\n\n\ndef get_user() -> Optional[str]:\n    \"\"\"Return the current user name, or None if getuser() does not work\n    in the current environment (see #1010).\"\"\"\n    import getpass\n\n    try:\n        return getpass.getuser()\n    except (ImportError, KeyError):\n        return None\n\n"
+        },
+        {
+          "start_line": 171,
+          "end_line": 171,
+          "source": "    t = TempdirFactory(tmppath_handler, _ispytest=True)\n"
+        },
+        {
+          "start_line": 192,
+          "end_line": 193,
+          "source": "    name = request.node.name\n    name = re.sub(r\"[\\W]\", \"_\", name)\n"
+        },
+        {
+          "start_line": 195,
+          "end_line": 195,
+          "source": "    name = name[:MAXVAL]\n"
+        }
+      ]
+    }
+  },
+  "targets": [
+    {
+      "path": "src/_pytest/tmpdir.py",
+      "symbol": "get_user"
+    },
+    {
+      "path": "src/_pytest/tmpdir.py",
+      "symbol": "TempPathFactory.getbasetemp"
+    }
+  ],
+  "ranking": [
+    {
+      "path": "src/_pytest/tmpdir.py",
+      "score": 419.68,
+      "symbols": [
+        {
+          "name": "TempPathFactory.mktemp",
+          "start": 78,
+          "end": 100,
+          "kind": "FunctionDef",
+          "score": 207.1996997735674
+        },
+        {
+          "name": "TempdirFactory.mktemp",
+          "start": 142,
+          "end": 144,
+          "kind": "FunctionDef",
+          "score": 204.80499696879855
+        },
+        {
+          "name": "tmp_path",
+          "start": 217,
+          "end": 231,
+          "kind": "FunctionDef",
+          "score": 107.66120951307079
+        },
+        {
+          "name": "TempPathFactory",
+          "start": 23,
+          "end": 125,
+          "kind": "ClassDef",
+          "score": 92.37409932072411
+        },
+        {
+          "name": "tmpdir",
+          "start": 199,
+          "end": 214,
+          "kind": "FunctionDef",
+          "score": 81.72814675693232
+        }
+      ]
+    },
+    {
+      "path": "src/_pytest/pathlib.py",
+      "score": 391.665,
+      "symbols": [
+        {
+          "name": "import_path",
+          "start": 456,
+          "end": 551,
+          "kind": "FunctionDef",
+          "score": 55.511461627862666
+        },
+        {
+          "name": "on_rm_rf_error",
+          "start": 72,
+          "end": 120,
+          "kind": "FunctionDef",
+          "score": 45.40207976689012
+        },
+        {
+          "name": "fnmatch_ex",
+          "start": 390,
+          "end": 423,
+          "kind": "FunctionDef",
+          "score": 43.47991325377467
+        },
+        {
+          "name": "ensure_extended_length_path",
+          "start": 123,
+          "end": 138,
+          "kind": "FunctionDef",
+          "score": 40.994386546608915
+        },
+        {
+          "name": "ensure_deletable",
+          "start": 298,
+          "end": 323,
+          "kind": "FunctionDef",
+          "score": 39.992563592265896
+        }
+      ]
+    },
+    {
+      "path": "src/_pytest/pytester.py",
+      "score": 355.848,
+      "symbols": [
+        {
+          "name": "Testdir.mkdir",
+          "start": 1615,
+          "end": 1617,
+          "kind": "FunctionDef",
+          "score": 180.06552862100446
+        },
+        {
+          "name": "Pytester.mkdir",
+          "start": 886,
+          "end": 890,
+          "kind": "FunctionDef",
+          "score": 175.06280369491304
+        },
+        {
+          "name": "Pytester.__init__",
+          "start": 663,
+          "end": 701,
+          "kind": "FunctionDef",
+          "score": 84.7605864301628
+        },
+        {
+          "name": "pytester",
+          "start": 458,
+          "end": 470,
+          "kind": "FunctionDef",
+          "score": 81.51194546516872
+        },
+        {
+          "name": "Pytester",
+          "start": 636,
+          "end": 1497,
+          "kind": "ClassDef",
+          "score": 68.61933928229485
+        }
+      ]
+    },
+    {
+      "path": "src/_pytest/main.py",
+      "score": 163.766,
+      "symbols": [
+        {
+          "name": "resolve_collection_argument",
+          "start": 839,
+          "end": 883,
+          "kind": "FunctionDef",
+          "score": 58.95918647479343
+        },
+        {
+          "name": "pytest_addoption",
+          "start": 52,
+          "end": 228,
+          "kind": "FunctionDef",
+          "score": 46.889938392096276
+        },
+        {
+          "name": "validate_basetemp",
+          "start": 231,
+          "end": 256,
+          "kind": "FunctionDef",
+          "score": 30.435288056243124
+        },
+        {
+          "name": "Session",
+          "start": 455,
+          "end": 819,
+          "kind": "ClassDef",
+          "score": 28.94807562410266
+        },
+        {
+          "name": "Session.collect",
+          "start": 656,
+          "end": 804,
+          "kind": "FunctionDef",
+          "score": 25.475106720826954
+        }
+      ]
+    },
+    {
+      "path": "src/_pytest/assertion/rewrite.py",
+      "score": 157.147,
+      "symbols": [
+        {
+          "name": "get_cache_dir",
+          "start": 1099,
+          "end": 1110,
+          "kind": "FunctionDef",
+          "score": 54.38972878875747
+        },
+        {
+          "name": "try_makedirs",
+          "start": 1077,
+          "end": 1096,
+          "kind": "FunctionDef",
+          "score": 50.34107211760581
+        },
+        {
+          "name": "AssertionRewritingHook",
+          "start": 55,
+          "end": 275,
+          "kind": "ClassDef",
+          "score": 36.13416509891371
+        },
+        {
+          "name": "AssertionRewritingHook.exec_module",
+          "start": 129,
+          "end": 169,
+          "kind": "FunctionDef",
+          "score": 30.23848443158186
+        },
+        {
+          "name": "AssertionRewritingHook.find_spec",
+          "start": 81,
+          "end": 122,
+          "kind": "FunctionDef",
+          "score": 23.708802579752266
+        }
+      ]
+    },
+    {
+      "path": "src/_pytest/cacheprovider.py",
+      "score": 155.203,
+      "symbols": [
+        {
+          "name": "Cache.makedir",
+          "start": 123,
+          "end": 140,
+          "kind": "FunctionDef",
+          "score": 61.77000566911122
+        },
+        {
+          "name": "Cache",
+          "start": 56,
+          "end": 205,
+          "kind": "ClassDef",
+          "score": 60.5356555163819
+        },
+        {
+          "name": "Cache.set",
+          "start": 164,
+          "end": 193,
+          "kind": "FunctionDef",
+          "score": 41.837096068655825
+        },
+        {
+          "name": "pytest_addoption",
+          "start": 432,
+          "end": 487,
+          "kind": "FunctionDef",
+          "score": 21.68683336499672
+        },
+        {
+          "name": "Cache.get",
+          "start": 145,
+          "end": 162,
+          "kind": "FunctionDef",
+          "score": 12.909518168761018
+        }
+      ]
+    },
+    {
+      "path": "src/_pytest/config/__init__.py",
+      "score": 146.802,
+      "symbols": [
+        {
+          "name": "PytestPluginManager._getconftestmodules",
+          "start": 524,
+          "end": 550,
+          "kind": "FunctionDef",
+          "score": 49.014333507830436
+        },
+        {
+          "name": "PytestPluginManager",
+          "start": 333,
+          "end": 731,
+          "kind": "ClassDef",
+          "score": 37.587976318827025
+        },
+        {
+          "name": "Config",
+          "start": 839,
+          "end": 1534,
+          "kind": "ClassDef",
+          "score": 30.05751748795734
+        },
+        {
+          "name": "Config.invocation_dir",
+          "start": 939,
+          "end": 948,
+          "kind": "FunctionDef",
+          "score": 28.497529238076023
+        },
+        {
+          "name": "_iter_rewritable_modules",
+          "start": 771,
+          "end": 832,
+          "kind": "FunctionDef",
+          "score": 25.979074413306012
+        }
+      ]
+    },
+    {
+      "path": "src/_pytest/logging.py",
+      "score": 132.74,
+      "symbols": [
+        {
+          "name": "LoggingPlugin.set_log_path",
+          "start": 601,
+          "end": 629,
+          "kind": "FunctionDef",
+          "score": 47.41567913489773
+        },
+        {
+          "name": "LoggingPlugin",
+          "start": 521,
+          "end": 742,
+          "kind": "ClassDef",
+          "score": 37.08123953635075
+        },
+        {
+          "name": "LoggingPlugin.__init__",
+          "start": 524,
+          "end": 581,
+          "kind": "FunctionDef",
+          "score": 34.73025052608673
+        },
+        {
+          "name": "PercentStyleMultiline",
+          "start": 95,
+          "end": 190,
+          "kind": "ClassDef",
+          "score": 31.798465577827553
+        },
+        {
+          "name": "PercentStyleMultiline._update_message",
+          "start": 106,
+          "end": 112,
+          "kind": "FunctionDef",
+          "score": 29.136288782715
+        }
+      ]
+    },
+    {
+      "path": "src/_pytest/config/findpaths.py",
+      "score": 124.213,
+      "symbols": [
+        {
+          "name": "get_dirs_from_args",
+          "start": 133,
+          "end": 160,
+          "kind": "FunctionDef",
+          "score": 32.678806191462904
+        },
+        {
+          "name": "determine_setup",
+          "start": 166,
+          "end": 209,
+          "kind": "FunctionDef",
+          "score": 32.01245284007385
+        },
+        {
+          "name": "load_config_dict_from_file",
+          "start": 35,
+          "end": 81,
+          "kind": "FunctionDef",
+          "score": 28.911928982962188
+        },
+        {
+          "name": "locate_config",
+          "start": 84,
+          "end": 107,
+          "kind": "FunctionDef",
+          "score": 23.145623994549098
+        },
+        {
+          "name": "get_dirs_from_args.safe_exists",
+          "start": 145,
+          "end": 151,
+          "kind": "FunctionDef",
+          "score": 19.75195448914444
+        }
+      ]
+    },
+    {
+      "path": "src/_pytest/capture.py",
+      "score": 118.601,
+      "symbols": [
+        {
+          "name": "_py36_windowsconsoleio_workaround",
+          "start": 95,
+          "end": 148,
+          "kind": "FunctionDef",
+          "score": 45.917275639405595
+        },
+        {
+          "name": "FDCaptureBinary.__init__",
+          "start": 358,
+          "end": 397,
+          "kind": "FunctionDef",
+          "score": 23.455745133747094
+        },
+        {
+          "name": "FDCaptureBinary",
+          "start": 350,
+          "end": 465,
+          "kind": "ClassDef",
+          "score": 20.471145646155566
+        },
+        {
+          "name": "_readline_workaround",
+          "start": 71,
+          "end": 92,
+          "kind": "FunctionDef",
+          "score": 20.340390566075655
+        },
+        {
+          "name": "EncodedFile",
+          "start": 178,
+          "end": 191,
+          "kind": "ClassDef",
+          "score": 18.36808556020283
+        }
+      ]
+    }
+  ],
+  "calls": [
+    {
+      "options": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "seed": 42,
+        "num_ctx": 24576,
+        "num_predict": 3072,
+        "presence_penalty": 0,
+        "repeat_penalty": 1
+      },
+      "think": true,
+      "prompt_sha256": "5831653704a0a810377fce20e9a1f34f30df9b55a4266328300b5663f17353ce",
+      "input_tokens": 1717,
+      "output_tokens": 593,
+      "seconds": 14.875,
+      "done_reason": "stop",
+      "response": "{\n  \"targets\": [\n    {\n      \"path\": \"src/_pytest/tmpdir.py\",\n      \"symbol\": \"get_user\"\n    },\n    {\n      \"path\": \"src/_pytest/tmpdir.py\",\n      \"symbol\": \"TempPathFactory\"\n    }\n  ]\n}",
+      "call": 1,
+      "stage": "localization"
+    },
+    {
+      "options": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "seed": 42,
+        "num_ctx": 24576,
+        "num_predict": 3072,
+        "presence_penalty": 0,
+        "repeat_penalty": 1
+      },
+      "think": true,
+      "prompt_sha256": "eeac7f14bc2d9aa38e8f5d126fb48a9db0584cabc79f3fdf8cc1fd69b6bda001",
+      "input_tokens": 3591,
+      "output_tokens": 756,
+      "seconds": 21.777,
+      "done_reason": "stop",
+      "response": "{\"targets\": [{\"path\": \"src/_pytest/tmpdir.py\", \"symbol\": \"get_user\"}, {\"path\": \"src/_pytest/tmpdir.py\", \"symbol\": \"TempPathFactory.getbasetemp\"}]}",
+      "call": 2,
+      "stage": "context_refinement"
+    },
+    {
+      "options": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "seed": 42,
+        "num_ctx": 24576,
+        "num_predict": 6144,
+        "presence_penalty": 0,
+        "repeat_penalty": 1
+      },
+      "think": true,
+      "prompt_sha256": "d6a35d98fb4842325d414c5e280befb74d745a11b99948a7e7acbb92cfe8df99",
+      "input_tokens": 1648,
+      "output_tokens": 747,
+      "seconds": 16.63,
+      "done_reason": "stop",
+      "response": "FILE: src/_pytest/tmpdir.py\n<<<<<<< SEARCH\ndef get_user() -> Optional[str]:\n    \"\"\"Return the current user name, or None if getuser() does not work\n    in the current environment (see #1010).\"\"\"\n    import getpass\n\n    try:\n        return getpass.getuser()\n    except (ImportError, KeyError):\n        return None\n=======\ndef get_user() -> Optional[str]:\n    \"\"\"Return the current user name, or None if getuser() does not work\n    in the current environment (see #1010).\"\"\"\n    import getpass\n    import re\n\n    try:\n        user = getpass.getuser()\n        # Sanitize username to replace invalid characters for directory names\n        # on Windows (e.g., backslashes from domain usernames like contoso\\john_doe)\n        # Valid characters for directory names: alphanumeric, underscore, hyphen, period, space\n        return re.sub(r\"[\\\\:*?\\\"<>|]\", \"_\", user)\n    except (ImportError, KeyError):\n        return None\n>>>>>>> REPLACE",
+      "call": 3,
+      "stage": "editing"
+    },
+    {
+      "options": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0.0,
+        "seed": 42,
+        "num_ctx": 24576,
+        "num_predict": 3072,
+        "presence_penalty": 1.5,
+        "repeat_penalty": 1
+      },
+      "think": false,
+      "prompt_sha256": "a4b511bf3a79cc2828a652422d55a4db1675bd7c0221917cef2fc76f0d84aa2c",
+      "input_tokens": 1728,
+      "output_tokens": 3072,
+      "seconds": 59.452,
+      "done_reason": "length",
+      "response": "{\n  \"revise\": false,\n  \"feedback\": \"The proposed fix incorrectly modifies the username string returned by `getpass.getuser()`. While it sanitizes characters like backslashes (`\\\\`), it also replaces valid directory separators or other necessary characters depending on the regex interpretation, and more critically, it changes the public behavior of the internal logic that constructs paths.\\n\\nSpecifically:\\n1.  **Wrong Defaults/Behavior Change**: The code uses `getpass.getuser()` to construct a subdirectory name (`pytest-of-{user}`). On Windows with domain logins (e.g., `contoso\\\\john_doe`), the backslash is illegal in directory names, causing the `FileNotFoundError`. However, simply replacing *all* instances of specific characters (like `\\\\`) with `_` might result in a path that doesn't uniquely identify the user or breaks expectations if the username contains other valid characters that get mangled.\\n2.  **Redundant/Dead Code Risk**: The regex `r\\\"[\\\\\\\\:*?\\\\\\\"<>|]\\\"` targets Windows invalid filename characters. However, `getpass.getuser()` on Windows typically returns the NetBIOS domain name followed by a backslash and the username (e.g., `DOMAIN\\\\username`). Replacing the backslash with an underscore (`_`) is a common workaround, but replacing *other* characters like `:` or `?` might be unnecessary if the input doesn't contain them, or it might over-sanitize. More importantly, the regex approach is brittle.\\n3.  **Correctness Issue**: The real issue is that `tempfile.gettempdir()` returns a valid path (e.g., `C:\\\\Users\\\\john_doe\\\\AppData\\\\Local\\\\Temp`), but the code tries to join it with `pytest-of-{user}` where `{user}` contains an illegal character. A safer approach is to sanitize the username *specifically for use as a directory name component* or, better yet, rely on `tempfile.mkdtemp()` directly without constructing a path based on the user string if that string is untrusted for path construction.\\n\\nHowever, looking closely at the specific error: `FileNotFoundError: ... 'C:\\\\Users\\\\john_doe\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-contoso/john_doe'`. The path contains `contoso` and `john_doe`. The backslash in `contoso\\\\john_doe` is the culprit. Replacing `\\\\` with `_` (e.g., `contoso_john_doe`) would make the directory name valid.\\n\\nThe proposed diff does:\\n```python\\nreturn re.sub(r\\\"[\\\\\\\\:*?\\\\\\\"<>|]\\\", \\\"_\\\", user)\\n```\\nThis replaces backslash, colon, asterisk, question mark, double quote, less-than, greater-than, and pipe with underscore. This seems technically correct for sanitizing Windows filenames.\\n\\n**BUT**, there is a subtle regression risk here. The variable `user` is assigned the result of `getpass.getuser()`. If `getpass.getuser()` returns something that *already* contains valid directory separators or if the environment behaves differently on non-Windows systems, blindly replacing these characters might break path semantics on other platforms (though the regex targets Windows-specific chars). \\n\\nMore critically, the regex pattern in the diff has a potential issue with escaping. In Python `re`, to match a backslash, you need `\\\\\\\\`. The proposed code uses `r\\\"[\\\\\\\\:*?\\\\\\\"<>|]\\\"`. Inside an f-string or raw string context, this needs careful handling. In a standard raw string `r\\\"...\\\"`, `\\\\\\\\` represents two literal backslashes. So the pattern matches one backslash. This part is okay.\\n\\n**The actual problem**: The proposed fix changes the *output* of `get_user()`. If other parts of the codebase rely on `get_user()` returning the exact username (even if it's invalid for paths), this breaks them. However, the docstring says \\\"Return the current user name...\\\". If we sanitize it, are we still returning the \\\"current user name\\\"? Semantically, yes, but strictly speaking, we are returning a sanitized version.\\n\\nIs this a regression in public behavior? `get_user()` is an internal function (imported inside `tmpdir.py`, not exposed in `__all__` or used as a public API of pytest). So changing its return value to sanitize it is likely safe internally.\\n\\n**Wait, looking closer at the regex**: `r\\\"[\\\\\\\\:*?\\\\\\\"<>|]\\\"`. This matches any of those characters. On Windows, these are reserved. Replacing them with `_` is a standard sanitization strategy. \\n\\n**However**, there is a simpler and more robust solution often used in this context: simply using `os.path.basename(getpass.getuser())` on Windows or ensuring the path construction doesn't rely on the full domain name if it contains separators. But `getpass.getuser()` returns the full string.\\n\\nLet's re-evaluate the \"",
+      "call": 4,
+      "stage": "semantic_review"
+    }
+  ],
+  "validation_error": "Semantic review incomplete; candidate withheld",
+  "changed_files": []
+}

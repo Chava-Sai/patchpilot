@@ -1,0 +1,9 @@
+{
+  "canonical_fields_match": true,
+  "reference_or_test_fields_in_agent_input": false,
+  "agent_input_sha256": "3b9d68388fc3d35a2e60786e6a3f74be6b8b69ca33a19a7c9de33429851627bd",
+  "manifest_sha256": "2073d33143f33f4694afb3e2a987ffaef86adfd5715d9f82802ce03aa119cae9",
+  "issues": 4,
+  "evaluation_records_canonical": true,
+  "evaluation_dataset_sha256": "1961923940fb2168e6b1db75dfae576ffc812f0fb44935701306799a92ce00a1"
+}

@@ -70,12 +70,12 @@ class RepositoryAgentTests(unittest.TestCase):
         responses=[target,target,candidate,json.dumps({'revise':True,'feedback':'Wrong result'}),'invalid truncated edit']
         def reply(*args,**kwargs):
             raw=responses.pop(0)
-            return raw,{'response':raw,'input_tokens':1,'output_tokens':1}
+            return raw,{'response':raw,'input_tokens':1,'output_tokens':1,'done_reason':'stop'}
         with patch('patchpilot.repository_agent.chat_json',side_effect=reply):
             result,metadata=generate_patch({'problem_statement':'answer should return 2'}, {'module.py':source},'local',{},max_calls=6)
         self.assertEqual(result,'')
         self.assertEqual(metadata['changed_files'],[])
-        self.assertIn('No valid edit blocks',metadata['validation_error'])
+        self.assertIn('Unexpected content',metadata['validation_error'])
 
 class FrozenRunBoundaryTests(unittest.TestCase):
     def run_preflight(self, inputs, *, installed='frozen', input_digest=None):
@@ -122,3 +122,143 @@ class SemanticReviewBoundaryTests(unittest.TestCase):
             result,metadata=generate_patch({'problem_statement':'answer should return 1'}, {'module.py':'def answer():\n    return 0\n'},'local',{},max_calls=6)
         self.assertEqual(result,'')
         self.assertIn('Semantic review incomplete',metadata['validation_error'])
+
+class ContextAndCompletionTests(unittest.TestCase):
+    TARGET='{"targets":[{"path":"module.py","symbol":"answer"}]}'
+    EDIT='FILE: module.py\n<<<<<<< SEARCH\n    return 0\n=======\n    return 1\n>>>>>>> REPLACE\n'
+
+    def run_model(self, responses, max_calls=6):
+        from unittest.mock import patch
+        from patchpilot.repository_agent import generate_patch
+        pending=list(responses)
+        def reply(*args,**kwargs):
+            raw,reason=pending.pop(0)
+            return raw,{'response':raw,'done_reason':reason,'input_tokens':1,'output_tokens':1}
+        with patch('patchpilot.repository_agent.chat_json',side_effect=reply):
+            result=generate_patch({'problem_statement':'answer should return 1'},
+                                  {'module.py':'def answer():\n    return 0\n'},'local',{},max_calls=max_calls)
+        self.assertFalse(pending)
+        return result
+
+    def test_complete_first_edit_still_rejected_when_generation_truncated(self):
+        patch,metadata=self.run_model([(self.TARGET,'stop'),(self.EDIT,'length'),(self.EDIT,'length')],max_calls=3)
+        self.assertEqual(patch,'')
+        self.assertEqual(metadata['changed_files'],[])
+        self.assertIn('partial edits withheld',metadata['validation_error'])
+
+    def test_rejected_candidate_not_restored_after_truncated_revision(self):
+        review='{"revise":true,"feedback":"This changes the wrong result."}'
+        patch,metadata=self.run_model([(self.TARGET,'stop'),(self.TARGET,'stop'),(self.EDIT,'stop'),(review,'stop'),(self.EDIT,'length')])
+        self.assertEqual(patch,'')
+        self.assertIn('revision did not complete',metadata['validation_error'])
+
+    def test_malformed_review_cannot_approve_patch(self):
+        for verdict in ['{"revise":false}', '{"revise":false,"feedback":null}', '{"revise":false,"feedback":""}']:
+            with self.subTest(verdict=verdict):
+                patch,metadata=self.run_model([(self.TARGET,'stop'),(self.TARGET,'stop'),(self.EDIT,'stop'),(verdict,'stop')])
+                self.assertEqual(patch,'')
+                self.assertIn('review incomplete',metadata['validation_error'])
+
+    def test_correction_cannot_use_up_mandatory_review_budget_and_ship(self):
+        patch,metadata=self.run_model([(self.TARGET,'stop'),(self.TARGET,'stop'),('invalid output','stop'),(self.EDIT,'stop')],max_calls=5)
+        self.assertEqual(patch,'')
+        self.assertIn('review budget unavailable',metadata['validation_error'])
+
+    def test_prose_after_valid_edit_cannot_hide_unfinished_work(self):
+        from patchpilot.repository_agent import parse_search_replace
+        with self.assertRaisesRegex(ValueError,'outside a complete edit block'):
+            parse_search_replace(self.EDIT+'I still need to change the caller')
+
+    def test_oversized_header_does_not_hide_target_or_break_character_cap(self):
+        source='# '+('x'*12000)+'\n'+('# unrelated\n'*700)+'def answer():\n    return 0\n'
+        context,_=context_for({'module.py':source},'answer() should return 1',max_files=1,max_characters=300,
+                              targets=[{'path':'module.py','symbol':'answer'}])
+        blocks=context['module.py']['blocks']
+        self.assertLessEqual(sum(len(b['source']) for b in blocks),300)
+        self.assertIn('def answer():',''.join(b['source'] for b in blocks))
+        lines=source.splitlines(True)
+        for block in blocks:
+            self.assertEqual(block['source'],''.join(lines[block['start_line']-1:block['end_line']]))
+
+    def test_long_fallback_lines_do_not_bypass_budget(self):
+        source=('# header\n'*40)+('# '+('x'*1000)+'\n')*100
+        context,_=context_for({'module.py':source},'unmatched symptom',max_files=1,max_characters=400)
+        self.assertLessEqual(sum(len(b['source']) for entry in context.values() for b in entry['blocks']),400)
+
+    def test_cross_file_caller_is_available_for_localization(self):
+        from patchpilot.repository_agent import related_targets
+        sources={'identity.py':'def get_user():\n    return "name"\n',
+                 'temporary.py':'from identity import get_user\ndef getbasetemp():\n    return "root/"+get_user()\n',
+                 'unrelated.py':'def sample():\n    return 2\n'}
+        related=related_targets(sources,[{'path':'identity.py','symbol':'get_user'}],'temporary directory username invalid')
+        self.assertTrue(any(t['path']=='temporary.py' and t['symbol']=='getbasetemp' and t['relation']=='caller of get_user' for t in related))
+
+    def test_dependency_noise_removed_but_target_version_reproduction_and_trace_kept(self):
+        from patchpilot.repository_agent import prepare_issue
+        table='Package Version\npytest 6.0.0\n'+'\n'.join('dependency'+str(i)+' 1.2.3' for i in range(50))
+        issue='Dynamic marker bug\r\n```\r\n'+table.replace('\n','\r\n')+'\r\n```\r\n```python\r\nrequest.node.add_marker(mark)\r\n```\r\nTraceback: expected xfailed, got failed\r\n'
+        focused,metadata=prepare_issue(issue,'pytest-dev/pytest')
+        self.assertNotIn('dependency49',focused)
+        self.assertIn('pytest 6.0.0',focused)
+        self.assertIn('request.node.add_marker(mark)',focused)
+        self.assertIn('Traceback: expected xfailed, got failed',focused)
+        self.assertLess(metadata['focused_characters'],metadata['raw_characters'])
+        self.assertEqual(metadata['raw_sha256'],hashlib.sha256(issue.encode()).hexdigest())
+
+class RequestJournalTests(unittest.TestCase):
+    def test_interrupted_request_preserves_prior_usage_and_failure_stage(self):
+        import json
+        import tempfile
+        import urllib.error
+        from pathlib import Path
+        from unittest.mock import patch
+        from patchpilot.repository_agent import tracked_chat
+        from scripts.repository_experiment import token_usage
+        with tempfile.TemporaryDirectory() as directory:
+            output=Path(directory)/'attempt.agent.json';calls=[]
+            received=('{}',{'response':'{}','done_reason':'stop','input_tokens':12,'output_tokens':3})
+            with patch('patchpilot.repository_agent.chat_json',side_effect=[received,urllib.error.URLError('connection lost')]):
+                tracked_chat('local',[{'role':'user','content':'source'}],None,{},calls,output,'localization')
+                with self.assertRaises(urllib.error.URLError):
+                    tracked_chat('local',[{'role':'user','content':'source'}],None,{},calls,output,'editing')
+            journal=json.loads(output.read_text())
+            self.assertEqual(journal['generation_phase'],'request_failed')
+            self.assertEqual(journal['calls'][0]['request_status'],'response_received')
+            self.assertEqual(journal['calls'][1]['stage'],'editing')
+            self.assertEqual(journal['calls'][1]['request_status'],'error')
+            usage=token_usage(journal['calls'])
+            self.assertEqual(usage['model_calls'],2)
+            self.assertEqual(usage['observed_input_tokens'],12)
+            self.assertIsNone(usage['input_tokens'])
+            self.assertFalse(usage['token_usage_complete'])
+            self.assertFalse(output.with_suffix('.json.tmp').exists())
+
+    def test_invalid_usage_cannot_be_reported_as_complete_or_break_accounting(self):
+        from scripts.repository_experiment import token_usage
+        usage=token_usage([{'input_tokens':True,'output_tokens':'5'}, {'input_tokens':10,'output_tokens':2}])
+        self.assertFalse(usage['token_usage_complete'])
+        self.assertEqual(usage['observed_input_tokens'],10)
+        self.assertEqual(usage['observed_output_tokens'],2)
+        self.assertIsNone(usage['output_tokens'])
+
+class SourceInventoryTests(unittest.TestCase):
+    def test_oversized_source_blob_is_not_loaded_before_filtering(self):
+        import subprocess
+        from unittest.mock import patch
+        from patchpilot.repository_agent import read_sources
+        small=b'a'*40;large=b'b'*40;source=b'def answer():\n    return 1\n'
+        tree=b'100644 blob '+small+b' '+str(len(source)).encode()+b'\tmodule.py\0'+b'100644 blob '+large+b' 400000\toversized.py\0'
+        batch=small+b' blob '+str(len(source)).encode()+b'\n'+source+b'\n'
+        with patch('subprocess.check_output',return_value=tree),patch('subprocess.run',return_value=subprocess.CompletedProcess([],0,stdout=batch,stderr=b'')) as run:
+            result=read_sources('repo','commit')
+        self.assertEqual(result,{'module.py':source.decode()})
+        self.assertNotIn(large,run.call_args.kwargs['input'])
+
+    def test_inventory_limit_rejects_whole_run_before_loading_blobs(self):
+        from unittest.mock import patch
+        from patchpilot.repository_agent import read_sources
+        tree=b'100644 blob '+b'a'*40+b' 100\tfirst.py\0'+b'100644 blob '+b'b'*40+b' 100\tsecond.py\0'
+        with patch('subprocess.check_output',return_value=tree),patch('subprocess.run') as run:
+            with self.assertRaisesRegex(ValueError,'resource budget'):
+                read_sources('repo','commit',max_bytes=150)
+            run.assert_not_called()

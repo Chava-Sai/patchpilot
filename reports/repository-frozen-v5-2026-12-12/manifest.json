@@ -1,0 +1,81 @@
+{
+  "scope": "Fresh issue-disjoint four-issue repository repair evaluation; public-training exposure unknown",
+  "study_date": "2026-12-12",
+  "dataset": "princeton-nlp/SWE-bench_Lite",
+  "dataset_revision": "6ec7bb89b9342f664a54a6e0a6ea6501d3437cc2",
+  "parquet_sha256": "7a21f37b8bc179c7db5beeb14e88ac538ba283455c776e6b2535bbfb6e3551b4",
+  "selection": "Two lowest SHA256(patchpilot-v5:frozen:instance_id) per eligible repository; Sympy>=1.8, pytest>=6.0; all prior evaluation IDs excluded",
+  "excluded_prior_ids": [
+    "pallets__flask-4045",
+    "pallets__flask-4992",
+    "pallets__flask-5063",
+    "psf__requests-2148",
+    "psf__requests-2317",
+    "psf__requests-3362",
+    "pytest-dev__pytest-11143",
+    "pytest-dev__pytest-7490",
+    "pytest-dev__pytest-8365",
+    "pytest-dev__pytest-8906",
+    "sympy__sympy-20442",
+    "sympy__sympy-22714",
+    "sympy__sympy-23262",
+    "sympy__sympy-24102"
+  ],
+  "eligible_pool": 19,
+  "frozen_at": 1797057708.5959811,
+  "model": "qwen3.5:9b",
+  "model_digest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911",
+  "prediction_label": "patchpilot-repository-v5",
+  "max_model_calls": 6,
+  "options": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "seed": 42,
+    "num_ctx": 24576,
+    "num_predict": 6144,
+    "presence_penalty": 0,
+    "repeat_penalty": 1
+  },
+  "runner_sha256": "d1014c40f0b20ea30fe81e1733271482d00945f48fba7b88f045d14ea9419e76",
+  "agent_sha256": "803972ec963e91a8d311f798652d86d4c7c36ace541a27452babbb4246d1780e",
+  "generation_policy": "Dependency-noise filtering with original-input hashes; bounded whole-line source excerpts, syntactic caller/callee hints and alternative implementations; source-only refinement/review; raw SEARCH/REPLACE; reject truncated/incomplete responses and exhausted review budget; journal every request; at most6 model calls, one static correction and one review revision. No evaluator feedback or gold/test input.",
+  "source_inventory_budget": {
+    "max_files": 5000,
+    "max_total_bytes": 67108864,
+    "max_file_bytes": 300000,
+    "max_final_source_characters": 30000
+  },
+  "harness": "swebench==3.0.15",
+  "evaluation_workers": 1,
+  "evaluation_timeout_seconds": 600,
+  "environment_policy": "Reference-patch controls required. Retain failed controls in the frozen denominator and mark environment-invalid; never replace them silently.",
+  "instances": [
+    {
+      "instance_id": "sympy__sympy-20322",
+      "repo": "sympy/sympy",
+      "base_commit": "ab864967e71c950a15771bb6c3723636026ba876",
+      "version": "1.8"
+    },
+    {
+      "instance_id": "sympy__sympy-21847",
+      "repo": "sympy/sympy",
+      "base_commit": "d9b18c518d64d0ebe8e35a98c2fb519938b9b151",
+      "version": "1.9"
+    },
+    {
+      "instance_id": "pytest-dev__pytest-11148",
+      "repo": "pytest-dev/pytest",
+      "base_commit": "2f7415cfbc4b6ca62f9013f1abd27136f46b9653",
+      "version": "8.0"
+    },
+    {
+      "instance_id": "pytest-dev__pytest-9359",
+      "repo": "pytest-dev/pytest",
+      "base_commit": "e2ee3144ed6e241dea8d96215fcdca18b3892551",
+      "version": "7.0"
+    }
+  ],
+  "agent_input_sha256": "3b9d68388fc3d35a2e60786e6a3f74be6b8b69ca33a19a7c9de33429851627bd"
+}

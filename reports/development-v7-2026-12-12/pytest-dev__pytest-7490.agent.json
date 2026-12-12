@@ -1,0 +1,695 @@
+{
+  "issue_preprocessing": {
+    "raw_sha256": "9a5e8c33368dc3bbe9c5f03d3136a574cebede61fea6c575d39ddf108b92d947",
+    "focused_sha256": "6c1c6c93a7498ae76bad7ede209150f98d99ed62fc0cc14086386fa7a2dd52d8",
+    "raw_characters": 22778,
+    "focused_characters": 3434,
+    "omissions": [
+      {
+        "kind": "dependency_table",
+        "characters": 19160,
+        "retained_environment_rows": [
+          "pip                           20.0.2                          ",
+          "pytest                        5.4.3                           "
+        ]
+      }
+    ]
+  },
+  "related_targets": [
+    {
+      "path": "src/_pytest/nodes.py",
+      "symbol": "Node.iter_markers",
+      "relation": "possible callee iter_markers"
+    },
+    {
+      "path": "src/_pytest/fixtures.py",
+      "symbol": "FixtureRequest.applymarker",
+      "relation": "caller of add_marker"
+    },
+    {
+      "path": "src/_pytest/junitxml.py",
+      "symbol": "_NodeReporter.append",
+      "relation": "possible callee append"
+    },
+    {
+      "path": "src/_pytest/skipping.py",
+      "symbol": "pytest_runtest_setup",
+      "relation": "caller of evaluate_xfail_marks"
+    }
+  ],
+  "source_context": {
+    "src/_pytest/skipping.py": {
+      "sha256": "9ce81773726e1f9d52b9441e8141da781170ae3bc786c9e92a09917c8aca85cb",
+      "total_lines": 315,
+      "blocks": [
+        {
+          "start_line": 1,
+          "end_line": 25,
+          "source": "\"\"\" support for skip/xfail functions and markers. \"\"\"\nimport os\nimport platform\nimport sys\nimport traceback\nfrom typing import Generator\nfrom typing import Optional\nfrom typing import Tuple\n\nimport attr\n\nfrom _pytest.compat import TYPE_CHECKING\nfrom _pytest.config import Config\nfrom _pytest.config import hookimpl\nfrom _pytest.config.argparsing import Parser\nfrom _pytest.mark.structures import Mark\nfrom _pytest.nodes import Item\nfrom _pytest.outcomes import fail\nfrom _pytest.outcomes import skip\nfrom _pytest.outcomes import xfail\nfrom _pytest.reports import BaseReport\nfrom _pytest.runner import CallInfo\nfrom _pytest.store import StoreKey\n\nif TYPE_CHECKING:\n"
+        },
+        {
+          "start_line": 53,
+          "end_line": 53,
+          "source": "        old = pytest.xfail\n"
+        },
+        {
+          "start_line": 85,
+          "end_line": 150,
+          "source": "\n\ndef evaluate_condition(item: Item, mark: Mark, condition: object) -> Tuple[bool, str]:\n    \"\"\"Evaluate a single skipif/xfail condition.\n\n    If an old-style string condition is given, it is eval()'d, otherwise the\n    condition is bool()'d. If this fails, an appropriately formatted pytest.fail\n    is raised.\n\n    Returns (result, reason). The reason is only relevant if the result is True.\n    \"\"\"\n    # String condition.\n    if isinstance(condition, str):\n        globals_ = {\n            \"os\": os,\n            \"sys\": sys,\n            \"platform\": platform,\n            \"config\": item.config,\n        }\n        if hasattr(item, \"obj\"):\n            globals_.update(item.obj.__globals__)  # type: ignore[attr-defined]\n        try:\n            filename = \"<{} condition>\".format(mark.name)\n            condition_code = compile(condition, filename, \"eval\")\n            result = eval(condition_code, globals_)\n        except SyntaxError as exc:\n            msglines = [\n                \"Error evaluating %r condition\" % mark.name,\n                \"    \" + condition,\n                \"    \" + \" \" * (exc.offset or 0) + \"^\",\n                \"SyntaxError: invalid syntax\",\n            ]\n            fail(\"\\n\".join(msglines), pytrace=False)\n        except Exception as exc:\n            msglines = [\n                \"Error evaluating %r condition\" % mark.name,\n                \"    \" + condition,\n                *traceback.format_exception_only(type(exc), exc),\n            ]\n            fail(\"\\n\".join(msglines), pytrace=False)\n\n    # Boolean condition.\n    else:\n        try:\n            result = bool(condition)\n        except Exception as exc:\n            msglines = [\n                \"Error evaluating %r condition as a boolean\" % mark.name,\n                *traceback.format_exception_only(type(exc), exc),\n            ]\n            fail(\"\\n\".join(msglines), pytrace=False)\n\n    reason = mark.kwargs.get(\"reason\", None)\n    if reason is None:\n        if isinstance(condition, str):\n            reason = \"condition: \" + condition\n        else:\n            # XXX better be checked at collection time\n            msg = (\n                \"Error evaluating %r: \" % mark.name\n                + \"you need to specify reason=STRING when using booleans as conditions.\"\n            )\n            fail(msg, pytrace=False)\n\n    return result, reason\n\n"
+        },
+        {
+          "start_line": 156,
+          "end_line": 188,
+          "source": "    reason = attr.ib(type=str)\n\n\ndef evaluate_skip_marks(item: Item) -> Optional[Skip]:\n    \"\"\"Evaluate skip and skipif marks on item, returning Skip if triggered.\"\"\"\n    for mark in item.iter_markers(name=\"skipif\"):\n        if \"condition\" not in mark.kwargs:\n            conditions = mark.args\n        else:\n            conditions = (mark.kwargs[\"condition\"],)\n\n        # Unconditional.\n        if not conditions:\n            reason = mark.kwargs.get(\"reason\", \"\")\n            return Skip(reason)\n\n        # If any of the conditions are true.\n        for condition in conditions:\n            result, reason = evaluate_condition(item, mark, condition)\n            if result:\n                return Skip(reason)\n\n    for mark in item.iter_markers(name=\"skip\"):\n        if \"reason\" in mark.kwargs:\n            reason = mark.kwargs[\"reason\"]\n        elif mark.args:\n            reason = mark.args[0]\n        else:\n            reason = \"unconditional skip\"\n        return Skip(reason)\n\n    return None\n\n"
+        },
+        {
+          "start_line": 194,
+          "end_line": 223,
+          "source": "    reason = attr.ib(type=str)\n    run = attr.ib(type=bool)\n    strict = attr.ib(type=bool)\n    raises = attr.ib(type=Optional[Tuple[\"Type[BaseException]\", ...]])\n\n\ndef evaluate_xfail_marks(item: Item) -> Optional[Xfail]:\n    \"\"\"Evaluate xfail marks on item, returning Xfail if triggered.\"\"\"\n    for mark in item.iter_markers(name=\"xfail\"):\n        run = mark.kwargs.get(\"run\", True)\n        strict = mark.kwargs.get(\"strict\", item.config.getini(\"xfail_strict\"))\n        raises = mark.kwargs.get(\"raises\", None)\n        if \"condition\" not in mark.kwargs:\n            conditions = mark.args\n        else:\n            conditions = (mark.kwargs[\"condition\"],)\n\n        # Unconditional.\n        if not conditions:\n            reason = mark.kwargs.get(\"reason\", \"\")\n            return Xfail(reason, run, strict, raises)\n\n        # If any of the conditions are true.\n        for condition in conditions:\n            result, reason = evaluate_condition(item, mark, condition)\n            if result:\n                return Xfail(reason, run, strict, raises)\n\n    return None\n\n"
+        },
+        {
+          "start_line": 226,
+          "end_line": 226,
+          "source": "skipped_by_mark_key = StoreKey[bool]()\n"
+        },
+        {
+          "start_line": 228,
+          "end_line": 228,
+          "source": "xfailed_key = StoreKey[Optional[Xfail]]()\n"
+        },
+        {
+          "start_line": 230,
+          "end_line": 245,
+          "source": "\n\n@hookimpl(tryfirst=True)\ndef pytest_runtest_setup(item: Item) -> None:\n    item._store[skipped_by_mark_key] = False\n\n    skipped = evaluate_skip_marks(item)\n    if skipped:\n        item._store[skipped_by_mark_key] = True\n        skip(skipped.reason)\n\n    if not item.config.option.runxfail:\n        item._store[xfailed_key] = xfailed = evaluate_xfail_marks(item)\n        if xfailed and not xfailed.run:\n            xfail(\"[NOTRUN] \" + xfailed.reason)\n\n"
+        },
+        {
+          "start_line": 249,
+          "end_line": 249,
+          "source": "    xfailed = item._store.get(xfailed_key, None)\n"
+        },
+        {
+          "start_line": 251,
+          "end_line": 251,
+          "source": "        item._store[xfailed_key] = xfailed = evaluate_xfail_marks(item)\n"
+        },
+        {
+          "start_line": 264,
+          "end_line": 264,
+          "source": "    xfailed = item._store.get(xfailed_key, None)\n"
+        },
+        {
+          "start_line": 267,
+          "end_line": 267,
+          "source": "        reason = item._store[unexpectedsuccess_key]\n"
+        },
+        {
+          "start_line": 281,
+          "end_line": 281,
+          "source": "            raises = xfailed.raises\n"
+        }
+      ]
+    },
+    "src/_pytest/nodes.py": {
+      "sha256": "384abce9e2791e74649e03f381a5cb3f14001a44c2d2c73f15408d61b2f184bb",
+      "total_lines": 666,
+      "blocks": [
+        {
+          "start_line": 1,
+          "end_line": 25,
+          "source": "import os\nimport warnings\nfrom functools import lru_cache\nfrom typing import Callable\nfrom typing import Dict\nfrom typing import Iterable\nfrom typing import Iterator\nfrom typing import List\nfrom typing import Optional\nfrom typing import Sequence\nfrom typing import Set\nfrom typing import Tuple\nfrom typing import TypeVar\nfrom typing import Union\n\nimport py\n\nimport _pytest._code\nfrom _pytest._code import getfslineno\nfrom _pytest._code.code import ExceptionInfo\nfrom _pytest._code.code import TerminalRepr\nfrom _pytest.compat import cached_property\nfrom _pytest.compat import overload\nfrom _pytest.compat import TYPE_CHECKING\nfrom _pytest.config import Config\n"
+        },
+        {
+          "start_line": 253,
+          "end_line": 253,
+          "source": "        chain = []\n"
+        },
+        {
+          "start_line": 259,
+          "end_line": 306,
+          "source": "        return chain\n\n    def add_marker(\n        self, marker: Union[str, MarkDecorator], append: bool = True\n    ) -> None:\n        \"\"\"dynamically add a marker object to the node.\n\n        :type marker: ``str`` or ``pytest.mark.*``  object\n        :param marker:\n            ``append=True`` whether to append the marker,\n            if ``False`` insert at position ``0``.\n        \"\"\"\n        from _pytest.mark import MARK_GEN\n\n        if isinstance(marker, MarkDecorator):\n            marker_ = marker\n        elif isinstance(marker, str):\n            marker_ = getattr(MARK_GEN, marker)\n        else:\n            raise ValueError(\"is not a string or pytest.mark.* Marker\")\n        self.keywords[marker_.name] = marker_\n        if append:\n            self.own_markers.append(marker_.mark)\n        else:\n            self.own_markers.insert(0, marker_.mark)\n\n    def iter_markers(self, name: Optional[str] = None) -> Iterator[Mark]:\n        \"\"\"\n        :param name: if given, filter the results by the name attribute\n\n        iterate over all markers of the node\n        \"\"\"\n        return (x[1] for x in self.iter_markers_with_node(name=name))\n\n    def iter_markers_with_node(\n        self, name: Optional[str] = None\n    ) -> Iterator[Tuple[\"Node\", Mark]]:\n        \"\"\"\n        :param name: if given, filter the results by the name attribute\n\n        iterate over all markers of the node\n        returns sequence of tuples (node, mark)\n        \"\"\"\n        for node in reversed(self.listchain()):\n            for mark in node.own_markers:\n                if name is None or getattr(mark, \"name\", None) == name:\n                    yield node, mark\n\n"
+        },
+        {
+          "start_line": 503,
+          "end_line": 503,
+          "source": "        x = self.pm.subset_hook_caller(name, remove_plugins=self.remove_mods)\n"
+        },
+        {
+          "start_line": 517,
+          "end_line": 517,
+          "source": "        name = fspath.basename\n"
+        },
+        {
+          "start_line": 521,
+          "end_line": 522,
+          "source": "                name = rel\n            name = name.replace(os.sep, SEP)\n"
+        }
+      ]
+    }
+  },
+  "targets": [
+    {
+      "path": "src/_pytest/skipping.py",
+      "symbol": "pytest_runtest_setup"
+    },
+    {
+      "path": "src/_pytest/skipping.py",
+      "symbol": "evaluate_xfail_marks"
+    },
+    {
+      "path": "src/_pytest/nodes.py",
+      "symbol": "Node.add_marker"
+    },
+    {
+      "path": "src/_pytest/nodes.py",
+      "symbol": "Node.iter_markers"
+    }
+  ],
+  "ranking": [
+    {
+      "path": "src/_pytest/nodes.py",
+      "score": 319.727,
+      "symbols": [
+        {
+          "name": "Node.add_marker",
+          "start": 261,
+          "end": 283,
+          "kind": "FunctionDef",
+          "score": 204.43129786860038
+        },
+        {
+          "name": "Node",
+          "start": 102,
+          "end": 419,
+          "kind": "ClassDef",
+          "score": 46.9844674733642
+        },
+        {
+          "name": "Node.__init__",
+          "start": 119,
+          "end": 177,
+          "kind": "FunctionDef",
+          "score": 40.28424686724968
+        },
+        {
+          "name": "_splitnode",
+          "start": 52,
+          "end": 75,
+          "kind": "FunctionDef",
+          "score": 38.67234251951754
+        },
+        {
+          "name": "Node.get_closest_marker",
+          "start": 315,
+          "end": 324,
+          "kind": "FunctionDef",
+          "score": 35.50933655350634
+        }
+      ]
+    },
+    {
+      "path": "src/_pytest/outcomes.py",
+      "score": 269.145,
+      "symbols": [
+        {
+          "name": "xfail",
+          "start": 163,
+          "end": 175,
+          "kind": "FunctionDef",
+          "score": 203.3394418921407
+        },
+        {
+          "name": "skip",
+          "start": 122,
+          "end": 143,
+          "kind": "FunctionDef",
+          "score": 22.315290149572473
+        },
+        {
+          "name": "importorskip",
+          "start": 178,
+          "end": 227,
+          "kind": "FunctionDef",
+          "score": 17.79500352309683
+        },
+        {
+          "name": "XFailed",
+          "start": 159,
+          "end": 160,
+          "kind": "ClassDef",
+          "score": 9.021893202076093
+        },
+        {
+          "name": "fail",
+          "start": 146,
+          "end": 156,
+          "kind": "FunctionDef",
+          "score": 8.651877100707303
+        }
+      ]
+    },
+    {
+      "path": "src/_pytest/fixtures.py",
+      "score": 153.827,
+      "symbols": [
+        {
+          "name": "FixtureRequest.applymarker",
+          "start": 549,
+          "end": 557,
+          "kind": "FunctionDef",
+          "score": 48.914990857512976
+        },
+        {
+          "name": "FixtureRequest",
+          "start": 429,
+          "end": 738,
+          "kind": "ClassDef",
+          "score": 46.98501601649266
+        },
+        {
+          "name": "pytestconfig",
+          "start": 1397,
+          "end": 1408,
+          "kind": "FunctionDef",
+          "score": 40.597751903613265
+        },
+        {
+          "name": "FixtureManager.parsefactories",
+          "start": 1618,
+          "end": 1674,
+          "kind": "FunctionDef",
+          "score": 37.93205453352179
+        },
+        {
+          "name": "FixtureManager",
+          "start": 1420,
+          "end": 1699,
+          "kind": "ClassDef",
+          "score": 34.94833762998279
+        }
+      ]
+    },
+    {
+      "path": "src/_pytest/mark/structures.py",
+      "score": 151.044,
+      "symbols": [
+        {
+          "name": "MarkGenerator",
+          "start": 451,
+          "end": 518,
+          "kind": "ClassDef",
+          "score": 61.819223847561595
+        },
+        {
+          "name": "MarkGenerator.__getattr__",
+          "start": 480,
+          "end": 518,
+          "kind": "FunctionDef",
+          "score": 57.21847123269959
+        },
+        {
+          "name": "get_empty_parameterset_mark",
+          "start": 42,
+          "end": 68,
+          "kind": "FunctionDef",
+          "score": 37.13390785479184
+        },
+        {
+          "name": "ParameterSet.extract_from",
+          "start": 102,
+          "end": 128,
+          "kind": "FunctionDef",
+          "score": 25.085031864609956
+        },
+        {
+          "name": "_XfailMarkDecorator",
+          "start": 404,
+          "end": 419,
+          "kind": "ClassDef",
+          "score": 24.635688553079817
+        }
+      ]
+    },
+    {
+      "path": "src/_pytest/junitxml.py",
+      "score": 148.719,
+      "symbols": [
+        {
+          "name": "record_testsuite_property",
+          "start": 365,
+          "end": 392,
+          "kind": "FunctionDef",
+          "score": 46.610783024172434
+        },
+        {
+          "name": "record_xml_attribute",
+          "start": 327,
+          "end": 353,
+          "kind": "FunctionDef",
+          "score": 40.78101530136777
+        },
+        {
+          "name": "record_property",
+          "start": 304,
+          "end": 324,
+          "kind": "FunctionDef",
+          "score": 38.75832366187368
+        },
+        {
+          "name": "_NodeReporter",
+          "start": 107,
+          "end": 284,
+          "kind": "ClassDef",
+          "score": 35.29041371807024
+        },
+        {
+          "name": "LogXML",
+          "start": 482,
+          "end": 715,
+          "kind": "ClassDef",
+          "score": 25.502739000972962
+        }
+      ]
+    },
+    {
+      "path": "src/_pytest/skipping.py",
+      "score": 144.668,
+      "symbols": [
+        {
+          "name": "pytest_configure",
+          "start": 48,
+          "end": 84,
+          "kind": "FunctionDef",
+          "score": 68.98589578808695
+        },
+        {
+          "name": "evaluate_xfail_marks",
+          "start": 200,
+          "end": 222,
+          "kind": "FunctionDef",
+          "score": 52.50105616290128
+        },
+        {
+          "name": "pytest_runtest_makereport",
+          "start": 260,
+          "end": 306,
+          "kind": "FunctionDef",
+          "score": 46.068781630356604
+        },
+        {
+          "name": "pytest_runtest_setup",
+          "start": 232,
+          "end": 244,
+          "kind": "FunctionDef",
+          "score": 41.970614547015586
+        },
+        {
+          "name": "evaluate_condition",
+          "start": 87,
+          "end": 149,
+          "kind": "FunctionDef",
+          "score": 38.023223346888344
+        }
+      ]
+    },
+    {
+      "path": "src/_pytest/python.py",
+      "score": 143.361,
+      "symbols": [
+        {
+          "name": "pytest_pycollect_makeitem",
+          "start": 214,
+          "end": 246,
+          "kind": "FunctionDef",
+          "score": 48.31103033324495
+        },
+        {
+          "name": "Function",
+          "start": 1445,
+          "end": 1602,
+          "kind": "ClassDef",
+          "score": 35.036557501887
+        },
+        {
+          "name": "Module",
+          "start": 479,
+          "end": 592,
+          "kind": "ClassDef",
+          "score": 31.058762914813126
+        },
+        {
+          "name": "Function.__init__",
+          "start": 1453,
+          "end": 1531,
+          "kind": "FunctionDef",
+          "score": 29.166172900069483
+        },
+        {
+          "name": "PyobjMixin",
+          "start": 249,
+          "end": 339,
+          "kind": "ClassDef",
+          "score": 28.015227875425747
+        }
+      ]
+    },
+    {
+      "path": "src/_pytest/pytester.py",
+      "score": 142.757,
+      "symbols": [
+        {
+          "name": "Testdir.copy_example",
+          "start": 778,
+          "end": 826,
+          "kind": "FunctionDef",
+          "score": 45.389907221297484
+        },
+        {
+          "name": "Testdir",
+          "start": 551,
+          "end": 1360,
+          "kind": "ClassDef",
+          "score": 35.98903040492254
+        },
+        {
+          "name": "Testdir.__init__",
+          "start": 576,
+          "end": 607,
+          "kind": "FunctionDef",
+          "score": 35.27969228853458
+        },
+        {
+          "name": "testdir",
+          "start": 379,
+          "end": 388,
+          "kind": "FunctionDef",
+          "score": 25.535486764591404
+        },
+        {
+          "name": "Testdir.genitems",
+          "start": 865,
+          "end": 876,
+          "kind": "FunctionDef",
+          "score": 21.523074124890115
+        }
+      ]
+    },
+    {
+      "path": "src/_pytest/terminal.py",
+      "score": 137.938,
+      "symbols": [
+        {
+          "name": "TerminalReporter",
+          "start": 315,
+          "end": 1198,
+          "kind": "ClassDef",
+          "score": 39.73967482575907
+        },
+        {
+          "name": "TerminalReporter.pytest_sessionstart",
+          "start": 688,
+          "end": 715,
+          "kind": "FunctionDef",
+          "score": 39.15635868467385
+        },
+        {
+          "name": "TerminalReporter.pytest_runtest_logreport",
+          "start": 524,
+          "end": 573,
+          "kind": "FunctionDef",
+          "score": 36.254054725609315
+        },
+        {
+          "name": "TerminalReporter.short_test_summary",
+          "start": 1084,
+          "end": 1151,
+          "kind": "FunctionDef",
+          "score": 25.7468668014992
+        },
+        {
+          "name": "_folded_skips",
+          "start": 1245,
+          "end": 1271,
+          "kind": "FunctionDef",
+          "score": 21.774881456848895
+        }
+      ]
+    },
+    {
+      "path": "src/_pytest/config/__init__.py",
+      "score": 136.316,
+      "symbols": [
+        {
+          "name": "PytestPluginManager",
+          "start": 322,
+          "end": 705,
+          "kind": "ClassDef",
+          "score": 35.60358094805739
+        },
+        {
+          "name": "Config",
+          "start": 812,
+          "end": 1379,
+          "kind": "ClassDef",
+          "score": 30.119847946455
+        },
+        {
+          "name": "PytestPluginManager._getconftestmodules",
+          "start": 502,
+          "end": 526,
+          "kind": "FunctionDef",
+          "score": 25.98552181703584
+        },
+        {
+          "name": "_iter_rewritable_modules",
+          "start": 745,
+          "end": 805,
+          "kind": "FunctionDef",
+          "score": 25.60809820673543
+        },
+        {
+          "name": "Config._consider_importhook",
+          "start": 1023,
+          "end": 1041,
+          "kind": "FunctionDef",
+          "score": 25.076779143179365
+        }
+      ]
+    }
+  ],
+  "calls": [
+    {
+      "options": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "seed": 42,
+        "num_ctx": 24576,
+        "num_predict": 3072,
+        "presence_penalty": 0,
+        "repeat_penalty": 1
+      },
+      "think": true,
+      "prompt_sha256": "9acccae069c9cfe16e1690bf95a0deb7b926bcaa09274c43d937329f61ab4cb0",
+      "input_tokens": 1986,
+      "output_tokens": 547,
+      "seconds": 14.198,
+      "done_reason": "stop",
+      "response": "{\n  \"targets\": [\n    {\n      \"path\": \"src/_pytest/skipping.py\",\n      \"symbol\": \"evaluate_xfail_marks\"\n    },\n    {\n      \"path\": \"src/_pytest/nodes.py\",\n      \"symbol\": \"Node.add_marker\"\n    }\n  ]\n}",
+      "call": 1,
+      "stage": "localization"
+    },
+    {
+      "options": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "seed": 42,
+        "num_ctx": 24576,
+        "num_predict": 3072,
+        "presence_penalty": 0,
+        "repeat_penalty": 1
+      },
+      "think": true,
+      "prompt_sha256": "327275b81f7fd722037ba47377fac2ad96f8fa84a5f3b5e2a6515d66a7b47dae",
+      "input_tokens": 5226,
+      "output_tokens": 908,
+      "seconds": 26.397,
+      "done_reason": "stop",
+      "response": "{\n  \"targets\": [\n    {\n      \"path\": \"src/_pytest/skipping.py\",\n      \"symbol\": \"pytest_runtest_setup\"\n    },\n    {\n      \"path\": \"src/_pytest/skipping.py\",\n      \"symbol\": \"evaluate_xfail_marks\"\n    },\n    {\n      \"path\": \"src/_pytest/nodes.py\",\n      \"symbol\": \"Node.add_marker\"\n    },\n    {\n      \"path\": \"src/_pytest/nodes.py\",\n      \"symbol\": \"Node.iter_markers\"\n    }\n  ]\n}",
+      "call": 2,
+      "stage": "context_refinement"
+    },
+    {
+      "options": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "seed": 42,
+        "num_ctx": 24576,
+        "num_predict": 6144,
+        "presence_penalty": 0,
+        "repeat_penalty": 1
+      },
+      "think": true,
+      "prompt_sha256": "b55d5ddb9a3870528ddd426fb3939b602665c467c8ff4bffbc87f139fa74385e",
+      "input_tokens": 3364,
+      "output_tokens": 1071,
+      "seconds": 23.685,
+      "done_reason": "stop",
+      "response": "FILE: src/_pytest/nodes.py\n<<<<<<< SEARCH\n    def add_marker(\n        self, marker: Union[str, MarkDecorator], append: bool = True\n    ) -> None:\n        \"\"\"dynamically add a marker object to the node.\n\n        :type marker: ``str`` or ``pytest.mark.*``  object\n        :param marker:\n            ``append=True`` whether to append the marker,\n            if ``False`` insert at position ``0``.\n        \"\"\"\n        from _pytest.mark import MARK_GEN\n\n        if isinstance(marker, MarkDecorator):\n            marker_ = marker\n        elif isinstance(marker, str):\n            marker_ = getattr(MARK_GEN, marker)\n        else:\n            raise ValueError(\"is not a string or pytest.mark.* Marker\")\n        self.keywords[marker_.name] = marker_\n        if append:\n            self.own_markers.append(marker_.mark)\n        else:\n            self.own_markers.insert(0, marker_.mark)\n=======\n    def add_marker(\n        self, marker: Union[str, MarkDecorator, Mark], append: bool = True\n    ) -> None:\n        \"\"\"dynamically add a marker object to the node.\n\n        :type marker: ``str`` or ``pytest.mark.*``  object\n        :param marker:\n            ``append=True`` whether to append the marker,\n            if ``False`` insert at position ``0``.\n        \"\"\"\n        from _pytest.mark import MARK_GEN\n\n        if isinstance(marker, MarkDecorator):\n            marker_ = marker\n        elif isinstance(marker, str):\n            marker_ = getattr(MARK_GEN, marker)\n        elif isinstance(marker, Mark):\n            marker_ = marker\n        else:\n            raise ValueError(\"is not a string or pytest.mark.* Marker\")\n        self.keywords[marker_.name] = marker_\n        if append:\n            self.own_markers.append(marker_.mark)\n        else:\n            self.own_markers.insert(0, marker_.mark)\n>>>>>>> REPLACE",
+      "call": 3,
+      "stage": "editing"
+    },
+    {
+      "options": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0.0,
+        "seed": 42,
+        "num_ctx": 24576,
+        "num_predict": 3072,
+        "presence_penalty": 1.5,
+        "repeat_penalty": 1
+      },
+      "think": false,
+      "prompt_sha256": "d08427bfdde6a0f9614a7245155b8090a8cce9a2e7250000a983e72eba5b6bd3",
+      "input_tokens": 3445,
+      "output_tokens": 122,
+      "seconds": 10.393,
+      "done_reason": "stop",
+      "response": "{\n  \"revise\": true,\n  \"feedback\": \"The candidate diff adds support for passing a `Mark` object directly to `add_marker`, which is necessary to fix the regression described in the issue where dynamically adding an xfail marker via `request.node.add_marker(mark)` (where `mark` is already a `Mark` instance) stops working in pytest 6.0. Without this change, passing a `Mark` object directly would be rejected by the existing type check logic, causing the dynamic marker addition to fail or behave incorrectly compared to pytest 5.x.\"\n}",
+      "call": 4,
+      "stage": "semantic_review"
+    },
+    {
+      "options": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "seed": 42,
+        "num_ctx": 24576,
+        "num_predict": 6144,
+        "presence_penalty": 0,
+        "repeat_penalty": 1
+      },
+      "think": true,
+      "prompt_sha256": "4d7a4f63ae6666942084fcd902411570165359e74b70bff50b8963b2161e7dda",
+      "input_tokens": 3950,
+      "output_tokens": 825,
+      "seconds": 21.483,
+      "done_reason": "stop",
+      "response": "FILE: src/_pytest/nodes.py\n<<<<<<< SEARCH\n    def add_marker(\n        self, marker: Union[str, MarkDecorator], append: bool = True\n    ) -> None:\n        \"\"\"dynamically add a marker object to the node.\n\n        :type marker: ``str`` or ``pytest.mark.*``  object\n        :param marker:\n            ``append=True`` whether to append the marker,\n            if ``False`` insert at position ``0``.\n        \"\"\"\n        from _pytest.mark import MARK_GEN\n\n        if isinstance(marker, MarkDecorator):\n            marker_ = marker\n        elif isinstance(marker, str):\n            marker_ = getattr(MARK_GEN, marker)\n        else:\n            raise ValueError(\"is not a string or pytest.mark.* Marker\")\n        self.keywords[marker_.name] = marker_\n        if append:\n            self.own_markers.append(marker_.mark)\n        else:\n            self.own_markers.insert(0, marker_.mark)\n=======\n    def add_marker(\n        self, marker: Union[str, MarkDecorator, Mark], append: bool = True\n    ) -> None:\n        \"\"\"dynamically add a marker object to the node.\n\n        :type marker: ``str`` or ``pytest.mark.*``  object\n        :param marker:\n            ``append=True`` whether to append the marker,\n            if ``False`` insert at position ``0``.\n        \"\"\"\n        from _pytest.mark import MARK_GEN\n\n        if isinstance(marker, MarkDecorator):\n            marker_ = marker\n        elif isinstance(marker, str):\n            marker_ = getattr(MARK_GEN, marker)\n        elif isinstance(marker, Mark):\n            marker_ = marker\n        else:\n            raise ValueError(\"is not a string or pytest.mark.* Marker\")\n        self.keywords[marker_.name] = marker_\n        if append:\n            self.own_markers.append(marker_.mark)\n        else:\n            self.own_markers.insert(0, marker_.mark)\n>>>>>>> REPLACE",
+      "call": 5,
+      "stage": "review_revision"
+    }
+  ],
+  "validation_error": null,
+  "changed_files": [
+    "src/_pytest/nodes.py"
+  ]
+}

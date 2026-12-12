@@ -55,3 +55,15 @@ An issue is resolved only when the official grader reports resolution. A valid p
 Generation timing covers retrieval, local model calls and edit validation. Combined timing additionally covers per-instance evaluator work; it excludes initial shared-image builds, downloads and queueing. It is not public service latency. Independent human acceptance remains unmeasured until a person reviews the patches. Nothing auto-merges.
 
 Testing successive fresh cohorts until a repair works creates an adaptive stopping process. Report every cohort and its attempts, including failures, and do not present the last or best cohort as an unbiased general accuracy estimate. These are public benchmark issues with unknown model-training exposure. A larger preregistered study and independent patch review are still needed.
+
+## Reliability changes — 12 December 2026
+
+The next policy rejects a token-capped edit even if its first SEARCH/REPLACE block happens to be complete. Prose outside edit blocks, missing review fields, unfinished revisions and an exhausted mandatory review budget also withhold the candidate. Whole-line source excerpts now obey the stated character cap, including oversized headers and fallback ranges. Git blob sizes are checked before reading bodies; inventories above 5,000 files or 64 MiB fail before blob loading, rather than silently dropping the remaining repository. Individual Python blobs above 300,000 bytes remain outside the declared source profile. These limits do not establish safe hostile-repository ingestion or bound the preceding network fetch.
+
+Issue preprocessing removes long package listings while retaining the target package version, reproductions and tracebacks. Raw inputs remain unchanged and hashed. The model sees bounded syntactic caller/callee hints and an alternate relevant implementation before refining localization. Those hints are not a type-resolved call graph.
+
+Each model request is journaled atomically before it starts and after its response or transport error. Previously completed token counts remain available after an interruption. Failed-request usage is marked unknown rather than zero. Hidden model reasoning is never exported.
+
+Before model grading, candidate-seal.json binds the manifest, generation provenance, original inputs, prediction file and individual patch files. The evaluator rejects changed IDs, labels, patches or seals. A separate audit compares evaluator records with the pinned canonical dataset; reference fixes and test patches remain outside model inputs. These checks detect accidental evidence drift; they are not an external attestation against a dishonest workspace owner.
+
+The default two-repository profile refuses to continue once either repository has too few unused eligible issues. For another experiment, explicitly declare a new profile, for example `--repositories sympy/sympy --per-repository 4`. Every profile and prior excluded ID is recorded. Never silently substitute easier cases or overwrite a finished study.

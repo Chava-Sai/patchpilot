@@ -1,0 +1,30 @@
+[
+  {
+    "instance_id": "pytest-dev__pytest-7490",
+    "started_at": 1797057375.595924,
+    "api_cost_usd": 0,
+    "compute_cost_usd": null,
+    "status": "patch_generated",
+    "validation_error": null,
+    "changed_files": [
+      "src/_pytest/nodes.py"
+    ],
+    "input_tokens": 17971,
+    "output_tokens": 3473,
+    "model_calls": 5,
+    "seconds": 98.376
+  },
+  {
+    "instance_id": "pytest-dev__pytest-8365",
+    "started_at": 1797057473.9720361,
+    "api_cost_usd": 0,
+    "compute_cost_usd": null,
+    "status": "edit_error",
+    "validation_error": "Semantic review incomplete; candidate withheld",
+    "changed_files": [],
+    "input_tokens": 8684,
+    "output_tokens": 5168,
+    "model_calls": 4,
+    "seconds": 115.178
+  }
+]

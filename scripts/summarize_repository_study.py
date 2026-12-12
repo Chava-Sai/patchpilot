@@ -1,6 +1,6 @@
 """Archive official evaluator evidence without reference source or test inputs."""
 import argparse
-from datetime import datetime
+from datetime import datetime,date
 import hashlib
 import json
 import math
@@ -116,8 +116,10 @@ def summarize(study, round_number):
         'model_evaluations_reusing_instance_images': sum(c['instance_image_reused'] is True for c in cases),
         'timing_scope': 'Generation includes retrieval, model calls and static edit validation. Combined timing adds the official per-instance evaluator wall time, including instance build/cleanup; excludes shared environment builds, download and queue time. Not hosted service latency. Cache conditions differ between cohorts; combined timings are not a paired latency comparison.',
         'api_cost_usd_per_attempt': 0, 'attributable_hardware_energy_cost_usd': None,
-        'input_tokens': sum(r.get('input_tokens', 0) for r in generation),
-        'output_tokens': sum(r.get('output_tokens', 0) for r in generation),
+        'input_tokens': sum(r.get('observed_input_tokens',r.get('input_tokens')) or 0 for r in generation),
+        'output_tokens': sum(r.get('observed_output_tokens',r.get('output_tokens')) or 0 for r in generation),
+        'token_usage_complete': all(r.get('token_usage_complete', r.get('status')!='generation_error') for r in generation),
+        'token_usage_scope': 'Totals include observed tokens only. Failed requests with unavailable usage remain unknown, not zero.',
         'manifest_sha256': hashlib.sha256((study / 'manifest.json').read_bytes()).hexdigest(),
         'cases': cases,
     }
@@ -127,7 +129,8 @@ def summarize(study, round_number):
         ftp_total = c['fail_to_pass_passed'] + c['fail_to_pass_failed']
         ptp = f"{c['regression_comparable_tests'] - len(c['introduced_regression_tests'])}/{c['regression_comparable_tests']}" if c['regression_comparable_tests'] else 'No comparable tests'
         rows.append(f"| {c['instance_id']} | {'Yes' if c['generation_status']=='patch_generated' else c['generation_status']} | {'Yes' if c['resolved'] else 'No'} | {c['fail_to_pass_passed']}/{ftp_total} | {ptp} | {'Pass' if c['environment_valid'] else 'Fail'} |")
-    report = f'''# Repository repair study v{round_number} — 11 December 2026
+    study_date=date.fromisoformat(manifest.get('study_date','2026-12-11')).strftime('%d %B %Y').lstrip('0')
+    report = f'''# Repository repair study v{round_number} — {study_date}
 
 {resolved}/{count} fresh issue attempts resolved under the official SWE-bench harness. All attempts remain in the denominator. This is a small, metadata-selected study, not a representative leaderboard score or a private training holdout.
 

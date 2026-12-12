@@ -12,6 +12,16 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from patchpilot.repository_agent import read_sources,generate_patch
 
 
+def token_usage(calls):
+    complete=all(type(call.get(key)) is int and call[key]>=0 for call in calls for key in ('input_tokens','output_tokens'))
+    observed={key:sum(call[key] for call in calls if type(call.get(key)) is int and call[key]>=0)
+              for key in ('input_tokens','output_tokens')}
+    return {'model_calls':len(calls),'token_usage_complete':complete,
+            'observed_input_tokens':observed['input_tokens'],'observed_output_tokens':observed['output_tokens'],
+            'input_tokens':observed['input_tokens'] if complete else None,
+            'output_tokens':observed['output_tokens'] if complete else None}
+
+
 def run(output):
     manifest_path=output/'manifest.json';manifest=json.loads(manifest_path.read_text())
     if (output/'predictions.jsonl').exists() or (output/'generation-provenance.json').exists():raise ValueError('Run already started; preserve partial evidence and declare a new run')
@@ -47,8 +57,13 @@ def run(output):
             patch,metadata=generate_patch(item,sources,manifest['model'],manifest['options'],max_calls=manifest['max_model_calls'],output=output/(item['instance_id']+'.agent.json'))
             record.update(status='patch_generated' if patch else 'edit_error' if metadata['validation_error'] else 'abstained',
                           validation_error=metadata['validation_error'],changed_files=metadata['changed_files'],
-                          input_tokens=sum(c.get('input_tokens',0) or 0 for c in metadata['calls']),output_tokens=sum(c.get('output_tokens',0) or 0 for c in metadata['calls']),model_calls=len(metadata['calls']))
-        except Exception as error:record.update(status='generation_error',error=type(error).__name__+': '+str(error)[:500])
+                          **token_usage(metadata['calls']))
+        except Exception as error:
+            record.update(status='generation_error',error=type(error).__name__+': '+str(error)[:500])
+            journal=output/(item['instance_id']+'.agent.json')
+            if journal.exists():
+                try:record.update(token_usage(json.loads(journal.read_text()).get('calls',[])))
+                except (ValueError,TypeError):record.update(token_usage_complete=False)
         record['seconds']=round(time.monotonic()-started,3);records.append(record)
         predictions.append({'instance_id':item['instance_id'],'model_name_or_path':manifest['prediction_label'],'model_patch':patch})
         (output/'generation.json').write_text(json.dumps(records,indent=2)+'\n')

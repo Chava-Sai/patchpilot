@@ -1,0 +1,20 @@
+--- a/src/_pytest/nodes.py
++++ b/src/_pytest/nodes.py
+@@ -259,7 +259,7 @@
+         return chain
+ 
+     def add_marker(
+-        self, marker: Union[str, MarkDecorator], append: bool = True
++        self, marker: Union[str, MarkDecorator, Mark], append: bool = True
+     ) -> None:
+         """dynamically add a marker object to the node.
+ 
+@@ -274,6 +274,8 @@
+             marker_ = marker
+         elif isinstance(marker, str):
+             marker_ = getattr(MARK_GEN, marker)
++        elif isinstance(marker, Mark):
++            marker_ = marker
+         else:
+             raise ValueError("is not a string or pytest.mark.* Marker")
+         self.keywords[marker_.name] = marker_
