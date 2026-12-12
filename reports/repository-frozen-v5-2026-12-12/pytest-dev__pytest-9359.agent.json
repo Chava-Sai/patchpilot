@@ -1,0 +1,901 @@
+{
+  "issue_preprocessing": {
+    "raw_sha256": "4ecb4b433b57d2b16a49a28e6dec7df49af58d83fe8740094e8571bf755747d0",
+    "focused_sha256": "e897fdff54482b748bb627a66cf148b83713163062e4ee60104ffb6e90e6e14c",
+    "raw_characters": 3402,
+    "focused_characters": 2943,
+    "omissions": [
+      {
+        "kind": "dependency_table",
+        "characters": 452,
+        "retained_environment_rows": [
+          "pip                21.3.1",
+          "pytest             6.2.5"
+        ]
+      }
+    ]
+  },
+  "related_targets": [
+    {
+      "path": "src/_pytest/_code/code.py",
+      "symbol": "filter_traceback",
+      "relation": "caller of code"
+    },
+    {
+      "path": "src/_pytest/assertion/rewrite.py",
+      "symbol": "_get_assertion_exprs",
+      "relation": "possible callee _get_assertion_exprs"
+    },
+    {
+      "path": "src/_pytest/assertion/rewrite.py",
+      "symbol": "AssertionRewriter.pop_format_context",
+      "relation": "possible callee pop_format_context"
+    },
+    {
+      "path": "src/_pytest/assertion/rewrite.py",
+      "symbol": "AssertionRewriter.push_format_context",
+      "relation": "possible callee push_format_context"
+    }
+  ],
+  "source_context": {
+    "src/_pytest/assertion/rewrite.py": {
+      "sha256": "92237e6131a4c82617a6e574e0b39a11214ef122a4ebfff4a3b9a918a42daeac",
+      "total_lines": 1134,
+      "blocks": [
+        {
+          "start_line": 1,
+          "end_line": 25,
+          "source": "\"\"\"Rewrite assertion AST to produce nice error messages.\"\"\"\nimport ast\nimport errno\nimport functools\nimport importlib.abc\nimport importlib.machinery\nimport importlib.util\nimport io\nimport itertools\nimport marshal\nimport os\nimport struct\nimport sys\nimport tokenize\nimport types\nfrom pathlib import Path\nfrom pathlib import PurePath\nfrom typing import Callable\nfrom typing import Dict\nfrom typing import IO\nfrom typing import Iterable\nfrom typing import Iterator\nfrom typing import List\nfrom typing import Optional\nfrom typing import Sequence\n"
+        },
+        {
+          "start_line": 360,
+          "end_line": 360,
+          "source": "    source = fn.read_bytes()\n"
+        },
+        {
+          "start_line": 439,
+          "end_line": 439,
+          "source": "    maxsize = _get_maxsize_for_saferepr(util._config)\n"
+        },
+        {
+          "start_line": 451,
+          "end_line": 473,
+          "source": "\n\ndef _format_assertmsg(obj: object) -> str:\n    r\"\"\"Format the custom assertion message given.\n\n    For strings this simply replaces newlines with '\\n~' so that\n    util.format_explanation() will preserve them instead of escaping\n    newlines.  For other objects saferepr() is used first.\n    \"\"\"\n    # reprlib appears to have a bug which means that if a string\n    # contains a newline it gets escaped, however if an object has a\n    # .__repr__() which contains newlines it does not get escaped.\n    # However in either case we want to preserve the newline.\n    replaces = [(\"\\n\", \"\\n~\"), (\"%\", \"%%\")]\n    if not isinstance(obj, str):\n        obj = saferepr(obj)\n        replaces.append((\"\\\\n\", \"\\n~\"))\n\n    for r1, r2 in replaces:\n        obj = obj.replace(r1, r2)\n\n    return obj\n\n"
+        },
+        {
+          "start_line": 486,
+          "end_line": 486,
+          "source": "    explanation = \"(\" + (is_or and \" or \" or \" and \").join(explanations) + \")\"\n"
+        },
+        {
+          "start_line": 504,
+          "end_line": 504,
+          "source": "        custom = util._reprcompare(ops[i], each_obj[i], each_obj[i + 1])\n"
+        },
+        {
+          "start_line": 508,
+          "end_line": 519,
+          "source": "\n\ndef _call_assertion_pass(lineno: int, orig: str, expl: str) -> None:\n    if util._assertion_pass is not None:\n        util._assertion_pass(lineno, orig, expl)\n\n\ndef _check_if_assertion_pass_impl() -> bool:\n    \"\"\"Check if any plugins implement the pytest_assertion_pass hook\n    in order not to generate explanation unecessarily (might be expensive).\"\"\"\n    return True if util._assertion_pass else False\n\n"
+        },
+        {
+          "start_line": 555,
+          "end_line": 610,
+          "source": "\n\n@functools.lru_cache(maxsize=1)\ndef _get_assertion_exprs(src: bytes) -> Dict[int, str]:\n    \"\"\"Return a mapping from {lineno: \"assertion test expression\"}.\"\"\"\n    ret: Dict[int, str] = {}\n\n    depth = 0\n    lines: List[str] = []\n    assert_lineno: Optional[int] = None\n    seen_lines: Set[int] = set()\n\n    def _write_and_reset() -> None:\n        nonlocal depth, lines, assert_lineno, seen_lines\n        assert assert_lineno is not None\n        ret[assert_lineno] = \"\".join(lines).rstrip().rstrip(\"\\\\\")\n        depth = 0\n        lines = []\n        assert_lineno = None\n        seen_lines = set()\n\n    tokens = tokenize.tokenize(io.BytesIO(src).readline)\n    for tp, source, (lineno, offset), _, line in tokens:\n        if tp == tokenize.NAME and source == \"assert\":\n            assert_lineno = lineno\n        elif assert_lineno is not None:\n            # keep track of depth for the assert-message `,` lookup\n            if tp == tokenize.OP and source in \"([{\":\n                depth += 1\n            elif tp == tokenize.OP and source in \")]}\":\n                depth -= 1\n\n            if not lines:\n                lines.append(line[offset:])\n                seen_lines.add(lineno)\n            # a non-nested comma separates the expression from the message\n            elif depth == 0 and tp == tokenize.OP and source == \",\":\n                # one line assert with message\n                if lineno in seen_lines and len(lines) == 1:\n                    offset_in_trimmed = offset + len(lines[-1]) - len(line)\n                    lines[-1] = lines[-1][:offset_in_trimmed]\n                # multi-line assert with message\n                elif lineno in seen_lines:\n                    lines[-1] = lines[-1][:offset]\n                # multi line assert with escapd newline before message\n                else:\n                    lines.append(line[:offset])\n                _write_and_reset()\n            elif tp in {tokenize.NEWLINE, tokenize.ENDMARKER}:\n                _write_and_reset()\n            elif lines and lineno not in seen_lines:\n                lines.append(line)\n                seen_lines.add(lineno)\n\n    return ret\n\n"
+        },
+        {
+          "start_line": 692,
+          "end_line": 692,
+          "source": "        lineno = 1\n"
+        },
+        {
+          "start_line": 715,
+          "end_line": 715,
+          "source": "            lineno = item.decorator_list[0].lineno\n"
+        },
+        {
+          "start_line": 717,
+          "end_line": 717,
+          "source": "            lineno = item.lineno\n"
+        },
+        {
+          "start_line": 742,
+          "end_line": 742,
+          "source": "            node = nodes.pop()\n"
+        },
+        {
+          "start_line": 770,
+          "end_line": 770,
+          "source": "        name = \"@py_assert\" + str(next(self.variable_counter))\n"
+        },
+        {
+          "start_line": 776,
+          "end_line": 776,
+          "source": "        name = self.variable()\n"
+        },
+        {
+          "start_line": 834,
+          "end_line": 834,
+          "source": "        name = \"@py_format\" + str(next(self.variable_counter))\n"
+        },
+        {
+          "start_line": 843,
+          "end_line": 962,
+          "source": "        res = self.assign(node)\n        return res, self.explanation_param(self.display(res))\n\n    def visit_Assert(self, assert_: ast.Assert) -> List[ast.stmt]:\n        \"\"\"Return the AST statements to replace the ast.Assert instance.\n\n        This rewrites the test of an assertion to provide\n        intermediate values and replace it with an if statement which\n        raises an assertion error with a detailed explanation in case\n        the expression is false.\n        \"\"\"\n        if isinstance(assert_.test, ast.Tuple) and len(assert_.test.elts) >= 1:\n            from _pytest.warning_types import PytestAssertRewriteWarning\n            import warnings\n\n            # TODO: This assert should not be needed.\n            assert self.module_path is not None\n            warnings.warn_explicit(\n                PytestAssertRewriteWarning(\n                    \"assertion is always true, perhaps remove parentheses?\"\n                ),\n                category=None,\n                filename=self.module_path,\n                lineno=assert_.lineno,\n            )\n\n        self.statements: List[ast.stmt] = []\n        self.variables: List[str] = []\n        self.variable_counter = itertools.count()\n\n        if self.enable_assertion_pass_hook:\n            self.format_variables: List[str] = []\n\n        self.stack: List[Dict[str, ast.expr]] = []\n        self.expl_stmts: List[ast.stmt] = []\n        self.push_format_context()\n        # Rewrite assert into a bunch of statements.\n        top_condition, explanation = self.visit(assert_.test)\n\n        negation = ast.UnaryOp(ast.Not(), top_condition)\n\n        if self.enable_assertion_pass_hook:  # Experimental pytest_assertion_pass hook\n            msg = self.pop_format_context(ast.Str(explanation))\n\n            # Failed\n            if assert_.msg:\n                assertmsg = self.helper(\"_format_assertmsg\", assert_.msg)\n                gluestr = \"\\n>assert \"\n            else:\n                assertmsg = ast.Str(\"\")\n                gluestr = \"assert \"\n            err_explanation = ast.BinOp(ast.Str(gluestr), ast.Add(), msg)\n            err_msg = ast.BinOp(assertmsg, ast.Add(), err_explanation)\n            err_name = ast.Name(\"AssertionError\", ast.Load())\n            fmt = self.helper(\"_format_explanation\", err_msg)\n            exc = ast.Call(err_name, [fmt], [])\n            raise_ = ast.Raise(exc, None)\n            statements_fail = []\n            statements_fail.extend(self.expl_stmts)\n            statements_fail.append(raise_)\n\n            # Passed\n            fmt_pass = self.helper(\"_format_explanation\", msg)\n            orig = _get_assertion_exprs(self.source)[assert_.lineno]\n            hook_call_pass = ast.Expr(\n                self.helper(\n                    \"_call_assertion_pass\",\n                    ast.Num(assert_.lineno),\n                    ast.Str(orig),\n                    fmt_pass,\n                )\n            )\n            # If any hooks implement assert_pass hook\n            hook_impl_test = ast.If(\n                self.helper(\"_check_if_assertion_pass_impl\"),\n                self.expl_stmts + [hook_call_pass],\n                [],\n            )\n            statements_pass = [hook_impl_test]\n\n            # Test for assertion condition\n            main_test = ast.If(negation, statements_fail, statements_pass)\n            self.statements.append(main_test)\n            if self.format_variables:\n                variables = [\n                    ast.Name(name, ast.Store()) for name in self.format_variables\n                ]\n                clear_format = ast.Assign(variables, ast.NameConstant(None))\n                self.statements.append(clear_format)\n\n        else:  # Original assertion rewriting\n            # Create failure message.\n            body = self.expl_stmts\n            self.statements.append(ast.If(negation, body, []))\n            if assert_.msg:\n                assertmsg = self.helper(\"_format_assertmsg\", assert_.msg)\n                explanation = \"\\n>assert \" + explanation\n            else:\n                assertmsg = ast.Str(\"\")\n                explanation = \"assert \" + explanation\n            template = ast.BinOp(assertmsg, ast.Add(), ast.Str(explanation))\n            msg = self.pop_format_context(template)\n            fmt = self.helper(\"_format_explanation\", msg)\n            err_name = ast.Name(\"AssertionError\", ast.Load())\n            exc = ast.Call(err_name, [fmt], [])\n            raise_ = ast.Raise(exc, None)\n\n            body.append(raise_)\n\n        # Clear temporary variables by setting them to None.\n        if self.variables:\n            variables = [ast.Name(name, ast.Store()) for name in self.variables]\n            clear = ast.Assign(variables, ast.NameConstant(None))\n            self.statements.append(clear)\n        # Fix locations (line numbers/column offsets).\n        for stmt in self.statements:\n            for node in traverse_node(stmt):\n                ast.copy_location(node, assert_)\n        return self.statements\n\n"
+        },
+        {
+          "start_line": 969,
+          "end_line": 970,
+          "source": "        test = ast.BoolOp(ast.Or(), [inlocs, dorepr])\n        expr = ast.IfExp(test, self.display(name), ast.Str(name.id))\n"
+        },
+        {
+          "start_line": 978,
+          "end_line": 978,
+          "source": "        body = save = self.statements\n"
+        },
+        {
+          "start_line": 1001,
+          "end_line": 1001,
+          "source": "                self.statements = body = inner\n"
+        },
+        {
+          "start_line": 1005,
+          "end_line": 1005,
+          "source": "        expl = self.pop_format_context(expl_template)\n"
+        },
+        {
+          "start_line": 1011,
+          "end_line": 1011,
+          "source": "        res = self.assign(ast.UnaryOp(unary.op, operand_res))\n"
+        },
+        {
+          "start_line": 1018,
+          "end_line": 1019,
+          "source": "        explanation = f\"({left_expl} {symbol} {right_expl})\"\n        res = self.assign(ast.BinOp(left_expr, binop.op, right_expr))\n"
+        },
+        {
+          "start_line": 1039,
+          "end_line": 1039,
+          "source": "        expl = \"{}({})\".format(func_expl, \", \".join(arg_expls))\n"
+        },
+        {
+          "start_line": 1041,
+          "end_line": 1041,
+          "source": "        res = self.assign(new_call)\n"
+        },
+        {
+          "start_line": 1056,
+          "end_line": 1056,
+          "source": "        res = self.assign(ast.Attribute(value, attr.attr, ast.Load()))\n"
+        },
+        {
+          "start_line": 1059,
+          "end_line": 1059,
+          "source": "        expl = pat % (res_expl, res_expl, value_expl, attr.attr)\n"
+        },
+        {
+          "start_line": 1070,
+          "end_line": 1070,
+          "source": "        it = zip(range(len(comp.ops)), comp.ops, comp.comparators)\n"
+        },
+        {
+          "start_line": 1081,
+          "end_line": 1081,
+          "source": "            expl = f\"{left_expl} {sym} {next_expl}\"\n"
+        },
+        {
+          "start_line": 1095,
+          "end_line": 1095,
+          "source": "            res: ast.expr = ast.BoolOp(ast.And(), load_names)\n"
+        },
+        {
+          "start_line": 1097,
+          "end_line": 1097,
+          "source": "            res = load_names[0]\n"
+        }
+      ]
+    },
+    "src/_pytest/_code/code.py": {
+      "sha256": "24eaaec43d27d1755e7a80a7467d04b3b75abbafb65064b100c2a62ac38fe169",
+      "total_lines": 1271,
+      "blocks": [
+        {
+          "start_line": 1,
+          "end_line": 25,
+          "source": "import ast\nimport inspect\nimport re\nimport sys\nimport traceback\nfrom inspect import CO_VARARGS\nfrom inspect import CO_VARKEYWORDS\nfrom io import StringIO\nfrom pathlib import Path\nfrom traceback import format_exception_only\nfrom types import CodeType\nfrom types import FrameType\nfrom types import TracebackType\nfrom typing import Any\nfrom typing import Callable\nfrom typing import ClassVar\nfrom typing import Dict\nfrom typing import Generic\nfrom typing import Iterable\nfrom typing import List\nfrom typing import Mapping\nfrom typing import Optional\nfrom typing import overload\nfrom typing import Pattern\nfrom typing import Sequence\n"
+        },
+        {
+          "start_line": 83,
+          "end_line": 101,
+          "source": "        return self.raw.co_name\n\n    @property\n    def path(self) -> Union[Path, str]:\n        \"\"\"Return a path object pointing to source code, or an ``str`` in\n        case of ``OSError`` / non-existing file.\"\"\"\n        if not self.raw.co_filename:\n            return \"\"\n        try:\n            p = absolutepath(self.raw.co_filename)\n            # maybe don't try this checking\n            if not p.exists():\n                raise OSError(\"path check failed.\")\n            return p\n        except OSError:\n            # XXX maybe try harder like the weird logic\n            # in the standard lib [linecache.updatecache] does?\n            return self.raw.co_filename\n\n"
+        },
+        {
+          "start_line": 120,
+          "end_line": 120,
+          "source": "        raw = self.raw\n"
+        },
+        {
+          "start_line": 135,
+          "end_line": 140,
+          "source": "        self.raw = frame\n\n    @property\n    def lineno(self) -> int:\n        return self.raw.f_lineno - 1\n\n"
+        },
+        {
+          "start_line": 147,
+          "end_line": 152,
+          "source": "        return self.raw.f_locals\n\n    @property\n    def code(self) -> Code:\n        return Code(self.raw.f_code)\n\n"
+        },
+        {
+          "start_line": 167,
+          "end_line": 167,
+          "source": "        f_locals = self.f_locals.copy()\n"
+        },
+        {
+          "start_line": 202,
+          "end_line": 207,
+          "source": "        self._repr_style: Optional['Literal[\"short\", \"long\"]'] = None\n\n    @property\n    def lineno(self) -> int:\n        return self._rawentry.tb_lineno - 1\n\n"
+        },
+        {
+          "start_line": 226,
+          "end_line": 226,
+          "source": "        source = self.frame.code.fullsource\n"
+        },
+        {
+          "start_line": 241,
+          "end_line": 269,
+          "source": "        return self.frame.code.firstlineno\n\n    def getsource(\n        self, astcache: Optional[Dict[Union[str, Path], ast.AST]] = None\n    ) -> Optional[\"Source\"]:\n        \"\"\"Return failing source code.\"\"\"\n        # we use the passed in astcache to not reparse asttrees\n        # within exception info printing\n        source = self.frame.code.fullsource\n        if source is None:\n            return None\n        key = astnode = None\n        if astcache is not None:\n            key = self.frame.code.path\n            if key is not None:\n                astnode = astcache.get(key, None)\n        start = self.getfirstlinesource()\n        try:\n            astnode, _, end = getstatementrange_ast(\n                self.lineno, source, astnode=astnode\n            )\n        except SyntaxError:\n            end = self.lineno + 1\n        else:\n            if key is not None and astcache is not None:\n                astcache[key] = astnode\n        return source[start:end]\n\n    source = property(getsource)\n"
+        },
+        {
+          "start_line": 361,
+          "end_line": 361,
+          "source": "            code = x.frame.code\n"
+        },
+        {
+          "start_line": 411,
+          "end_line": 411,
+          "source": "            entry = self[i]\n"
+        },
+        {
+          "start_line": 425,
+          "end_line": 425,
+          "source": "            key = entry.frame.code.path, id(entry.frame.code.raw), entry.lineno\n"
+        },
+        {
+          "start_line": 601,
+          "end_line": 601,
+          "source": "        entry = self.traceback.getcrashentry()\n"
+        },
+        {
+          "start_line": 695,
+          "end_line": 697,
+          "source": "    astcache: Dict[Union[str, Path], ast.AST] = attr.ib(\n        factory=dict, init=False, repr=False\n    )\n"
+        },
+        {
+          "start_line": 715,
+          "end_line": 715,
+          "source": "        source = entry.getsource(self.astcache)\n"
+        },
+        {
+          "start_line": 717,
+          "end_line": 717,
+          "source": "            source = source.deindent()\n"
+        },
+        {
+          "start_line": 738,
+          "end_line": 738,
+          "source": "            source = Source(\"???\")\n"
+        },
+        {
+          "start_line": 807,
+          "end_line": 807,
+          "source": "            source = self._getentrysource(entry)\n"
+        },
+        {
+          "start_line": 809,
+          "end_line": 809,
+          "source": "                source = Source(\"???\")\n"
+        },
+        {
+          "start_line": 813,
+          "end_line": 813,
+          "source": "            short = style == \"short\"\n"
+        },
+        {
+          "start_line": 822,
+          "end_line": 822,
+          "source": "            path = self._makepath(entry_path)\n"
+        },
+        {
+          "start_line": 846,
+          "end_line": 846,
+          "source": "        traceback = excinfo.traceback\n"
+        },
+        {
+          "start_line": 848,
+          "end_line": 848,
+          "source": "            traceback = traceback.filter()\n"
+        },
+        {
+          "start_line": 856,
+          "end_line": 856,
+          "source": "        entries = []\n"
+        },
+        {
+          "start_line": 900,
+          "end_line": 900,
+          "source": "            traceback = traceback[:max_frames] + traceback[-max_frames:]  # type: ignore\n"
+        },
+        {
+          "start_line": 904,
+          "end_line": 904,
+          "source": "                traceback = traceback[: recursionindex + 1]\n"
+        },
+        {
+          "start_line": 965,
+          "end_line": 965,
+          "source": "        io = StringIO()\n"
+        },
+        {
+          "start_line": 1152,
+          "end_line": 1153,
+          "source": "    path: str = attr.ib(converter=str)\n    lineno: int\n"
+        },
+        {
+          "start_line": 1214,
+          "end_line": 1214,
+          "source": "        code = Code.from_function(obj)\n"
+        },
+        {
+          "start_line": 1222,
+          "end_line": 1222,
+          "source": "        lineno = -1\n"
+        },
+        {
+          "start_line": 1238,
+          "end_line": 1238,
+          "source": "_PLUGGY_DIR = Path(pluggy.__file__.rstrip(\"oc\"))\n"
+        },
+        {
+          "start_line": 1241,
+          "end_line": 1271,
+          "source": "    _PLUGGY_DIR = _PLUGGY_DIR.parent\n_PYTEST_DIR = Path(_pytest.__file__).parent\n\n\ndef filter_traceback(entry: TracebackEntry) -> bool:\n    \"\"\"Return True if a TracebackEntry instance should be included in tracebacks.\n\n    We hide traceback entries of:\n\n    * dynamically generated code (no code to show up for it);\n    * internal traceback from pytest or its internal libraries, py and pluggy.\n    \"\"\"\n    # entry.path might sometimes return a str object when the entry\n    # points to dynamically generated code.\n    # See https://bitbucket.org/pytest-dev/py/issues/71.\n    raw_filename = entry.frame.code.raw.co_filename\n    is_generated = \"<\" in raw_filename and \">\" in raw_filename\n    if is_generated:\n        return False\n\n    # entry.path might point to a non-existing file, in which case it will\n    # also return a str object. See #1133.\n    p = Path(entry.path)\n\n    parents = p.parents\n    if _PLUGGY_DIR in parents:\n        return False\n    if _PYTEST_DIR in parents:\n        return False\n\n    return True\n"
+        }
+      ]
+    }
+  },
+  "targets": [
+    {
+      "path": "src/_pytest/assertion/rewrite.py",
+      "symbol": "_get_assertion_exprs"
+    },
+    {
+      "path": "src/_pytest/assertion/rewrite.py",
+      "symbol": "AssertionRewriter.visit_Assert"
+    },
+    {
+      "path": "src/_pytest/_code/code.py",
+      "symbol": "TracebackEntry.getsource"
+    },
+    {
+      "path": "src/_pytest/_code/code.py",
+      "symbol": "filter_traceback"
+    }
+  ],
+  "ranking": [
+    {
+      "path": "src/_pytest/_code/code.py",
+      "score": 234.059,
+      "symbols": [
+        {
+          "name": "Frame.code",
+          "start": 149,
+          "end": 151,
+          "kind": "FunctionDef",
+          "score": 150.33698755492176
+        },
+        {
+          "name": "ExceptionInfo.from_exc_info",
+          "start": 465,
+          "end": 490,
+          "kind": "FunctionDef",
+          "score": 40.38447771347821
+        },
+        {
+          "name": "TracebackEntry",
+          "start": 190,
+          "end": 319,
+          "kind": "ClassDef",
+          "score": 33.531456049253876
+        },
+        {
+          "name": "ExceptionInfo",
+          "start": 441,
+          "end": 677,
+          "kind": "ClassDef",
+          "score": 26.784759916351423
+        },
+        {
+          "name": "FormattedExcinfo.repr_traceback_entry",
+          "start": 799,
+          "end": 833,
+          "kind": "FunctionDef",
+          "score": 24.336031805667442
+        }
+      ]
+    },
+    {
+      "path": "bench/manyparam.py",
+      "score": 176.674,
+      "symbols": [
+        {
+          "name": "foo",
+          "start": 4,
+          "end": 6,
+          "kind": "FunctionDef",
+          "score": 158.18992143717995
+        },
+        {
+          "name": "test_it",
+          "start": 9,
+          "end": 10,
+          "kind": "FunctionDef",
+          "score": 7.1763869128015845
+        },
+        {
+          "name": "test_it2",
+          "start": 13,
+          "end": 14,
+          "kind": "FunctionDef",
+          "score": 7.1763869128015845
+        }
+      ]
+    },
+    {
+      "path": "src/_pytest/hookspec.py",
+      "score": 153.266,
+      "symbols": [
+        {
+          "name": "pytest_assertion_pass",
+          "start": 643,
+          "end": 668,
+          "kind": "FunctionDef",
+          "score": 41.248742321168635
+        },
+        {
+          "name": "pytest_collection",
+          "start": 207,
+          "end": 241,
+          "kind": "FunctionDef",
+          "score": 31.832579195695313
+        },
+        {
+          "name": "pytest_runtest_makereport",
+          "start": 522,
+          "end": 534,
+          "kind": "FunctionDef",
+          "score": 21.51840437504853
+        },
+        {
+          "name": "pytest_sessionfinish",
+          "start": 606,
+          "end": 614,
+          "kind": "FunctionDef",
+          "score": 21.28148698171384
+        },
+        {
+          "name": "pytest_assertrepr_compare",
+          "start": 629,
+          "end": 640,
+          "kind": "FunctionDef",
+          "score": 20.633351494021962
+        }
+      ]
+    },
+    {
+      "path": "src/_pytest/terminal.py",
+      "score": 150.179,
+      "symbols": [
+        {
+          "name": "TerminalReporter.pytest_sessionstart",
+          "start": 680,
+          "end": 707,
+          "kind": "FunctionDef",
+          "score": 42.791440307960016
+        },
+        {
+          "name": "TerminalReporter",
+          "start": 309,
+          "end": 1243,
+          "kind": "ClassDef",
+          "score": 39.207679362528424
+        },
+        {
+          "name": "TerminalReporter.short_test_summary",
+          "start": 1067,
+          "end": 1134,
+          "kind": "FunctionDef",
+          "score": 35.80468572042142
+        },
+        {
+          "name": "pytest_addoption",
+          "start": 112,
+          "end": 224,
+          "kind": "FunctionDef",
+          "score": 33.45859603638398
+        },
+        {
+          "name": "TerminalReporter.pytest_sessionfinish",
+          "start": 787,
+          "end": 812,
+          "kind": "FunctionDef",
+          "score": 27.808316725673304
+        }
+      ]
+    },
+    {
+      "path": "src/_pytest/assertion/rewrite.py",
+      "score": 147.986,
+      "symbols": [
+        {
+          "name": "AssertionRewriter",
+          "start": 612,
+          "end": 1098,
+          "kind": "ClassDef",
+          "score": 41.65386788437584
+        },
+        {
+          "name": "AssertionRewriter.visit_Assert",
+          "start": 846,
+          "end": 961,
+          "kind": "FunctionDef",
+          "score": 34.622621649119765
+        },
+        {
+          "name": "AssertionRewriter.run",
+          "start": 679,
+          "end": 761,
+          "kind": "FunctionDef",
+          "score": 31.452657881629012
+        },
+        {
+          "name": "AssertionRewriter.visit_BoolOp",
+          "start": 973,
+          "end": 1006,
+          "kind": "FunctionDef",
+          "score": 27.09470141494828
+        },
+        {
+          "name": "_get_assertion_exprs",
+          "start": 557,
+          "end": 609,
+          "kind": "FunctionDef",
+          "score": 27.03244612832418
+        }
+      ]
+    },
+    {
+      "path": "src/_pytest/cacheprovider.py",
+      "score": 133.002,
+      "symbols": [
+        {
+          "name": "pytest_addoption",
+          "start": 436,
+          "end": 491,
+          "kind": "FunctionDef",
+          "score": 45.929677358858314
+        },
+        {
+          "name": "pytest_report_header",
+          "start": 525,
+          "end": 538,
+          "kind": "FunctionDef",
+          "score": 43.27520400743707
+        },
+        {
+          "name": "cacheshow",
+          "start": 541,
+          "end": 580,
+          "kind": "FunctionDef",
+          "score": 42.78095233933291
+        },
+        {
+          "name": "Cache.for_config",
+          "start": 74,
+          "end": 84,
+          "kind": "FunctionDef",
+          "score": 33.45074410302658
+        },
+        {
+          "name": "LFPlugin",
+          "start": 282,
+          "end": 387,
+          "kind": "ClassDef",
+          "score": 30.684192422127833
+        }
+      ]
+    },
+    {
+      "path": "src/_pytest/assertion/util.py",
+      "score": 131.314,
+      "symbols": [
+        {
+          "name": "assertrepr_compare",
+          "start": 138,
+          "end": 175,
+          "kind": "FunctionDef",
+          "score": 54.001906405231026
+        },
+        {
+          "name": "_compare_eq_dict",
+          "start": 388,
+          "end": 426,
+          "kind": "FunctionDef",
+          "score": 37.95368098548444
+        },
+        {
+          "name": "_compare_eq_sequence",
+          "start": 318,
+          "end": 368,
+          "kind": "FunctionDef",
+          "score": 37.391604671757655
+        },
+        {
+          "name": "_compare_eq_cls",
+          "start": 429,
+          "end": 473,
+          "kind": "FunctionDef",
+          "score": 31.49023898289303
+        },
+        {
+          "name": "_compare_eq_set",
+          "start": 371,
+          "end": 385,
+          "kind": "FunctionDef",
+          "score": 31.159453228528136
+        }
+      ]
+    },
+    {
+      "path": "src/_pytest/config/__init__.py",
+      "score": 129.626,
+      "symbols": [
+        {
+          "name": "Config",
+          "start": 850,
+          "end": 1528,
+          "kind": "ClassDef",
+          "score": 36.59537310212316
+        },
+        {
+          "name": "Config._initini",
+          "start": 1073,
+          "end": 1096,
+          "kind": "FunctionDef",
+          "score": 33.28335238672194
+        },
+        {
+          "name": "main",
+          "start": 133,
+          "end": 178,
+          "kind": "FunctionDef",
+          "score": 30.69425973020301
+        },
+        {
+          "name": "_iter_rewritable_modules",
+          "start": 782,
+          "end": 843,
+          "kind": "FunctionDef",
+          "score": 25.224784936719036
+        },
+        {
+          "name": "PytestPluginManager",
+          "start": 334,
+          "end": 742,
+          "kind": "ClassDef",
+          "score": 24.02039832741871
+        }
+      ]
+    },
+    {
+      "path": "src/_pytest/pytester.py",
+      "score": 128.837,
+      "symbols": [
+        {
+          "name": "Pytester",
+          "start": 651,
+          "end": 1500,
+          "kind": "ClassDef",
+          "score": 32.1403119490355
+        },
+        {
+          "name": "RunResult",
+          "start": 518,
+          "end": 618,
+          "kind": "ClassDef",
+          "score": 31.146164360334588
+        },
+        {
+          "name": "Pytester.__init__",
+          "start": 678,
+          "end": 716,
+          "kind": "FunctionDef",
+          "score": 27.937808710826246
+        },
+        {
+          "name": "RunResult.parse_summary_nouns",
+          "start": 567,
+          "end": 589,
+          "kind": "FunctionDef",
+          "score": 25.29918568699444
+        },
+        {
+          "name": "Pytester.inline_run",
+          "start": 1050,
+          "end": 1119,
+          "kind": "FunctionDef",
+          "score": 21.08097477947005
+        }
+      ]
+    },
+    {
+      "path": "src/_pytest/assertion/__init__.py",
+      "score": 117.725,
+      "symbols": [
+        {
+          "name": "pytest_runtest_protocol",
+          "start": 115,
+          "end": 168,
+          "kind": "FunctionDef",
+          "score": 45.314937580231756
+        },
+        {
+          "name": "pytest_runtest_protocol.callbinrepr",
+          "start": 126,
+          "end": 152,
+          "kind": "FunctionDef",
+          "score": 26.395727977931706
+        },
+        {
+          "name": "pytest_addoption",
+          "start": 22,
+          "end": 44,
+          "kind": "FunctionDef",
+          "score": 25.915215176199705
+        },
+        {
+          "name": "install_importhook",
+          "start": 89,
+          "end": 102,
+          "kind": "FunctionDef",
+          "score": 21.193333354820506
+        },
+        {
+          "name": "pytest_assertrepr_compare",
+          "start": 178,
+          "end": 181,
+          "kind": "FunctionDef",
+          "score": 20.00114281296856
+        }
+      ]
+    }
+  ],
+  "calls": [
+    {
+      "call": 1,
+      "stage": "localization",
+      "request_status": "response_received",
+      "options": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "seed": 42,
+        "num_ctx": 24576,
+        "num_predict": 3072,
+        "presence_penalty": 0,
+        "repeat_penalty": 1
+      },
+      "think": true,
+      "prompt_sha256": "d83f200bb4f793bf2045d352ba0f3bf14740e6e5599f7002f04b5459d1692da3",
+      "input_tokens": 1940,
+      "output_tokens": 624,
+      "seconds": 24.168,
+      "done_reason": "stop",
+      "response": "{\n  \"targets\": [\n    {\n      \"path\": \"src/_pytest/assertion/rewrite.py\",\n      \"symbol\": \"AssertionRewriter.visit_Assert\"\n    },\n    {\n      \"path\": \"src/_pytest/_code/code.py\",\n      \"symbol\": \"Frame.code\"\n    }\n  ]\n}"
+    },
+    {
+      "call": 2,
+      "stage": "context_refinement",
+      "request_status": "response_received",
+      "options": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "seed": 42,
+        "num_ctx": 24576,
+        "num_predict": 3072,
+        "presence_penalty": 0,
+        "repeat_penalty": 1
+      },
+      "think": true,
+      "prompt_sha256": "3840a0d1f14f5790ea82ff4406f63566224e29b11c280d08e70ca590568184e8",
+      "input_tokens": 5766,
+      "output_tokens": 621,
+      "seconds": 29.328,
+      "done_reason": "stop",
+      "response": "{\n  \"targets\": [\n    {\"path\": \"src/_pytest/assertion/rewrite.py\", \"symbol\": \"_get_assertion_exprs\"},\n    {\"path\": \"src/_pytest/assertion/rewrite.py\", \"symbol\": \"AssertionRewriter.visit_Assert\"},\n    {\"path\": \"src/_pytest/_code/code.py\", \"symbol\": \"TracebackEntry.getsource\"},\n    {\"path\": \"src/_pytest/_code/code.py\", \"symbol\": \"filter_traceback\"}\n  ]\n}"
+    },
+    {
+      "call": 3,
+      "stage": "editing",
+      "request_status": "response_received",
+      "options": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "seed": 42,
+        "num_ctx": 24576,
+        "num_predict": 6144,
+        "presence_penalty": 0,
+        "repeat_penalty": 1
+      },
+      "think": true,
+      "prompt_sha256": "3a932d7c003e62e01229f35a69babf82281e8bc895c4e38885aa7f150d382129",
+      "input_tokens": 5669,
+      "output_tokens": 6144,
+      "seconds": 144.219,
+      "done_reason": "length",
+      "response": ""
+    },
+    {
+      "call": 4,
+      "stage": "editing",
+      "request_status": "response_received",
+      "options": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "seed": 42,
+        "num_ctx": 24576,
+        "num_predict": 6144,
+        "presence_penalty": 0,
+        "repeat_penalty": 1
+      },
+      "think": true,
+      "prompt_sha256": "a89ef9bd34b7e392806c32efd811a4e8c801439aa3d151c6636a8fcb7b66d60f",
+      "input_tokens": 5722,
+      "output_tokens": 1921,
+      "seconds": 73.59,
+      "done_reason": "stop",
+      "response": "FILE: src/_pytest/assertion/rewrite.py\n<<<<<<< SEARCH\n            elif tp in {tokenize.NEWLINE, tokenize.ENDMARKER}:\n                _write_and_reset()\n=======\n            elif tp in {tokenize.NEWLINE, tokenize.ENDMARKER}:\n                if depth == 0:\n                    _write_and_reset()\n                else:\n                    lines.append(line)\n                    seen_lines.add(lineno)\n>>>>>>> REPLACE"
+    },
+    {
+      "call": 5,
+      "stage": "semantic_review",
+      "request_status": "response_received",
+      "options": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0.0,
+        "seed": 42,
+        "num_ctx": 24576,
+        "num_predict": 3072,
+        "presence_penalty": 1.5,
+        "repeat_penalty": 1
+      },
+      "think": false,
+      "prompt_sha256": "98afe5ef9f93761e37f4ad67da82097ea0d3bb5b633d10a692df2e6627d4dafe",
+      "input_tokens": 5702,
+      "output_tokens": 219,
+      "seconds": 41.378,
+      "done_reason": "stop",
+      "response": "{\n  \"revise\": false,\n  \"feedback\": \"The proposed change introduces incorrect logic for handling assertion expressions that span multiple lines with nested parentheses. The original code correctly handles the case where a newline occurs inside an assertion expression (where `depth > 0`) by appending the line and continuing to build the full expression in `_get_assertion_exprs`. The candidate diff adds a condition `if depth == 0` before resetting, which would incorrectly reset the buffer and truncate the assertion expression if a newline appears within nested parentheses. This would result in incomplete or incorrect error messages (similar to the bug reported) rather than fixing it, as the logic for detecting the end of an expression relies on `_write_and_reset()` being called only when the depth returns to 0 (via NEWLINE/ENDMARKER). The existing behavior correctly accumulates lines until `depth == 0` at a newline, then resets. Adding the explicit check `if depth == 0` inside the NEWLINE handler is redundant and breaks the intended flow for multi-line assertions.\"\n}"
+    }
+  ],
+  "validation_error": null,
+  "changed_files": [
+    "src/_pytest/assertion/rewrite.py"
+  ]
+}

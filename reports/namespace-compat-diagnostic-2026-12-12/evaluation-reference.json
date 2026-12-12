@@ -1,0 +1,24 @@
+{
+  "command": [
+    ".patchpilot/research/venv/bin/python",
+    "-m",
+    "swebench.harness.run_evaluation",
+    "--dataset_name",
+    ".patchpilot/research/evaluations/namespace-compat-diagnostic-2026-12-12/dataset.json",
+    "--predictions_path",
+    "gold",
+    "--max_workers",
+    "1",
+    "--namespace",
+    "",
+    "--timeout",
+    "600",
+    "--cache_level",
+    "instance",
+    "--instance_image_tag",
+    "compat-setuptools-80.8.0",
+    "--run_id",
+    "patchpilot-namespace-compat-v1-reference"
+  ],
+  "started_at": 1797058791.5257301
+}

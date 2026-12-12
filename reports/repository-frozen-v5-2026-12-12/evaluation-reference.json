@@ -1,0 +1,27 @@
+{
+  "command": [
+    ".patchpilot/research/venv/bin/python",
+    "-m",
+    "swebench.harness.run_evaluation",
+    "--dataset_name",
+    ".patchpilot/research/evaluations/repository-frozen-v5-2026-12-12/dataset.json",
+    "--predictions_path",
+    "gold",
+    "--max_workers",
+    "1",
+    "--namespace",
+    "",
+    "--timeout",
+    "600",
+    "--cache_level",
+    "instance",
+    "--run_id",
+    "patchpilot-repository-v5-positive-control"
+  ],
+  "started_at": 1797057710.213491,
+  "stage": "reference",
+  "cache_scope": "instance images only; each stage creates new containers",
+  "returncode": 0,
+  "seconds": 450.4,
+  "aggregate_report": "gold.patchpilot-repository-v5-positive-control.json"
+}

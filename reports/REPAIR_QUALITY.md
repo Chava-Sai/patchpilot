@@ -1,44 +1,48 @@
-# Repair quality — 11 December 2026
+# Repair quality — 12 December 2026
 
-PatchPilot now has **three local-model repairs verified on real upstream issues** under the official SWE-bench grader. Pytest-11143 preserves 114 designated existing tests; SymPy-23262 preserves 61; SymPy-22714 preserves 11. Each also passes its designated issue test. The candidates were generated from issue text and pinned original source, before their official model grading. No reference fix was used as a candidate. None has been merged or independently accepted by a person.
+**Four local-model proposals pass the official SWE-bench grader. Broader checks reject one older proposal; a separately labeled assistant-authored revision fixes that regression.** No patch is merged or independently accepted by a person.
 
-- [Generated patch](repository-frozen-v3-2026-12-11/pytest-dev__pytest-11143.patch)
-- [Official grading evidence](repository-frozen-v3-2026-12-11/official-reports/model/pytest-dev__pytest-11143.json)
-- [Frozen protocol and all four outcomes](repository-frozen-v3-2026-12-11/REPORT.md)
-- [Per-issue failure analysis](repository-frozen-v3-2026-12-11/ANALYSIS.md)
-- [SymPy tuple repair](repository-frozen-v4-2026-12-11/sympy__sympy-23262.patch) and [grading](repository-frozen-v4-2026-12-11/official-reports/model/sympy__sympy-23262.json)
-- [SymPy evaluation-flag repair](repository-frozen-v4-2026-12-11/sympy__sympy-22714.patch) and [grading](repository-frozen-v4-2026-12-11/official-reports/model/sympy__sympy-22714.json)
-- [Full V4 report](repository-frozen-v4-2026-12-11/REPORT.md) and [failure analysis](repository-frozen-v4-2026-12-11/ANALYSIS.md)
-- [Implementation, free resources and reproduction](../docs/REPOSITORY_REPAIR.md)
+| Proposal | Official issue / existing tests | Additional review |
+| --- | --- | --- |
+| [pytest-11143](repository-frozen-v3-2026-12-11/pytest-dev__pytest-11143.patch) | 1 / 114 pass | 9 additional probes pass |
+| [SymPy-23262](repository-frozen-v4-2026-12-11/sympy__sympy-23262.patch) | 1 / 61 pass | 10 nested tuple/list probes pass |
+| [SymPy-22714 original](repository-frozen-v4-2026-12-11/sympy__sympy-22714.patch) | 1 / 11 pass | **Request changes:** admits imaginary coordinates with evaluation disabled |
+| [SymPy-21847](repository-frozen-v5-2026-12-12/sympy__sympy-21847.patch) | 1 / 9 pass | 46 monomial degree/bounds probes pass |
 
-## Every cohort stays visible
+The [corrected geometry revision](point-contract-revision-2026-12-12/REPORT.md) passes the official issue test, 11 designated existing tests and 26 additional coordinate checks. It is assistant-authored development on an exposed case, uses no new local-model calls, and is **not counted as a new frozen success**. The original model patch and grade stay unchanged. [Additional contract results and programs](extended-contracts-2026-12-12/REPORT.md) explain the regression and review disposition. AI technical review is separate from independent human acceptance, which remains unmeasured.
 
-| Study | Model and policy | Attempts | Verified resolutions | Reference controls resolved |
+## Every frozen cohort stays visible
+
+| Study | Policy | Attempts | Official resolutions | Reference controls |
 | --- | --- | --- | --- | --- |
 | V1 | 3B; prefix context and JSON source edits | 4 | 0 | 2/4; old Requests environment problems |
 | V2 | 7B; named sources and constrained JSON | 2 | 0 | 2/2 |
-| V3 | 9B; symbol-aware context and raw source anchors | 4 | 1 | 4/4 |
-| V4 | 9B; refined helper context and source-only review | 4 | 2 | 4/4 |
+| V3 | 9B; symbol context and raw source anchors | 4 | 1 | 4/4 |
+| V4 | 9B; refined helper context and source review | 4 | 2 | 4/4 |
+| [V5](repository-frozen-v5-2026-12-12/REPORT.md) | 9B; bounded contexts, callers, strict completion and request journals | 4 | 1 | **3/4; not a clean comparative evaluation** |
 
-These studies use different issues and policies and are not pooled into a general accuracy score. V3's 1/4 result does not mean the system reliably repairs 25% of arbitrary issues. One of its three candidates with comparable existing-test coverage introduces regressions; the other three failures have not been hidden. One case has no designated existing-test coverage.
+All **18 attempts** remain recorded, with four official local-model resolutions. These are cumulative project counts across different tasks and policies under adaptive development/stopping, not a pooled general accuracy estimate. The public issues may occur in model training. V5 uses new issue IDs but familiar repositories, and does not establish a causal improvement over V4. The extra contract checks are post-hoc exposed-case checks, not another fresh benchmark.
 
-V4 resolves 2/4 attempts, with all four reference controls passing and all four unchanged-code controls unresolved. All four candidates preserve their designated existing tests: 0/4 candidates introduced a detected regression under this limited coverage. The two pytest candidates still fail their issue tests. V4 issue IDs are disjoint from earlier evaluations, while its repositories are familiar from V3; see its manifest and scope correction. It is not a repository-held-out or training-held-out set.
+V3 introduced failures in 1/3 candidates with comparable designated existing-test coverage. V4 and V5 each introduce none under their designated coverage (0/4 candidates in each). The later geometry invariant failure demonstrates why limited benchmark preservation does not prove absence of regressions. These different coverage selections must not be combined into a single global regression rate.
 
-Across the four differently scoped cohorts, all **14 attempts** remain recorded, with **three verified resolutions**. These are cumulative project counts under adaptive development and stopping, not a representative or pooled accuracy estimate.
+## What was strengthened
 
-## Why earlier repairs failed and what changed
+- **Relevant context:** package-list noise is removed while retaining target versions, reproductions and tracebacks. Whole-line excerpts obey the character cap. Bounded caller/callee hints and alternative implementations help localization; they are syntactic evidence, not a type-resolved call graph.
+- **Output gates:** token-capped edits are rejected even if the first block looks valid. Unexpected prose, malformed reviews, incomplete revisions and an exhausted review budget withhold the candidate. Source anchors remain unique, visible, checksum-bound and syntax-checked.
+- **Resource limits:** Git blob sizes are checked before reading bodies. Inventories above 5,000 files or 64 MiB fail rather than silently dropping the rest; individual blobs above 300,000 bytes remain excluded by the declared profile. This does not bound the preceding network fetch or establish hostile-repository safety.
+- **Failure visibility:** every model request is journaled atomically from start through response/error. Known prior token counts survive interruptions, while missing usage remains unknown. Hidden model reasoning is not exported.
+- **Evidence integrity:** candidate seals bind manifests, inputs, provenance, predictions, patches, generation records and journals. Evaluator records are checked against the pinned canonical dataset, with model-stage inputs checked again after grading. Audits use explicit validation errors and remain active under Python optimization. These are drift checks, not external attestation against a dishonest owner.
 
-- **The right code was missing.** A fixed file prefix hid the actual method, and a substring filter wrongly rejected `_pytest` source. The selector now recognizes source path components, ranks implementations and retrieves symbol ranges rather than file prefixes.
-- **Code did not survive the response format.** On this local backend, constrained JSON code output lost literal quotes/newlines or exhausted its generation budget. Raw SEARCH/REPLACE preserves code; exact visible anchors, blob hashes, overlap bounds and Python parsing reject unsafe or malformed edits. JSON is reserved for short metadata.
-- **A valid edit was not necessarily a repair.** V3 still changed an obsolete parser, added an unused helper and called a set method on a non-set value. V4 reads source before refining targets, includes bounded local callees and referenced class attributes, and uses a source-only semantic review. An incomplete review or invalid revision withholds the candidate. Official tests remain the final check; self-review is not independent validation.
-- **Experiments needed stronger boundaries.** The current runner checks model and input digests and rejects evaluator-only fields before inference. Each run refuses overwrite. Canonical evaluation data and reference fixes stay out of model inputs. Source/runner hashes, settings, final responses, candidate patches, official results and upstream licenses are retained.
+All 75 Python tests and hosted CI passed for the hardening implementation. The known-case development replays still failed; they are retained under development-v7 and never counted as fresh successes. More context and an AI review alone do not make an incorrect repair correct.
 
-V3's generation median is **44.912 seconds**. Its combined generation plus per-instance evaluator median is **184.719 seconds**, excluding initial shared-image builds, downloads and queue delay. Model API spend is **$0.00 per attempted issue**. Existing hardware and power cost are unmeasured. V4 median generation is **181.316 seconds**; generation plus per-instance evaluator work is **200.862 seconds**, using cached instance images and excluding shared builds/downloads/queue delay. V3 model evaluation rebuilt instance images; the combined timings are not a paired latency comparison. Independent human acceptance remains unmeasured.
+## Environment diagnosis and timing
 
-## Boundaries of the result
+V5's reference namespace-package test fails after a setuptools 80.9.0 pkg_resources warning. A [separate compatibility diagnostic](namespace-compat-diagnostic-2026-12-12/REPORT.md) changes only setuptools to 80.8.0 in a new image, using a checksum-verified wheel and offline build. No source tests, assertions or warning filters change. The reference then passes 2/2 issue tests and 129/129 existing tests; the original model candidate still fails its issue tests. The original frozen result remains 1/4 with 3/4 reference controls. No production dependency was changed.
 
-The model is Qwen3.5 9B running locally through Ollama on the existing 24 GB Mac. It is a practical free local choice, not an established best model. More capable models that exceed available memory and paid model APIs were not silently substituted. The follow-up records the publisher's sampling guidance and per-call effective settings.
+V5 median generation is **162.512 seconds**; generation plus per-instance evaluator work is **184.169 seconds** with cached instance images, excluding shared builds, downloads and queue delay. This is not public service latency or a paired timing comparison with other cohorts. Model API spend is **$0 per attempt** through local Qwen3.5 9B/Ollama. Hardware, power and developer time have not been attributed per attempt. Effective settings, model digests, source hashes, final outputs, image IDs, package inventories and upstream notices are retained.
 
-The selected issues are public and may occur in model training. Testing new cohorts until patches work is adaptive stopping, so all cohorts and attempts must remain visible; the best/latest cohort alone would be misleading. Larger preregistered studies, paired ablations, broader tests and independent human patch review remain necessary for a strong research claim.
+## Remaining boundaries
 
-The production GitHub App still uses its controlled sample adapter. The research evaluator executes candidates in official Docker containers inside the Linux VM; it is separate from production Kubernetes isolation. This work does not enable arbitrary public repositories, expand GitHub permissions or auto-merge code. The public Vercel site hosts evidence and the signed webhook; the Mac supplies model/worker compute.
+The installed GitHub App still uses the controlled sample-repository adapter and Kubernetes Jobs. The repository research evaluator uses official Docker containers inside the Linux VM. Arbitrary public repositories, multi-user compute and an always-on free cloud worker are not enabled. A larger preregistered study, stronger verification contracts, paired ablations and independent human review remain necessary. Nothing auto-merges.
+
+[Implementation and reproduction](../docs/REPOSITORY_REPAIR.md) · [V5 per-issue analysis](repository-frozen-v5-2026-12-12/ANALYSIS.md) · [Project completion audit](../docs/PROJECT_STATUS.md)

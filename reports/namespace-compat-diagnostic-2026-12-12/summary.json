@@ -1,0 +1,23 @@
+{
+  "reference": {
+    "resolved": true,
+    "issue_tests_passed": 2,
+    "issue_tests_failed": 0,
+    "existing_tests_passed": 129,
+    "existing_tests_failed": 0
+  },
+  "baseline": {
+    "resolved": false,
+    "issue_tests_passed": 0,
+    "issue_tests_failed": 2,
+    "existing_tests_passed": 129,
+    "existing_tests_failed": 0
+  },
+  "model": {
+    "resolved": false,
+    "issue_tests_passed": 0,
+    "issue_tests_failed": 2,
+    "existing_tests_passed": 129,
+    "existing_tests_failed": 0
+  }
+}

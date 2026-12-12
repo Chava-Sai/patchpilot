@@ -1,0 +1,101 @@
+{
+  "scope": "Post-hoc additional contracts on exposed passing proposals; not fresh model accuracy or independent human acceptance",
+  "resources": {
+    "network": "none",
+    "cpus": 1,
+    "memory": "512m",
+    "pids": 64,
+    "host_mounts": false,
+    "timeout_seconds": 60
+  },
+  "cases": [
+    {
+      "instance_id": "pytest-dev__pytest-11143",
+      "study": "repository-frozen-v3-2026-12-11",
+      "image_id": "sha256:203abb03abb1233805ec902f3f1edac7e3d2530c17e2dd635689512279fdaf94",
+      "base_commit": "6995257cf470d2143ad1683824962de4071c0eb7",
+      "patch_sha256": "aab13e26e4462fad33e8689dd76d2b0653953c1af8a191b525f92adf00420d58",
+      "contract_sha256": "123a8a52beaea9ecf252c406f1d66ae527c1b222f02963ab0221cdcafcb521d8",
+      "baseline": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 6, in <module>\n  File \"/testbed/src/_pytest/assertion/rewrite.py\", line 746, in is_rewrite_disabled\n    return \"PYTEST_DONT_REWRITE\" in docstring\nTypeError: argument of type 'int' is not iterable\n",
+        "seconds": 0.118
+      },
+      "candidate": {
+        "returncode": 0,
+        "stdout": "{\"probes_passed\": 9}\n",
+        "stderr": "",
+        "seconds": 0.101
+      },
+      "regression_detected": false,
+      "ai_technical_disposition": "contract_passed"
+    },
+    {
+      "instance_id": "sympy__sympy-23262",
+      "study": "repository-frozen-v4-2026-12-11",
+      "image_id": "sha256:00d880f36d875dfc1c643b8e348a8ba262a910ae2723bdf3449ec78c6f538a6c",
+      "base_commit": "fdc707f73a65a429935c01532cd3970d3355eab6",
+      "patch_sha256": "ac62cd880865801db4b6d942758c5f9322cd1d7da5364b5f01a8ae53f6ab94db",
+      "contract_sha256": "1f0ee182280a8e996a552b8895078e45810893dd952169acc43b119d36b503f2",
+      "baseline": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 6, in <module>\nAssertionError: ((1,), 1)\n",
+        "seconds": 0.655
+      },
+      "candidate": {
+        "returncode": 0,
+        "stdout": "{\"probes_passed\": 10}\n",
+        "stderr": "",
+        "seconds": 0.559
+      },
+      "regression_detected": false,
+      "ai_technical_disposition": "contract_passed"
+    },
+    {
+      "instance_id": "sympy__sympy-22714",
+      "study": "repository-frozen-v4-2026-12-11",
+      "image_id": "sha256:664ebf9ff2b3104be85002a3dfe34ae07898335c125181e2424392fed1f029e1",
+      "base_commit": "3ff4717b6aef6086e78f01cdfa06f64ae23aed7e",
+      "patch_sha256": "7d9a14ba35c82fbcc1e3f2d7afd0d57906a0dd75dc8d9194eb1d1e8ddc6a8df9",
+      "contract_sha256": "76cdc13bc492a4b59ca5e42f40da9bf3e744c92e2e5f78bb2b184d3ec8fb8d95",
+      "baseline": {
+        "returncode": 0,
+        "stdout": "{\"probes_passed\": 1, \"rejects_imaginary_coordinates\": true}\n",
+        "stderr": "",
+        "seconds": 0.618
+      },
+      "candidate": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 8, in <module>\nAssertionError: Regression: evaluate=False permits an imaginary coordinate that baseline rejects\n",
+        "seconds": 0.546
+      },
+      "regression_detected": true,
+      "ai_technical_disposition": "request_changes"
+    },
+    {
+      "instance_id": "sympy__sympy-21847",
+      "study": "repository-frozen-v5-2026-12-12",
+      "image_id": "sha256:0ae778a8ce477b056a1966658829c765adb1cbb30638dec38acd5643115800f5",
+      "base_commit": "d9b18c518d64d0ebe8e35a98c2fb519938b9b151",
+      "patch_sha256": "ba336d9c06a0ab7141c1a3c0704a5c284fa116878a05ad896ce908b5af5c9619",
+      "contract_sha256": "9a75582942b7ace5ce743793494e3733718887dcfedead117302ad56dcc994fb",
+      "baseline": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\nAssertionError: (2, 2, 2, {x0*x1})\n",
+        "seconds": 0.657
+      },
+      "candidate": {
+        "returncode": 0,
+        "stdout": "{\"probes_passed\": 46}\n",
+        "stderr": "",
+        "seconds": 0.628
+      },
+      "regression_detected": false,
+      "ai_technical_disposition": "contract_passed"
+    }
+  ]
+}

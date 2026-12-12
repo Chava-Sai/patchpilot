@@ -12,5 +12,8 @@ for item in inputs:
  license_path=next((p for p in paths if p.lower() in ('license','license.txt','license.rst','copying')),None)
  if not license_path:continue
  content=subprocess.check_output(['git','--git-dir',str(directory),'show',item['base_commit']+':'+license_path],text=True)
- output=destination/(repo.replace('/','__')+'.txt')
- output.write_text('Source: https://github.com/'+repo+'/blob/'+item['base_commit']+'/'+license_path+'\n\n'+content)
+ notice='Source: https://github.com/'+repo+'/blob/'+item['base_commit']+'/'+license_path+'\n\n'+content
+ output=destination/(repo.replace('/','__')+'__'+item['base_commit'][:12]+'.txt')
+ output.write_text(notice)
+ legacy=destination/(repo.replace('/','__')+'.txt')
+ if not legacy.exists():legacy.write_text(notice)

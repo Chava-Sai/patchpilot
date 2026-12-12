@@ -1,0 +1,29 @@
+--- a/sympy/simplify/simplify.py
++++ b/sympy/simplify/simplify.py
+@@ -410,7 +410,7 @@
+     return e
+ 
+ 
+-def simplify(expr, ratio=1.7, measure=count_ops, rational=False, inverse=False, doit=True, **kwargs):
++def simplify(expr, ratio=1.7, measure=count_ops, rational=False, inverse=False, doit=True, evaluate=None, **kwargs):
+     """Simplifies the given expression.
+ 
+     Explanation
+@@ -579,7 +579,7 @@
+     if _eval_simplify is not None:
+         return _eval_simplify(**kwargs)
+ 
+-    original_expr = expr = collect_abs(signsimp(expr))
++    original_expr = expr = collect_abs(signsimp(expr, evaluate=evaluate))
+ 
+     if not isinstance(expr, Basic) or not expr.args:  # XXX: temporary hack
+         return expr
+@@ -733,7 +733,7 @@
+     if expr.could_extract_minus_sign():
+         n, d = fraction(expr)
+         if d != 0:
+-            expr = signsimp(-n/(-d))
++            expr = signsimp(-n/(-d), evaluate=evaluate)
+ 
+     if measure(expr) > ratio*measure(original_expr):
+         expr = original_expr

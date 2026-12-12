@@ -1,0 +1,943 @@
+{
+  "issue_preprocessing": {
+    "raw_sha256": "5a69447265f953407032672d66a3aecc9d5bb108a32faf21cfb17c602ff0edbd",
+    "focused_sha256": "b8858fd4697d324e4571b7672d38fc4cacdec3381394d280d604e7e7c67f0eff",
+    "raw_characters": 667,
+    "focused_characters": 649,
+    "omissions": []
+  },
+  "related_targets": [
+    {
+      "path": "sympy/core/numbers.py",
+      "symbol": "Number.__ceil__",
+      "relation": "caller of ceiling"
+    },
+    {
+      "path": "sympy/core/numbers.py",
+      "symbol": "Float.__ceil__",
+      "relation": "caller of ceiling"
+    },
+    {
+      "path": "sympy/core/numbers.py",
+      "symbol": "Rational.__ceil__",
+      "relation": "caller of ceiling"
+    },
+    {
+      "path": "sympy/core/numbers.py",
+      "symbol": "Integer.__ceil__",
+      "relation": "caller of ceiling"
+    }
+  ],
+  "source_context": {
+    "sympy/simplify/simplify.py": {
+      "sha256": "4297b346b7972b71ea73e8949144461161887c388c2dd51b977bba85d6ec8a3d",
+      "total_lines": 2167,
+      "blocks": [
+        {
+          "start_line": 1,
+          "end_line": 25,
+          "source": "from __future__ import print_function, division\n\nfrom collections import defaultdict\n\nfrom sympy.core import (Basic, S, Add, Mul, Pow, Symbol, sympify,\n                        expand_func, Function, Dummy, Expr, factor_terms,\n                        expand_power_exp, Eq)\nfrom sympy.core.compatibility import iterable, ordered, as_int\nfrom sympy.core.parameters import global_parameters\nfrom sympy.core.function import (expand_log, count_ops, _mexpand, _coeff_isneg,\n    nfloat, expand_mul)\nfrom sympy.core.numbers import Float, I, pi, Rational, Integer\nfrom sympy.core.relational import Relational\nfrom sympy.core.rules import Transform\nfrom sympy.core.sympify import _sympify\nfrom sympy.functions import gamma, exp, sqrt, log, exp_polar, re\nfrom sympy.functions.combinatorial.factorials import CombinatorialFunction\nfrom sympy.functions.elementary.complexes import unpolarify, Abs\nfrom sympy.functions.elementary.exponential import ExpBase\nfrom sympy.functions.elementary.hyperbolic import HyperbolicFunction\nfrom sympy.functions.elementary.integers import ceiling\nfrom sympy.functions.elementary.piecewise import Piecewise, piecewise_fold\nfrom sympy.functions.elementary.trigonometric import TrigonometricFunction\nfrom sympy.functions.special.bessel import besselj, besseli, besselk, jn, bessely\nfrom sympy.functions.special.tensor_functions import KroneckerDelta\n"
+        },
+        {
+          "start_line": 107,
+          "end_line": 107,
+          "source": "    expr = sympify(expr)\n"
+        },
+        {
+          "start_line": 116,
+          "end_line": 116,
+          "source": "        arg = expr.args[0]\n"
+        },
+        {
+          "start_line": 129,
+          "end_line": 129,
+          "source": "        args = list(expr.args)\n"
+        },
+        {
+          "start_line": 143,
+          "end_line": 143,
+          "source": "    expr = expr.expand(mul=False, multinomial=False, force=force)\n"
+        },
+        {
+          "start_line": 146,
+          "end_line": 146,
+          "source": "    expr = factor(_expr).subs(reps)\n"
+        },
+        {
+          "start_line": 152,
+          "end_line": 152,
+          "source": "    args = list(expr.args)\n"
+        },
+        {
+          "start_line": 211,
+          "end_line": 211,
+          "source": "    args = p.args if p.is_Add else [p]\n"
+        },
+        {
+          "start_line": 309,
+          "end_line": 309,
+          "source": "    f = sympify(f)\n"
+        },
+        {
+          "start_line": 311,
+          "end_line": 311,
+          "source": "    g = f.subs(k, k + 1) / f\n"
+        },
+        {
+          "start_line": 313,
+          "end_line": 313,
+          "source": "    g = g.rewrite(gamma)\n"
+        },
+        {
+          "start_line": 317,
+          "end_line": 318,
+          "source": "    g = expand_func(g)\n    g = powsimp(g, deep=True, combine='exp')\n"
+        },
+        {
+          "start_line": 342,
+          "end_line": 343,
+          "source": "    h = (f/g).rewrite(gamma)\n    h = h.expand(func=True, basic=False)\n"
+        },
+        {
+          "start_line": 346,
+          "end_line": 776,
+          "source": "\n\ndef signsimp(expr, evaluate=None):\n    \"\"\"Make all Add sub-expressions canonical wrt sign.\n\n    Explanation\n    ===========\n\n    If an Add subexpression, ``a``, can have a sign extracted,\n    as determined by could_extract_minus_sign, it is replaced\n    with Mul(-1, a, evaluate=False). This allows signs to be\n    extracted from powers and products.\n\n    Examples\n    ========\n\n    >>> from sympy import signsimp, exp, symbols\n    >>> from sympy.abc import x, y\n    >>> i = symbols('i', odd=True)\n    >>> n = -1 + 1/x\n    >>> n/x/(-n)**2 - 1/n/x\n    (-1 + 1/x)/(x*(1 - 1/x)**2) - 1/(x*(-1 + 1/x))\n    >>> signsimp(_)\n    0\n    >>> x*n + x*-n\n    x*(-1 + 1/x) + x*(1 - 1/x)\n    >>> signsimp(_)\n    0\n\n    Since powers automatically handle leading signs\n\n    >>> (-2)**i\n    -2**i\n\n    signsimp can be used to put the base of a power with an integer\n    exponent into canonical form:\n\n    >>> n**i\n    (-1 + 1/x)**i\n\n    By default, signsimp doesn't leave behind any hollow simplification:\n    if making an Add canonical wrt sign didn't change the expression, the\n    original Add is restored. If this is not desired then the keyword\n    ``evaluate`` can be set to False:\n\n    >>> e = exp(y - x)\n    >>> signsimp(e) == e\n    True\n    >>> signsimp(e, evaluate=False)\n    exp(-(x - y))\n\n    \"\"\"\n    if evaluate is None:\n        evaluate = global_parameters.evaluate\n    expr = sympify(expr)\n    if not isinstance(expr, (Expr, Relational)) or expr.is_Atom:\n        return expr\n    e = sub_post(sub_pre(expr))\n    if not isinstance(e, (Expr, Relational)) or e.is_Atom:\n        return e\n    if e.is_Add:\n        return e.func(*[signsimp(a, evaluate) for a in e.args])\n    if evaluate:\n        e = e.xreplace({m: -(-m) for m in e.atoms(Mul) if -(-m) != m})\n    return e\n\n\ndef simplify(expr, ratio=1.7, measure=count_ops, rational=False, inverse=False, doit=True, **kwargs):\n    \"\"\"Simplifies the given expression.\n\n    Explanation\n    ===========\n\n    Simplification is not a well defined term and the exact strategies\n    this function tries can change in the future versions of SymPy. If\n    your algorithm relies on \"simplification\" (whatever it is), try to\n    determine what you need exactly  -  is it powsimp()?, radsimp()?,\n    together()?, logcombine()?, or something else? And use this particular\n    function directly, because those are well defined and thus your algorithm\n    will be robust.\n\n    Nonetheless, especially for interactive use, or when you don't know\n    anything about the structure of the expression, simplify() tries to apply\n    intelligent heuristics to make the input expression \"simpler\".  For\n    example:\n\n    >>> from sympy import simplify, cos, sin\n    >>> from sympy.abc import x, y\n    >>> a = (x + x**2)/(x*sin(y)**2 + x*cos(y)**2)\n    >>> a\n    (x**2 + x)/(x*sin(y)**2 + x*cos(y)**2)\n    >>> simplify(a)\n    x + 1\n\n    Note that we could have obtained the same result by using specific\n    simplification functions:\n\n    >>> from sympy import trigsimp, cancel\n    >>> trigsimp(a)\n    (x**2 + x)/x\n    >>> cancel(_)\n    x + 1\n\n    In some cases, applying :func:`simplify` may actually result in some more\n    complicated expression. The default ``ratio=1.7`` prevents more extreme\n    cases: if (result length)/(input length) > ratio, then input is returned\n    unmodified.  The ``measure`` parameter lets you specify the function used\n    to determine how complex an expression is.  The function should take a\n    single argument as an expression and return a number such that if\n    expression ``a`` is more complex than expression ``b``, then\n    ``measure(a) > measure(b)``.  The default measure function is\n    :func:`~.count_ops`, which returns the total number of operations in the\n    expression.\n\n    For example, if ``ratio=1``, ``simplify`` output can't be longer\n    than input.\n\n    ::\n\n        >>> from sympy import sqrt, simplify, count_ops, oo\n        >>> root = 1/(sqrt(2)+3)\n\n    Since ``simplify(root)`` would result in a slightly longer expression,\n    root is returned unchanged instead::\n\n       >>> simplify(root, ratio=1) == root\n       True\n\n    If ``ratio=oo``, simplify will be applied anyway::\n\n        >>> count_ops(simplify(root, ratio=oo)) > count_ops(root)\n        True\n\n    Note that the shortest expression is not necessary the simplest, so\n    setting ``ratio`` to 1 may not be a good idea.\n    Heuristically, the default value ``ratio=1.7`` seems like a reasonable\n    choice.\n\n    You can easily define your own measure function based on what you feel\n    should represent the \"size\" or \"complexity\" of the input expression.  Note\n    that some choices, such as ``lambda expr: len(str(expr))`` may appear to be\n    good metrics, but have other problems (in this case, the measure function\n    may slow down simplify too much for very large expressions).  If you don't\n    know what a good metric would be, the default, ``count_ops``, is a good\n    one.\n\n    For example:\n\n    >>> from sympy import symbols, log\n    >>> a, b = symbols('a b', positive=True)\n    >>> g = log(a) + log(b) + log(a)*log(1/b)\n    >>> h = simplify(g)\n    >>> h\n    log(a*b**(1 - log(a)))\n    >>> count_ops(g)\n    8\n    >>> count_ops(h)\n    5\n\n    So you can see that ``h`` is simpler than ``g`` using the count_ops metric.\n    However, we may not like how ``simplify`` (in this case, using\n    ``logcombine``) has created the ``b**(log(1/a) + 1)`` term.  A simple way\n    to reduce this would be to give more weight to powers as operations in\n    ``count_ops``.  We can do this by using the ``visual=True`` option:\n\n    >>> print(count_ops(g, visual=True))\n    2*ADD + DIV + 4*LOG + MUL\n    >>> print(count_ops(h, visual=True))\n    2*LOG + MUL + POW + SUB\n\n    >>> from sympy import Symbol, S\n    >>> def my_measure(expr):\n    ...     POW = Symbol('POW')\n    ...     # Discourage powers by giving POW a weight of 10\n    ...     count = count_ops(expr, visual=True).subs(POW, 10)\n    ...     # Every other operation gets a weight of 1 (the default)\n    ...     count = count.replace(Symbol, type(S.One))\n    ...     return count\n    >>> my_measure(g)\n    8\n    >>> my_measure(h)\n    14\n    >>> 15./8 > 1.7 # 1.7 is the default ratio\n    True\n    >>> simplify(g, measure=my_measure)\n    -log(a)*log(b) + log(a) + log(b)\n\n    Note that because ``simplify()`` internally tries many different\n    simplification strategies and then compares them using the measure\n    function, we get a completely different result that is still different\n    from the input expression by doing this.\n\n    If ``rational=True``, Floats will be recast as Rationals before simplification.\n    If ``rational=None``, Floats will be recast as Rationals but the result will\n    be recast as Floats. If rational=False(default) then nothing will be done\n    to the Floats.\n\n    If ``inverse=True``, it will be assumed that a composition of inverse\n    functions, such as sin and asin, can be cancelled in any order.\n    For example, ``asin(sin(x))`` will yield ``x`` without checking whether\n    x belongs to the set where this relation is true. The default is\n    False.\n\n    Note that ``simplify()`` automatically calls ``doit()`` on the final\n    expression. You can avoid this behavior by passing ``doit=False`` as\n    an argument.\n    \"\"\"\n\n    def shorter(*choices):\n        \"\"\"\n        Return the choice that has the fewest ops. In case of a tie,\n        the expression listed first is selected.\n        \"\"\"\n        if not has_variety(choices):\n            return choices[0]\n        return min(choices, key=measure)\n\n    def done(e):\n        rv = e.doit() if doit else e\n        return shorter(rv, collect_abs(rv))\n\n    expr = sympify(expr)\n    kwargs = dict(\n        ratio=kwargs.get('ratio', ratio),\n        measure=kwargs.get('measure', measure),\n        rational=kwargs.get('rational', rational),\n        inverse=kwargs.get('inverse', inverse),\n        doit=kwargs.get('doit', doit))\n    # no routine for Expr needs to check for is_zero\n    if isinstance(expr, Expr) and expr.is_zero:\n        return S.Zero\n\n    _eval_simplify = getattr(expr, '_eval_simplify', None)\n    if _eval_simplify is not None:\n        return _eval_simplify(**kwargs)\n\n    original_expr = expr = collect_abs(signsimp(expr))\n\n    if not isinstance(expr, Basic) or not expr.args:  # XXX: temporary hack\n        return expr\n\n    if inverse and expr.has(Function):\n        expr = inversecombine(expr)\n        if not expr.args:  # simplified to atomic\n            return expr\n\n    # do deep simplification\n    handled = Add, Mul, Pow, ExpBase\n    expr = expr.replace(\n        # here, checking for x.args is not enough because Basic has\n        # args but Basic does not always play well with replace, e.g.\n        # when simultaneous is True found expressions will be masked\n        # off with a Dummy but not all Basic objects in an expression\n        # can be replaced with a Dummy\n        lambda x: isinstance(x, Expr) and x.args and not isinstance(\n            x, handled),\n        lambda x: x.func(*[simplify(i, **kwargs) for i in x.args]),\n        simultaneous=False)\n    if not isinstance(expr, handled):\n        return done(expr)\n\n    if not expr.is_commutative:\n        expr = nc_simplify(expr)\n\n    # TODO: Apply different strategies, considering expression pattern:\n    # is it a purely rational function? Is there any trigonometric function?...\n    # See also https://github.com/sympy/sympy/pull/185.\n\n\n    # rationalize Floats\n    floats = False\n    if rational is not False and expr.has(Float):\n        floats = True\n        expr = nsimplify(expr, rational=True)\n\n    expr = bottom_up(expr, lambda w: getattr(w, 'normal', lambda: w)())\n    expr = Mul(*powsimp(expr).as_content_primitive())\n    _e = cancel(expr)\n    expr1 = shorter(_e, _mexpand(_e).cancel())  # issue 6829\n    expr2 = shorter(together(expr, deep=True), together(expr1, deep=True))\n\n    if ratio is S.Infinity:\n        expr = expr2\n    else:\n        expr = shorter(expr2, expr1, expr)\n    if not isinstance(expr, Basic):  # XXX: temporary hack\n        return expr\n\n    expr = factor_terms(expr, sign=False)\n\n    from sympy.simplify.hyperexpand import hyperexpand\n    from sympy.functions.special.bessel import BesselBase\n    from sympy import Sum, Product, Integral\n    from sympy.functions.elementary.complexes import sign\n\n    # must come before `Piecewise` since this introduces more `Piecewise` terms\n    if expr.has(sign):\n        expr = expr.rewrite(Abs)\n\n    # Deal with Piecewise separately to avoid recursive growth of expressions\n    if expr.has(Piecewise):\n        # Fold into a single Piecewise\n        expr = piecewise_fold(expr)\n        # Apply doit, if doit=True\n        expr = done(expr)\n        # Still a Piecewise?\n        if expr.has(Piecewise):\n            # Fold into a single Piecewise, in case doit lead to some\n            # expressions being Piecewise\n            expr = piecewise_fold(expr)\n            # kroneckersimp also affects Piecewise\n            if expr.has(KroneckerDelta):\n                expr = kroneckersimp(expr)\n            # Still a Piecewise?\n            if expr.has(Piecewise):\n                from sympy.functions.elementary.piecewise import piecewise_simplify\n                # Do not apply doit on the segments as it has already\n                # been done above, but simplify\n                expr = piecewise_simplify(expr, deep=True, doit=False)\n                # Still a Piecewise?\n                if expr.has(Piecewise):\n                    # Try factor common terms\n                    expr = shorter(expr, factor_terms(expr))\n                    # As all expressions have been simplified above with the\n                    # complete simplify, nothing more needs to be done here\n                    return expr\n\n    # hyperexpand automatically only works on hypergeometric terms\n    # Do this after the Piecewise part to avoid recursive expansion\n    expr = hyperexpand(expr)\n\n    if expr.has(KroneckerDelta):\n        expr = kroneckersimp(expr)\n\n    if expr.has(BesselBase):\n        expr = besselsimp(expr)\n\n    if expr.has(TrigonometricFunction, HyperbolicFunction):\n        expr = trigsimp(expr, deep=True)\n\n    if expr.has(log):\n        expr = shorter(expand_log(expr, deep=True), logcombine(expr))\n\n    if expr.has(CombinatorialFunction, gamma):\n        # expression with gamma functions or non-integer arguments is\n        # automatically passed to gammasimp\n        expr = combsimp(expr)\n\n    if expr.has(Sum):\n        expr = sum_simplify(expr, **kwargs)\n\n    if expr.has(Integral):\n        expr = expr.xreplace(dict([\n            (i, factor_terms(i)) for i in expr.atoms(Integral)]))\n\n    if expr.has(Product):\n        expr = product_simplify(expr)\n\n    from sympy.physics.units import Quantity\n    from sympy.physics.units.util import quantity_simplify\n\n    if expr.has(Quantity):\n        expr = quantity_simplify(expr)\n\n    short = shorter(powsimp(expr, combine='exp', deep=True), powsimp(expr), expr)\n    short = shorter(short, cancel(short))\n    short = shorter(short, factor_terms(short), expand_power_exp(expand_mul(short)))\n    if short.has(TrigonometricFunction, HyperbolicFunction, ExpBase):\n        short = exptrigsimp(short)\n\n    # get rid of hollow 2-arg Mul factorization\n    hollow_mul = Transform(\n        lambda x: Mul(*x.args),\n        lambda x:\n        x.is_Mul and\n        len(x.args) == 2 and\n        x.args[0].is_Number and\n        x.args[1].is_Add and\n        x.is_commutative)\n    expr = short.xreplace(hollow_mul)\n\n    numer, denom = expr.as_numer_denom()\n    if denom.is_Add:\n        n, d = fraction(radsimp(1/denom, symbolic=False, max_terms=1))\n        if n is not S.One:\n            expr = (numer*n).expand()/d\n\n    if expr.could_extract_minus_sign():\n        n, d = fraction(expr)\n        if d != 0:\n            expr = signsimp(-n/(-d))\n\n    if measure(expr) > ratio*measure(original_expr):\n        expr = original_expr\n\n    # restore floats\n    if floats and rational is None:\n        expr = nfloat(expr, exponent=False)\n\n    return done(expr)\n\n\ndef sum_simplify(s, **kwargs):\n    \"\"\"Main function for Sum simplification\"\"\"\n    from sympy.concrete.summations import Sum\n    from sympy.core.function import expand\n\n    if not isinstance(s, Add):\n        s = s.xreplace(dict([(a, sum_simplify(a, **kwargs))\n            for a in s.atoms(Add) if a.has(Sum)]))\n    s = expand(s)\n    if not isinstance(s, Add):\n        return s\n\n    terms = s.args\n    s_t = [] # Sum Terms\n    o_t = [] # Other Terms\n\n    for term in terms:\n        sum_terms, other = sift(Mul.make_args(term),\n            lambda i: isinstance(i, Sum), binary=True)\n        if not sum_terms:\n            o_t.append(term)\n            continue\n        other = [Mul(*other)]\n        s_t.append(Mul(*(other + [s._eval_simplify(**kwargs) for s in sum_terms])))\n\n    result = Add(sum_combine(s_t), *o_t)\n\n    return result\n\n"
+        },
+        {
+          "start_line": 786,
+          "end_line": 786,
+          "source": "    used = [False] * len(s_t)\n"
+        },
+        {
+          "start_line": 799,
+          "end_line": 799,
+          "source": "    result = S.Zero\n"
+        },
+        {
+          "start_line": 827,
+          "end_line": 829,
+          "source": "    kwargs = dict(radical=radical, clear=clear,\n        fraction=fraction, sign=sign)\n    expr = Sum(self, *limits) if limits else self\n"
+        },
+        {
+          "start_line": 884,
+          "end_line": 884,
+          "source": "    terms = Mul.make_args(s)\n"
+        },
+        {
+          "start_line": 886,
+          "end_line": 886,
+          "source": "    o_t = [] # Other Terms\n"
+        },
+        {
+          "start_line": 894,
+          "end_line": 894,
+          "source": "    used = [False] * len(p_t)\n"
+        },
+        {
+          "start_line": 905,
+          "end_line": 905,
+          "source": "    result = Mul(*o_t)\n"
+        },
+        {
+          "start_line": 954,
+          "end_line": 955,
+          "source": "    x = Symbol('x')\n    f = _minimal_polynomial_sq(p, n, x)\n"
+        },
+        {
+          "start_line": 1108,
+          "end_line": 1140,
+          "source": "\n\ndef inversecombine(expr):\n    \"\"\"Simplify the composition of a function and its inverse.\n\n    Explanation\n    ===========\n\n    No attention is paid to whether the inverse is a left inverse or a\n    right inverse; thus, the result will in general not be equivalent\n    to the original expression.\n\n    Examples\n    ========\n\n    >>> from sympy.simplify.simplify import inversecombine\n    >>> from sympy import asin, sin, log, exp\n    >>> from sympy.abc import x\n    >>> inversecombine(asin(sin(x)))\n    x\n    >>> inversecombine(2*log(exp(3*x)))\n    6*x\n    \"\"\"\n\n    def f(rv):\n        if rv.is_Function and hasattr(rv, \"inverse\"):\n            if (len(rv.args) == 1 and len(rv.args[0].args) == 1 and\n                isinstance(rv.args[0], rv.inverse(argindex=1))):\n                    rv = rv.args[0].args[0]\n        return rv\n\n    return bottom_up(expr, f)\n\n"
+        },
+        {
+          "start_line": 1175,
+          "end_line": 1175,
+          "source": "    args = getattr(rv, 'args', None)\n"
+        },
+        {
+          "start_line": 1238,
+          "end_line": 1238,
+          "source": "    expr = None\n"
+        },
+        {
+          "start_line": 1301,
+          "end_line": 1306,
+          "source": "    expr = expr.replace(\n        besselj, replacer(besselj,\n        torewrite(besselj, besseli), ifactors))\n    expr = expr.replace(\n        besseli, replacer(besseli,\n        torewrite(besseli, besselj), ifactors))\n"
+        },
+        {
+          "start_line": 1309,
+          "end_line": 1312,
+          "source": "    expr = expr.replace(\n        besselj, replacer(besselj, tominus(besselj), minusfactors))\n    expr = expr.replace(\n        besseli, replacer(besseli, tominus(besseli), minusfactors))\n"
+        },
+        {
+          "start_line": 1327,
+          "end_line": 1330,
+          "source": "    expr = expr.replace(besselj, expander(besselj))\n    expr = expr.replace(bessely, expander(bessely))\n    expr = expr.replace(besseli, expander(besseli))\n    expr = expr.replace(besselk, expander(besselk))\n"
+        },
+        {
+          "start_line": 1355,
+          "end_line": 1355,
+          "source": "    expr = _bessel_simp_recursion(expr)\n"
+        },
+        {
+          "start_line": 1389,
+          "end_line": 1390,
+          "source": "    expr = sympify(expr)\n    n = sympify(n)\n"
+        },
+        {
+          "start_line": 1413,
+          "end_line": 1413,
+          "source": "    a = nsimplify(p, constants=surds)\n"
+        },
+        {
+          "start_line": 1416,
+          "end_line": 1416,
+          "source": "    expr = _nthroot_solve(expr, n, prec)\n"
+        },
+        {
+          "start_line": 1480,
+          "end_line": 1483,
+          "source": "    expr = sympify(expr).xreplace({\n        Float('inf'): S.Infinity,\n        Float('-inf'): S.NegativeInfinity,\n        })\n"
+        },
+        {
+          "start_line": 1553,
+          "end_line": 1553,
+          "source": "    rv = re + im*S.ImaginaryUnit\n"
+        },
+        {
+          "start_line": 1583,
+          "end_line": 1583,
+          "source": "    expr = _sympify(expr)\n"
+        },
+        {
+          "start_line": 1666,
+          "end_line": 1666,
+          "source": "    expr = signsimp(expr, evaluate = False)\n"
+        },
+        {
+          "start_line": 1794,
+          "end_line": 1794,
+          "source": "    args = expr.args[:]\n"
+        },
+        {
+          "start_line": 1821,
+          "end_line": 1821,
+          "source": "    m = _overlaps(args)\n"
+        }
+      ]
+    },
+    "sympy/core/numbers.py": {
+      "sha256": "660de38c82f84706f0ded11714b86fe4e9ce71822153ee5c441e0d9afa01c097",
+      "total_lines": 3966,
+      "blocks": [
+        {
+          "start_line": 1,
+          "end_line": 25,
+          "source": "import numbers\nimport decimal\nimport fractions\nimport math\nimport re as regex\n\nfrom .containers import Tuple\nfrom .sympify import (SympifyError, converter, sympify, _convert_numpy_types, _sympify,\n                      _is_numpy_instance)\nfrom .singleton import S, Singleton\nfrom .expr import Expr, AtomicExpr\nfrom .evalf import pure_complex\nfrom .decorators import _sympifyit\nfrom .cache import cacheit, clear_cache\nfrom .logic import fuzzy_not\nfrom sympy.core.compatibility import (as_int, HAS_GMPY, SYMPY_INTS,\n    int_info, gmpy)\nfrom sympy.core.cache import lru_cache\nfrom sympy.multipledispatch import dispatch\nimport mpmath\nimport mpmath.libmp as mlib\nfrom mpmath.libmp import bitcount\nfrom mpmath.libmp.backend import MPZ\nfrom mpmath.libmp import mpf_pow, mpf_pi, mpf_e, phi_fixed\nfrom mpmath.ctx_mp import mpnumeric\n"
+        },
+        {
+          "start_line": 196,
+          "end_line": 196,
+          "source": "    p = [1, -1][neg_pow % 2]*man\n"
+        },
+        {
+          "start_line": 198,
+          "end_line": 198,
+          "source": "        q = 2**-expt\n"
+        },
+        {
+          "start_line": 200,
+          "end_line": 200,
+          "source": "        q = 1\n"
+        },
+        {
+          "start_line": 214,
+          "end_line": 214,
+          "source": "        s = (-1)**s\n"
+        },
+        {
+          "start_line": 380,
+          "end_line": 380,
+          "source": "            q = (x + A) // (y + C)\n"
+        },
+        {
+          "start_line": 401,
+          "end_line": 401,
+          "source": "            q = (x + B) // (y + D)\n"
+        },
+        {
+          "start_line": 602,
+          "end_line": 602,
+          "source": "    _prec = -1\n"
+        },
+        {
+          "start_line": 690,
+          "end_line": 695,
+          "source": "            (self.__class__.__name__))\n\n    def ceiling(self):\n        raise NotImplementedError('%s needs .ceiling() method' %\n            (self.__class__.__name__))\n\n"
+        },
+        {
+          "start_line": 1152,
+          "end_line": 1152,
+          "source": "            _mpf_ = mlib.from_float(num, precision, rnd)\n"
+        },
+        {
+          "start_line": 1154,
+          "end_line": 1154,
+          "source": "            _mpf_ = mlib.from_str(num, precision, rnd)\n"
+        },
+        {
+          "start_line": 1157,
+          "end_line": 1157,
+          "source": "                _mpf_ = mlib.from_str(str(num), precision, rnd)\n"
+        },
+        {
+          "start_line": 1177,
+          "end_line": 1177,
+          "source": "                _mpf_ = tuple(num)\n"
+        },
+        {
+          "start_line": 1196,
+          "end_line": 1196,
+          "source": "                _mpf_ = num._as_mpf_val(precision)\n"
+        },
+        {
+          "start_line": 1198,
+          "end_line": 1198,
+          "source": "                _mpf_ = mpmath.mpf(num, prec=precision)._mpf_\n"
+        },
+        {
+          "start_line": 1231,
+          "end_line": 1236,
+          "source": "            mlib.mpf_floor(self._mpf_, self._prec))))\n\n    def ceiling(self):\n        return Integer(int(mlib.to_int(\n            mlib.mpf_ceil(self._mpf_, self._prec))))\n\n"
+        },
+        {
+          "start_line": 1616,
+          "end_line": 1616,
+          "source": "                        p = sympify(p)\n"
+        },
+        {
+          "start_line": 1622,
+          "end_line": 1622,
+          "source": "                    p = p.replace(' ', '')\n"
+        },
+        {
+          "start_line": 1628,
+          "end_line": 1628,
+          "source": "                        p = fp/fq\n"
+        },
+        {
+          "start_line": 1630,
+          "end_line": 1630,
+          "source": "                        p = fractions.Fraction(p)\n"
+        },
+        {
+          "start_line": 1639,
+          "end_line": 1639,
+          "source": "            q = 1\n"
+        },
+        {
+          "start_line": 1642,
+          "end_line": 1643,
+          "source": "            p = Rational(p)\n            q = Rational(q)\n"
+        },
+        {
+          "start_line": 1647,
+          "end_line": 1647,
+          "source": "            q = q.p\n"
+        },
+        {
+          "start_line": 1650,
+          "end_line": 1650,
+          "source": "            p = p.p\n"
+        },
+        {
+          "start_line": 1661,
+          "end_line": 1662,
+          "source": "            q = -q\n            p = -p\n"
+        },
+        {
+          "start_line": 1862,
+          "end_line": 1866,
+          "source": "        return Integer(self.p // self.q)\n\n    def ceiling(self):\n        return -Integer(-self.p // self.q)\n\n"
+        },
+        {
+          "start_line": 2077,
+          "end_line": 2077,
+          "source": "    q = 1\n"
+        },
+        {
+          "start_line": 2126,
+          "end_line": 2130,
+          "source": "        return Integer(self.p)\n\n    def ceiling(self):\n        return Integer(self.p)\n\n"
+        },
+        {
+          "start_line": 2368,
+          "end_line": 2368,
+          "source": "        p = perfect_power(b_pos)\n"
+        },
+        {
+          "start_line": 2457,
+          "end_line": 2457,
+          "source": "        expr = sympify(expr)\n"
+        },
+        {
+          "start_line": 2604,
+          "end_line": 2605,
+          "source": "    p = 0\n    q = 1\n"
+        },
+        {
+          "start_line": 2672,
+          "end_line": 2673,
+          "source": "    p = 1\n    q = 1\n"
+        },
+        {
+          "start_line": 2728,
+          "end_line": 2729,
+          "source": "    p = -1\n    q = 1\n"
+        },
+        {
+          "start_line": 2786,
+          "end_line": 2787,
+          "source": "    p = 1\n    q = 2\n"
+        },
+        {
+          "start_line": 2986,
+          "end_line": 2990,
+          "source": "        return self\n\n    def ceiling(self):\n        return self\n\n"
+        },
+        {
+          "start_line": 3149,
+          "end_line": 3153,
+          "source": "        return self\n\n    def ceiling(self):\n        return self\n\n"
+        }
+      ]
+    }
+  },
+  "targets": [
+    {
+      "path": "sympy/simplify/simplify.py",
+      "symbol": "signsimp"
+    },
+    {
+      "path": "sympy/simplify/simplify.py",
+      "symbol": "simplify"
+    },
+    {
+      "path": "sympy/core/numbers.py",
+      "symbol": "Rational.ceiling"
+    },
+    {
+      "path": "sympy/core/numbers.py",
+      "symbol": "Number.ceiling"
+    }
+  ],
+  "ranking": [
+    {
+      "path": "sympy/core/numbers.py",
+      "score": 212.123,
+      "symbols": [
+        {
+          "name": "Number.ceiling",
+          "start": 692,
+          "end": 694,
+          "kind": "FunctionDef",
+          "score": 165.7780055355925
+        },
+        {
+          "name": "Float.ceiling",
+          "start": 1233,
+          "end": 1235,
+          "kind": "FunctionDef",
+          "score": 157.88900276779626
+        },
+        {
+          "name": "Rational.ceiling",
+          "start": 1864,
+          "end": 1865,
+          "kind": "FunctionDef",
+          "score": 157.88900276779626
+        },
+        {
+          "name": "Integer.ceiling",
+          "start": 2128,
+          "end": 2129,
+          "kind": "FunctionDef",
+          "score": 157.88900276779626
+        },
+        {
+          "name": "Infinity.ceiling",
+          "start": 2988,
+          "end": 2989,
+          "kind": "FunctionDef",
+          "score": 157.88900276779626
+        }
+      ]
+    },
+    {
+      "path": "sympy/functions/elementary/integers.py",
+      "score": 207.624,
+      "symbols": [
+        {
+          "name": "ceiling",
+          "start": 225,
+          "end": 354,
+          "kind": "ClassDef",
+          "score": 174.1622775502839
+        },
+        {
+          "name": "frac",
+          "start": 360,
+          "end": 526,
+          "kind": "ClassDef",
+          "score": 27.789608090048464
+        },
+        {
+          "name": "floor",
+          "start": 89,
+          "end": 218,
+          "kind": "ClassDef",
+          "score": 24.185024639290734
+        },
+        {
+          "name": "RoundFunction.eval",
+          "start": 24,
+          "end": 77,
+          "kind": "FunctionDef",
+          "score": 19.96738601090543
+        },
+        {
+          "name": "RoundFunction",
+          "start": 21,
+          "end": 86,
+          "kind": "ClassDef",
+          "score": 18.563510023833757
+        }
+      ]
+    },
+    {
+      "path": "sympy/core/basic.py",
+      "score": 204.824,
+      "symbols": [
+        {
+          "name": "Basic.simplify",
+          "start": 1668,
+          "end": 1671,
+          "kind": "FunctionDef",
+          "score": 163.28594270315276
+        },
+        {
+          "name": "Basic",
+          "start": 28,
+          "end": 1810,
+          "kind": "ClassDef",
+          "score": 13.220804251191748
+        },
+        {
+          "name": "as_Basic",
+          "start": 15,
+          "end": 25,
+          "kind": "FunctionDef",
+          "score": 10.572297574419915
+        },
+        {
+          "name": "Basic.subs",
+          "start": 760,
+          "end": 951,
+          "kind": "FunctionDef",
+          "score": 9.809016821837007
+        },
+        {
+          "name": "Basic.replace",
+          "start": 1236,
+          "end": 1494,
+          "kind": "FunctionDef",
+          "score": 9.558728876116728
+        }
+      ]
+    },
+    {
+      "path": "sympy/simplify/simplify.py",
+      "score": 201.64,
+      "symbols": [
+        {
+          "name": "simplify",
+          "start": 413,
+          "end": 745,
+          "kind": "FunctionDef",
+          "score": 159.08991569835294
+        },
+        {
+          "name": "_real_to_rational",
+          "start": 1561,
+          "end": 1623,
+          "kind": "FunctionDef",
+          "score": 16.842077231914768
+        },
+        {
+          "name": "signsimp",
+          "start": 348,
+          "end": 410,
+          "kind": "FunctionDef",
+          "score": 16.445778475910956
+        },
+        {
+          "name": "nthroot",
+          "start": 1362,
+          "end": 1419,
+          "kind": "FunctionDef",
+          "score": 15.692475496644938
+        },
+        {
+          "name": "clear_coefficients",
+          "start": 1626,
+          "end": 1670,
+          "kind": "FunctionDef",
+          "score": 13.938691527098253
+        }
+      ]
+    },
+    {
+      "path": "sympy/matrices/dense.py",
+      "score": 197.417,
+      "symbols": [
+        {
+          "name": "MutableDenseMatrix.simplify",
+          "start": 569,
+          "end": 580,
+          "kind": "FunctionDef",
+          "score": 163.0042544458514
+        },
+        {
+          "name": "DenseMatrix",
+          "start": 38,
+          "end": 274,
+          "kind": "ClassDef",
+          "score": 12.101692310754917
+        },
+        {
+          "name": "DenseMatrix._eval_matrix_mul",
+          "start": 142,
+          "end": 166,
+          "kind": "FunctionDef",
+          "score": 11.19049601903663
+        },
+        {
+          "name": "hessian",
+          "start": 995,
+          "end": 1069,
+          "kind": "FunctionDef",
+          "score": 11.00166758335589
+        },
+        {
+          "name": "DenseMatrix.equals",
+          "start": 215,
+          "end": 257,
+          "kind": "FunctionDef",
+          "score": 9.326775564270811
+        }
+      ]
+    },
+    {
+      "path": "sympy/matrices/common.py",
+      "score": 197.251,
+      "symbols": [
+        {
+          "name": "MatrixOperations.simplify",
+          "start": 2304,
+          "end": 2318,
+          "kind": "FunctionDef",
+          "score": 163.56763096045415
+        },
+        {
+          "name": "MatrixProperties.is_anti_symmetric",
+          "start": 1359,
+          "end": 1428,
+          "kind": "FunctionDef",
+          "score": 15.386331434302646
+        },
+        {
+          "name": "MatrixProperties.is_symmetric",
+          "start": 1726,
+          "end": 1788,
+          "kind": "FunctionDef",
+          "score": 13.866708889298112
+        },
+        {
+          "name": "MatrixOperations._eval_simplify",
+          "start": 2425,
+          "end": 2428,
+          "kind": "FunctionDef",
+          "score": 12.722566188550005
+        },
+        {
+          "name": "_MatrixWrapper",
+          "start": 2963,
+          "end": 2989,
+          "kind": "ClassDef",
+          "score": 10.290609317118534
+        }
+      ]
+    },
+    {
+      "path": "sympy/physics/vector/dyadic.py",
+      "score": 195.572,
+      "symbols": [
+        {
+          "name": "Dyadic.simplify",
+          "start": 485,
+          "end": 490,
+          "kind": "FunctionDef",
+          "score": 172.7213726164459
+        },
+        {
+          "name": "Dyadic.applyfunc",
+          "start": 511,
+          "end": 519,
+          "kind": "FunctionDef",
+          "score": 14.239661824079228
+        },
+        {
+          "name": "Dyadic",
+          "start": 7,
+          "end": 522,
+          "kind": "ClassDef",
+          "score": 8.46831391150608
+        },
+        {
+          "name": "Dyadic.__mul__",
+          "start": 119,
+          "end": 143,
+          "kind": "FunctionDef",
+          "score": 3.7118913630075587
+        },
+        {
+          "name": "Dyadic.express",
+          "start": 367,
+          "end": 400,
+          "kind": "FunctionDef",
+          "score": 0.8450647719041413
+        }
+      ]
+    },
+    {
+      "path": "sympy/core/sympify.py",
+      "score": 192.619,
+      "symbols": [
+        {
+          "name": "sympify",
+          "start": 92,
+          "end": 484,
+          "kind": "FunctionDef",
+          "score": 163.4754183431398
+        },
+        {
+          "name": "_sympify",
+          "start": 487,
+          "end": 513,
+          "kind": "FunctionDef",
+          "score": 10.853985831721294
+        },
+        {
+          "name": "CantSympify",
+          "start": 31,
+          "end": 55,
+          "kind": "ClassDef",
+          "score": 10.572297574419915
+        },
+        {
+          "name": "_convert_numpy_types",
+          "start": 68,
+          "end": 89,
+          "kind": "FunctionDef",
+          "score": 10.572297574419915
+        },
+        {
+          "name": "SympifyError",
+          "start": 13,
+          "end": 24,
+          "kind": "ClassDef",
+          "score": 10.290609317118534
+        }
+      ]
+    },
+    {
+      "path": "sympy/logic/boolalg.py",
+      "score": 191.769,
+      "symbols": [
+        {
+          "name": "BooleanFunction.simplify",
+          "start": 437,
+          "end": 439,
+          "kind": "FunctionDef",
+          "score": 163.0042544458514
+        },
+        {
+          "name": "BooleanAtom.simplify",
+          "start": 188,
+          "end": 189,
+          "kind": "FunctionDef",
+          "score": 154.24085539618335
+        },
+        {
+          "name": "ITE.__new__",
+          "start": 1428,
+          "end": 1464,
+          "kind": "FunctionDef",
+          "score": 19.90821532686874
+        },
+        {
+          "name": "ITE",
+          "start": 1395,
+          "end": 1506,
+          "kind": "ClassDef",
+          "score": 18.895094292787046
+        },
+        {
+          "name": "to_cnf",
+          "start": 1691,
+          "end": 1730,
+          "kind": "FunctionDef",
+          "score": 17.925072462541134
+        }
+      ]
+    },
+    {
+      "path": "sympy/functions/special/delta_functions.py",
+      "score": 184.272,
+      "symbols": [
+        {
+          "name": "DiracDelta.simplify",
+          "start": 234,
+          "end": 236,
+          "kind": "FunctionDef",
+          "score": 154.24085539618335
+        },
+        {
+          "name": "DiracDelta.is_simple",
+          "start": 307,
+          "end": 343,
+          "kind": "FunctionDef",
+          "score": 13.567630960454146
+        },
+        {
+          "name": "DiracDelta",
+          "start": 17,
+          "end": 398,
+          "kind": "ClassDef",
+          "score": 11.283278289384517
+        },
+        {
+          "name": "DiracDelta.eval",
+          "start": 151,
+          "end": 232,
+          "kind": "FunctionDef",
+          "score": 7.478882899115598
+        },
+        {
+          "name": "Heaviside.eval",
+          "start": 503,
+          "end": 569,
+          "kind": "FunctionDef",
+          "score": 6.875051845310858
+        }
+      ]
+    }
+  ],
+  "calls": [
+    {
+      "call": 1,
+      "stage": "localization",
+      "request_status": "response_received",
+      "options": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "seed": 42,
+        "num_ctx": 24576,
+        "num_predict": 3072,
+        "presence_penalty": 0,
+        "repeat_penalty": 1
+      },
+      "think": true,
+      "prompt_sha256": "f0dd57a098f6934c9b0cde60d351c293533d2e380148a45de49c5694b5e08be1",
+      "input_tokens": 1509,
+      "output_tokens": 689,
+      "seconds": 18.897,
+      "done_reason": "stop",
+      "response": "{\n  \"targets\": [\n    {\n      \"path\": \"sympy/simplify/simplify.py\",\n      \"symbol\": \"simplify\"\n    },\n    {\n      \"path\": \"sympy/functions/elementary/integers.py\",\n      \"symbol\": \"ceiling\"\n    }\n  ]\n}"
+    },
+    {
+      "call": 2,
+      "stage": "context_refinement",
+      "request_status": "response_received",
+      "options": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "seed": 42,
+        "num_ctx": 24576,
+        "num_predict": 3072,
+        "presence_penalty": 0,
+        "repeat_penalty": 1
+      },
+      "think": true,
+      "prompt_sha256": "3454a79709afefafa448ef73e181d3f38691bdd81362d9966a5da1b7603e6a40",
+      "input_tokens": 8117,
+      "output_tokens": 719,
+      "seconds": 32.05,
+      "done_reason": "stop",
+      "response": "{\"targets\": [{\"path\": \"sympy/simplify/simplify.py\", \"symbol\": \"signsimp\"}, {\"path\": \"sympy/simplify/simplify.py\", \"symbol\": \"simplify\"}, {\"path\": \"sympy/core/numbers.py\", \"symbol\": \"Rational.ceiling\"}, {\"path\": \"sympy/core/numbers.py\", \"symbol\": \"Number.ceiling\"}] }"
+    },
+    {
+      "call": 3,
+      "stage": "editing",
+      "request_status": "response_received",
+      "options": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "seed": 42,
+        "num_ctx": 24576,
+        "num_predict": 6144,
+        "presence_penalty": 0,
+        "repeat_penalty": 1
+      },
+      "think": true,
+      "prompt_sha256": "47101eeee1a46a04448fb4b9ba77b5a328b982c04c19dee15f6f63919ce2e169",
+      "input_tokens": 7713,
+      "output_tokens": 1637,
+      "seconds": 49.624,
+      "done_reason": "stop",
+      "response": "FILE: sympy/simplify/simplify.py\n<<<<<<< SEARCH\ndef simplify(expr, ratio=1.7, measure=count_ops, rational=False, inverse=False, doit=True, **kwargs):\n=======\ndef simplify(expr, ratio=1.7, measure=count_ops, rational=False, inverse=False, doit=True, evaluate=None, **kwargs):\n>>>>>>> REPLACE\n\nFILE: sympy/simplify/simplify.py\n<<<<<<< SEARCH\n    original_expr = expr = collect_abs(signsimp(expr))\n=======\n    original_expr = expr = collect_abs(signsimp(expr, evaluate=evaluate))\n>>>>>>> REPLACE\n\nFILE: sympy/simplify/simplify.py\n<<<<<<< SEARCH\n    if expr.could_extract_minus_sign():\n        n, d = fraction(expr)\n        if d != 0:\n            expr = signsimp(-n/(-d))\n=======\n    if expr.could_extract_minus_sign():\n        n, d = fraction(expr)\n        if d != 0:\n            expr = signsimp(-n/(-d), evaluate=evaluate)\n>>>>>>> REPLACE"
+    },
+    {
+      "call": 4,
+      "stage": "semantic_review",
+      "request_status": "response_received",
+      "options": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0.0,
+        "seed": 42,
+        "num_ctx": 24576,
+        "num_predict": 3072,
+        "presence_penalty": 1.5,
+        "repeat_penalty": 1
+      },
+      "think": false,
+      "prompt_sha256": "dd59945489f32f295bafb3161fe0b06da826c129bf8578ad5d8e928c9b5fcc2d",
+      "input_tokens": 7904,
+      "output_tokens": 507,
+      "seconds": 30.792,
+      "done_reason": "stop",
+      "response": "{\n  \"revise\": false,\n  \"feedback\": \"The proposed change is incorrect. It introduces a regression by passing the `evaluate` parameter to `signsimp` in two places where it should not be propagated.\\n\\n1. **Line 579 (Original: `signsimp(expr)` -> Proposed: `signsimp(expr, evaluate=evaluate)`)**: The `simplify` function internally calls `collect_abs(signsimp(...))`. The purpose of the initial simplification pass is to normalize signs before other heuristics apply. Passing `evaluate=False` here would prevent necessary sign normalization (e.g., converting `-(-x)` to `x`) which might cause subsequent steps in `simplify` to behave incorrectly or fail to simplify expressions that rely on canonical forms.\\n\\n2. **Line 733 (Original: `signsimp(-n/(-d))` -> Proposed: `signsimp(-n/(-d), evaluate=evaluate)`)**: This occurs at the very end of the simplification process, attempting to fix minus signs in the final result. If `evaluate=False` is passed here, it will prevent the canonicalization of `-(-d)` or similar patterns, leaving the output potentially non-canonical (e.g., keeping double negatives) regardless of whether the user explicitly requested unevaluation during parsing.\\n\\nThe issue described (`evaluate=False` causing unexpected simplification of `ceiling`) is a known bug in SymPy's handling of `ceiling` arguments within `Mul` or `Add` contexts when `evaluate=False` is set globally or passed down, but the fix should be applied in the specific code path handling `ceiling` (likely in `signsimp` itself or the logic distributing arguments), not by globally disabling sign normalization in `simplify`. The current behavior where `evaluate=True` yields the correct result and `evaluate=False` yields a different one is inconsistent, but fixing it by breaking the internal canonicalization of signs in `simplify` is a regression that affects all simplification logic.\\n\\nThe user's request for consistency when `evaluate=False` implies they want the behavior to match `evaluate=True` (or at least not diverge arbitrarily), but the proposed diff breaks the fundamental invariant of `signsimp` being able to canonicalize signs regardless of the `evaluate` flag in this context, or rather, it misuses the flag for a different purpose than intended by the function's design.\"\n}"
+    }
+  ],
+  "validation_error": null,
+  "changed_files": [
+    "sympy/simplify/simplify.py"
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "scope": "Observed runtime version captured after generation; not a pre-registered server binary digest",
+  "ollama": {
+    "version": "0.40.21"
+  }
+}

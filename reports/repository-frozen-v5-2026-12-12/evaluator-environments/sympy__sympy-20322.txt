@@ -1,0 +1,10 @@
+SOURCE_COMMIT=ab864967e71c950a15771bb6c3723636026ba876
+Python 3.9.25
+flake8 @ file:///home/task_176008663755008/conda-bld/flake8_1760086650187/work
+flake8-comprehensions==3.17.0
+mccabe @ file:///opt/conda/conda-bld/mccabe_1644221741721/work
+mpmath @ file:///croot/mpmath_1690848254306/work
+pycodestyle @ file:///croot/pycodestyle_1756381758052/work
+pyflakes @ file:///croot/pyflakes_1750847988960/work
+# Editable Git install with no remote (sympy==1.8.dev0)
+-e /testbed

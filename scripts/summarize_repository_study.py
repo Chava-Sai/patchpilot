@@ -106,6 +106,10 @@ def summarize(study, round_number):
         'generated_valid_patches': sum(r['status'] == 'patch_generated' for r in generation),
         'official_model_instances_completed': sum(c['official_model_completed'] for c in cases),
         'environment_valid_instances': sum(c['environment_valid'] for c in cases),
+        'reference_control_failed_ids': [c['instance_id'] for c in cases if not c['environment_valid']],
+        'clean_accuracy_evaluation_valid': all(c['environment_valid'] for c in cases),
+        'control_validated_resolved': sum(c['resolved'] and c['environment_valid'] for c in cases),
+        'control_scope': 'A passing reference control supports evaluator health; a failure may reflect environment or reference-patch behavior and does not identify the cause by itself.',
         'unchanged_control_resolved': sum(c['unchanged_control_resolved'] for c in cases),
         'candidate_regression_rate': regressed / len(covered) if covered else None,
         'candidates_with_pass_to_pass_coverage': len(covered), 'candidates_with_regression': regressed,
@@ -130,9 +134,16 @@ def summarize(study, round_number):
         ptp = f"{c['regression_comparable_tests'] - len(c['introduced_regression_tests'])}/{c['regression_comparable_tests']}" if c['regression_comparable_tests'] else 'No comparable tests'
         rows.append(f"| {c['instance_id']} | {'Yes' if c['generation_status']=='patch_generated' else c['generation_status']} | {'Yes' if c['resolved'] else 'No'} | {c['fail_to_pass_passed']}/{ftp_total} | {ptp} | {'Pass' if c['environment_valid'] else 'Fail'} |")
     study_date=date.fromisoformat(manifest.get('study_date','2026-12-11')).strftime('%d %B %Y').lstrip('0')
+    control_warning = '' if summary['clean_accuracy_evaluation_valid'] else (
+        f"\n**Reference-control limitation:** only {summary['environment_valid_instances']}/{count} controls resolve. "
+        "This is not a clean comparative accuracy evaluation. "
+        f"Control-validated model resolutions: {summary['control_validated_resolved']}. "
+        "All frozen attempts remain in the original denominator. Failed controls: "
+        + ', '.join(summary['reference_control_failed_ids']) + '.\n')
     report = f'''# Repository repair study v{round_number} — {study_date}
 
 {resolved}/{count} fresh issue attempts resolved under the official SWE-bench harness. All attempts remain in the denominator. This is a small, metadata-selected study, not a representative leaderboard score or a private training holdout.
+{control_warning}
 
 ## Results
 

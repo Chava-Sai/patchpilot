@@ -1,0 +1,7 @@
+{
+  "date": "2026-12-12",
+  "candidate_seal_verified_after_grading": true,
+  "summary_reproduced_without_local_logs_repositories_or_docker": true,
+  "invalid_dataset_rejected_under_python_optimization": true,
+  "frozen_manifest_sha256": "2073d33143f33f4694afb3e2a987ffaef86adfd5715d9f82802ce03aa119cae9"
+}

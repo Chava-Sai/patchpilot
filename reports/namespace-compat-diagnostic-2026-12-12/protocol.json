@@ -1,0 +1,24 @@
+{
+  "scope": "Development environment compatibility diagnostic on an already exposed V5 case; not a fresh model attempt or replacement score",
+  "instance_id": "pytest-dev__pytest-11148",
+  "base_commit": "2f7415cfbc4b6ca62f9013f1abd27136f46b9653",
+  "original_study": "reports/repository-frozen-v5-2026-12-12",
+  "candidate_sha256": "097d11f1ccbc77b26c5c903e9a8395db7737f1ae29998dcb2371205750473cc2",
+  "new_model_calls": 0,
+  "single_environment_change": "setuptools==80.8.0 instead of the frozen image version",
+  "parent_image_id": "sha256:127f25fc5404cf32b905da05d16fbc232dd7c7a1af3e74ce2738c13419fd1893",
+  "diagnostic_image_tag": "sweb.eval.arm64.pytest-dev__pytest-11148:compat-setuptools-80.8.0",
+  "wheel": {
+    "version": "80.8.0",
+    "filename": "setuptools-80.8.0-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/58/29/93c53c098d301132196c3238c312825324740851d77a8500a2462c0fd888/setuptools-80.8.0-py3-none-any.whl",
+    "sha256": "95a60484590d24103af13b686121328cc2736bee85de8936383111e421b9edc0",
+    "requires_python": ">=3.9",
+    "yanked": false
+  },
+  "test_policy": "Unchanged canonical source and official evaluation tests. No warning filters or test assertions are modified. Reference, unchanged baseline and original sealed model candidate are evaluated separately. Production dependencies are unchanged.",
+  "sources": [
+    "https://setuptools.pypa.io/en/latest/history.html",
+    "https://pypi.org/project/setuptools/80.8.0/"
+  ]
+}

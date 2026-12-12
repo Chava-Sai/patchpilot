@@ -1,0 +1,20 @@
+{
+  "baseline": {
+    "returncode": 0,
+    "stdout": "{\"probes_passed\": 26}\n",
+    "stderr": "",
+    "seconds": 0.618
+  },
+  "original_model": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 14, in <module>\nAssertionError: ('Accepted non-real coordinate', I, False)\n",
+    "seconds": 0.635
+  },
+  "assistant_revision": {
+    "returncode": 0,
+    "stdout": "{\"probes_passed\": 26}\n",
+    "stderr": "",
+    "seconds": 0.618
+  }
+}

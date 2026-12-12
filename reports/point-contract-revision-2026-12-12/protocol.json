@@ -1,0 +1,10 @@
+{
+  "scope": "Assistant-authored development revision of an exposed V4 proposal, using additional invariant feedback; not a fresh local-model repair or independent human review",
+  "original_study": "reports/repository-frozen-v4-2026-12-11",
+  "instance_id": "sympy__sympy-22714",
+  "base_commit": "3ff4717b6aef6086e78f01cdfa06f64ae23aed7e",
+  "local_model_calls": 0,
+  "patch_sha256": "a16b8113ad620a9111fb25098dcca129fa64202e6c941bd8e998e8d4f711bca4",
+  "reason": "Use coordinate realness assumptions rather than evaluating im(a) while global evaluation may be disabled. Preserve rejection of non-real numeric coordinates even when evaluate=False.",
+  "original_candidate_disposition": "request_changes after additional contract failure"
+}

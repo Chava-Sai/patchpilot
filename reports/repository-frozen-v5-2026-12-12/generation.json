@@ -1,0 +1,74 @@
+[
+  {
+    "instance_id": "sympy__sympy-20322",
+    "started_at": 1797057709.07241,
+    "api_cost_usd": 0,
+    "compute_cost_usd": null,
+    "status": "patch_generated",
+    "validation_error": null,
+    "changed_files": [
+      "sympy/simplify/simplify.py"
+    ],
+    "model_calls": 4,
+    "token_usage_complete": true,
+    "observed_input_tokens": 25243,
+    "observed_output_tokens": 3552,
+    "input_tokens": 25243,
+    "output_tokens": 3552,
+    "seconds": 168.799
+  },
+  {
+    "instance_id": "sympy__sympy-21847",
+    "started_at": 1797057877.871789,
+    "api_cost_usd": 0,
+    "compute_cost_usd": null,
+    "status": "patch_generated",
+    "validation_error": null,
+    "changed_files": [
+      "sympy/polys/monomials.py"
+    ],
+    "model_calls": 5,
+    "token_usage_complete": true,
+    "observed_input_tokens": 16508,
+    "observed_output_tokens": 3264,
+    "input_tokens": 16508,
+    "output_tokens": 3264,
+    "seconds": 156.224
+  },
+  {
+    "instance_id": "pytest-dev__pytest-11148",
+    "started_at": 1797058034.0952718,
+    "api_cost_usd": 0,
+    "compute_cost_usd": null,
+    "status": "patch_generated",
+    "validation_error": null,
+    "changed_files": [
+      "src/_pytest/python.py"
+    ],
+    "model_calls": 4,
+    "token_usage_complete": true,
+    "observed_input_tokens": 16076,
+    "observed_output_tokens": 4058,
+    "input_tokens": 16076,
+    "output_tokens": 4058,
+    "seconds": 153.787
+  },
+  {
+    "instance_id": "pytest-dev__pytest-9359",
+    "started_at": 1797058187.8830988,
+    "api_cost_usd": 0,
+    "compute_cost_usd": null,
+    "status": "patch_generated",
+    "validation_error": null,
+    "changed_files": [
+      "src/_pytest/assertion/rewrite.py"
+    ],
+    "model_calls": 5,
+    "token_usage_complete": true,
+    "observed_input_tokens": 24799,
+    "observed_output_tokens": 9529,
+    "input_tokens": 24799,
+    "output_tokens": 9529,
+    "seconds": 316.961
+  }
+]

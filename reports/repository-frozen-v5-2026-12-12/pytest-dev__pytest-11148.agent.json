@@ -1,0 +1,787 @@
+{
+  "issue_preprocessing": {
+    "raw_sha256": "162b684e380a7530185eade0f4ede569c02e98697a631516fe77fb5f90cdcc40",
+    "focused_sha256": "3698922159de05b5289b86cee746eebc30fb53323a74d0083f003d1c902eec50",
+    "raw_characters": 3188,
+    "focused_characters": 3141,
+    "omissions": []
+  },
+  "related_targets": [
+    {
+      "path": "src/_pytest/logging.py",
+      "symbol": "PercentStyleMultiline.format",
+      "relation": "possible callee format"
+    },
+    {
+      "path": "src/_pytest/logging.py",
+      "symbol": "ColoredLevelFormatter.format",
+      "relation": "possible callee format"
+    },
+    {
+      "path": "src/_pytest/config/__init__.py",
+      "symbol": "Config.getoption",
+      "relation": "possible callee getoption"
+    },
+    {
+      "path": "src/_pytest/config/__init__.py",
+      "symbol": "PytestPluginManager.consider_module",
+      "relation": "possible callee consider_module"
+    }
+  ],
+  "source_context": {
+    "src/_pytest/python.py": {
+      "sha256": "c79cf941ad3dff7872890607039a916f88a3d8470fe57b2c1b460e53c079c736",
+      "total_lines": 1843,
+      "blocks": [
+        {
+          "start_line": 1,
+          "end_line": 25,
+          "source": "\"\"\"Python test discovery, setup and run of test functions.\"\"\"\nimport dataclasses\nimport enum\nimport fnmatch\nimport inspect\nimport itertools\nimport os\nimport sys\nimport types\nimport warnings\nfrom collections import Counter\nfrom collections import defaultdict\nfrom functools import partial\nfrom pathlib import Path\nfrom typing import Any\nfrom typing import Callable\nfrom typing import Dict\nfrom typing import final\nfrom typing import Generator\nfrom typing import Iterable\nfrom typing import Iterator\nfrom typing import List\nfrom typing import Mapping\nfrom typing import Optional\nfrom typing import Pattern\n"
+        },
+        {
+          "start_line": 214,
+          "end_line": 217,
+          "source": "        ihook = parent.session.gethookproxy(file_path)\n        module: Module = ihook.pytest_pycollect_makemodule(\n            module_path=file_path, parent=parent\n        )\n"
+        },
+        {
+          "start_line": 231,
+          "end_line": 231,
+          "source": "    mod: Module = Module.from_parent(parent, path=module_path)\n"
+        },
+        {
+          "start_line": 247,
+          "end_line": 247,
+          "source": "        obj = getattr(obj, \"__func__\", obj)\n"
+        },
+        {
+          "start_line": 308,
+          "end_line": 308,
+          "source": "        obj = getattr(self, \"_obj\", None)\n"
+        },
+        {
+          "start_line": 310,
+          "end_line": 310,
+          "source": "            self._obj = obj = self._getobj()\n"
+        },
+        {
+          "start_line": 328,
+          "end_line": 328,
+          "source": "        obj = self.parent.obj  # type: ignore[attr-defined]\n"
+        },
+        {
+          "start_line": 335,
+          "end_line": 335,
+          "source": "        parts = []\n"
+        },
+        {
+          "start_line": 337,
+          "end_line": 337,
+          "source": "            name = node.name\n"
+        },
+        {
+          "start_line": 339,
+          "end_line": 339,
+          "source": "                name = os.path.splitext(name)[0]\n"
+        },
+        {
+          "start_line": 350,
+          "end_line": 350,
+          "source": "        obj = self.obj\n"
+        },
+        {
+          "start_line": 354,
+          "end_line": 354,
+          "source": "            file_path = sys.modules[obj.__module__].__file__\n"
+        },
+        {
+          "start_line": 357,
+          "end_line": 358,
+          "source": "                file_path = file_path[:-1]\n            path: Union[\"os.PathLike[str]\", str] = file_path\n"
+        },
+        {
+          "start_line": 407,
+          "end_line": 407,
+          "source": "                obj = safe_getattr(obj, \"__func__\", False)\n"
+        },
+        {
+          "start_line": 444,
+          "end_line": 444,
+          "source": "        ihook = self.ihook\n"
+        },
+        {
+          "start_line": 476,
+          "end_line": 476,
+          "source": "        module = modulecol.obj\n"
+        },
+        {
+          "start_line": 478,
+          "end_line": 478,
+          "source": "        cls = clscol and clscol.obj or None\n"
+        },
+        {
+          "start_line": 493,
+          "end_line": 493,
+          "source": "        methods = []\n"
+        },
+        {
+          "start_line": 528,
+          "end_line": 578,
+          "source": "        return self._importtestmodule()\n\n    def collect(self) -> Iterable[Union[nodes.Item, nodes.Collector]]:\n        self._inject_setup_module_fixture()\n        self._inject_setup_function_fixture()\n        self.session._fixturemanager.parsefactories(self)\n        return super().collect()\n\n    def _inject_setup_module_fixture(self) -> None:\n        \"\"\"Inject a hidden autouse, module scoped fixture into the collected module object\n        that invokes setUpModule/tearDownModule if either or both are available.\n\n        Using a fixture to invoke this methods ensures we play nicely and unsurprisingly with\n        other fixtures (#517).\n        \"\"\"\n        has_nose = self.config.pluginmanager.has_plugin(\"nose\")\n        setup_module = _get_first_non_fixture_func(\n            self.obj, (\"setUpModule\", \"setup_module\")\n        )\n        if setup_module is None and has_nose:\n            # The name \"setup\" is too common - only treat as fixture if callable.\n            setup_module = _get_first_non_fixture_func(self.obj, (\"setup\",))\n            if not callable(setup_module):\n                setup_module = None\n        teardown_module = _get_first_non_fixture_func(\n            self.obj, (\"tearDownModule\", \"teardown_module\")\n        )\n        if teardown_module is None and has_nose:\n            teardown_module = _get_first_non_fixture_func(self.obj, (\"teardown\",))\n            # Same as \"setup\" above - only treat as fixture if callable.\n            if not callable(teardown_module):\n                teardown_module = None\n\n        if setup_module is None and teardown_module is None:\n            return\n\n        @fixtures.fixture(\n            autouse=True,\n            scope=\"module\",\n            # Use a unique name to speed up lookup.\n            name=f\"_xunit_setup_module_fixture_{self.obj.__name__}\",\n        )\n        def xunit_setup_module_fixture(request) -> Generator[None, None, None]:\n            if setup_module is not None:\n                _call_with_optional_argument(setup_module, request.module)\n            yield\n            if teardown_module is not None:\n                _call_with_optional_argument(teardown_module, request.module)\n\n        self.obj.__pytest_setup_module = xunit_setup_module_fixture\n\n"
+        },
+        {
+          "start_line": 611,
+          "end_line": 659,
+          "source": "        self.obj.__pytest_setup_function = xunit_setup_function_fixture\n\n    def _importtestmodule(self):\n        # We assume we are only called once per module.\n        importmode = self.config.getoption(\"--import-mode\")\n        try:\n            mod = import_path(self.path, mode=importmode, root=self.config.rootpath)\n        except SyntaxError as e:\n            raise self.CollectError(\n                ExceptionInfo.from_current().getrepr(style=\"short\")\n            ) from e\n        except ImportPathMismatchError as e:\n            raise self.CollectError(\n                \"import file mismatch:\\n\"\n                \"imported module %r has this __file__ attribute:\\n\"\n                \"  %s\\n\"\n                \"which is not the same as the test file we want to collect:\\n\"\n                \"  %s\\n\"\n                \"HINT: remove __pycache__ / .pyc files and/or use a \"\n                \"unique basename for your test file modules\" % e.args\n            ) from e\n        except ImportError as e:\n            exc_info = ExceptionInfo.from_current()\n            if self.config.getoption(\"verbose\") < 2:\n                exc_info.traceback = exc_info.traceback.filter(filter_traceback)\n            exc_repr = (\n                exc_info.getrepr(style=\"short\")\n                if exc_info.traceback\n                else exc_info.exconly()\n            )\n            formatted_tb = str(exc_repr)\n            raise self.CollectError(\n                \"ImportError while importing test module '{path}'.\\n\"\n                \"Hint: make sure your test modules/packages have valid Python names.\\n\"\n                \"Traceback:\\n\"\n                \"{traceback}\".format(path=self.path, traceback=formatted_tb)\n            ) from e\n        except skip.Exception as e:\n            if e.allow_module_level:\n                raise\n            raise self.CollectError(\n                \"Using pytest.skip outside of a test will skip the entire module. \"\n                \"If that's your intention, pass `allow_module_level=True`. \"\n                \"If you want to skip a specific test or an entire class, \"\n                \"use the @pytest.mark.skip or @pytest.mark.skipif decorators.\"\n            ) from e\n        self.config.pluginmanager.consider_module(mod)\n        return mod\n\n"
+        },
+        {
+          "start_line": 674,
+          "end_line": 674,
+          "source": "        session = parent.session\n"
+        },
+        {
+          "start_line": 689,
+          "end_line": 691,
+          "source": "        setup_module = _get_first_non_fixture_func(\n            self.obj, (\"setUpModule\", \"setup_module\")\n        )\n"
+        },
+        {
+          "start_line": 695,
+          "end_line": 697,
+          "source": "        teardown_module = _get_first_non_fixture_func(\n            self.obj, (\"tearDownModule\", \"teardown_module\")\n        )\n"
+        },
+        {
+          "start_line": 699,
+          "end_line": 699,
+          "source": "            func = partial(_call_with_optional_argument, teardown_module, self.obj)\n"
+        },
+        {
+          "start_line": 705,
+          "end_line": 706,
+          "source": "        fspath = Path(direntry.path)\n        ihook = self.session.gethookproxy(fspath.parent)\n"
+        },
+        {
+          "start_line": 719,
+          "end_line": 719,
+          "source": "        ihook = self.session.gethookproxy(fspath)\n"
+        },
+        {
+          "start_line": 733,
+          "end_line": 767,
+          "source": "        return ihook.pytest_collect_file(file_path=fspath, parent=self)  # type: ignore[no-any-return]\n\n    def collect(self) -> Iterable[Union[nodes.Item, nodes.Collector]]:\n        this_path = self.path.parent\n\n        # Always collect the __init__ first.\n        if self.session.isinitpath(self.path) or path_matches_patterns(\n            self.path, self.config.getini(\"python_files\")\n        ):\n            yield Module.from_parent(self, path=self.path)\n\n        pkg_prefixes: Set[Path] = set()\n        for direntry in visit(str(this_path), recurse=self._recurse):\n            path = Path(direntry.path)\n\n            # We will visit our own __init__.py file, in which case we skip it.\n            if direntry.is_file():\n                if direntry.name == \"__init__.py\" and path.parent == this_path:\n                    continue\n\n            parts_ = parts(direntry.path)\n            if any(\n                str(pkg_prefix) in parts_ and pkg_prefix / \"__init__.py\" != path\n                for pkg_prefix in pkg_prefixes\n            ):\n                continue\n\n            if direntry.is_file():\n                yield from self._collectfile(path)\n            elif not direntry.is_dir():\n                # Broken symlink or invalid/missing file.\n                continue\n            elif path.joinpath(\"__init__.py\").is_file():\n                pkg_prefixes.add(path)\n\n"
+        },
+        {
+          "start_line": 801,
+          "end_line": 862,
+          "source": "        return self.obj()\n\n    def collect(self) -> Iterable[Union[nodes.Item, nodes.Collector]]:\n        if not safe_getattr(self.obj, \"__test__\", True):\n            return []\n        if hasinit(self.obj):\n            assert self.parent is not None\n            self.warn(\n                PytestCollectionWarning(\n                    \"cannot collect test class %r because it has a \"\n                    \"__init__ constructor (from: %s)\"\n                    % (self.obj.__name__, self.parent.nodeid)\n                )\n            )\n            return []\n        elif hasnew(self.obj):\n            assert self.parent is not None\n            self.warn(\n                PytestCollectionWarning(\n                    \"cannot collect test class %r because it has a \"\n                    \"__new__ constructor (from: %s)\"\n                    % (self.obj.__name__, self.parent.nodeid)\n                )\n            )\n            return []\n\n        self._inject_setup_class_fixture()\n        self._inject_setup_method_fixture()\n\n        self.session._fixturemanager.parsefactories(self.newinstance(), self.nodeid)\n\n        return super().collect()\n\n    def _inject_setup_class_fixture(self) -> None:\n        \"\"\"Inject a hidden autouse, class scoped fixture into the collected class object\n        that invokes setup_class/teardown_class if either or both are available.\n\n        Using a fixture to invoke this methods ensures we play nicely and unsurprisingly with\n        other fixtures (#517).\n        \"\"\"\n        setup_class = _get_first_non_fixture_func(self.obj, (\"setup_class\",))\n        teardown_class = _get_first_non_fixture_func(self.obj, (\"teardown_class\",))\n        if setup_class is None and teardown_class is None:\n            return\n\n        @fixtures.fixture(\n            autouse=True,\n            scope=\"class\",\n            # Use a unique name to speed up lookup.\n            name=f\"_xunit_setup_class_fixture_{self.obj.__qualname__}\",\n        )\n        def xunit_setup_class_fixture(cls) -> Generator[None, None, None]:\n            if setup_class is not None:\n                func = getimfunc(setup_class)\n                _call_with_optional_argument(func, self.obj)\n            yield\n            if teardown_class is not None:\n                func = getimfunc(teardown_class)\n                _call_with_optional_argument(func, self.obj)\n\n        self.obj.__pytest_setup_class = xunit_setup_class_fixture\n\n"
+        },
+        {
+          "start_line": 870,
+          "end_line": 870,
+          "source": "        has_nose = self.config.pluginmanager.has_plugin(\"nose\")\n"
+        },
+        {
+          "start_line": 897,
+          "end_line": 897,
+          "source": "                func = getattr(self, setup_name)\n"
+        },
+        {
+          "start_line": 908,
+          "end_line": 908,
+          "source": "                func = getattr(self, teardown_name)\n"
+        },
+        {
+          "start_line": 976,
+          "end_line": 976,
+          "source": "    config: Optional[Config]\n"
+        },
+        {
+          "start_line": 979,
+          "end_line": 979,
+          "source": "    nodeid: Optional[str]\n"
+        },
+        {
+          "start_line": 1082,
+          "end_line": 1082,
+          "source": "            name: str = getattr(val, \"__name__\")\n"
+        },
+        {
+          "start_line": 1491,
+          "end_line": 1491,
+          "source": "                        name = \"fixture\" if arg in indirect else \"argument\"\n"
+        },
+        {
+          "start_line": 1493,
+          "end_line": 1493,
+          "source": "                        name = \"fixture\" if indirect else \"argument\"\n"
+        },
+        {
+          "start_line": 1567,
+          "end_line": 1567,
+          "source": "    verbose = config.getvalue(\"verbose\")\n"
+        },
+        {
+          "start_line": 1623,
+          "end_line": 1623,
+          "source": "    verbose = config.getvalue(\"verbose\")\n"
+        },
+        {
+          "start_line": 1627,
+          "end_line": 1627,
+          "source": "    available = []\n"
+        },
+        {
+          "start_line": 1772,
+          "end_line": 1782,
+          "source": "        return getimfunc(self.obj)\n\n    def _getobj(self):\n        assert self.parent is not None\n        if isinstance(self.parent, Class):\n            # Each Function gets a fresh class instance.\n            parent_obj = self.parent.newinstance()\n        else:\n            parent_obj = self.parent.obj  # type: ignore[attr-defined]\n        return getattr(parent_obj, self.originalname)\n\n"
+        },
+        {
+          "start_line": 1799,
+          "end_line": 1799,
+          "source": "            traceback = excinfo.traceback\n"
+        },
+        {
+          "start_line": 1828,
+          "end_line": 1828,
+          "source": "        style = self.config.getoption(\"tbstyle\", \"auto\")\n"
+        },
+        {
+          "start_line": 1830,
+          "end_line": 1830,
+          "source": "            style = \"long\"\n"
+        },
+        {
+          "start_line": 1843,
+          "end_line": 1843,
+          "source": "    setup = runtest\n"
+        }
+      ]
+    }
+  },
+  "targets": [
+    {
+      "path": "src/_pytest/python.py",
+      "symbol": "Module._importtestmodule"
+    },
+    {
+      "path": "src/_pytest/python.py",
+      "symbol": "Module.collect"
+    },
+    {
+      "path": "src/_pytest/python.py",
+      "symbol": "Class._inject_setup_class_fixture"
+    },
+    {
+      "path": "src/_pytest/python.py",
+      "symbol": "Function._getobj"
+    }
+  ],
+  "ranking": [
+    {
+      "path": "src/_pytest/logging.py",
+      "score": 382.426,
+      "symbols": [
+        {
+          "name": "LogCaptureFixture.at_level",
+          "start": 542,
+          "end": 566,
+          "kind": "FunctionDef",
+          "score": 57.90688800802943
+        },
+        {
+          "name": "LoggingPlugin.__init__",
+          "start": 618,
+          "end": 676,
+          "kind": "FunctionDef",
+          "score": 57.42743755677814
+        },
+        {
+          "name": "catching_logs",
+          "start": 335,
+          "end": 358,
+          "kind": "ClassDef",
+          "score": 56.92455442281628
+        },
+        {
+          "name": "LoggingPlugin",
+          "start": 615,
+          "end": 837,
+          "kind": "ClassDef",
+          "score": 56.54553115656842
+        },
+        {
+          "name": "LogCaptureFixture.set_level",
+          "start": 517,
+          "end": 540,
+          "kind": "FunctionDef",
+          "score": 56.517302073645915
+        }
+      ]
+    },
+    {
+      "path": "src/_pytest/debugging.py",
+      "score": 317.155,
+      "symbols": [
+        {
+          "name": "post_mortem",
+          "start": 386,
+          "end": 391,
+          "kind": "FunctionDef",
+          "score": 189.00592757960655
+        },
+        {
+          "name": "pytestPDB._init_pdb",
+          "start": 238,
+          "end": 276,
+          "kind": "FunctionDef",
+          "score": 73.57113291624594
+        },
+        {
+          "name": "pytestPDB",
+          "start": 95,
+          "end": 283,
+          "kind": "ClassDef",
+          "score": 54.91196504578355
+        },
+        {
+          "name": "pytestPDB._import_pdb_cls",
+          "start": 112,
+          "end": 149,
+          "kind": "FunctionDef",
+          "score": 53.495092326023354
+        },
+        {
+          "name": "pytestPDB._get_pdb_wrapper_class",
+          "start": 151,
+          "end": 236,
+          "kind": "FunctionDef",
+          "score": 49.65037691764948
+        }
+      ]
+    },
+    {
+      "path": "src/_pytest/_py/path.py",
+      "score": 288.149,
+      "symbols": [
+        {
+          "name": "LocalPath.join",
+          "start": 722,
+          "end": 750,
+          "kind": "FunctionDef",
+          "score": 162.87906519219882
+        },
+        {
+          "name": "LocalPath.dirname",
+          "start": 350,
+          "end": 353,
+          "kind": "FunctionDef",
+          "score": 159.4996827087513
+        },
+        {
+          "name": "LocalPath.pyimport",
+          "start": 1070,
+          "end": 1159,
+          "kind": "FunctionDef",
+          "score": 51.0279198408864
+        },
+        {
+          "name": "LocalPath",
+          "start": 268,
+          "end": 1434,
+          "kind": "ClassDef",
+          "score": 44.10924227119203
+        },
+        {
+          "name": "Checkers",
+          "start": 40,
+          "end": 130,
+          "kind": "ClassDef",
+          "score": 28.313455966076614
+        }
+      ]
+    },
+    {
+      "path": "src/_pytest/config/__init__.py",
+      "score": 232.724,
+      "symbols": [
+        {
+          "name": "Config",
+          "start": 898,
+          "end": 1659,
+          "kind": "ClassDef",
+          "score": 59.68428840180344
+        },
+        {
+          "name": "_iter_rewritable_modules",
+          "start": 833,
+          "end": 895,
+          "kind": "FunctionDef",
+          "score": 49.48128664848013
+        },
+        {
+          "name": "PytestPluginManager.__init__",
+          "start": 388,
+          "end": 439,
+          "kind": "FunctionDef",
+          "score": 49.323389515202976
+        },
+        {
+          "name": "PytestPluginManager",
+          "start": 378,
+          "end": 793,
+          "kind": "ClassDef",
+          "score": 46.27273686180183
+        },
+        {
+          "name": "Config.__init__",
+          "start": 958,
+          "end": 1023,
+          "kind": "FunctionDef",
+          "score": 36.20860400784246
+        }
+      ]
+    },
+    {
+      "path": "src/_pytest/monkeypatch.py",
+      "score": 203.054,
+      "symbols": [
+        {
+          "name": "MonkeyPatch.syspath_prepend",
+          "start": 345,
+          "end": 368,
+          "kind": "FunctionDef",
+          "score": 77.83507324806978
+        },
+        {
+          "name": "MonkeyPatch",
+          "start": 117,
+          "end": 421,
+          "kind": "ClassDef",
+          "score": 61.32318713670624
+        },
+        {
+          "name": "MonkeyPatch.undo",
+          "start": 380,
+          "end": 421,
+          "kind": "FunctionDef",
+          "score": 28.033999190931837
+        },
+        {
+          "name": "MonkeyPatch.setattr",
+          "start": 184,
+          "end": 254,
+          "kind": "FunctionDef",
+          "score": 27.993201420690625
+        },
+        {
+          "name": "MonkeyPatch.delattr",
+          "start": 256,
+          "end": 292,
+          "kind": "FunctionDef",
+          "score": 23.618590322340197
+        }
+      ]
+    },
+    {
+      "path": "src/_pytest/cacheprovider.py",
+      "score": 189.349,
+      "symbols": [
+        {
+          "name": "pytest_addoption",
+          "start": 454,
+          "end": 509,
+          "kind": "FunctionDef",
+          "score": 59.1805450844312
+        },
+        {
+          "name": "LFPlugin",
+          "start": 295,
+          "end": 405,
+          "kind": "ClassDef",
+          "score": 44.93319125300638
+        },
+        {
+          "name": "Cache",
+          "start": 53,
+          "end": 212,
+          "kind": "ClassDef",
+          "score": 44.73293252829258
+        },
+        {
+          "name": "LFPlugin.pytest_collection_modifyitems",
+          "start": 345,
+          "end": 395,
+          "kind": "FunctionDef",
+          "score": 44.36682471556032
+        },
+        {
+          "name": "Cache.mkdir",
+          "start": 122,
+          "end": 141,
+          "kind": "FunctionDef",
+          "score": 34.188150456641765
+        }
+      ]
+    },
+    {
+      "path": "src/_pytest/pytester.py",
+      "score": 181.291,
+      "symbols": [
+        {
+          "name": "Pytester.inline_run",
+          "start": 1085,
+          "end": 1154,
+          "kind": "FunctionDef",
+          "score": 54.580167996937114
+        },
+        {
+          "name": "Pytester",
+          "start": 657,
+          "end": 1543,
+          "kind": "ClassDef",
+          "score": 41.162964439027235
+        },
+        {
+          "name": "Pytester.__init__",
+          "start": 674,
+          "end": 717,
+          "kind": "FunctionDef",
+          "score": 38.67685014719967
+        },
+        {
+          "name": "Pytester.__take_sys_modules_snapshot",
+          "start": 739,
+          "end": 749,
+          "kind": "FunctionDef",
+          "score": 35.85407702574456
+        },
+        {
+          "name": "Pytester.parseconfig",
+          "start": 1223,
+          "end": 1245,
+          "kind": "FunctionDef",
+          "score": 29.345992506146878
+        }
+      ]
+    },
+    {
+      "path": "src/_pytest/main.py",
+      "score": 176.269,
+      "symbols": [
+        {
+          "name": "pytest_addoption",
+          "start": 50,
+          "end": 229,
+          "kind": "FunctionDef",
+          "score": 47.22254289473233
+        },
+        {
+          "name": "resolve_collection_argument",
+          "start": 860,
+          "end": 907,
+          "kind": "FunctionDef",
+          "score": 47.038522456779695
+        },
+        {
+          "name": "search_pypath",
+          "start": 843,
+          "end": 857,
+          "kind": "FunctionDef",
+          "score": 40.010532390875106
+        },
+        {
+          "name": "Session",
+          "start": 463,
+          "end": 840,
+          "kind": "ClassDef",
+          "score": 34.58443615905176
+        },
+        {
+          "name": "Session.collect",
+          "start": 681,
+          "end": 825,
+          "kind": "FunctionDef",
+          "score": 33.12530635923692
+        }
+      ]
+    },
+    {
+      "path": "src/_pytest/hookspec.py",
+      "score": 175.746,
+      "symbols": [
+        {
+          "name": "pytest_addoption",
+          "start": 81,
+          "end": 117,
+          "kind": "FunctionDef",
+          "score": 38.616608082814324
+        },
+        {
+          "name": "pytest_leave_pdb",
+          "start": 971,
+          "end": 979,
+          "kind": "FunctionDef",
+          "score": 36.911098619933675
+        },
+        {
+          "name": "pytest_enter_pdb",
+          "start": 960,
+          "end": 968,
+          "kind": "FunctionDef",
+          "score": 34.70178941368553
+        },
+        {
+          "name": "pytest_report_collectionfinish",
+          "start": 775,
+          "end": 804,
+          "kind": "FunctionDef",
+          "score": 34.2395382878874
+        },
+        {
+          "name": "pytest_pycollect_makemodule",
+          "start": 358,
+          "end": 378,
+          "kind": "FunctionDef",
+          "score": 31.46428432575033
+        }
+      ]
+    },
+    {
+      "path": "src/_pytest/pathlib.py",
+      "score": 172.865,
+      "symbols": [
+        {
+          "name": "insert_missing_modules",
+          "start": 627,
+          "end": 665,
+          "kind": "FunctionDef",
+          "score": 69.00602028591565
+        },
+        {
+          "name": "import_path",
+          "start": 486,
+          "end": 590,
+          "kind": "FunctionDef",
+          "score": 54.19478376324876
+        },
+        {
+          "name": "on_rm_rf_error",
+          "start": 70,
+          "end": 130,
+          "kind": "FunctionDef",
+          "score": 29.708203558138187
+        },
+        {
+          "name": "module_name_from_path",
+          "start": 606,
+          "end": 624,
+          "kind": "FunctionDef",
+          "score": 26.279581193891087
+        },
+        {
+          "name": "fnmatch_ex",
+          "start": 420,
+          "end": 453,
+          "kind": "FunctionDef",
+          "score": 23.008919011173013
+        }
+      ]
+    }
+  ],
+  "calls": [
+    {
+      "call": 1,
+      "stage": "localization",
+      "request_status": "response_received",
+      "options": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "seed": 42,
+        "num_ctx": 24576,
+        "num_predict": 3072,
+        "presence_penalty": 0,
+        "repeat_penalty": 1
+      },
+      "think": true,
+      "prompt_sha256": "4db2c939fed81909b605a4f1cd7988dba68118c12c0c3e115f545380eb9765cf",
+      "input_tokens": 2049,
+      "output_tokens": 797,
+      "seconds": 26.934,
+      "done_reason": "stop",
+      "response": "{\n  \"targets\": [\n    {\n      \"path\": \"src/_pytest/python.py\",\n      \"symbol\": \"Module._importtestmodule\"\n    }\n  ]\n}"
+    },
+    {
+      "call": 2,
+      "stage": "context_refinement",
+      "request_status": "response_received",
+      "options": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "seed": 42,
+        "num_ctx": 24576,
+        "num_predict": 3072,
+        "presence_penalty": 0,
+        "repeat_penalty": 1
+      },
+      "think": true,
+      "prompt_sha256": "5bff43af83002c1ca4e2acdfccf863a3acfa233500d60cc71c2927d0d44b793b",
+      "input_tokens": 5337,
+      "output_tokens": 1079,
+      "seconds": 41.84,
+      "done_reason": "stop",
+      "response": "{\"targets\": [{\"path\": \"src/_pytest/python.py\", \"symbol\": \"Module._importtestmodule\"}, {\"path\": \"src/_pytest/python.py\", \"symbol\": \"Module.collect\"}, {\"path\": \"src/_pytest/python.py\", \"symbol\": \"Class._inject_setup_class_fixture\"}, {\"path\": \"src/_pytest/python.py\", \"symbol\": \"Function._getobj\"}]}"
+    },
+    {
+      "call": 3,
+      "stage": "editing",
+      "request_status": "response_received",
+      "options": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "seed": 42,
+        "num_ctx": 24576,
+        "num_predict": 6144,
+        "presence_penalty": 0,
+        "repeat_penalty": 1
+      },
+      "think": true,
+      "prompt_sha256": "c3267e9876d2a357bf1748f24e0f55ba59bd45b3f02c273032049dff26d9f189",
+      "input_tokens": 4316,
+      "output_tokens": 1954,
+      "seconds": 61.245,
+      "done_reason": "stop",
+      "response": "FILE: src/_pytest/python.py\n<<<<<<< SEARCH\n    def _importtestmodule(self):\n        # We assume we are only called once per module.\n        importmode = self.config.getoption(\"--import-mode\")\n        try:\n            mod = import_path(self.path, mode=importmode, root=self.config.rootpath)\n        except SyntaxError as e:\n=======\n    def _importtestmodule(self):\n        # We assume we are only called once per module.\n        importmode = self.config.getoption(\"--import-mode\")\n        try:\n            mod = import_path(self.path, mode=importmode, root=self.config.rootpath)\n            # Ensure namespace package consistency: if module is already in sys.modules,\n            # use that existing module object to avoid duplicate module instances.\n            if mod.__name__ in sys.modules and sys.modules[mod.__name__] is not mod:\n                mod = sys.modules[mod.__name__]\n        except SyntaxError as e:\n>>>>>>> REPLACE"
+    },
+    {
+      "call": 4,
+      "stage": "semantic_review",
+      "request_status": "response_received",
+      "options": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0.0,
+        "seed": 42,
+        "num_ctx": 24576,
+        "num_predict": 3072,
+        "presence_penalty": 1.5,
+        "repeat_penalty": 1
+      },
+      "think": false,
+      "prompt_sha256": "c165cfa07dc4606181b7b143734928db1c9239376a7431ed7c87951119efd904",
+      "input_tokens": 4374,
+      "output_tokens": 228,
+      "seconds": 19.601,
+      "done_reason": "stop",
+      "response": "{\n  \"revise\": false,\n  \"feedback\": \"The proposed change is dead code and potentially harmful. The condition `if mod.__name__ in sys.modules and sys.modules[mod.__name__] is not mod` will never be true inside the `_importtestmodule` method because `import_path` (which raises exceptions if it fails) or the direct import mechanism ensures that if a module with that name exists in `sys.modules`, `import_path` returns that existing object, making `mod` identical to `sys.modules[mod.__name__]`. Therefore, the assignment `mod = sys.modules[mod.__name__]` is redundant. Furthermore, if `import_path` fails (e.g., due to import errors), this logic does not prevent the exception from being raised; it just adds an unnecessary check. The issue described in the report (duplicate module instances causing attribute errors) stems from how namespace packages are split across imports and how pytest collects them, not from a missing assignment in `_importtestmodule`. Adding this check does not fix the root cause and introduces noise.\"\n}"
+    }
+  ],
+  "validation_error": null,
+  "changed_files": [
+    "src/_pytest/python.py"
+  ]
+}

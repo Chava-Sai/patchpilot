@@ -1,0 +1,13 @@
+--- a/src/_pytest/python.py
++++ b/src/_pytest/python.py
+@@ -615,6 +615,10 @@
+         importmode = self.config.getoption("--import-mode")
+         try:
+             mod = import_path(self.path, mode=importmode, root=self.config.rootpath)
++            # Ensure namespace package consistency: if module is already in sys.modules,
++            # use that existing module object to avoid duplicate module instances.
++            if mod.__name__ in sys.modules and sys.modules[mod.__name__] is not mod:
++                mod = sys.modules[mod.__name__]
+         except SyntaxError as e:
+             raise self.CollectError(
+                 ExceptionInfo.from_current().getrepr(style="short")

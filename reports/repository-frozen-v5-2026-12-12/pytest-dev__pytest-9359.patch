@@ -1,0 +1,15 @@
+--- a/src/_pytest/assertion/rewrite.py
++++ b/src/_pytest/assertion/rewrite.py
+@@ -601,7 +601,11 @@
+                     lines.append(line[:offset])
+                 _write_and_reset()
+             elif tp in {tokenize.NEWLINE, tokenize.ENDMARKER}:
+-                _write_and_reset()
++                if depth == 0:
++                    _write_and_reset()
++                else:
++                    lines.append(line)
++                    seen_lines.add(lineno)
+             elif lines and lineno not in seen_lines:
+                 lines.append(line)
+                 seen_lines.add(lineno)

@@ -1,5 +1,5 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Project completion audit — PatchPilot project documentation."><title>Project completion audit — PatchPilot</title><link rel="stylesheet" href="/project-docs.css"><link rel="icon" href="/favicon.svg"></head><body><header><a href="/">PatchPilot</a><a href="/#workbench">Inspect a repair</a></header><main><h1>Project completion audit</h1><p class="lead">The controlled repair App is deployed. The local research agent now has three officially verified upstream repairs; dependable general repair and independent human acceptance remain open.</p>
-<p>Updated 11 December 2026. <a href="https://github.com/Chava-Sai/patchpilot">Full source on GitHub</a>.</p>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Project completion audit — PatchPilot project documentation."><title>Project completion audit — PatchPilot</title><link rel="stylesheet" href="/project-docs.css"><link rel="icon" href="/favicon.svg"></head><body><header><a href="/">PatchPilot</a><a href="/#workbench">Inspect a repair</a></header><main><h1>Project completion audit</h1><p class="lead">The controlled App is deployed. Four local-model proposals pass the official grader; broader checks reject one older proposal and a separately tested assistant-authored revision fixes it. General reliability and independent human acceptance remain open.</p>
+<p>Updated 12 December 2026. <a href="https://github.com/Chava-Sai/patchpilot">Full source on GitHub</a>.</p>
 <h2>Verified engineering deliverables</h2>
 <ul>
 <li>Production signed webhook, selected-repository App installation and durable issue queue.</li>
@@ -7,7 +7,7 @@
 <li>Draft-only publication with exact-source GitHub Check summary and line annotation; no automatic merge.</li>
 <li>Persistent evidence, cooperative cancellation, heartbeat leases and explicit audited recovery.</li>
 <li>OTLP trace export, verified in a local Jaeger collector, and a macOS login worker service.</li>
-<li>Public source and hosted CI: 53 Python, 12 browser, 10 webhook and 12 container fixture checks passed.</li>
+<li>Public source and hosted CI: 75 Python, 12 browser, 10 webhook and 12 container fixture checks passed.</li>
 <li>A supported sample-repository issue completed in 52.393 seconds from creation, including delivery and queue delay; repair execution 16.264 seconds. Draft remained unmerged.</li>
 <li>Frozen dataset/model/source-policy configuration, official evaluator, unchanged/reference controls, working and failed patches, and per-issue failure analysis.</li>
 </ul>
@@ -22,11 +22,11 @@
 <tbody>
 <tr>
 <td>Real-issue resolution</td>
-<td>V1: 0/4. V2: 0/2. V3: 1/4, including pytest-11143 with 114 existing tests preserved. V4 resolves 2/4 new issue IDs; all four reference controls pass and no candidate introduces a detected failure in its designated existing tests. These studies are not pooled into a general accuracy score.</td>
+<td>V1: 0/4. V2: 0/2. V3: 1/4, including pytest-11143 with 114 existing tests preserved. V4: 2/4. V5: 1/4 with only 3/4 reference controls fully passing. All 18 attempts remain retained; the dependency compatibility diagnostic is separate from the frozen result. These studies are not pooled into a general accuracy score.</td>
 </tr>
 <tr>
 <td>Regressions</td>
-<td>V3 introduced regressions in 1 of 3 candidates with comparable existing-test coverage. One case has no designated coverage. Passing tests do not prove all behavior is preserved.</td>
+<td>V3 introduced failures in 1/3 candidates with comparable designated coverage. V4/V5 introduce none under their designated tests, but additional checks reject the original geometry proposal. Its assistant-authored correction passes the official checks and 26 added probes. Different test selections are reported separately.</td>
 </tr>
 <tr>
 <td>Human acceptance</td>

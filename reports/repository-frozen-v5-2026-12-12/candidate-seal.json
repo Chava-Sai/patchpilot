@@ -1,0 +1,19 @@
+{
+  "manifest_sha256": "2073d33143f33f4694afb3e2a987ffaef86adfd5715d9f82802ce03aa119cae9",
+  "agent_input_sha256": "3b9d68388fc3d35a2e60786e6a3f74be6b8b69ca33a19a7c9de33429851627bd",
+  "generation_provenance_sha256": "0c85014ef098ca4851f43df163a51e114cfc77837712350205df3157c5ed02a5",
+  "predictions_sha256": "67d86d65f83e865842a896120ed451541259824e613dad708928b1a03aab4423",
+  "patch_sha256": {
+    "sympy__sympy-20322": "fc6ee1f4c95bb4d206e4bbed118e8ddc320547c98ea6af63274541b446f88fd4",
+    "sympy__sympy-21847": "ba336d9c06a0ab7141c1a3c0704a5c284fa116878a05ad896ce908b5af5c9619",
+    "pytest-dev__pytest-11148": "097d11f1ccbc77b26c5c903e9a8395db7737f1ae29998dcb2371205750473cc2",
+    "pytest-dev__pytest-9359": "98966132ce110bed82326514ee9b5f4c77f1955fedc29558e6814fd1172b8678"
+  },
+  "generation_sha256": "66557df59f6c8ddf3503a04c150a0bd3e2520de2eff5898fff12190417772936",
+  "agent_journal_sha256": {
+    "sympy__sympy-20322": "4d805dd8d09f47c97c729ebdd6673b606cf53b18a9c4b2472d7e69eed4355c38",
+    "sympy__sympy-21847": "13b968ac91d4144ea4b2e9f0e37b5401af1cdc68ef1c9f28d59d2bb718fca3aa",
+    "pytest-dev__pytest-11148": "54c2cc63191da9f4e2f7d7b7d3c56e2df5fb70f2bbe3372dad2b28ce5503cb84",
+    "pytest-dev__pytest-9359": "bc692db61725b1c6e7e66eb550ff90eaec8b39dbe2481995853e8cc9249607f9"
+  }
+}

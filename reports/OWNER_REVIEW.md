@@ -55,3 +55,5 @@ chunks(values, size) must preserve the final partial chunk. A non-positive size 
 Check: requirement met; preserved behavior; edge cases; readable minimal edit; tests sufficient for this contract.
 
 Decision: PENDING. Reason: —
+
+The newer real-repository proposals have separate [additional contract results](extended-contracts-2026-12-12/REPORT.md). The original geometry proposal is marked request changes; its assistant-authored revision is recorded separately. These are AI technical dispositions, not independent human acceptance, and do not merge anything.
