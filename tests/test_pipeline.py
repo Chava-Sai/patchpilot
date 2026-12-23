@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 from patchpilot.cases import CASES
 from patchpilot.core import attempt
 from patchpilot.execution import execute, job_manifest
@@ -72,6 +72,23 @@ class WebhookTests(unittest.TestCase):
         self.assertFalse(self.send()[1]['repair_started'])
     def test_other_events_ignored(self):
         self.assertEqual(self.send(event='ping')[1]['status'], 'ignored')
+
+class ResponseTests(unittest.TestCase):
+    def test_disconnect_while_writing_headers_or_body(self):
+        for when in ('end_headers', 'write'):
+            handler = Mock(close_connection=False)
+            operation = handler.end_headers if when == 'end_headers' else handler.wfile.write
+            operation.side_effect = ConnectionResetError if when == 'end_headers' else BrokenPipeError
+            server.Handler.respond(handler, 200, {'ok': True})
+            self.assertTrue(handler.close_connection)
+            handler.send_response.assert_called_once_with(200)
+
+    def test_other_response_errors_still_surface(self):
+        handler = Mock()
+        handler.wfile.write.side_effect = OSError('unknown write error')
+        with self.assertRaisesRegex(OSError, 'unknown write error'):
+            server.Handler.respond(handler, 200, {'ok': True})
+
 
 class HttpTests(unittest.TestCase):
     def setUp(self):

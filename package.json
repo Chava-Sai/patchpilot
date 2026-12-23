@@ -3,6 +3,7 @@
   "private": true,
   "scripts": {
     "test:browser": "playwright test",
+    "test:webkit": "node scripts/check_webkit.cjs --local",
     "dev": "vite",
     "build": "python3 scripts/public_studies.py && python3 scripts/build_project_pages.py && tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1",

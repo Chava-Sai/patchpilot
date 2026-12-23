@@ -1,0 +1,51 @@
+{
+  "base": "https://patchpilot-chava-sai.vercel.app",
+  "engine": "WebKit",
+  "version": "27.2",
+  "checks": [
+    {
+      "width": 320,
+      "touch": true,
+      "split": true,
+      "find": true,
+      "revision": true,
+      "extraCheck": true,
+      "reportIndex": true,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "touch": true,
+      "split": true,
+      "find": true,
+      "revision": true,
+      "extraCheck": true,
+      "reportIndex": true,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "width": 768,
+      "touch": true,
+      "split": true,
+      "find": true,
+      "revision": true,
+      "extraCheck": true,
+      "reportIndex": true,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "touch": false,
+      "split": true,
+      "find": true,
+      "revision": true,
+      "extraCheck": true,
+      "reportIndex": true,
+      "overflow": false,
+      "errors": []
+    }
+  ]
+}

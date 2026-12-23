@@ -80,9 +80,10 @@ Fixtures use bundled source instead of GitHub. The model receives the issue and 
 ```sh
 python3 -m unittest discover -s tests -v
 npm ci
-npx playwright install chromium
+npx playwright install chromium webkit
 npm run build
 npm run test:browser
+npm run test:webkit
 python3 -m patchpilot benchmark  # scripted validation only
 python3 scripts/pilot.py --output reports/my-new-pilot  # real AI, containers required
 ```
