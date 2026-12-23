@@ -42,6 +42,14 @@ def run(output):
     if manifest.get('agent_sha256') and manifest['agent_sha256']!=provenance['agent_sha256']:raise ValueError('Policy code differs from frozen protocol')
     runner_digest=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
     if manifest.get('runner_sha256') and manifest['runner_sha256']!=runner_digest:raise ValueError('Runner differs from frozen protocol')
+    policy = generate_patch
+    if manifest.get('policy') == 'adaptive-v6':
+        from patchpilot.adaptive import generate_patch as policy
+        for name in ('adaptive', 'verification'):
+            path = Path(__file__).resolve().parents[1]/'patchpilot'/(name+'.py')
+            provenance[name+'_sha256'] = hashlib.sha256(path.read_bytes()).hexdigest()
+            if provenance[name+'_sha256'] != manifest[name+'_sha256']:
+                raise ValueError('Changed '+name+' policy')
     provenance['runner_sha256']=runner_digest
     with (output/'generation-provenance.json').open('x') as handle:handle.write(json.dumps(provenance,indent=2)+'\n')
     predictions=[];records=[]
@@ -54,7 +62,7 @@ def run(output):
             result=subprocess.run(['git','--git-dir',str(directory),'cat-file','-e',item['base_commit']],capture_output=True)
             if result.returncode:subprocess.run(['git','--git-dir',str(directory),'fetch','--depth=1','https://github.com/'+item['repo']+'.git',item['base_commit']],capture_output=True,check=True,timeout=120)
             sources=read_sources(directory,item['base_commit'])
-            patch,metadata=generate_patch(item,sources,manifest['model'],manifest['options'],max_calls=manifest['max_model_calls'],output=output/(item['instance_id']+'.agent.json'))
+            patch,metadata=policy(item,sources,manifest['model'],manifest['options'],max_calls=manifest['max_model_calls'],output=output/(item['instance_id']+'.agent.json'))
             record.update(status='patch_generated' if patch else 'edit_error' if metadata['validation_error'] else 'abstained',
                           validation_error=metadata['validation_error'],changed_files=metadata['changed_files'],
                           **token_usage(metadata['calls']))

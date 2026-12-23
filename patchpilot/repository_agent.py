@@ -207,8 +207,9 @@ def bounded_blocks(lines, ranges, budget):
             for start, end in merged]
 
 
-def context_for(sources,issue,max_files=2,max_characters=30000,targets=None):
-    ranking=rank_sources(sources,issue);context={};remaining=max_characters
+def context_for(sources,issue,max_files=2,max_characters=30000,targets=None,*,ranking=None):
+    if ranking is None:ranking=rank_sources(sources,issue)
+    context={};remaining=max_characters
     if targets:
         paths=list(dict.fromkeys(t['path'] for t in targets if t.get('path') in sources))
         ranking=sorted(ranking,key=lambda r:(paths.index(r['path']) if r['path'] in paths else len(paths),-r['score']))
