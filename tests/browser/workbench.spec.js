@@ -4,11 +4,15 @@ const fs = require("node:fs");
 const evidence = JSON.parse(
   fs.readFileSync("frontend/public/evidence.json", "utf8"),
 );
-async function openPreview(page) {
-  await page.goto("/?preview");
+async function openPreview(page, practice = false) {
+  await page.goto(
+    practice ? "/?preview&run=" + evidence.runs[0].id : "/?preview",
+  );
   await expect(
     page.getByRole("heading", {
-      name: "Empty averages silently return zero",
+      name: practice
+        ? "Empty averages silently return zero"
+        : "A number mistaken for a docstring",
       exact: true,
     }),
   ).toBeVisible();
@@ -59,7 +63,7 @@ test("local repairs preserve review and regression boundaries", async ({
 test("public evidence: keyboard tabs, comparisons, search and export", async ({
   page,
 }) => {
-  await openPreview(page);
+  await openPreview(page, true);
   await expect(
     page.getByRole("button", { name: "New repair", exact: true }),
   ).toHaveCount(0);
@@ -87,20 +91,25 @@ test("public evidence: keyboard tabs, comparisons, search and export", async ({
   );
   await page.keyboard.press("Control+k");
   await page
-    .getByRole("textbox", { name: "Find an issue" })
+    .getByRole("searchbox", { name: "Find an issue" })
     .fill("no-such-repair");
   await expect(
     page.getByText("No matching repairs.", { exact: false }),
   ).toBeVisible();
-  await page.getByRole("textbox", { name: "Find an issue" }).fill("chunk");
+  await page.getByRole("searchbox", { name: "Find an issue" }).fill("chunk");
   await page
     .getByRole("dialog")
     .getByRole("button", { name: /Chunking/ })
     .click();
   await expect(page.locator(".repair-heading h2")).toContainText("Chunking");
   await expect(page.locator("#workbench-title")).toBeFocused();
-  const finder=page.getByRole("button",{name:"Find another repair",exact:true});
-  await finder.click();await page.keyboard.press("Escape");await expect(finder).toBeFocused();
+  const finder = page.getByRole("button", {
+    name: "Find another repair",
+    exact: true,
+  });
+  await finder.click();
+  await page.keyboard.press("Escape");
+  await expect(finder).toBeFocused();
   const exported = page.waitForEvent("download");
   await page
     .getByRole("button", { name: "Download evidence", exact: true })
@@ -161,7 +170,7 @@ test("load failure can be retried", async ({ page }) => {
   await page.unroute("**/evidence.json");
   await page.getByRole("button", { name: "Try again" }).click();
   await expect(page.locator(".repair-heading h2")).toContainText(
-    "Empty averages",
+    "A number mistaken",
   );
 });
 for (const width of [1440, 1024, 768, 390, 320])
@@ -205,7 +214,7 @@ test("mobile navigation opens into its links and Escape restores focus", async (
   await expect(
     page
       .getByRole("navigation", { name: "Main navigation" })
-      .getByRole("link", { name: "Inspect a repair", exact: true }),
+      .getByRole("link", { name: "Workbench", exact: true }),
   ).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(opener).toHaveAttribute("aria-expanded", "false");
@@ -254,7 +263,7 @@ test("long issue content reflows at 320px without hiding controls", async ({
     "Issue: " + "long-unbroken-reproduction-title".repeat(12);
   await page.route("**/evidence.json", (r) => r.fulfill({ json: copy }));
   await page.setViewportSize({ width: 320, height: 900 });
-  await page.goto("/?preview");
+  await page.goto("/?preview&run=" + copy.runs[0].id);
   await expect(page.locator(".repair-heading h2")).toContainText(
     "long-unbroken",
   );

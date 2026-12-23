@@ -35,7 +35,7 @@ const fs = require("node:fs");
         .getByRole("button", { name: "Open command menu", exact: true })
         .click();
       await expect(
-        p.getByRole("textbox", { name: "Find an issue" }),
+        p.getByRole("searchbox", { name: "Find an issue" }),
       ).toBeFocused();
       const audit = await new AxeBuilder({ page: p })
         .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
@@ -62,7 +62,8 @@ const fs = require("node:fs");
           .getByRole("button", { name: "Open navigation", exact: true })
           .click();
         await p
-          .getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Project status", exact: true })
+          .getByRole("navigation", { name: "Main navigation" })
+          .getByRole("link", { name: "How it works", exact: true })
           .click();
         await expect(
           p.getByRole("button", { name: "Open navigation", exact: true }),

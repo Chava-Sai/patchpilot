@@ -17,10 +17,10 @@ Existing Python standard-library backend, local SQLite, React 19, TypeScript, Vi
 No paid API or subscriptions. Use existing hardware. Report real measurements separately from scripted fixture demonstrations. Public evidence hosting and a private repository-scoped App are verified. The model and execution worker remain on the owner’s Mac.
 
 ## Brand Commitments
-PatchPilot. The owner rejected the storm-gray, pale-sky and sun-yellow treatment, then found the compact white version too plain. After viewing graphite, the owner asked to continue. The current direction uses layered graphite surfaces, pale text, slate rules, cobalt primary actions and light-blue selection and focus, with Instrument Sans and dark source evidence. Keep the evidence useful, human review explicit and motion limited to control feedback and phase-summary changes. The public review surface leads with the proposed fix and recorded replay. This continuation is not a formal quality approval.
+The public interface opens on a real pytest patch. Use a deep teal work surface, cream text and a warm orange replay action with an original flight illustration. Instrument Sans carries the review controls, Instrument Serif italic marks the last word of the introduction, and code uses a system monospace. Keep evidence readable on small screens. Replay and review actions must stay distinct.
 
 ## Evidence on Hand
-Three educational fixtures, real local AI pilot, verified Docker and Kubernetes execution, signed local webhook replay, real private GitHub draft PR, and local review history. The App produced draft PR #4 through real Vercel delivery and App authentication. Two separately frozen real-issue studies retained zero usable model patches (0/4 and0/2). Official evaluator controls and failures are reported; no general accuracy or maintainer acceptance claim is made. Full source and verified CI are public.
+Three educational examples and twelve graded repository proposals are available in the public workbench. All 18 attempts across five frozen studies remain in the report. Four earned an official pass. One of those failed an additional check. The separately corrected geometry case remains outside the model score. The installed App delivered a sample draft through Vercel and Kubernetes. Independent human acceptance is unmeasured.
 
 ## Product Principles
 Human review is mandatory. Verification evidence stays inspectable. Model output is untrusted. Failures remain visible. Free local operation is the default.

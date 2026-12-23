@@ -19,7 +19,7 @@ const fs = require("node:fs");
       page.on("pageerror", (e) => errors.push(e.message));
       await page.goto(report.url);
       await expect(page.locator(".repair-heading h2")).toHaveText(
-        "Empty averages silently return zero",
+        "A number mistaken for a docstring",
       );
       await expect(
         page.getByRole("button", { name: "New repair", exact: true }),
@@ -50,6 +50,30 @@ const fs = require("node:fs");
       await page.screenshot({
         path: `reports/screenshots/public-${width}.png`,
         fullPage: true,
+      });
+      await page.goto(report.url + "/?run=sympy__sympy-22714#workbench");
+      await expect(page.locator(".result-status")).toHaveText(
+        "Regression found",
+      );
+      await page
+        .getByRole("button", { name: "Assistant revision", exact: true })
+        .click();
+      await expect(page.locator(".revision-summary")).toContainText(
+        "26 extra checks",
+      );
+      await expect(page.locator(".phase-summary")).toContainText(
+        "does not change the frozen model score",
+      );
+      expect(errors).toEqual([]);
+      await expect(page).toHaveURL(/revision=assistant/);
+      await page.reload();
+      await expect(page.locator(".result-status")).toHaveText(
+        "Assistant revision",
+      );
+      report.checks.push({
+        test: "Separate geometry revision",
+        width,
+        passed: true,
       });
       report.widths.push(width);
       await context.close();

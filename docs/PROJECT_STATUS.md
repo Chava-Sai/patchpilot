@@ -19,8 +19,8 @@ The controlled App engineering milestone is implemented and deployed. The broade
 | Traces | OTLP JSON export received by local Jaeger with five linked spans |
 | Deployment | Free Vercel frontend/receiver; supervised macOS login worker |
 | Source and CI | Public source, credential scan, pinned CI actions and verified hosted workflow |
-| Timing | Fresh issue:52.393s from issue creation to terminal, including delivery/queue;16.264s repair execution |
-| Research artifacts | Frozen four-issue selection, model digest/configuration, official evaluator, baseline/positive controls, retained failures and literature context |
+| Timing | 52.393 s from issue creation to completion, including delivery and queue time. Repair execution took 16.264 s. |
+| Research artifacts | Five frozen cohorts covering 18 issues, model digest/configuration, official evaluator, baseline/positive controls, retained failures and literature context |
 | Review preparation | Owner review sheet and separate AI technical review; no fabricated human judgments |
 
 ## What remains a real limitation
@@ -28,7 +28,7 @@ The controlled App engineering milestone is implemented and deployed. The broade
 1. Earlier frozen cohorts produced 0/4 and 0/2 usable patches. V3 now produces four candidates and resolves 1/4 real issues; one failed candidate introduces regressions. The successful pytest patch preserves 114 designated existing tests. The refined policy resolves 2/4 in the separate issue-disjoint V4 cohort, with no detected introduced failures in its designated existing tests. V5 records 1/4 with 3/4 original reference controls fully passing; a separate dependency diagnostic restores the failed reference control without repairing the unchanged model candidate. All 18 attempts remain recorded. Extra contracts reject the original geometry proposal; the assistant-authored revision passes the official checks plus 26 added coordinate checks and does not count as another frozen model success. Small public cohorts do not establish dependable general repair or causally identify a model/policy improvement.
 2. Historical Requests tests exhibit certificate/environment failures even for reference fixes. Evaluator controls must be healthy before a comparative accuracy claim. See the report's control outcomes. The V5 namespace dependency issue is diagnosed separately; original frozen grades are never replaced.
 3. Human acceptance is unmeasured. The owner delegated decisions to the assistant; an assistant review is not a human study. There are zero human-reviewed patches.
-4. Local inference API spend is$0. Hardware and electricity attribution are unknown; resource proxies are recorded, not called total cost.
+4. Local inference API spend is $0. Hardware and electricity attribution are unknown; resource proxies are recorded, not called total cost.
 5. The login worker requires an awake connected Mac. Vercel does not run Ollama or Kubernetes. No always-on cloud host or paid service was provisioned.
 6. Production execution remains a controlled single-module contract. General hostile repositories, public multi-user compute and arbitrary installation scope remain disabled.
 
@@ -41,3 +41,8 @@ React/TypeScript:frontend/src. Python pipeline/App/operations:patchpilot. Produc
 ## Hardening verified on 12 December
 
 75 Python tests and hosted CI pass for strict output completion, review gates, bounded source loading/context, cross-file evidence, atomic model-request journals, canonical-data audits and candidate seals. Extra contracts run in network-disabled resource-limited containers. They find a regression missed by the official suite, reinforcing the need for broader verification and independent review.
+
+
+## Workbench release
+
+The [repair inspector](https://patchpilot-chava-sai.vercel.app/) presents the twelve generated proposals, their exact source changes and designated tests. Six earlier attempts produced no usable edit. The [container checks](../reports/controlled-model-checks/README.md) exercise the stricter model response validation on three known examples. They leave all frozen research results unchanged. See the [verification record](../reports/WORKBENCH_RELEASE.md).

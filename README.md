@@ -8,7 +8,9 @@ A local AI software repair workbench: reproduce an issue, generate a patch, veri
 
 **Status: deployed controlled-sample prototype.** [Live evidence site](https://patchpilot-chava-sai.vercel.app/) and a private installed GitHub App. Vercel receives signed issues; an outbound worker on the owner’s Mac runs Ollama and Kubernetes. General-purpose repository repair remains out of scope. See [deployment and operation](docs/DEPLOYMENT.md) and [self-hosting onboarding](docs/ONBOARDING.md).
 
-The compact review interface puts issue context beside source and verification, with layered graphite surfaces and cobalt controls. [Completion audit](https://patchpilot-chava-sai.vercel.app/project-status.html) · [Project explanation](https://patchpilot-chava-sai.vercel.app/project-guide.html) · [Testing guide](https://patchpilot-chava-sai.vercel.app/testing-guide.html). The earlier Figma capture is a previous visual iteration; current source and DESIGN.md define the shipped UI.
+Start with the [pytest docstring fix](https://patchpilot-chava-sai.vercel.app/?run=pytest-dev__pytest-11143#workbench), then compare [a SymPy proposal that passed its benchmark](https://patchpilot-chava-sai.vercel.app/?run=sympy__sympy-22714#workbench) with [the separate correction](https://patchpilot-chava-sai.vercel.app/?run=sympy__sympy-22714&revision=assistant#workbench). An extra check caught a regression in the original. The public workbench offers 12 graded proposals and three practice repairs. All five study cohorts, including six earlier attempts without usable patches, are in the [research report](https://patchpilot-chava-sai.vercel.app/research-report.html).
+
+[Project status](https://patchpilot-chava-sai.vercel.app/project-status.html) · [How it works](https://patchpilot-chava-sai.vercel.app/project-guide.html) · [Testing guide](https://patchpilot-chava-sai.vercel.app/testing-guide.html) · [Latest container runs](reports/controlled-model-checks/README.md)
 
 ## Try it
 
@@ -90,7 +92,7 @@ The pilot refuses to overwrite an existing result directory. Browser tests use a
 ## Learn and extend
 
 - [Current completion audit](docs/PROJECT_STATUS.md)
-- [Latest UI verification](reports/GRAPHITE_REVIEW.md)
+- [Latest UI verification](reports/WORKBENCH_RELEASE.md)
 - [Live deployment and operation](docs/DEPLOYMENT.md)
 - [Setup and restart](docs/SETUP.md)
 - [Concepts, architecture, and next milestones](docs/PROJECT_GUIDE.md)
@@ -102,7 +104,7 @@ The pilot refuses to overwrite an existing result directory. Browser tests use a
 
 For frontend development, run `npm run dev` alongside the Python server. Vite proxies private API calls to localhost:8765. `/?preview` shows the recorded public experience locally. To package a production update: `npm run build`, then `python3 scripts/prepare_public.py`. Deploy only `deploy/vercel`, which contains compiled public assets and the signed webhook receiver.
 
-Application code is MIT licensed. Upstream source excerpts retain their notices under each study’s upstream-licenses directory. Instrument Sans retains its OFL license in `frontend/public/fonts/`. The abandoned photograph and prior visual iterations are archived under `.impeccable/archive/`. No paid design library is required.
+Application code is MIT licensed. Upstream source excerpts retain their notices under each study’s upstream-licenses directory. Instrument Sans and Instrument Serif retain their OFL licenses in `frontend/public/fonts/`. The abandoned photograph and prior visual iterations are archived under `.impeccable/archive/`. No paid design library is required.
 
 ## Operational and research evidence
 

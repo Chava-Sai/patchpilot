@@ -10,7 +10,7 @@ import unittest
 from unittest.mock import patch
 from patchpilot import server, github
 from patchpilot.cases import CASES
-from patchpilot.core import generate
+from patchpilot.core import candidate_source, generate
 from patchpilot.execution import checked_result
 
 
@@ -48,14 +48,38 @@ class QueueTests(unittest.TestCase):
 class ModelTests(unittest.TestCase):
     def test_prompt_excludes_reference_fix_and_evaluation(self):
         case = {**CASES['mean-empty'], 'fixed':'REFERENCE_SECRET', 'reproduction':'TEST_SECRET', 'regressions':['REGRESSION_SECRET']}
-        response = {'message':{'content':json.dumps({'source':'def mean(values):\n    return 1'})},'eval_count':8,'prompt_eval_count':20}
+        response = {'done':True,'done_reason':'stop','message':{'content':json.dumps({'source':'def mean(values):\n    return 1'})},'eval_count':8,'prompt_eval_count':20}
         with patch('patchpilot.core.urllib.request.urlopen', side_effect=[io.BytesIO(json.dumps({'models':[{'name':'local','digest':'abc'}]}).encode()), io.BytesIO(json.dumps(response).encode())]) as fetch:
             source, tokens = generate(case, 'local')
         prompt = fetch.call_args_list[1].args[0].data.decode()
+        from patchpilot.source_policy import ALLOWED_BUILTINS, ALLOWED_METHODS
+        instruction = json.loads(prompt)['messages'][0]['content']
+        for operation in ALLOWED_BUILTINS + ALLOWED_METHODS:
+            self.assertIn(operation, instruction)
+        schema = json.loads(prompt)['format']
+        self.assertEqual(schema['required'], ['source'])
+        self.assertFalse(schema['additionalProperties'])
         for secret in ['REFERENCE_SECRET','TEST_SECRET','REGRESSION_SECRET']:
             self.assertNotIn(secret, prompt)
         self.assertEqual(tokens['model_digest'], 'abc')
         self.assertTrue(source.endswith('\n'))
+
+    def test_incomplete_response_with_parseable_source_is_rejected(self):
+        case = CASES['mean-empty']
+        content = json.dumps({'source': case['fixed']})
+        for done, reason in [(False, 'stop'), (True, 'length'), (True, None), (None, 'stop')]:
+            with self.subTest(done=done, reason=reason), self.assertRaisesRegex(ValueError, 'Partial edits'):
+                candidate_source({'done': done, 'done_reason': reason, 'message': {'content': content}}, case['source'])
+
+    def test_ambiguous_or_incompatible_source_is_withheld(self):
+        case = CASES['mean-empty']
+        fixed = json.dumps(case['fixed'])
+        for content in ['{"source":'+fixed+',"source":'+fixed+'}', '[]', '{"source":null}',
+                        json.dumps({'source': case['fixed'], 'other': 'untrusted'}),
+                        json.dumps({'source': CASES['chunk-tail']['fixed']}),
+                        json.dumps({'source': 'import math'}), json.dumps({'source': ' '})]:
+            with self.subTest(content=content), self.assertRaises(ValueError):
+                candidate_source({'done': True, 'done_reason': 'stop', 'message': {'content': content}}, case['source'])
 
     def test_remote_model_fails_before_generation(self):
         with patch('patchpilot.core.urllib.request.urlopen', return_value=io.BytesIO(json.dumps({'models':[{'name':'remote','remote_host':'example.com'}]}).encode())) as fetch:

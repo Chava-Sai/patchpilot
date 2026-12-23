@@ -1,10 +1,14 @@
-<p class="lead">A GitHub issue becomes a tested patch proposal. A person keeps the merge decision.</p>
+<p class="lead">PatchPilot reproduces a GitHub issue, proposes a change and tests it. You decide what to merge.</p>
+<p>Start with <a href="/?run=pytest-dev__pytest-11143#workbench">the pytest docstring bug</a>. A source file starts with a number. The original code treats it as text and crashes. The patch adds a two-line check. Open <strong>Test evidence</strong> to compare the original failure with the passing results.</p>
+<h2>Two ways to use PatchPilot</h2>
+<p>The public workbench replays saved repairs. Twelve records show the model’s actual proposals from studies V3 through V5, including failures. Three practice examples show the simpler local workflow. The first six research attempts never produced a usable edit and remain in the <a href="/research-report.html">research report</a>.</p>
+<p>The private App works on a selected sample repository. It runs the steps below. The research studies use a separate Docker evaluator with archived public issues.</p>
 <h2>The repair path</h2>
 <ol>
 <li>
 <strong>Receive and validate.</strong> GitHub sends an issue webhook to Vercel. The receiver checks its signature, installation, repository and issue author. Eligible issues receive a queue label.</li>
 <li>
-<strong>Pin the starting point.</strong> The worker reads the controlled sample module at a fixed GitHub commit. A repeated issue is not silently executed twice.</li>
+<strong>Pin the starting point.</strong> The worker reads the controlled sample module at a fixed GitHub commit. The queue tracks repeated deliveries of the same issue.</li>
 <li>
 <strong>Reproduce the bug.</strong> The original must fail the reproduction check and pass the regression baseline. An infrastructure crash does not count as reproducing the issue.</li>
 <li>
@@ -27,7 +31,7 @@
 <tbody>
 <tr>
 <td>React interface</td>
-<td>Vercel serves this public recorded demonstration; the local server adds private repair controls.</td>
+<td>Vercel serves the recordings. The local server adds private repair controls.</td>
 </tr>
 <tr>
 <td>Webhook receiver</td>
@@ -48,8 +52,8 @@
 </tbody>
 </table>
 <h2>Supported scope</h2>
-<p>Three educational Python contracts and the private calculator sample adapter. This is not a general agent for arbitrary repositories or hostile code. Finite tests support a proposal; they do not prove correctness.</p>
+<p>Three educational Python contracts and the private calculator sample adapter. The App does not accept arbitrary repositories or hostile code. Tests cover selected behaviors and can miss regressions.</p>
 <h2>Technology</h2>
-<p>React, TypeScript, Vite, Motion, Radix Dialog and Lucide; a Python standard-library backend; Ollama; Docker; Kubernetes; GitHub App authentication; Vercel; Playwright and Axe.</p>
+<p>The React interface uses TypeScript, Vite, Motion, Radix Dialog and Lucide. A Python worker connects to GitHub, Ollama and the container runtime. Playwright and Axe check the review interface.</p>
 <p>
 <a href="/project-status.html">See the completion audit</a> or <a href="/testing-guide.html">prepare a test case</a>.</p>

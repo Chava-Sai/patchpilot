@@ -1,0 +1,405 @@
+{
+  "status": "open",
+  "rounds": 3,
+  "open": [
+    {
+      "check": "hero-fill",
+      "where": "section#workbench \"Recorded repairs\"",
+      "msg": "the next section shows on the first screen: it starts at 397px on a 900px screen (the hero ends at 397px)",
+      "widths": [
+        1440,
+        390
+      ]
+    },
+    {
+      "check": "overlap-text",
+      "where": "h2#method-title \"How a repair works\"",
+      "msg": "lies over the text \"A unit conversion changes dimensions\" (span > b) (and 2 more like it: \"Ask a local model for a \", \"PatchPilot Project guide\")",
+      "widths": [
+        1440
+      ]
+    },
+    {
+      "check": "overlap-text",
+      "where": "article.pipeline-note > ol.pipeline-flow > li:nth-of-type(1) > span \"Reproduce the issue on a fixed commit.\"",
+      "msg": "lies over the text \"sympy · V3 · 24102\" (span > small) (and 1 more like it: \"Testing guide\")",
+      "widths": [
+        1440
+      ]
+    },
+    {
+      "check": "text-only",
+      "where": "section#method \"How a repair works\"",
+      "msg": "the closing section is only text: no picture, icon, mock or effect in it (2 sections like it at this width)",
+      "widths": [
+        1440
+      ]
+    },
+    {
+      "check": "cta",
+      "where": "section#method \"How a repair works\"",
+      "msg": "the last section before the footer ends with no button",
+      "widths": [
+        1440,
+        390
+      ]
+    },
+    {
+      "check": "copy-headings",
+      "where": "h2#method-title \"How a repair works\"",
+      "msg": "\"How a repair works\" names no product, part, place or section (2 headings like it; at most one brand line per page) (and 1 more like it: \"Frozen issue results\")",
+      "widths": [
+        1440
+      ]
+    },
+    {
+      "check": "heading-scale",
+      "where": "div.repair-canvas > div.repair-heading > div.title-line > h2 \"A number mistaken for a docstring\"",
+      "msg": "h2 headings in 2 sizes, 20px (\"Recorded repairs\") to 28.8px (x1.44)",
+      "widths": [
+        1440
+      ]
+    },
+    {
+      "check": "moment-none",
+      "where": "(the page)",
+      "msg": "a software page (--type) deals no moment: every kind carries one, two on a long page (moments.md)",
+      "widths": [
+        1440
+      ]
+    },
+    {
+      "check": "hero-screen",
+      "where": "main#main > section.intro \"From issue to patch.PatchPilot drafts an\"",
+      "msg": "the hero ends at 397px on a 900px screen, 503px above the fold: it ends at the fold, 1px either way (SR-1)",
+      "widths": [
+        1440
+      ]
+    },
+    {
+      "check": "hero-screen",
+      "where": "section#workbench \"Recorded repairsSWE-bench Lite 12A numbe\"",
+      "msg": "503px of the next section shows on the first screen (from 397px on a 900px screen): nothing below the hero shows at load (SR-1)",
+      "widths": [
+        1440
+      ]
+    },
+    {
+      "check": "section-height",
+      "where": "div#root > footer.site-footer \"PatchPilotProject guideProject statusRes\"",
+      "msg": "the section is 93px tall (0.1 screens), 807px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+      "widths": [
+        1440
+      ]
+    },
+    {
+      "check": "section-height",
+      "where": "section#method \"How a repair worksThe GitHub App watches\"",
+      "msg": "the section is 520px tall (0.6 screens), 380px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+      "widths": [
+        1440
+      ]
+    },
+    {
+      "check": "section-height",
+      "where": "section#workbench \"Recorded repairsSWE-bench Lite 12A numbe\"",
+      "msg": "the section is 782px tall (0.9 screens), 118px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+      "widths": [
+        1440
+      ]
+    },
+    {
+      "check": "one-section",
+      "where": "h1#intro-title \"From issue to patch.\"",
+      "msg": "the screen at scroll 0px (stride 0) shows 328px of section 1 and the heading of section 1 whole and the content of 2 sections, over 24px each beside section 2: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+      "widths": [
+        1440
+      ]
+    },
+    {
+      "check": "one-heading",
+      "where": "div.repair-canvas > div.repair-heading > div.title-line > h2 \"A number mistaken for a docstring\"",
+      "msg": "the section holds 2 h2 headings: one per section, first in its .wrap (SR-5)",
+      "widths": [
+        1440
+      ]
+    },
+    {
+      "check": "one-heading",
+      "where": "article#research > h2 \"Frozen issue results\"",
+      "msg": "the section holds 2 h2 headings: one per section, first in its .wrap (SR-5)",
+      "widths": [
+        1440
+      ]
+    },
+    {
+      "check": "one-heading",
+      "where": "h2#method-title \"How a repair works\"",
+      "msg": "headings of two sections show whole on one screen at 1 of 18 scroll positions (5.6%; at scroll 400px), here with \"Recorded repairs\": at most 3% on a desktop (SR-5)",
+      "widths": [
+        1440
+      ]
+    },
+    {
+      "check": "container-edges",
+      "where": "main#main > section.intro > img.panorama",
+      "msg": "a child of section 1 beside its .wrap is no valid background layer: does not span the screen from 0 to 1440px; runs outside the section box; z-index -1, not 0 (SR-6)",
+      "widths": [
+        1440
+      ]
+    },
+    {
+      "check": "container-edges",
+      "where": "main#main > section.intro > div.wrap \"From issue to patch.PatchPilot drafts an\"",
+      "msg": "the .wrap has z-index auto beside a layer: 1 or more (and 3 more like it: \"From issue to patch.Patc\", \"Recorded repairsSWE-benc\", \"How a repair worksThe Gi\") (SR-6)",
+      "widths": [
+        1440
+      ]
+    },
+    {
+      "check": "container-edges",
+      "where": "article#research > h2 \"Frozen issue results\"",
+      "msg": "the h2 starts 664px right of the container's left: every h1 and h2 starts on it, 2px either way (SR-6)",
+      "widths": [
+        1440
+      ]
+    },
+    {
+      "check": "container-edges",
+      "where": "div.repair-canvas > div.phase-summary > div > p \"No code has been merged.\"",
+      "msg": "1 text block starts on a left line at x 465, 386px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (SR-6)",
+      "widths": [
+        1440
+      ]
+    },
+    {
+      "check": "container-edges",
+      "where": "div.listing > pre > span.code-line.context:nth-of-type(1) > span.line-number \"743\"",
+      "msg": "8 text blocks start on a left line at x 450, 370px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also \"744\", \"745\", \"746\") (and 4 more like it: x 440, \"A number mistaken for a \", x 111) (SR-6)",
+      "widths": [
+        1440
+      ]
+    },
+    {
+      "check": "row-lines",
+      "where": "div#panel-code > div.listing > pre > span.code-line.context:nth-of-type(1) \"743\"",
+      "msg": "a row of 3 items: its last item ends at 1346px, its column's right line at 1360px (2px either way) (SR-7)",
+      "widths": [
+        1440
+      ]
+    },
+    {
+      "check": "row-lines",
+      "where": "div#panel-code > div.listing > pre > span.code-line.context:nth-of-type(2) \"744 @staticmethod\"",
+      "msg": "a row of 3 items: its last item ends at 1346px, its column's right line at 1360px (2px either way) (SR-7)",
+      "widths": [
+        1440
+      ]
+    },
+    {
+      "check": "row-lines",
+      "where": "div#panel-code > div.listing > pre > span.code-line.context:nth-of-type(3) \"745 def is_rewrite_disabled(docstring: s\"",
+      "msg": "a row of 3 items: its last item ends at 1346px, its column's right line at 1360px (2px either way) (and 5 more like it: \"746+Added line: if not i\", \"747+Added line: return F\", \"748 return \"PYTEST_DONT_\") (SR-7)",
+      "widths": [
+        1440
+      ]
+    },
+    {
+      "check": "row-lines",
+      "where": "main#main > section.intro > img.panorama",
+      "msg": "the <img> ends at 1440px, past the container's right line at 1361px (SR-7)",
+      "widths": [
+        1440
+      ]
+    },
+    {
+      "check": "split-pair",
+      "where": "section#workbench > div.workbench.app-frame \"Recorded repairsSWE-bench Lite 12A numbe\"",
+      "msg": "the two columns of the split start 23px apart at the top (centred on each other): a split's columns are top-aligned, 8px either way (SR-8)",
+      "widths": [
+        1440
+      ]
+    },
+    {
+      "check": "no-visual",
+      "where": "section#method \"How a repair works\"",
+      "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+      "widths": [
+        390
+      ]
+    },
+    {
+      "check": "heading-scale",
+      "where": "h2#method-title \"How a repair works\"",
+      "msg": "h2 headings in 3 sizes, 16px (\"Recorded repairs\") to 26px (x1.63)",
+      "widths": [
+        390
+      ]
+    },
+    {
+      "check": "edge-left",
+      "where": "#workbench h2 \"Recorded repairs\"",
+      "msg": "starts at x 102.2; the lines are 79.2 and the column starts",
+      "widths": [
+        1440
+      ]
+    },
+    {
+      "check": "edge-left",
+      "where": "#workbench h3 \"SWE-bench Lite 12\"",
+      "msg": "starts at x 90.2; the lines are 79.2 and the column starts",
+      "widths": [
+        1440
+      ]
+    },
+    {
+      "check": "edge-left",
+      "where": "#workbench h3 \"Practice 3\"",
+      "msg": "starts at x 90.2; the lines are 79.2 and the column starts",
+      "widths": [
+        1440
+      ]
+    },
+    {
+      "check": "edge-left",
+      "where": "#workbench h2 \"A number mistaken for a docstrin\"",
+      "msg": "starts at x 440.3; the lines are 79.2 and the column starts",
+      "widths": [
+        1440
+      ]
+    },
+    {
+      "check": "edge-left",
+      "where": "#workbench p.issue-description \"When a Python file starts with a\"",
+      "msg": "starts at x 440.3; the lines are 79.2 and the column starts",
+      "widths": [
+        1440
+      ]
+    },
+    {
+      "check": "edge-left",
+      "where": "#workbench p \"No code has been merged.\"",
+      "msg": "starts at x 465.3; the lines are 79.2 and the column starts",
+      "widths": [
+        1440,
+        390
+      ]
+    },
+    {
+      "check": "edge-left",
+      "where": "#method h2 \"Frozen issue results\"",
+      "msg": "starts at x 743.2; the lines are 79.2 and the column starts",
+      "widths": [
+        1440
+      ]
+    },
+    {
+      "check": "edge-left",
+      "where": "#method p \"Five studies cover 18 different \"",
+      "msg": "starts at x 743.2; the lines are 79.2 and the column starts",
+      "widths": [
+        1440
+      ]
+    },
+    {
+      "check": "edge-left",
+      "where": "#method dl \"Latest study1 of 4 resolvedNew f\"",
+      "msg": "starts at x 743.2; the lines are 79.2 and the column starts",
+      "widths": [
+        1440
+      ]
+    },
+    {
+      "check": "edge-left",
+      "where": "#method p.results-limit \"One reference control failed. Th\"",
+      "msg": "starts at x 743.2; the lines are 79.2 and the column starts",
+      "widths": [
+        1440
+      ]
+    },
+    {
+      "check": "edge-right",
+      "where": "footer.site-footer a.wordmark \"PatchPilot\"",
+      "msg": "ends at x 231.2; the right line is 1360.8",
+      "widths": [
+        1440,
+        390
+      ]
+    },
+    {
+      "check": "edge-left",
+      "where": "footer.site-footer div \"Project guideProject statusResea\"",
+      "msg": "starts at x 830.9; the lines are 79.2 and the column starts",
+      "widths": [
+        1440
+      ]
+    },
+    {
+      "check": "lines",
+      "where": "page",
+      "msg": "headings and leads start on 4 lines (x 79.2, 102.2, 440.3, 743.2); the page has 79.2 and one split line",
+      "widths": [
+        1440
+      ]
+    },
+    {
+      "check": "screen-short",
+      "where": "section.intro section.intro \"From issue to patch.PatchPilot d\"",
+      "msg": "328px tall; one screen under the nav is 900px",
+      "widths": [
+        1440,
+        390
+      ]
+    },
+    {
+      "check": "neighbour",
+      "where": "section.intro section.intro \"From issue to patch.PatchPilot d\"",
+      "msg": "framed, 55px of #workbench section.review-section.wrap \"Recorded repairsSWE-bench Lite 1\" shows",
+      "widths": [
+        1440,
+        390
+      ]
+    },
+    {
+      "check": "hero-fold",
+      "where": "section.intro section.intro \"From issue to patch.PatchPilot d\"",
+      "msg": "starts at y 69, not under the nav",
+      "widths": [
+        1440,
+        390
+      ]
+    },
+    {
+      "check": "hero-fold",
+      "where": "#workbench section.review-section.wrap \"Recorded repairsSWE-bench Lite 1\"",
+      "msg": "shows on the first screen from y 446",
+      "widths": [
+        1440,
+        390
+      ]
+    }
+  ],
+  "inherited_waivers": [
+    {
+      "check": "text-only",
+      "where": "section#workbench \"Recorded repairs\"",
+      "widths": [
+        1440
+      ]
+    },
+    {
+      "check": "one-section",
+      "where": "section#workbench \"Recorded repairsSWE-bench Lite 12A numbe\"",
+      "widths": [
+        1440
+      ]
+    },
+    {
+      "check": "container-edges",
+      "where": "div#root \"Skip to contentPatchPilotWorkbenchResear\"",
+      "widths": [
+        1440
+      ]
+    }
+  ]
+}

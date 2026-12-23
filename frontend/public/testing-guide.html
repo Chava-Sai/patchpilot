@@ -1,15 +1,31 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Test PatchPilot — PatchPilot project documentation."><title>Test PatchPilot — PatchPilot</title><link rel="stylesheet" href="/project-docs.css"><link rel="icon" href="/favicon.svg"></head><body><header><a href="/">PatchPilot</a><a href="/#workbench">Inspect a repair</a></header><main><h1>Test PatchPilot</h1><p class="lead">You can test the public review experience now. Real repair submissions use the private local workspace.</p>
-<h2>Public review tests</h2>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Test PatchPilot — PatchPilot project documentation.">
+<title>Test PatchPilot — PatchPilot</title>
+<link rel="stylesheet" href="/project-docs.css"><link rel="icon" href="/favicon.svg">
+</head><body>
+<header id="top"><div class="bar">
+<a class="brand" href="/"><img src="/favicon.svg" width="32" height="27" alt="">PatchPilot</a>
+<a href="/#workbench">Inspect a repair →</a>
+</div></header>
+<main><h1>Test <em>PatchPilot</em></h1>
+<div class="content">
+<nav aria-label="Page sections">
+<div class="index"><strong>On this page</strong><a href="#public-review-tests">Public review tests</a><a href="#private-local-tests">Private local tests</a><a href="#send-a-useful-test-case">Send a useful test case</a><a href="#what-a-passing-test-means">What a passing test means</a></div>
+<details><summary>On this page</summary><a href="#public-review-tests">Public review tests</a><a href="#private-local-tests">Private local tests</a><a href="#send-a-useful-test-case">Send a useful test case</a><a href="#what-a-passing-test-means">What a passing test means</a></details>
+</nav>
+<article><p class="lead">You can test the public review experience now. Real repair submissions use the private local workspace.</p>
+<h2 id="public-review-tests">Public review tests</h2>
 <ol>
-<li>Open <a href="/#workbench">the workbench</a> and choose each saved repair. The title, source, timings and test output should belong to that issue.</li>
-<li>Switch between Diff and Split. Read the original and proposed code at phone and desktop widths.</li>
-<li>Open Test evidence. The original reproduction should show an expected failure; candidate reproduction and regression checks should pass for these three saved results.</li>
-<li>Inspect Trace, then download the JSON and compare its run ID, source and test output with the screen.</li>
-<li>Play, pause, resume and reset the recorded repair. Replay must never start a new repair or alter saved evidence.</li>
-<li>Open issue search with Command-K or Control-K, search an issue, choose it with the keyboard and close the menu with Escape.</li>
-<li>Try keyboard-only navigation, 200% browser zoom, a 320px viewport, reduced motion and touch. Every control should remain available without page-wide sideways scrolling.</li>
+<li>Open <a href="/?run=pytest-dev__pytest-11143#workbench">the docstring repair</a>. Switch between Diff and Split. The patch adds a type check. All 114 previously passing tests should still pass.</li>
+<li>Open <a href="/?run=sympy__sympy-22714#workbench">the geometry repair</a>. Run details shows an official pass. Open Test evidence and expand Additional checks to see why the patch still needs changes. In Code change, compare Model patch with Assistant revision. The separate revision passed 26 extra checks.</li>
+<li>Open <a href="/?run=sympy__sympy-24102#workbench">the parser repair</a>. The page should flag missing regression coverage. A missing test set cannot establish that no existing behavior broke.</li>
+<li>Use Command-K or Control-K to find a practice example such as <strong>chunk-tail</strong>. Inspect Trace, then download the JSON. Check that the selected issue, source and results match.</li>
+<li>Play, pause, resume and reset a recorded repair. Replay should never start a new job or change any code. Copy its link and open it in another tab. The same repair should appear.</li>
+<li>Try the arrow keys on evidence tabs, Escape in the search box, 200% zoom, a 320px viewport, reduced motion and touch. You should be able to reach every control without scrolling the entire page sideways.</li>
 </ol>
-<h2>Private local tests</h2>
+<h2 id="private-local-tests">Private local tests</h2>
 <p>Start the local services following the repository setup guide and open http://127.0.0.1:8765/ on the owner's Mac. That address is a private local workspace, not a link for remote visitors.</p>
 <ul>
 <li>New repair → correct scripted demo: checks pass and review actions become available.</li>
@@ -19,10 +35,13 @@
 <li>Local AI repair: the model and container runtime must be running. Genuine model attempts may have different outcomes.</li>
 <li>GitHub sample issue: only the configured repository and controlled Python contract are supported. Draft creation is an external action; inspect the patch and base first.</li>
 </ul>
-<h2>Send a useful test case</h2>
+<h2 id="send-a-useful-test-case">Send a useful test case</h2>
 <p>For each case, provide the issue, supported source or sample issue number, expected behavior, reproduction steps/input, existing behavior that must continue to work, and any runtime limit. Keep secrets, credentials and private customer data out of cases. Tell us whether it tests the interface, repair correctness, regression handling or isolation.</p>
-<h2>What a passing test means</h2>
+<h2 id="what-a-passing-test-means">What a passing test means</h2>
 <p>It means the observed result matched that test. It does not establish general correctness, arbitrary-repository support or a research accuracy score. Keep failures and unexpected infrastructure errors in the report.</p>
 <p>
 <a href="/project-status.html">Read the completion audit</a> for work that remains before the original research deliverable is complete.</p>
-</main><footer><a href="/">Return to PatchPilot</a></footer></body></html>
+</article>
+</div></main>
+<footer><div class="bar"><a href="/project-guide.html">How PatchPilot works</a><a href="/project-status.html">Project status</a><a href="/research-report.html">Frozen issue studies</a><a href="#top">Back to top ↑</a></div></footer>
+</body></html>

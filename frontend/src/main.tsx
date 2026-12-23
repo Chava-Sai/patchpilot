@@ -12,11 +12,12 @@ import {
   Pause,
   RotateCcw,
   Check,
-  CheckCheck,
-  ChevronDown,
   ChevronRight,
-  Code2,
-  Copy,
+  ChevronDown,
+  CircleCheck,
+  CircleX,
+  CodeXml,
+  Activity,
   Download,
   ExternalLink,
   FileCode2,
@@ -30,23 +31,41 @@ import {
   Timer,
   X,
   Plus,
-  Minus,
   ArrowUpRight,
-  Command,
   LoaderCircle,
+  Cpu,
+  ListFilter,
+  LockKeyhole,
+  FlaskConical,
+  Link2,
 } from "lucide-react";
+import { Patch, LayoutSwitch } from "./patch";
+import {
+  PhaseNote,
+  Results,
+  Tests,
+  Trace,
+  repoURL,
+  runLabel,
+} from "./evidence";
+
 import type { State, Run, Runtime, Case } from "./types";
 import "./style.css";
 const local =
   location.hostname === "127.0.0.1" || location.hostname === "localhost";
+const queryParams = new URLSearchParams(location.search);
 const publicMode =
-  !local || new URLSearchParams(location.search).has("preview");
+  !local || queryParams.has("preview") || queryParams.has("run");
+
+function publicRecordingURL(id: string, revision = false) {
+  const url = new URL(location.pathname, location.origin);
+  if (local) url.searchParams.set("preview", "");
+  url.searchParams.set("run", id);
+  if (revision) url.searchParams.set("revision", "assistant");
+  url.hash = "workbench";
+  return url;
+}
 const phaseNames = ["Reproduce", "Generate", "Verify", "Review"];
-const titles: Record<string, string> = {
-  "mean-empty": "The empty average",
-  "slug-whitespace": "The whitespace trap",
-  "chunk-tail": "The missing last chunk",
-};
 const statuses: Record<string, string> = {
   queued: "Queued",
   running: "Repairing",
@@ -59,21 +78,6 @@ const statuses: Record<string, string> = {
   cancelled: "Cancelled",
   integration_error: "Delivery stopped",
 };
-function original(run: Run) {
-  return (
-    run.patch
-      .split("\n")
-      .filter(
-        (l) =>
-          !l.startsWith("---") &&
-          !l.startsWith("+++") &&
-          !l.startsWith("@@") &&
-          (l.startsWith(" ") || l.startsWith("-")),
-      )
-      .map((l) => l.slice(1))
-      .join("\n") || "Select a repair to inspect its source."
-  );
-}
 function download(run: Run) {
   const url = URL.createObjectURL(
     new Blob([JSON.stringify(run, null, 2)], { type: "application/json" }),
@@ -85,22 +89,7 @@ function download(run: Run) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 function Mark() {
-  return (
-    <svg
-      width="28"
-      height="28"
-      viewBox="0 0 32 32"
-      fill="none"
-      aria-hidden="true"
-    >
-      <path
-        d="M7 27V5h10a8 8 0 0 1 0 16h-5"
-        stroke="currentColor"
-        strokeWidth="3.3"
-      />
-      <path d="m13 10 6 6-6 6" stroke="currentColor" strokeWidth="3.3" />
-    </svg>
-  );
+  return <img src="/favicon.svg" width="34" height="34" alt="" />;
 }
 function Button({
   children,
@@ -114,121 +103,6 @@ function Button({
     >
       {children}
     </button>
-  );
-}
-function Syntax({ line }: { line: string }) {
-  return (
-    <>
-      {line
-        .split(
-          /('(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*"|\b(?:def|return|if|not|raise|for|in|else|True|False|None)\b|\b\d+\b|#.*$)/g,
-        )
-        .map((part, i) => (
-          <span
-            key={i}
-            className={
-              /^['"]/.test(part)
-                ? "token-string"
-                : /^(def|return|if|not|raise|for|in|else)$/.test(part)
-                  ? "token-keyword"
-                  : /^\d+$/.test(part)
-                    ? "token-number"
-                    : part.startsWith("#")
-                      ? "token-comment"
-                      : ""
-            }
-          >
-            {part}
-          </span>
-        ))}
-    </>
-  );
-}
-function Source({
-  source,
-  label,
-  changed = false,
-}: {
-  source: string;
-  label: string;
-  changed?: boolean;
-}) {
-  return (
-    <div className={"source " + (changed ? "source-candidate" : "")}>
-      <div className="source-label">
-        <span className="source-dot" />
-        {label}
-        <span className="source-language">Python</span>
-      </div>
-      <pre
-        tabIndex={0}
-        aria-label={label === "Original source" ? label : label + " source"}
-      >
-        {source
-          .trimEnd()
-          .split("\n")
-          .map((line, i) => (
-            <div className="code-line" key={i}>
-              <span className="line-number" aria-hidden="true">
-                {i + 1}
-              </span>
-              <code>
-                <Syntax line={line} />
-              </code>
-            </div>
-          ))}
-      </pre>
-    </div>
-  );
-}
-function Diff({ patch }: { patch: string }) {
-  return (
-    <div className="diff-source">
-      <div className="source-label">
-        <GitBranch size={14} />
-        Proposed change<span className="source-language">Unified diff</span>
-      </div>
-      <pre tabIndex={0} aria-label="Proposed source diff">
-        {patch
-          .split("\n")
-          .filter((l) => !l.startsWith("---") && !l.startsWith("+++"))
-          .map((line, i) => (
-            <div
-              key={i}
-              className={
-                "code-line " +
-                (line.startsWith("+")
-                  ? "added"
-                  : line.startsWith("-")
-                    ? "removed"
-                    : line.startsWith("@@")
-                      ? "hunk"
-                      : "")
-              }
-            >
-              <span className="diff-sign" aria-hidden="true">
-                {line.startsWith("+") ? (
-                  <Plus size={12} />
-                ) : line.startsWith("-") ? (
-                  <Minus size={12} />
-                ) : null}
-              </span>
-              {(line.startsWith("+") || line.startsWith("-")) && (
-                <span className="sr-only">
-                  {line.startsWith("+") ? "Added line: " : "Removed line: "}
-                </span>
-              )}
-              <code>
-                {line.startsWith("@@") ? (
-                  line
-                ) : (
-                  <Syntax line={/^[+\- ]/.test(line) ? line.slice(1) : line} />
-                )}
-              </code>
-            </div>
-          ))}
-      </pre>
-    </div>
   );
 }
 // Keep modal scroll locking in our stylesheet; the library overlay injects inline CSS.
@@ -249,10 +123,15 @@ function App() {
   const [loaded, setLoaded] = useState(false);
   const [data, setData] = useState<State>({ runs: [], cases: [] });
   const [runtime, setRuntime] = useState<Runtime | null>(null);
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(() =>
+    publicMode ? queryParams.get("run") : null,
+  );
   const [phase, setPhase] = useState(3);
   const [playing, setPlaying] = useState(false);
   const [elapsed, setElapsed] = useState(0);
+  const [requestedRevision, setRevised] = useState(
+    publicMode && queryParams.get("revision") === "assistant",
+  );
   const [view, setView] = useState("diff");
   const [tab, setTab] = useState("code");
   const [toast, setToast] = useState("");
@@ -267,7 +146,7 @@ function App() {
   const [query, setQuery] = useState("");
   const [repairOpen, setRepairOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
-  const [copied, setCopied] = useState(false);
+
   const token = useRef("");
   const playbackTime = useRef(0);
   const [replayVersion, setReplayVersion] = useState(0);
@@ -276,6 +155,16 @@ function App() {
     data.runs.find((r) => r.id === selectedId) ||
     data.runs.find((r) => r.kind === "ai") ||
     data.runs[0];
+  const revised =
+    !!run?.study?.revision && requestedRevision && run.id === selectedId;
+  // Sharing a correction should never silently point at a different proposal.
+  useEffect(() => {
+    if (!publicMode || !loaded || !selectedId || run?.id !== selectedId) return;
+    const url = new URL(location.href);
+    if (revised) url.searchParams.set("revision", "assistant");
+    else url.searchParams.delete("revision");
+    if (location.href !== url.href) history.replaceState(null, "", url);
+  }, [revised, selectedId, run?.id, loaded]);
   const active = !!run && ["running", "queued"].includes(run.status);
   useEffect(() => {
     if (run && !["running", "queued"].includes(run.status)) {
@@ -316,13 +205,20 @@ function App() {
     return result;
   }, []);
   const refresh = useCallback(async () => {
-    const next: State = await request(
-      publicMode ? "/evidence.json" : "/api/state",
-    );
+    const [next, studies]: [State, Run[]] = await Promise.all([
+      request(publicMode ? "/evidence.json" : "/api/state"),
+      publicMode
+        ? import("./studies.json").then((module) => module.default)
+        : Promise.resolve([]),
+    ]);
     if (!Array.isArray(next.runs) || !Array.isArray(next.cases))
       throw Error("The evidence is incomplete. Try again.");
     token.current = next.token || "";
-    setData(next);
+    setData(
+      publicMode
+        ? { runs: [...studies, ...next.runs], cases: next.cases }
+        : next,
+    );
     setLoaded(true);
     setError("");
   }, [request]);
@@ -346,13 +242,16 @@ function App() {
       }
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        if (command) setCommand(false);
-        else openCommand();
+        if (repairOpen) return;
+        if (command) {
+          setCommand(false);
+          setQuery("");
+        } else openCommand();
       }
     };
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
-  }, [menu, command]);
+  }, [menu, command, repairOpen]);
   useEffect(() => {
     if (menu)
       document
@@ -364,12 +263,17 @@ function App() {
   }, [command]);
   useEffect(() => {
     if (!playing || !run) return;
+    let previous = Math.floor(playbackTime.current / 1.2);
     const start = performance.now() - playbackTime.current * 1000;
     const id = setInterval(() => {
       const t = (performance.now() - start) / 1000;
       playbackTime.current = Math.min(t, 4.8);
       setElapsed(playbackTime.current);
       const next = Math.min(3, Math.floor(t / 1.2));
+      if (next !== previous) {
+        previous = next;
+        setTab(next === 2 ? "checks" : "code");
+      }
       setPhase(next);
       if (t >= 4.8) {
         setPlaying(false);
@@ -378,8 +282,29 @@ function App() {
     }, 50);
     return () => clearInterval(id);
   }, [playing, run?.id, replayVersion]);
+  useEffect(() => {
+    if (!loaded || !publicMode) return;
+    if (selectedId && !data.runs.some((r) => r.id === selectedId)) {
+      notify("That recording is unavailable. Showing the first repair.");
+      setSelectedId(null);
+    }
+    const target = location.hash.slice(1);
+    if (["method", "research", "workbench"].includes(target))
+      document.getElementById(target)?.scrollIntoView();
+  }, [loaded]);
+  useEffect(() => {
+    if (!run) return;
+    const list = document.querySelector<HTMLElement>(".run-list");
+    const item = list?.querySelector<HTMLElement>("[aria-current=true]");
+    if (!item || !list) return;
+    const offset =
+      item.getBoundingClientRect().top - list.getBoundingClientRect().top;
+    if (offset < 0 || offset + item.offsetHeight > list.clientHeight)
+      list.scrollTop += offset - 40;
+  }, [run?.id]);
   const select = (id: string) => {
     setSelectedId(id);
+    setRevised(false);
     setPlaying(false);
     setPhase(3);
     setElapsed(0);
@@ -390,10 +315,13 @@ function App() {
   const replay = () => {
     if (!run) return;
     setPhase(0);
+    setRevised(false);
     setTab("code");
+    setView("diff");
+    setReplayVersion((v) => v + 1);
     playbackTime.current = 0;
     setElapsed(0);
-    setReplayVersion((v) => v + 1);
+
     setPlaying(true);
     document.getElementById("workbench")?.scrollIntoView({
       behavior: reduced ? "instant" : "smooth",
@@ -433,16 +361,77 @@ function App() {
       setSubmitting(false);
     }
   }
-  async function copy() {
-    if (!run) return;
-    try {
-      await navigator.clipboard.writeText(run.patch);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
-    } catch {
-      notify("Clipboard unavailable. Download the evidence instead.");
+  const matches = data.runs.filter((r) =>
+    [
+      r.title,
+      r.case_id,
+      r.id,
+      r.study?.repo,
+      r.source_file,
+      r.study ? "SWE-bench " + runLabel(r) : "Practice",
+      statuses[r.status],
+    ]
+      .join(" ")
+      .toLowerCase()
+      .includes(query.toLowerCase().trim()),
+  );
+
+  function choose(id: string) {
+    select(id);
+    setTab("code");
+    setView("diff");
+    if (publicMode) {
+      history.replaceState(null, "", publicRecordingURL(id));
     }
   }
+  async function share() {
+    if (!run) return;
+    const url = publicRecordingURL(run.id, revised);
+    try {
+      await navigator.clipboard.writeText(url.toString());
+      notify("Link copied to this repair.");
+    } catch {
+      history.replaceState(null, "", url);
+      notify("Copy the link from the address bar.");
+    }
+  }
+  function step(i: number) {
+    setPlaying(false);
+    setRevised(false);
+    setPhase(i);
+    if (i === 0) setReplayVersion((v) => v + 1);
+    playbackTime.current = i * 1.2;
+    setElapsed(i * 1.2);
+    setTab(i === 2 ? "checks" : "code");
+  }
+  const runItem = (r: Run) => {
+    const success = r.status === "ready_for_review";
+    return (
+      <button
+        key={r.id}
+        aria-current={run?.id === r.id ? "true" : undefined}
+        className="run-item"
+        onClick={() => choose(r.id)}
+      >
+        {success ? (
+          <CircleCheck size={17} className="success" />
+        ) : ["running", "queued"].includes(r.status) ? (
+          <LoaderCircle className="spinner" size={17} />
+        ) : (
+          <CircleX className="failure" size={17} />
+        )}
+        <span>
+          <b>{r.title}</b>
+          <small>
+            {r.study
+              ? runLabel(r)
+              : r.case_id + " · " + (r.kind === "ai" ? "Local AI" : "Demo")}
+          </small>
+        </span>
+        {run?.id === r.id && <ChevronRight size={15} />}
+      </button>
+    );
+  };
   return (
     <MotionConfig reducedMotion="user">
       <header className="site-header nav" id="top">
@@ -452,22 +441,20 @@ function App() {
           </a>
           <a className="wordmark" href="#top" aria-label="PatchPilot home">
             <Mark />
-            PatchPilot<span aria-hidden="true">.</span>
+            PatchPilot
           </a>
           <nav
             id="mobile-links"
             aria-label="Main navigation"
             className={menu ? "navigation open" : "navigation"}
+            onClick={() => setMenu(false)}
           >
-            <a href="#workbench" onClick={() => setMenu(false)}>
-              Inspect a repair
+            <a href="#workbench" aria-current="page">
+              Workbench
             </a>
-            <a href="#method" onClick={() => setMenu(false)}>
-              The pipeline
-            </a>
-            <a href="#research" onClick={() => setMenu(false)}>
-              Project status
-            </a>
+            <a href="/research-report.html">Research</a>
+            <a href="#method">How it works</a>
+            <a href="/project-status.html">Project status</a>
           </nav>
           <div className="header-actions">
             <button
@@ -476,10 +463,22 @@ function App() {
               aria-haspopup="dialog"
               onClick={(e) => openCommand(e.currentTarget)}
               aria-label="Open command menu"
+              title="Search repairs"
             >
-              <Search size={18} />
-              <kbd>⌘ K</kbd>
+              <Search size={16} />
+              <kbd>
+                {/Mac|iPhone|iPad/.test(navigator.platform) ? "⌘" : "Ctrl"} K
+              </kbd>
             </button>
+            <a
+              href={repoURL}
+              className="github-link"
+              aria-label="Source code on GitHub"
+            >
+              <img src="/images/github.svg" alt="" width="19" height="19" />
+              <span>GitHub</span>
+              <ArrowUpRight size={15} />
+            </a>
             <button
               className="mobile-menu icon-button"
               onClick={() => setMenu((v) => !v)}
@@ -494,678 +493,620 @@ function App() {
       </header>
       <main id="main">
         <section
-          className="review-section section"
-          id="workbench"
-          aria-labelledby="workbench-title"
+          className={"intro" + (publicMode ? "" : " private-intro")}
+          aria-labelledby="intro-title"
         >
+          <img
+            className="panorama"
+            src="/images/flight.webp"
+            alt=""
+            fetchPriority="high"
+            width="2172"
+            height="724"
+          />
           <div className="wrap">
-            <div className="section-heading">
-              <div className="workspace-title">
-                <h1 id="workbench-title" tabIndex={-1}>
-                  Review the proposed fix.
-                </h1>
-                <p>
-                  Compare the code, inspect the checks, and keep the merge
-                  decision yours.
-                </p>
-              </div>
-              <Button
-                className="primary"
-                onClick={replay}
-                disabled={!run || active}
-              >
-                <Play size={15} fill="currentColor" />
-                Replay recorded repair
-              </Button>
-            </div>
-            <div
-              data-visual="interactive-source-review"
-              className="workbench app-frame ui app"
-              role="region"
-              aria-label="Interactive repair workbench"
-            >
-              <div className="workbench-top">
-                <label className="repair-picker">
-                  Repair attempt
-                  <select
-                    aria-label="Choose a repair"
-                    value={run?.id || ""}
-                    onChange={(e) => select(e.target.value)}
-                  >
-                    {!data.runs.length && (
-                      <option value="">No attempts yet</option>
-                    )}
-                    {data.runs.map((r) => (
-                      <option key={r.id} value={r.id}>
-                        {r.title} · {r.kind === "ai" ? "AI" : "Demo"}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <div className="workbench-tools">
-                  {!publicMode && (
-                    <Button
-                      className="secondary"
-                      id="new-repair"
-                      onClick={() => setRepairOpen(true)}
-                    >
-                      <Plus size={16} />
-                      New repair
-                    </Button>
-                  )}
-                  <button
-                    className="icon-button"
-                    aria-label="Download evidence"
-                    disabled={!run}
-                    onClick={() => run && download(run)}
-                  >
-                    <Download size={18} />
-                  </button>
-                  <button
-                    className="icon-button"
-                    onClick={(e) => openCommand(e.currentTarget)}
-                    aria-label="Find another repair"
-                  >
-                    <Search size={18} />
-                  </button>
-                </div>
-              </div>
-              <div className="repair-canvas">
-                {!run ? (
-                  <div className="empty-state">
-                    {error ? (
-                      <>
-                        <Terminal />
-                        <h2>Evidence couldn’t load.</h2>
-                        <p>{error}</p>
-                        <Button
-                          onClick={() =>
-                            refresh().catch((e) => setError(e.message))
-                          }
-                        >
-                          Try again
-                        </Button>
-                      </>
-                    ) : (
-                      <>
-                        {!loaded && <LoaderCircle className="spinner" />}
-                        <h2>
-                          {loaded ? "No repairs yet." : "Opening the evidence…"}
-                        </h2>
-                        {loaded && (
-                          <p>
-                            {publicMode
-                              ? "No saved repairs are available."
-                              : "Use New repair to start a controlled demonstration."}
-                          </p>
-                        )}
-                      </>
-                    )}
-                  </div>
-                ) : (
-                  <>
-                    <div className="review-grid">
-                      <aside
-                        className="issue-pane"
-                        aria-label="Issue and repair stages"
-                      >
-                        <div className="repair-heading">
-                          <div>
-                            <h2>{run.title}</h2>
-                            <div className="repair-file">
-                              <FileCode2 size={14} />
-                              {run.source_file || "candidate.py"}
-                            </div>
-                          </div>
-                          <p className="issue-description">{run.issue}</p>
-                          <dl className="run-facts">
-                            <div>
-                              <dt>Execution</dt>
-                              <dd>
-                                {run.seconds}s · {run.backend}
-                              </dd>
-                            </div>
-                            <div>
-                              <dt>Proposal</dt>
-                              <dd>
-                                {run.kind === "ai"
-                                  ? run.model || "Local AI"
-                                  : "Scripted demonstration"}
-                              </dd>
-                            </div>
-                          </dl>
-                          <span
-                            className={
-                              "result-status " + (valid ? "success" : "failure")
-                            }
-                          >
-                            {valid ? (
-                              <CheckCheck size={15} />
-                            ) : active ? (
-                              <LoaderCircle className="spinner" size={15} />
-                            ) : (
-                              <Minus size={15} />
-                            )}
-                            <span>{statuses[run.status] || run.status}</span>
-                          </span>
-                        </div>
-                        <div
-                          className="phase-navigation"
-                          aria-label="Repair stages"
-                        >
-                          {phaseNames.map((name, i) => (
-                            <button
-                              key={name}
-                              className={
-                                "phase-button " +
-                                (i === displayedPhase ? "active" : "") +
-                                (i < displayedPhase ? " completed" : "")
-                              }
-                              onClick={() => {
-                                setPlaying(false);
-                                setPhase(i);
-                                playbackTime.current = i * 1.2;
-                                setElapsed(i * 1.2);
-                              }}
-                              disabled={active}
-                              aria-pressed={i === displayedPhase}
-                            >
-                              <span className="phase-number">
-                                {i < displayedPhase ? (
-                                  <Check size={12} />
-                                ) : (
-                                  i + 1
-                                )}
-                              </span>
-                              {name}
-                              <ChevronRight
-                                size={13}
-                                className="phase-chevron"
-                              />
-                            </button>
-                          ))}
-                        </div>
-                        <div className="phase-summary">
-                          <AnimatePresence mode="wait" initial={false}>
-                            <motion.div
-                              key={displayedPhase}
-                              initial={reduced ? false : { opacity: 0, y: 5 }}
-                              animate={{ opacity: 1, y: 0 }}
-                              exit={reduced ? {} : { opacity: 0, y: -5 }}
-                              transition={{ duration: 0.18 }}
-                            >
-                              <span className="summary-icon">
-                                {displayedPhase === 3 ? (
-                                  <ShieldCheck size={18} />
-                                ) : displayedPhase === 2 ? (
-                                  <CheckCheck size={18} />
-                                ) : displayedPhase === 1 ? (
-                                  <Code2 size={18} />
-                                ) : (
-                                  <Terminal size={18} />
-                                )}
-                              </span>
-                              <div>
-                                <b>
-                                  {
-                                    [
-                                      "First, prove the bug exists.",
-                                      "One local model. One proposal.",
-                                      "Check the fix. Check what still works.",
-                                      "The next decision belongs to a person.",
-                                    ][displayedPhase]
-                                  }
-                                </b>
-                                <p>
-                                  {
-                                    [
-                                      run.issue,
-                                      `${run.model || "Scripted demonstration"} receives the issue and original source. Reference fixes stay outside the prompt.`,
-                                      valid
-                                        ? "The candidate passed the reproduction and regression checks."
-                                        : run.error ||
-                                          run.stage ||
-                                          "Review the checks for the complete outcome.",
-                                      run.review === "accepted"
-                                        ? "Accepted locally. No code was merged."
-                                        : run.review === "rejected"
-                                          ? "Changes requested. No code was merged."
-                                          : valid
-                                            ? "A passing suite supports this proposal. Human review is still pending."
-                                            : "This attempt is not ready for approval. Inspect the checks and failure details.",
-                                    ][displayedPhase]
-                                  }
-                                </p>
-                              </div>
-                            </motion.div>
-                          </AnimatePresence>
-                        </div>
-                      </aside>
-                      <div className="evidence-pane">
-                        <div className="evidence-toolbar">
-                          <div role="tablist" aria-label="Evidence view">
-                            {[
-                              ["code", "Code change"],
-                              ["checks", "Test evidence"],
-                              ["trace", "Trace"],
-                            ].map(([id, label], i) => (
-                              <button
-                                key={id}
-                                role="tab"
-                                id={"tab-" + id}
-                                aria-controls={"panel-" + id}
-                                aria-selected={tab === id}
-                                tabIndex={tab === id ? 0 : -1}
-                                onClick={() => setTab(id)}
-                                onKeyDown={(e) => {
-                                  if (
-                                    [
-                                      "ArrowLeft",
-                                      "ArrowRight",
-                                      "Home",
-                                      "End",
-                                    ].includes(e.key)
-                                  ) {
-                                    e.preventDefault();
-                                    const tabs = ["code", "checks", "trace"];
-                                    const next =
-                                      e.key === "Home"
-                                        ? 0
-                                        : e.key === "End"
-                                          ? 2
-                                          : (i +
-                                              (e.key === "ArrowRight"
-                                                ? 1
-                                                : 2)) %
-                                            3;
-                                    setTab(tabs[next]);
-                                    document
-                                      .getElementById("tab-" + tabs[next])
-                                      ?.focus();
-                                  }
-                                }}
-                              >
-                                {label}
-                                {id === "checks" && (
-                                  <span className="count">
-                                    {run.events.length}
-                                  </span>
-                                )}
-                              </button>
-                            ))}
-                          </div>
-                          <div className="view-actions">
-                            {tab === "code" && (
-                              <>
-                                <div
-                                  className="view-switch"
-                                  aria-label="Code layout"
-                                >
-                                  <button
-                                    aria-pressed={view === "diff"}
-                                    onClick={() => setView("diff")}
-                                  >
-                                    Diff
-                                  </button>
-                                  <button
-                                    aria-pressed={view === "split"}
-                                    onClick={() => setView("split")}
-                                  >
-                                    Split
-                                  </button>
-                                </div>
-                                <button
-                                  className="icon-button"
-                                  aria-label="Copy patch"
-                                  onClick={copy}
-                                >
-                                  {copied ? (
-                                    <Check size={14} />
-                                  ) : (
-                                    <Copy size={14} />
-                                  )}
-                                </button>
-                              </>
-                            )}
-                          </div>
-                        </div>
-                        <div
-                          role="tabpanel"
-                          id="panel-code"
-                          aria-labelledby="tab-code"
-                          hidden={tab !== "code"}
-                          className="code-panel"
-                        >
-                          {displayedPhase === 0 ? (
-                            <Source
-                              source={original(run)}
-                              label="Original source"
-                            />
-                          ) : view === "split" ? (
-                            <div className="split-source">
-                              <Source source={original(run)} label="Before" />
-                              <Source
-                                source={
-                                  run.candidate_source ||
-                                  "The proposal appears after generation."
-                                }
-                                label="After"
-                                changed
-                              />
-                            </div>
-                          ) : (
-                            <Diff
-                              patch={
-                                run.patch ||
-                                "The proposal appears after generation."
-                              }
-                            />
-                          )}
-                        </div>
-                        <div
-                          role="tabpanel"
-                          id="panel-checks"
-                          aria-labelledby="tab-checks"
-                          hidden={tab !== "checks"}
-                          className="checks-panel"
-                        >
-                          {run.events.length ? (
-                            run.events.map((event, i) => (
-                              <details
-                                className="test-row"
-                                key={event.span_id || i}
-                              >
-                                <summary>
-                                  <span
-                                    className={
-                                      "test-icon " +
-                                      (event.passed
-                                        ? "passed"
-                                        : i === 0
-                                          ? "expected"
-                                          : "failed")
-                                    }
-                                  >
-                                    {event.passed ? (
-                                      <Check size={15} />
-                                    ) : i === 0 ? (
-                                      <Minus size={15} />
-                                    ) : (
-                                      <X size={15} />
-                                    )}
-                                  </span>
-                                  <span>
-                                    <b>{event.label}</b>
-                                    <small>
-                                      {i === 0 && !event.passed
-                                        ? "Expected original failure"
-                                        : event.passed
-                                          ? "Check passed"
-                                          : "Check failed"}
-                                    </small>
-                                  </span>
-                                  <span className="test-seconds">
-                                    {event.seconds}s
-                                  </span>
-                                  <ChevronDown size={15} />
-                                </summary>
-                                <pre>{event.output || "No output."}</pre>
-                              </details>
-                            ))
-                          ) : (
-                            <p className="empty-copy">
-                              Checks will appear as the worker completes them.
-                            </p>
-                          )}
-                        </div>
-                        <div
-                          role="tabpanel"
-                          id="panel-trace"
-                          aria-labelledby="tab-trace"
-                          hidden={tab !== "trace"}
-                          className="trace-panel"
-                        >
-                          <div className="trace-id">
-                            TRACE <code>{run.trace_id || "pending"}</code>
-                          </div>
-                          {run.events.map((event, i) => (
-                            <div className="trace-event" key={i}>
-                              <span className="trace-time">
-                                +{event.offset_seconds || 0}s
-                              </span>
-                              <span className="trace-node" />
-                              <div>
-                                <b>{event.label}</b>
-                                <small>
-                                  {event.seconds}s ·{" "}
-                                  {event.span_id || "legacy span"}
-                                </small>
-                              </div>
-                            </div>
-                          ))}
-                          <p className="trace-tokens">
-                            {run.tokens?.input_tokens ?? "—"} input tokens{" "}
-                            <span>/</span> {run.tokens?.output_tokens ?? "—"}{" "}
-                            output tokens <span>/</span> local inference
-                          </p>
-                        </div>
-                        {tab === "code" && run.events.length > 0 && (
-                          <div
-                            className="check-overview"
-                            aria-label="Verification overview"
-                          >
-                            {run.events.map((event, i) => (
-                              <div key={event.span_id || i}>
-                                <span
-                                  className={
-                                    event.passed
-                                      ? "overview-pass"
-                                      : i === 0
-                                        ? "overview-expected"
-                                        : "overview-fail"
-                                  }
-                                >
-                                  {event.passed ? (
-                                    <Check size={14} />
-                                  ) : i === 0 ? (
-                                    <Minus size={14} />
-                                  ) : (
-                                    <X size={14} />
-                                  )}
-                                </span>
-                                <span>
-                                  {event.label}
-                                  <small>
-                                    {event.passed
-                                      ? "Passed"
-                                      : i === 0
-                                        ? "Expected original failure"
-                                        : "Failed"}
-                                  </small>
-                                </span>
-                              </div>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                    <div className="replay-bar">
-                      <div className="playback-controls">
-                        <button
-                          className="replay-control"
-                          onClick={() => {
-                            if (playing) setPlaying(false);
-                            else if (
-                              playbackTime.current === 0 ||
-                              playbackTime.current >= 4.8
-                            )
-                              replay();
-                            else setPlaying(true);
-                          }}
-                          disabled={active}
-                          aria-label={
-                            playing
-                              ? "Pause replay"
-                              : elapsed > 0 && elapsed < 4.8
-                                ? "Resume replay"
-                                : "Replay repair"
-                          }
-                        >
-                          {playing ? (
-                            <Pause size={14} fill="currentColor" />
-                          ) : (
-                            <Play size={14} fill="currentColor" />
-                          )}
-                        </button>
-                        <button
-                          className="icon-button reset-replay"
-                          aria-label="Reset replay"
-                          onClick={() => {
-                            setPlaying(false);
-                            setPhase(0);
-                            setElapsed(0);
-                            playbackTime.current = 0;
-                          }}
-                        >
-                          <RotateCcw size={14} />
-                        </button>
-                        <span>
-                          {playing
-                            ? "Playing recorded stages"
-                            : active
-                              ? run.stage
-                              : "Recorded repair"}
-                          <small>
-                            {playing
-                              ? `${elapsed.toFixed(1)} / 4.8s playback`
-                              : `${run.seconds}s execution · ${run.backend}`}
-                          </small>
-                        </span>
-                      </div>
-                      <div className="replay-track" aria-hidden="true">
-                        <span
-                          style={{
-                            width: `${elapsed > 0 ? (elapsed / 4.8) * 100 : phase === 3 ? 100 : 0}%`,
-                          }}
-                        />
-                      </div>
-                      <span className="replay-disclosure">
-                        Replay ≠ a new AI run
-                      </span>
-                    </div>
-                    {!publicMode && valid && (
-                      <div className="owner-review">
-                        <p>
-                          <ShieldCheck size={16} />
-                          Private review
-                        </p>
-                        <Button
-                          className="secondary"
-                          onClick={() => review("rejected")}
-                        >
-                          Request changes
-                        </Button>
-                        <Button
-                          className="primary"
-                          onClick={() => review("accepted")}
-                        >
-                          Accept patch
-                        </Button>
-                        {run.repository &&
-                          (run.pull_request_url ? (
-                            <a
-                              className="button secondary"
-                              href={run.pull_request_url}
-                              target="_blank"
-                              rel="noreferrer"
-                            >
-                              Open draft PR
-                              <ExternalLink size={14} />
-                            </a>
-                          ) : (
-                            <Button onClick={publish} disabled={submitting}>
-                              Create draft PR
-                            </Button>
-                          ))}
-                      </div>
-                    )}
-                  </>
-                )}
+            <div className="intro-copy">
+              <h1 id="intro-title">
+                From issue to <em>patch.</em>
+              </h1>
+              <p>
+                PatchPilot drafts and tests fixes for GitHub issues. You decide
+                what gets merged.
+              </p>
+              <div className="intro-actions">
+                <Button
+                  className="primary"
+                  onClick={replay}
+                  disabled={!run || active}
+                  aria-label="Replay repair from start"
+                >
+                  <Play size={15} fill="currentColor" />
+                  Replay repair
+                </Button>
+                <a href="/project-guide.html">
+                  Project guide
+                  <ArrowUpRight size={16} />
+                </a>
               </div>
             </div>
-            <p className="evidence-boundary">
-              {publicMode
-                ? "Saved development evidence. Public visitors cannot start repairs or approve patches."
-                : "Private controls use your local worker. Accepting a patch records a decision; it never merges code."}
-            </p>
           </div>
         </section>
         <section
-          className="project-details"
+          className="review-section wrap"
+          id="workbench"
+          aria-label="Interactive repair workbench"
+        >
+          <div className="workbench app-frame">
+            <aside
+              className={"archive" + (publicMode ? "" : " owner-archive")}
+              aria-label="Repair history"
+            >
+              <div className="archive-head">
+                <h2 id="workbench-title" tabIndex={-1}>
+                  {publicMode ? "Recorded repairs" : "Local repairs"}
+                </h2>
+                <button
+                  className="icon-button"
+                  onClick={(e) => openCommand(e.currentTarget)}
+                  aria-label="Find another repair"
+                  title="Find another repair"
+                >
+                  <Search size={17} />
+                </button>
+                {!publicMode && (
+                  <Button
+                    className="primary"
+                    id="new-repair"
+                    onClick={() => setRepairOpen(true)}
+                  >
+                    <Plus size={16} />
+                    New repair
+                  </Button>
+                )}
+              </div>
+              <div className="run-list">
+                {publicMode ? (
+                  <>
+                    <h3>
+                      SWE-bench Lite{" "}
+                      <span>{data.runs.filter((r) => r.study).length}</span>
+                    </h3>
+                    {data.runs.filter((r) => r.study).map(runItem)}
+                    <h3>
+                      Practice{" "}
+                      <span>{data.runs.filter((r) => !r.study).length}</span>
+                    </h3>
+                    {data.runs.filter((r) => !r.study).map(runItem)}
+                  </>
+                ) : (
+                  data.runs.map(runItem)
+                )}
+              </div>
+              <button
+                className="mobile-browse"
+                aria-haspopup="dialog"
+                onClick={(e) => openCommand(e.currentTarget)}
+              >
+                Choose a repair
+                <ChevronDown size={15} />
+              </button>
+              <label className="mobile-picker">
+                <select
+                  aria-label="Choose a repair"
+                  value={run?.id || ""}
+                  onChange={(e) => choose(e.target.value)}
+                >
+                  {!data.runs.length && (
+                    <option value="">No attempts yet</option>
+                  )}
+                  {data.runs.map((r) => (
+                    <option key={r.id} value={r.id}>
+                      {r.title} ·{" "}
+                      {r.study
+                        ? runLabel(r)
+                        : r.kind === "ai"
+                          ? "Local AI"
+                          : "Demo"}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown size={16} />
+              </label>
+              <button
+                onClick={(e) => openCommand(e.currentTarget)}
+                className="all-repairs"
+              >
+                <ListFilter size={16} />
+                Browse all repairs<span>{data.runs.length}</span>
+              </button>
+            </aside>
+            <div className="repair-canvas">
+              {!run ? (
+                <div className="empty-state">
+                  {error ? (
+                    <>
+                      <Terminal />
+                      <h2>Evidence couldn’t load.</h2>
+                      <p>{error}</p>
+                      <Button
+                        onClick={() => {
+                          setError("");
+                          refresh().catch((e) => setError(e.message));
+                        }}
+                      >
+                        Try again
+                      </Button>
+                    </>
+                  ) : (
+                    <>
+                      {!loaded && (
+                        <div className="loading" aria-hidden="true">
+                          <i />
+                          <i />
+                          <i />
+                        </div>
+                      )}
+                      <h2>
+                        {loaded ? "No repairs yet." : "Opening the evidence…"}
+                      </h2>
+                      {loaded && (
+                        <p>
+                          {publicMode
+                            ? "No saved repairs are available."
+                            : "Use New repair to start a controlled demonstration."}
+                        </p>
+                      )}
+                    </>
+                  )}
+                </div>
+              ) : (
+                <>
+                  <div className="repair-heading" aria-live="polite">
+                    <div className="title-line">
+                      <h2>{run.title}</h2>
+                      <span
+                        className={
+                          "result-status " +
+                          (revised
+                            ? "expected"
+                            : valid
+                              ? "success"
+                              : active
+                                ? "expected"
+                                : "failure")
+                        }
+                      >
+                        {revised ? (
+                          <GitBranch size={16} />
+                        ) : valid ? (
+                          <CircleCheck size={16} />
+                        ) : active ? (
+                          <LoaderCircle className="spinner" size={16} />
+                        ) : (
+                          <CircleX size={16} />
+                        )}
+                        {revised
+                          ? "Assistant revision"
+                          : statuses[run.status] || run.status}
+                      </span>
+                    </div>
+                    <p className="issue-description">{run.issue}</p>
+                    <div className="metadata">
+                      <span>
+                        <GitBranch size={15} />
+                        {run.study
+                          ? run.study.repo + " · " + run.id.split("-").pop()
+                          : run.repository || "Practice · " + run.case_id}
+                      </span>
+                      {!revised && (
+                        <>
+                          <span>
+                            <Cpu size={15} />
+                            {run.model ||
+                              (run.kind === "ai"
+                                ? "Local AI"
+                                : "Scripted demo")}
+                          </span>
+                          <span
+                            title={
+                              run.study
+                                ? "Generation and evaluation time"
+                                : "Execution time"
+                            }
+                          >
+                            <Timer size={15} />
+                            {Number(run.seconds.toFixed(3))}s ·{" "}
+                            {run.backend === "docker" ? "Docker" : run.backend}
+                          </span>
+                        </>
+                      )}
+                    </div>
+                  </div>
+                  <div className="replay-bar">
+                    <div className="playback-controls">
+                      <button
+                        className="replay-control"
+                        onClick={() => {
+                          if (playing) setPlaying(false);
+                          else if (
+                            playbackTime.current === 0 ||
+                            playbackTime.current >= 4.8
+                          )
+                            replay();
+                          else {
+                            setRevised(false);
+                            setPlaying(true);
+                          }
+                        }}
+                        disabled={active}
+                        aria-label={
+                          playing
+                            ? "Pause replay"
+                            : elapsed > 0 && elapsed < 4.8
+                              ? "Resume replay"
+                              : "Replay repair"
+                        }
+                        title={playing ? "Pause" : "Play recorded stages"}
+                      >
+                        {playing ? (
+                          <Pause size={15} fill="currentColor" />
+                        ) : (
+                          <Play size={15} fill="currentColor" />
+                        )}
+                      </button>
+                      <button
+                        className="icon-button"
+                        title="Reset replay"
+                        aria-label="Reset replay"
+                        disabled={active}
+                        onClick={() => step(0)}
+                      >
+                        <RotateCcw size={16} />
+                      </button>
+                      <span>
+                        {active
+                          ? run.stage
+                          : playing
+                            ? "Playing recording"
+                            : "Recorded replay"}
+                      </span>
+                    </div>
+                    <div
+                      className="phase-navigation"
+                      role="group"
+                      aria-label="Repair stages"
+                    >
+                      {phaseNames.map((name, i) => (
+                        <button
+                          key={name}
+                          className={
+                            "phase-button" +
+                            (i === displayedPhase ? " active" : "") +
+                            (i < displayedPhase ? " completed" : "")
+                          }
+                          disabled={active}
+                          aria-pressed={i === displayedPhase}
+                          onClick={() => step(i)}
+                        >
+                          <span>{i + 1}</span>
+                          {name}
+                        </button>
+                      ))}
+                    </div>
+                    <div className="replay-track" aria-hidden="true">
+                      <span
+                        style={{
+                          transform:
+                            "scaleX(" +
+                            (elapsed > 0
+                              ? elapsed / 4.8
+                              : phase === 3
+                                ? 1
+                                : 0) +
+                            ")",
+                        }}
+                      />
+                    </div>
+                  </div>
+                  <div className="evidence-pane">
+                    <div className="evidence-toolbar">
+                      <div role="tablist" aria-label="Evidence view">
+                        {(["code", "checks", "trace"] as const).map((id, i) => {
+                          const Icon = [CodeXml, FlaskConical, Activity][i];
+                          return (
+                            <button
+                              key={id}
+                              role="tab"
+                              id={"tab-" + id}
+                              aria-controls={"panel-" + id}
+                              aria-selected={tab === id}
+                              tabIndex={tab === id ? 0 : -1}
+                              onClick={() => {
+                                setPlaying(false);
+                                setRevised(false);
+                                setTab(id);
+                              }}
+                              onKeyDown={(e) => {
+                                if (
+                                  ![
+                                    "ArrowLeft",
+                                    "ArrowRight",
+                                    "Home",
+                                    "End",
+                                  ].includes(e.key)
+                                )
+                                  return;
+                                e.preventDefault();
+                                const next =
+                                  e.key === "Home"
+                                    ? 0
+                                    : e.key === "End"
+                                      ? 2
+                                      : (i + (e.key === "ArrowRight" ? 1 : 2)) %
+                                        3;
+                                const name = ["code", "checks", "trace"][next];
+                                setPlaying(false);
+                                setRevised(false);
+                                setTab(name);
+                                document.getElementById("tab-" + name)?.focus();
+                              }}
+                            >
+                              <Icon size={16} />
+                              {
+                                [
+                                  "Code change",
+                                  "Test evidence",
+                                  run.study ? "Run details" : "Trace",
+                                ][i]
+                              }
+                              {id === "checks" && (
+                                <span className="count">
+                                  {run.events.length}
+                                </span>
+                              )}
+                            </button>
+                          );
+                        })}
+                      </div>
+                      <div className="view-actions">
+                        {tab === "code" &&
+                          displayedPhase !== 0 &&
+                          run.patch && (
+                            <LayoutSwitch view={view} change={setView} />
+                          )}
+                        {publicMode && (
+                          <button
+                            className="icon-button"
+                            aria-label="Copy repair link"
+                            title="Copy repair link"
+                            onClick={share}
+                          >
+                            <Link2 size={17} />
+                          </button>
+                        )}
+                        <button
+                          className="icon-button"
+                          aria-label="Download evidence"
+                          title="Download evidence"
+                          onClick={() => download(run)}
+                        >
+                          <Download size={17} />
+                        </button>
+                      </div>
+                    </div>
+                    <div
+                      key={run.id + ":" + replayVersion}
+                      className="evidence-body"
+                    >
+                      <div
+                        role="tabpanel"
+                        id="panel-code"
+                        aria-labelledby="tab-code"
+                        hidden={tab !== "code"}
+                        className="code-panel"
+                      >
+                        <Patch
+                          run={run}
+                          revised={revised}
+                          setRevision={(v) => {
+                            setPlaying(false);
+                            setRevised(v);
+                          }}
+                          original={displayedPhase === 0}
+                          view={view}
+                          notify={notify}
+                        />
+                        {revised && run.study?.revision ? (
+                          <a
+                            className="check-overview revision-summary"
+                            href={
+                              repoURL +
+                              "/blob/main/reports/point-contract-revision-2026-12-12/REPORT.md"
+                            }
+                          >
+                            <span className="success">
+                              <Check size={16} />
+                              Revision passed the official tests and{" "}
+                              {run.study.revision.probes} extra checks
+                            </span>
+                            <ArrowUpRight size={16} />
+                          </a>
+                        ) : (
+                          <Results
+                            run={run}
+                            open={() => {
+                              setPlaying(false);
+                              setRevised(false);
+                              setTab("checks");
+                              document.getElementById("tab-checks")?.focus();
+                            }}
+                          />
+                        )}
+                      </div>
+                      <div
+                        role="tabpanel"
+                        id="panel-checks"
+                        aria-labelledby="tab-checks"
+                        hidden={tab !== "checks"}
+                        className="checks-panel"
+                        tabIndex={0}
+                      >
+                        <Tests run={run} />
+                      </div>
+                      <div
+                        role="tabpanel"
+                        id="panel-trace"
+                        aria-labelledby="tab-trace"
+                        hidden={tab !== "trace"}
+                        className="trace-panel"
+                        tabIndex={0}
+                      >
+                        <Trace run={run} />
+                      </div>
+                    </div>
+                  </div>
+                  {revised ? (
+                    <div className="phase-summary">
+                      <ShieldCheck size={17} />
+                      <div>
+                        <b>Separate follow-up</b>
+                        <p>
+                          This assistant-authored edit does not change the
+                          frozen model score. Human review is still pending.
+                        </p>
+                      </div>
+                    </div>
+                  ) : (
+                    <PhaseNote
+                      phase={displayedPhase}
+                      active={active}
+                      run={run}
+                    />
+                  )}
+                  {!publicMode && valid && (
+                    <div className="owner-review">
+                      <p>
+                        <ShieldCheck size={16} />
+                        Private review
+                      </p>
+                      <Button
+                        className="secondary"
+                        onClick={() => review("rejected")}
+                      >
+                        Request changes
+                      </Button>
+                      <Button
+                        className="primary"
+                        onClick={() => review("accepted")}
+                      >
+                        Accept patch
+                      </Button>
+                      {run.repository &&
+                        (run.pull_request_url ? (
+                          <a
+                            className="button secondary"
+                            href={run.pull_request_url}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            Open draft PR
+                            <ExternalLink size={14} />
+                          </a>
+                        ) : (
+                          <Button onClick={publish} disabled={submitting}>
+                            Create draft PR
+                          </Button>
+                        ))}
+                    </div>
+                  )}
+                </>
+              )}
+            </div>
+          </div>
+          <p className="evidence-boundary">
+            <LockKeyhole size={15} />
+            {publicMode
+              ? "Read-only recordings. Replay shows saved stages and never runs or merges code."
+              : "Private workspace. Accepting a patch records a decision without merging code."}
+          </p>
+        </section>
+        <section
+          className="project-details wrap"
           id="method"
           aria-labelledby="method-title"
         >
-          <div className="wrap details-grid">
-            <article className="pipeline-note">
-              <h2 id="method-title">From issue to draft.</h2>
-              <p>
-                A local model proposes one change. Four isolated checks preserve
-                the original failure, verify the fix, and look for regressions.
-              </p>
-              <ol className="pipeline-flow">
-                <li>
-                  <GitBranch size={17} />
-                  <span>GitHub issue</span>
-                </li>
-                <li>
-                  <Code2 size={17} />
-                  <span>Local model</span>
-                </li>
-                <li>
-                  <Terminal size={17} />
-                  <span>Isolated checks</span>
-                </li>
-                <li>
-                  <ShieldCheck size={17} />
-                  <span>Human review</span>
-                </li>
-              </ol>
-              <a className="quiet-link" href="/project-guide.html">
-                How the pipeline works
+          <article className="pipeline-note">
+            <h2 id="method-title">How a repair works</h2>
+            <p>
+              The GitHub App watches one private sample repository. The repair
+              worker runs locally, while this site displays saved results.
+            </p>
+            <ol className="pipeline-flow">
+              <li>
+                <GitBranch size={18} />
+                <span>Reproduce the issue on a fixed commit.</span>
+              </li>
+              <li>
+                <Cpu size={18} />
+                <span>Ask a local model for a patch.</span>
+              </li>
+              <li>
+                <FlaskConical size={18} />
+                <span>Run the checks in isolated Kubernetes Jobs.</span>
+              </li>
+              <li>
+                <GitPullRequest size={18} />
+                <span>Send a passing draft to a human reviewer.</span>
+              </li>
+            </ol>
+            <a className="quiet-link" href="/testing-guide.html">
+              Testing guide
+              <ArrowUpRight size={15} />
+            </a>
+          </article>
+          <article id="research" className="results-note">
+            <h2>Frozen issue results</h2>
+            <p>
+              Five studies cover 18 different issues. The latest four used
+              Qwen3.5 9B and the SWE-bench Docker evaluator.
+            </p>
+            <dl>
+              <div>
+                <dt>Latest study</dt>
+                <dd>1 of 4 resolved</dd>
+              </div>
+              <div>
+                <dt>New failures in existing tests</dt>
+                <dd>0 of 4 patches</dd>
+              </div>
+              <div>
+                <dt>Median generation and evaluation</dt>
+                <dd>184.17 s</dd>
+              </div>
+              <div>
+                <dt>Model API cost per attempt</dt>
+                <dd>$0</dd>
+              </div>
+              <div>
+                <dt>Independent human acceptance</dt>
+                <dd>Unmeasured</dd>
+              </div>
+            </dl>
+            <p className="results-limit">
+              One reference control failed. The timing excludes shared setup and
+              queues. Hardware and electricity costs are unknown.
+            </p>
+            <div className="details-links">
+              <a className="quiet-link" href="/research-report.html">
+                Research report
                 <ArrowUpRight size={15} />
               </a>
-            </article>
-            <article id="research" className="results-note">
-              <h2>Development results.</h2>
-              <dl className="results-list">
-                {[
-                  ["Checks passed", "3 / 3 known tasks"],
-                  ["Detected regressions", "0 / 3 candidates"],
-                  ["Median execution", "1.61 seconds"],
-                  ["Human acceptance", "Not measured"],
-                  ["API spend", "$0.00 · compute unmeasured"],
-                ].map(([label, value]) => (
-                  <div key={label}>
-                    <dt>{label}</dt>
-                    <dd>{value}</dd>
-                  </div>
-                ))}
-              </dl>
-              <p className="results-limit">
-                Development tasks, separate from the frozen real-issue study.
-              </p>
-              <div className="details-links">
-                <a className="quiet-link" href="/project-status.html">
-                  Completion audit
-                  <ArrowUpRight size={15} />
-                </a>
-                <a className="quiet-link" href="/testing-guide.html">
-                  Testing guide
-                  <ArrowUpRight size={15} />
-                </a>
-              </div>
-            </article>
-          </div>
+              <a className="quiet-link" href="/project-status.html">
+                Project status
+                <ArrowUpRight size={15} />
+              </a>
+            </div>
+          </article>
         </section>
       </main>
       <footer className="site-footer">
@@ -1174,17 +1115,22 @@ function App() {
             <Mark />
             PatchPilot
           </a>
-          <p>Every patch stays a proposal until a person decides.</p>
           <div>
             <a href="/project-guide.html">Project guide</a>
             <a href="/project-status.html">Project status</a>
             <a href="/research-report.html">Research report</a>
-            <a href="https://github.com/Chava-Sai/patchpilot">Source code</a>
+            <a href={repoURL}>Source code</a>
             <a href="https://github.com/SWE-bench/SWE-bench">SWE-bench</a>
           </div>
         </div>
       </footer>
-      <Dialog.Root open={command} onOpenChange={setCommand}>
+      <Dialog.Root
+        open={command}
+        onOpenChange={(open) => {
+          setCommand(open);
+          if (!open) setQuery("");
+        }}
+      >
         <Dialog.Portal>
           <DialogBackdrop />
           <Dialog.Content
@@ -1202,7 +1148,8 @@ function App() {
               <Search size={19} />
               <input
                 autoFocus
-                placeholder="Find an issue…"
+                type="search"
+                placeholder="Search title, file or ID…"
                 aria-label="Find an issue"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
@@ -1215,40 +1162,30 @@ function App() {
               </Dialog.Close>
             </div>
             <div className="command-results">
-              {data.runs
-                .filter((r) =>
-                  (r.title + " " + r.case_id)
-                    .toLowerCase()
-                    .includes(query.toLowerCase()),
-                )
-                .map((r) => (
-                  <button
-                    key={r.id}
-                    onClick={() => {
-                      commandOpener.current =
-                        document.getElementById("workbench-title");
-                      select(r.id);
-                      document
-                        .getElementById("workbench")
-                        ?.scrollIntoView({ block: "start" });
-                    }}
-                  >
-                    <FileCode2 size={17} />
-                    <span>
-                      {r.title}
-                      <small>
-                        {r.kind === "ai" ? "AI repair" : "Scripted demo"} ·{" "}
-                        {r.backend}
-                      </small>
-                    </span>
-                    <ChevronRight size={15} />
-                  </button>
-                ))}
-              {!data.runs.some((r) =>
-                (r.title + " " + r.case_id)
-                  .toLowerCase()
-                  .includes(query.toLowerCase()),
-              ) && (
+              {matches.map((r) => (
+                <button
+                  key={r.id}
+                  onClick={() => {
+                    commandOpener.current =
+                      document.getElementById("workbench-title");
+                    choose(r.id);
+                    document
+                      .getElementById("workbench")
+                      ?.scrollIntoView({ block: "start" });
+                  }}
+                >
+                  <FileCode2 size={17} />
+                  <span>
+                    {r.title}
+                    <small>
+                      {runLabel(r)} · {statuses[r.status] || r.status} ·{" "}
+                      {r.backend}
+                    </small>
+                  </span>
+                  <ChevronRight size={15} />
+                </button>
+              ))}
+              {!matches.length && (
                 <p className="command-empty">
                   No matching repairs. Try “average” or “chunk”.
                 </p>
@@ -1268,8 +1205,9 @@ function App() {
         runtime={runtime}
         request={request}
         onCreated={async (id) => {
-          setSelectedId(id);
+          select(id);
           setPhase(0);
+          setRevised(false);
           setTab("checks");
           await refresh();
           document
@@ -1346,7 +1284,7 @@ function RepairDialog({
         if (!body.repository) throw Error("No repository is configured.");
       }
       const result = await request("/api/attempt", body);
-      onCreated(result.id);
+      await onCreated(result.id);
       setOpen(false);
     } catch (e) {
       setError((e as Error).message);
@@ -1466,7 +1404,7 @@ function RepairDialog({
                   : "Run scripted demo"}
             </Button>
             <p className="form-note">
-              {strategy === "ollama"
+              {strategy === "ollama" || source === "github"
                 ? "Model: " + (runtime?.models[0] || "not available")
                 : "Scripted demonstrations are predefined patches, not AI results."}
             </p>

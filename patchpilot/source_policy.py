@@ -6,6 +6,8 @@ Rejecting unsupported code is preferable to executing a broader language.
 import ast
 
 SIGNATURES = {'mean': ['values'], 'slug': ['text'], 'chunks': ['values', 'size']}
+ALLOWED_METHODS = ('join', 'lower', 'replace', 'split')
+ALLOWED_BUILTINS = ('ValueError', 'len', 'range', 'sum')
 NODES = (ast.Module, ast.FunctionDef, ast.arguments, ast.arg, ast.Return, ast.If,
          ast.Raise, ast.Expr, ast.Constant, ast.Name, ast.Load, ast.Store,
          ast.Call, ast.Attribute, ast.BinOp, ast.UnaryOp, ast.BoolOp, ast.Compare,
@@ -34,14 +36,14 @@ def validate_source(source):
             raise ValueError('Nested functions are disabled')
         if isinstance(node, ast.arg) and node.annotation:
             raise ValueError('Annotations are disabled')
-        if isinstance(node, ast.Name) and node.id not in {'values','text','size','i','sum','len','range','ValueError'}:
+        if isinstance(node, ast.Name) and node.id not in {'values','text','size','i',*ALLOWED_BUILTINS}:
             raise ValueError('Unsupported name: '+node.id)
-        if isinstance(node, ast.Attribute) and node.attr not in {'lower','split','replace','join'}:
+        if isinstance(node, ast.Attribute) and node.attr not in ALLOWED_METHODS:
             raise ValueError('Attribute access is restricted')
         if isinstance(node, ast.Call):
             if node.keywords or not isinstance(node.func, (ast.Name, ast.Attribute)):
                 raise ValueError('Unsupported call')
-            if isinstance(node.func, ast.Name) and node.func.id not in {'sum','len','range','ValueError'}:
+            if isinstance(node.func, ast.Name) and node.func.id not in ALLOWED_BUILTINS:
                 raise ValueError('Only approved builtins may be called')
         if isinstance(node, ast.comprehension):
             if node.is_async or not isinstance(node.target, ast.Name) or node.target.id != 'i':

@@ -1,5 +1,9 @@
-# Finish review
+# Workbench review
 
-Disposition: ship at correction scope. All five previous findings resolved: review heading, demo attribution, measured success language, mobile selection width, and tabbed-inspector contract. Independent reviewer inspected final source and all four screenshots. Browser checks were run by the parent.
+The reviewer inspected twelve captures, covering the workbench from 320 to 1440 pixels and two views each of research and revision selection. Three corrections were requested. The reviewer scored all three resolved on the new captures and returned **ship** for those fixes.
 
-Documentation was completed manually after the documenter agent failed. Launcher unavailable; detector and automated skill finish gate were not run. This is a local-prototype verdict, not production certification.
+- Shared links preserve the selected assistant correction. Returning to the model clears that choice.
+- Narrow screens indent soft wraps in code without changing the original text.
+- The research heading uses more open tracking.
+
+The context launcher could not run. The separate automated design findings remain [documented](../reports/WORKBENCH_RELEASE.md). This review covers presentation and interactions only.

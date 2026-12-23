@@ -1,251 +1,325 @@
 ---
-name: "PatchPilot"
-description: "A compact graphite software repair review instrument"
+name: PatchPilot
+description: "A deep teal workbench for reviewing code changes and replaying recorded repairs."
 colors:
-  bg: "#0f1217"
-  surface: "#181d25"
-  ink: "#eef1f6"
-  muted: "#a8b3c4"
-  line: "#2d3542"
-  accent: "#93b1ff"
-  selected: "#253450"
-  code: "#111720"
-  code-ink: "#e7ecf3"
-  success: "#8bcea8"
-  danger: "#efaaa6"
-  action: "#345ee1"
-  action-hover: "#416dea"
-  action-ink: "#fff"
-  secondary-surface: "#222b39"
-  control-ink: "#e1e8f3"
-  issue-surface: "#141a22"
-  header-surface: "#14191f"
-  footer-surface: "#12171e"
-  field-surface: "#111923"
-  source-label: "#1b2636"
-  source-muted: "#b7c8df"
-  stage-selected: "#243654"
-  stage-ink: "#d1dfff"
-  tab-muted: "#a4b2c9"
-  tab-selected: "#c8d9ff"
-  tab-rule: "#89aaff"
-  added: "#213e31"
-  added-text: "#e0eee5"
-  removed: "#4a3034"
-  removed-text: "#f1e2e4"
+  bg: "#081716"
+  header: "#061614"
+  panel: "#102321"
+  panel-deep: "#0d1e1d"
+  raised: "#192f2d"
+  raised-hover: "#2f4844"
+  line: "#29413e"
+  ink: "#faf5e9"
+  muted: "#aac0bc"
+  subtle: "#95ada9"
+  prose: "#c3d4ce"
+  accent: "#ff793c"
+  accent-hover: "#ff915d"
+  action-ink: "#201205"
+  emphasis: "#ff904f"
+  focus: "#ffc494"
+  report-accent: "#ff8953"
+  report-link: "#ffab80"
+  success: "#79d9a8"
+  danger: "#ff988f"
+  expected: "#ffd096"
+  code: "#0a1919"
+  code-ink: "#deebe6"
+  added: "#103827"
+  added-sign: "#8ce4af"
+  removed: "#432728"
+  removed-sign: "#ffa59b"
+  keyword: "#ffa67f"
+  string: "#a4e6c4"
+  function: "#ffda90"
+  literal: "#99dbff"
+  comment: "#adbdba"
+  current: "#243a34"
+  pressed: "#2b433e"
+  count: "#233b38"
+  count-ink: "#c5d8d2"
 typography:
+  display:
+    fontFamily: "Instrument, sans-serif"
+    fontSize: "clamp(46px, 4.75vw, 77px)"
+    fontWeight: 550
+    lineHeight: 1.05
+    letterSpacing: "-0.04em"
+  emphasis:
+    fontFamily: "InstrumentSerif, serif"
+    fontSize: "1.13em"
+    fontWeight: 400
+    lineHeight: 1.05
+    letterSpacing: "-0.025em"
   headline:
     fontFamily: "Instrument, sans-serif"
-    fontSize: "36px"
-    fontWeight: 500
-    lineHeight: 1.15
-    letterSpacing: "-0.035em"
+    fontSize: "clamp(25px, 2vw, 32px)"
+    fontWeight: 600
+    lineHeight: 1.16
+    letterSpacing: "-0.03em"
   title:
     fontFamily: "Instrument, sans-serif"
-    fontSize: "21px"
-    fontWeight: 500
-    lineHeight: 1.3
-    letterSpacing: "-0.025em"
+    fontSize: "clamp(24px, 2vw, 30px)"
+    fontWeight: 600
+    lineHeight: 1.16
+    letterSpacing: "-0.03em"
   body:
     fontFamily: "Instrument, sans-serif"
     fontSize: "16px"
+    fontWeight: 400
     lineHeight: 1.5
-  issue-body:
+  report-body:
     fontFamily: "Instrument, sans-serif"
-    fontSize: "14px"
+    fontSize: "17px"
+    fontWeight: 400
     lineHeight: 1.65
-  label:
+  action:
     fontFamily: "Instrument, sans-serif"
-    fontSize: "13px"
-  control:
+    fontSize: "15px"
+    fontWeight: 600
+    lineHeight: 1.5
+  tab:
     fontFamily: "Instrument, sans-serif"
     fontSize: "14px"
     fontWeight: 500
+    lineHeight: 1.5
+  label:
+    fontFamily: "Instrument, sans-serif"
+    fontSize: "13px"
+    fontWeight: 500
+    lineHeight: 1.5
+  count:
+    fontFamily: "Instrument, sans-serif"
+    fontSize: "12px"
+    fontWeight: 500
+    lineHeight: 1.5
   code:
     fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-    fontSize: "13px"
-    lineHeight: 1.85
+    fontSize: "13.5px"
+    lineHeight: 1.91
 rounded:
-  badge: "3px"
-  segmented: "5px"
-  control: "6px"
-  toast: "8px"
-  workbench: "10px"
+  segment: "4px"
+  count: "5px"
+  field: "6px"
+  button: "7px"
+  row: "8px"
   dialog: "12px"
+  workbench: "14px"
 spacing:
-  tight: "6px"
+  tight: "4px"
+  label: "6px"
   related: "8px"
   compact: "12px"
   inset: "16px"
-  control: "20px"
+  gutter: "20px"
   group: "24px"
-  section: "40px"
+  section: "44px"
 components:
   button-primary:
-    backgroundColor: "{colors.action}"
+    backgroundColor: "{colors.accent}"
     textColor: "{colors.action-ink}"
-    typography: "{typography.control}"
-    rounded: "{rounded.control}"
-    padding: "10px 16px"
+    typography: "{typography.action}"
+    rounded: "{rounded.button}"
+    padding: "0 18px"
   button-primary-hover:
-    backgroundColor: "{colors.action-hover}"
+    backgroundColor: "{colors.accent-hover}"
+  button-replay:
+    backgroundColor: "{colors.accent}"
     textColor: "{colors.action-ink}"
+    typography: "{typography.action}"
+    rounded: "{rounded.button}"
+    padding: "0 21px"
   button-secondary:
-    backgroundColor: "{colors.secondary-surface}"
-    textColor: "{colors.control-ink}"
-    typography: "{typography.control}"
-    rounded: "{rounded.control}"
-    padding: "10px 16px"
+    backgroundColor: "{colors.raised}"
+    textColor: "{colors.ink}"
+    typography: "{typography.action}"
+    rounded: "{rounded.button}"
+    padding: "0 18px"
+  button-secondary-hover:
+    backgroundColor: "{colors.raised-hover}"
   field:
-    backgroundColor: "{colors.field-surface}"
-    textColor: "#eef3fa"
-    rounded: "{rounded.control}"
+    backgroundColor: "{colors.code}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.field}"
     padding: "10px 12px"
   navigation:
-    textColor: "#a7b3c6"
-    height: "44px"
+    backgroundColor: "{colors.header}"
+    textColor: "{colors.muted}"
+    height: "68px"
+  navigation-current:
+    textColor: "{colors.ink}"
+  count:
+    backgroundColor: "{colors.count}"
+    textColor: "{colors.count-ink}"
+    typography: "{typography.count}"
+    rounded: "{rounded.count}"
+    padding: "0 6px"
   workbench:
-    backgroundColor: "{colors.surface}"
+    backgroundColor: "{colors.panel}"
     textColor: "{colors.ink}"
     rounded: "{rounded.workbench}"
-  phase-current:
-    backgroundColor: "{colors.stage-selected}"
-    textColor: "{colors.stage-ink}"
-    rounded: "{rounded.control}"
-    padding: "6px 10px"
+  repair-current:
+    backgroundColor: "{colors.current}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.row}"
+    padding: "13px 10px"
   evidence-tab:
-    textColor: "{colors.tab-muted}"
-    padding: "8px 2px"
-    height: "54px"
-  source-panel:
-    height: "300px"
+    textColor: "{colors.muted}"
+    typography: "{typography.tab}"
+  evidence-tab-selected:
+    textColor: "{colors.ink}"
+  layout-switch:
+    textColor: "{colors.muted}"
+    typography: "{typography.label}"
+    rounded: "{rounded.segment}"
+    padding: "0 10px"
+  layout-switch-pressed:
+    backgroundColor: "{colors.pressed}"
+    textColor: "{colors.ink}"
+  source:
     backgroundColor: "{colors.code}"
     textColor: "{colors.code-ink}"
     typography: "{typography.code}"
+    padding: "12px 0"
+  dialog:
+    backgroundColor: "{colors.panel}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.dialog}"
 ---
 
 # Design System: PatchPilot
 
 ## Overview
 
-**Creative North Star: "The compact review instrument"**
+**Creative North Star: "The flight recorder"**
 
-PatchPilot puts a reported issue beside its proposed patch and verification evidence. Layered graphite surfaces, fine slate rules, pale interface text and a deeper source surface create a compact working interface. A cobalt primary action and lighter blue selection and focus states give the dark materials a clear point of emphasis.
+A reviewer can follow a repair from the first failing test to the proposed change and back again. The selected issue, code and check results share one deep teal frame. Fine dividers and aligned numbers make it easy to compare two lines or spot a failed check.
 
-Self-hosted Instrument Sans carries headings and interface copy. Platform monospace distinguishes source, file paths, trace identifiers and timings. Useful density and connected panes make the evidence the visual focus. Motion supplies immediate control feedback, transient notifications and a short phase-summary change; content is visible from first render.
-
-This document records the graphite refinement implemented in `frontend/src/main.tsx` and `frontend/src/style.css`. The user rejected the earlier storm/yellow treatment and then described the compact white version as too plain. After seeing the graphite preview, the user asked to continue. This authorizes the refinement; it is not a formal quality approval. Archived v3 design files and the earlier Taste PASS describe a former implementation; that PASS is historical evidence, not certification of the current design. The superseded compact white specification is archived in v4.
+The orange airplane in the wordmark reappears over mountain ridges in the original pixel art. The same orange draws the eye to replay and marks the current step. The illustration stays clear of the evidence, where cream text, explicit verdicts and a darker source pane take priority.
 
 **Key Characteristics:**
-- Compact title followed directly by the usable review workbench.
-- Issue context and repair stages beside dark source evidence on desktop.
-- Layered graphite material hierarchy with a cobalt action and pale-blue selection and focus.
-- Content-sized supporting method and measurement sections.
-- Visible evidence boundaries, recorded replay and human review.
+- An orange airplane and a single italic word in the introduction.
+- Connected teal panes with a clear boundary around source code.
+- Numbered replay stages and separate controls for human review.
+- Signed code changes and test outcomes that remain legible without color.
 
 ## Colors
 
-Graphite surfaces vary by working role, with pale text and a deeper source field. The frontmatter contains normative color values; the final graphite CSS overrides are authoritative.
+Warm accents mark actions against a family of dark blue-green surfaces. The values above follow the application stylesheet, with separate accents for the public reports.
 
 ### Primary
-- **Pale blue focus** (`accent`): keyboard outline and input caret. The root `selected` token is retained as the implemented palette primitive; stage selection uses its own component treatment.
-- **Cobalt action / Action hover / Action ink** (`action`, `action-hover`, `action-ink`): the primary replay button and its white text.
-- **Current-stage blue** (`stage-selected`, `stage-ink`): selected stage background and text. Its number uses a lighter blue fill with dark text.
-- **Evidence blue** (`tab-selected`, `tab-rule`): selected tab text and underline.
+
+- **Flight orange** (`accent`) fills the replay button and current stage number. It also marks the current page and selected tab. Pair it with dark brown lettering (`action-ink`) on buttons and use the lighter orange (`accent-hover`) on hover.
+- **Apricot** (`emphasis`) picks out the italic word. The guides use their own lighter orange (`report-accent`) for emphasis and peach (`report-link`) for links.
+- **Pale peach** (`focus`) outlines keyboard focus on the workbench and in the guides.
 
 ### Secondary
-- **Verification green / Failure red** (`success`, `danger`): explicit result statuses on dark surfaces.
-- **Added / Removed** (`added`, `added-text`, `removed`, `removed-text`): diff lines retain their plus/minus signs and readable foregrounds.
+
+- **Mint** (`success`) marks passing checks. **Coral** (`danger`) flags a failed check or form error. **Amber** (`expected`) distinguishes a reproduced bug in the baseline from a new failure.
+- **Pine and brick** (`added`, `removed`) span the full width of changed lines. Brighter signs and line numbers stand apart from the syntax colors.
+- **Syntax colors** distinguish peach keywords, green strings, gold function names, blue literals and gray comments. Preserve these within changed lines.
 
 ### Neutral
-- **Deep canvas / Graphite surface / Issue surface** (`bg`, `surface`, `issue-surface`): page, connected frame and darker context column.
-- **Header / Footer / Field surfaces** (`header-surface`, `footer-surface`, `field-surface`): subtle dark steps distinguish global chrome and editable fields.
-- **Pale ink / Muted / Control ink** (`ink`, `muted`, `control-ink`): main copy, explanatory copy and secondary controls.
-- **Secondary control surface** (`secondary-surface`): secondary buttons stand slightly above the main frame.
-- **Slate rule** (`line`): toolbar, context and evidence boundaries. Stronger frame and field borders remain component-specific.
-- **Source / Source ink / Source label / Source muted** (`code`, `code-ink`, `source-label`, `source-muted`): source window, source text, file strip and metadata.
-- **Quiet tab text** (`tab-muted`): inactive evidence labels.
 
-**The Evidence Rule.** Use text, signs and explicit outcome labels alongside status color. Passing checks provide evidence, not a correctness guarantee.
+- **Deep teal** (`bg`) continues from the workbench into the guides. A darker header and thin green-gray rules (`line`) separate navigation and content.
+- **Panel teal** (`panel`) holds the selected repair. Use the deeper shade (`panel-deep`) for history and the check summary, and the raised shade (`raised`) for secondary buttons and notifications. Selected repairs and pressed segments have distinct lighter fills.
+- **Cream** (`ink`) carries headings and selected controls. Use pale gray-green (`prose`) for long reading, muted green (`muted`) for supporting labels and the quieter shade (`subtle`) for metadata and line numbers.
+- **Source teal** (`code`) sits behind code and form values. Pale source text (`code-ink`) keeps punctuation visible between highlighted tokens.
+
+**The Evidence Rule.** Pair each result with a readable verdict or symbol. Keep missing coverage visible even when the issue tests pass.
 
 ## Typography
 
-**Interface font:** Instrument Sans, self-hosted under the CSS family `Instrument`, with sans-serif fallback. Regular, medium and semibold font files are present. **Source font:** the platform monospace stack in the frontmatter.
+Instrument Sans is self-hosted as `Instrument`. It carries headings, controls and explanations. Instrument Serif italic is loaded as `InstrumentSerif` in the app and `SerifAccent` in guides. Source text uses the platform monospace stack.
 
-The main title, “Review the proposed fix.”, uses the headline role rather than a display scale. Its short supporting sentence stays close to the workbench. The selected issue and supporting section headings use the title role; body copy within the issue pane uses the smaller issue-body role. Metadata and controls remain compact and sentence case.
+### Hierarchy
 
-The desktop headline reduces to (32px) at tablet widths, (29px) on phones and (27px) at the narrow-phone breakpoint. Issue titles are (21px) by default, (20px) below the compact-desktop breakpoint, (19px) on tablets, (20px) on phones and (19px) on narrow phones. Code becomes (12px) with line-height (1.9) on phones. Base text uses the body role, while panel copy ranges from (12px) metadata to (15px) title support. The title support is limited to (70ch); supporting method copy to (58ch).
+- **Display and emphasis** use tight spacing and a shared baseline. The final word of the introduction grows slightly in italic. Guide titles use the same pairing with a smaller accent (1.08em).
+- **Headline and title** distinguish supporting sections from the selected issue. Keep the issue description close to its title and limit it to a readable measure (74ch).
+- **Body and report body** use a more open line height in long-form guides. Supporting paragraphs in the workbench stop at a narrower measure (58ch).
+- **Actions, tabs and labels** use sentence case. Keep counts compact and use tabular figures for counts, timings and aligned results.
+- **Code** uses generous line spacing so a reviewer can follow indentation through a wrapped change. Keep paths, source, test output and trace identifiers in monospace.
 
-**The Source Rule.** Use monospace for source, identifiers and timing; keep explanations in Instrument Sans.
+**The Emphasis Rule.** Reserve the italic serif for a short accent in the page heading. Use Instrument Sans for issue titles, instructions and verdicts.
 
 ## Layout
 
-The page is a working instrument with naturally sized supporting content. The desktop header is (72px) tall and the phone header (64px). The main review section starts with (38px) top padding, followed by a compact title row with (24px) below it. There is no hero-sized section or viewport minimum for the page's content sections.
+The header, introduction, workbench and footer share centered edges (1312px maximum). Fluid side margins range from 20px to 100px on wide screens. Keep related icons and labels close (6–8px), inset groups of controls (12–16px) and give the description and evidence more room (20–26px). The two supporting columns share a single divider and generous vertical padding (44px).
 
-The shared container is `calc(100% - 96px)` with a (1280px) maximum. The desktop review frame is a connected two-column grid: a (300px) issue pane and flexible evidence pane. The issue pane contains the title, path, description, run facts, four stages and selected-stage summary. The evidence pane holds “Code change”, “Test evidence” and “Trace”, view controls, the working evidence area, check overview and recorded replay. The main title's action is “Replay recorded repair”; header navigation still links to “Inspect a repair”.
+The wide workbench joins a scrollable history column (265–340px) to a flexible evidence pane. The selected repair determines the height. On wide screens the replay bar follows the evidence and precedes the stage explanation.
 
-At widths of (701px) and above, the source panel has a fixed (300px) height and flex basis. It does not stretch to fill the taller issue pane. Below it, verification uses one column of four rows, each with a (38px) minimum height; labels and outcomes sit inline. This overview uses (14px 20px) padding, (6px) row gaps and fills the remaining evidence-column space. Source content scrolls within its evidence area; split source is side-by-side on desktop. Checks and trace use a (445px) height and (440px) minimum. The supporting “From issue to draft.” and “Development results.” sections form a two-column grid (1.05fr / 1fr, 64px gap), padded (40px) above and (36px) below, without forced screen-height spacing.
+- At 1200px and below, margins contract to 3.6vw and code steps down to 13px. At 1010px the history narrows to 230px and split code stacks Before over After.
+- At 870px and below, a selector above the issue replaces the history list. Replay moves above evidence so the stage controls stay near the selected repair.
+- At 740px and below, the header shrinks from 68px to 60px, navigation moves into a menu, margins become 20px and supporting sections stack.
+- At 620px and below, the public introduction places the full airplane below the text and controls. The private introduction hides the panorama. Public history opens from “Choose a repair”. The private selector remains available. Tabs and view controls get separate rows.
+- At 384px and below, margins shrink to 12px and the four replay stages take a row of their own.
 
-- At (1600px) and wider, the container maximum is (1360px), page inset totals (128px), issue column is (320px). The final source-height override keeps source at (300px).
-- At (1100px) and below, page inset totals (64px) and the issue column is (270px); control spacing contracts.
-- At (701–900px), the issue column is (235px), the evidence toolbar wraps into two rows and checks stack. The final source-height override keeps source at (300px).
-- At (700px) and below, page inset totals (32px), the header uses a menu, and context stacks before evidence. Repair stages become four equal columns; evidence tabs remain visible above their view controls. Unified source is (310px) tall. Split source stacks Before and After as a naturally sized group with no fixed combined panel height; each source body has a (130px) minimum and (230px) maximum, scrolling only longer content. Checks and trace use (430px). Supporting content and the footer wrap naturally.
-- At (370px) and below, page inset totals (28px) and selected text sizes contract further.
+Public guides use a narrower reading layout (90% width, 1100px maximum). A sticky contents list sits beside the article (745px maximum). At 840px and below, the contents collapse into a disclosure above the article. At 540px and below, side margins shrink to 16px and table cells use tighter padding.
 
 ## Elevation & Depth
 
-Working surfaces are flat, opaque graphite layers separated by slate rules. The page, header, issue pane, frame, fields and source each have deliberate dark values. Toolbars and check summaries share the graphite frame surface; checks and trace use a separate dark panel. No atmospheric gradient or photographic layer sits behind the evidence.
+Opaque fills and fine rules separate working areas. The panorama fades into the introduction at the left on wide screens and at the top on phones. It never sits behind the source or check output.
 
-- **Dialog:** `0 24px 80px rgba(20, 28, 42, 0.2)` over an opaque dimming overlay (`rgba(3, 7, 13, 0.72)`).
-- **Toast:** `0 8px 32px rgba(20, 28, 42, 0.15)` for transient feedback.
+### Shadow Vocabulary
 
-**The Flat Surface Rule.** Use borders and opaque tonal changes for working surfaces. Reserve shadows for modal dialogs and transient notifications.
+- **Mobile navigation** casts a short shadow over the introduction.
+- **Dialogs** use the broadest shadow and a dark translucent backdrop.
+- **Notifications** use a softer shadow near the lower edge of the screen.
+
+**The Overlay Rule.** Reserve shadows for surfaces that temporarily cover content. Mark selections with a fill, a line or both.
 
 ## Shapes
 
-Controls use the small radii in the frontmatter. The connected workbench has (10px) corners, dialogs (12px), and notifications (8px). Segmented controls use (5px) outer and (3px) inner corners. Source panes are rectangular inside the shared frame. Stage numbers and replay controls are circular. Fine one-pixel borders establish adjacency; the interface does not rely on floating card stacks.
+A rounded frame encloses the workbench. Internal dividers and diff backgrounds run straight to the edges. Buttons and fields have tighter corners, with smaller radii on counts and segments. Circles distinguish playback, stage numbers and test icons. The angular airplane mark stays sharp alongside the rounded controls.
 
 ## Components
 
-### Buttons and navigation
+### Buttons
 
-Primary buttons are cobalt, medium-weight and compact, with a (42px) minimum height. Secondary buttons use a raised graphite fill, pale text and a slate border. Both use the frontmatter padding, fine-pointer hover feedback and a brief pressed scale of (0.98). Header links are (14px) with a (44px) minimum height; the command trigger and icon controls are denser on desktop. On phones, primary and secondary buttons, header actions, workbench icons, view controls and replay/reset targets have a (44px) minimum height; replay/reset targets are (44px) square. Stage buttons use (64px). Preserve the implemented per-control sizing rather than claiming a universal touch height.
+The orange primary button names the action. Replay pairs a play icon with a label and has a slightly larger desktop target (46px minimum). Standard primary and secondary buttons share a minimum height (44px). Secondary actions use raised teal and cream. Disabled buttons fade to 55% opacity.
 
-Keyboard focus is a pale-blue (2px) outline offset by (3px), with transition disabled. Disabled controls use opacity (0.45). The mobile-menu trigger is hidden on desktop. The navigation switches to a dark graphite dropdown under the phone header; the source panel remains in normal page flow.
+On fine pointers, hover lightens the fill and lifts buttons slightly (1px). Keyboard focus uses a peach outline (2px) with a clear gap (3px). Inset the outline in clipped lists and code panels. Compact icon, stage and layout controls expand to at least 44px in both dimensions on coarse pointers.
 
-### Workbench and repair selection
+### Counts
 
-A graphite, fine-bordered frame contains the full review surface. The top strip has a (64px) minimum height with (10px 18px) padding. “Repair attempt” labels the native selector, with refresh and local-only actions alongside it. The phone selector and controls wrap to preserve access to private repair controls when enabled.
+Place a small rectangular count beside its group or tab label. The same treatment shows the total at the end of the archive. Counts carry quantity. Test verdicts have their own labels and icons.
 
-### Repair stages
+### Workbench and history
 
-“Reproduce”, “Generate”, “Verify” and “Review” are explicit buttons. Current selection uses a blue graphite fill, a slate-blue border, pale text and a light-blue number with dark ink; completed stages use quiet green verification treatment. Desktop stages form a vertical list beside evidence. Phone stages form four equal columns. The phase summary changes over (180ms), moving only (5px) with opacity; reduced motion removes its transform entrance and exit.
+Each history row combines an outcome icon, issue title and smaller source identifier. The current row gains a subtle border, a lighter fill, a stronger title and an orange chevron. Keep long names wrappable. Search results open in a centered, scrollable dialog (590px maximum width).
 
-### Evidence tabs and source
+### Inputs and fields
 
-Selected tabs use a light-blue (2px) bottom rule plus pale-blue, medium-weight text. Keyboard arrows, Home and End select evidence tabs. Counts use small slate rectangular badges. Unified and split code controls have an explicit pressed state.
+Search uses a transparent field in the dialog header. Private repair fields use the darker source fill, a green-gray border and a persistent label above each value. Keep values large enough for touch entry (16px) and place validation text with the form.
 
-Source is real inspectable content with line numbers, wrapping and internal scrolling. Desktop source stays (300px) tall so a short patch does not expand into an empty field; the verification summary below is a single column with inline outcomes. On phones, split Before/After panels stack with a natural combined height so the candidate stays visible; only long source bodies scroll. Diff additions and removals retain signs as well as color. The source label separates path and language metadata from code. Test evidence exposes expandable details; trace uses identifiers, timings and ordinary event rows.
+### Navigation
 
-### Replay, status and dialogs
+The current desktop link and selected evidence tab share an orange underline (2px) and cream text. The mobile menu uses separated rows. Keep search and repository shortcuts available beside the menu. In the evidence tab list, arrows move between views and Home and End select the first and last view.
 
-“Replay recorded repair” and the playback bar operate saved stages. Keep the “Replay ≠ a new AI run” boundary explicit where it is displayed, and retain recorded-playback wording across sizes. The replay track is a thin progress line with a (100ms) linear width transition, not a model-completion estimate. Success, expected baseline failure and actual failure use explicit labels and distinct icon treatment.
+### Source and test evidence
 
-Search and private repair dialogs are centered, scrollable graphite surfaces (maximum width 590px), with labelled fields and visible error copy. Form controls have a (44px) minimum height. Fields are deeper graphite with pale text and stronger slate borders. The modal overlay darkens the page, and notifications use a blue graphite fill with pale text and remain dismissible. Dialogs and notifications provide short state feedback; no decorative entrance or letter-scatter sequence is part of this system. The loading spinner runs at (900ms); reduced motion disables it. Global reduced-motion styles shorten CSS effects to (0.01ms), and Motion's user preference handles transform feedback.
+The file strip groups the path, change totals and copy action. Diff and Split share a segmented control with a visible pressed state. Source grows with the patch until it reaches its scroll limit (380px). Retain line numbers, change signs and gaps between distant hunks. On phones, code wraps at 12px with a hanging indent (2ch) that preserves copied whitespace.
+
+The check summary opens expandable test rows. Separate an expected baseline failure from a regression, and identify extra checks separately from the official grade. When a follow-up exists, label the model patch and assistant revision individually. Replay, tests and run details continue to describe the recorded attempt.
+
+### Replay and motion
+
+The circular playback control sits beside reset and four numbered stages. An orange number marks the current stage. A thin track shows elapsed playback. The stage explanation follows the selected evidence. Keep private review decisions in their own row.
+
+The introduction settles once, with the text arriving before the panorama finishes. Tab selection and stage summaries respond quickly (180ms). Respect reduced motion by removing CSS transitions and animations. The controls and outcome must remain understandable at rest.
 
 ## Do's and Don'ts
 
 ### Do
-- Do keep issue selection, source, checks, trace and recorded replay directly usable.
-- Do align the title, workbench, supporting sections and footer to shared page edges.
-- Do preserve visible keyboard focus, semantic selected states and explicit check labels.
-- Do stack issue context before evidence on phones and let supporting content determine section height.
-- Do distinguish recorded playback, public saved evidence and private local execution.
-- Do honor reduced motion for phase changes, notifications, spinners and replay feedback.
+
+- Do keep the airplane clear of the title, controls and evidence at every width.
+- Do give focus, selection and test outcomes distinct visual cues.
+- Do preserve change signs, indentation and line numbers when wrapping source.
+- Do keep the original result visible when a later check or revision changes the conclusion.
 
 ### Don't
-- Don't restore the rejected storm-gray, pale-sky and sun-yellow treatment or the too-plain white working surfaces.
-- Don't add an oversized marketing hero, desk photograph, viewport-height sections or decorative scatter effect.
-- Don't turn source, tests or failure details into decorative cards or synthetic live activity.
-- Don't present replay as a new AI run or a completion estimate.
-- Don't imply that a passing fixture, pilot result or historical design gate certifies correctness or the current redesign.
+
+- Don't use color alone to distinguish passed, failed and untested cases.
+- Don't obscure evidence with artwork, loading effects or decorative motion.
+- Don't present a replay as a new run or a passing test as human approval.
+- Don't combine a separate revision with the recorded model score.

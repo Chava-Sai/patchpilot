@@ -4,7 +4,7 @@
   "scripts": {
     "test:browser": "playwright test",
     "dev": "vite",
-    "build": "python3 scripts/build_project_pages.py && tsc --noEmit && vite build",
+    "build": "python3 scripts/public_studies.py && python3 scripts/build_project_pages.py && tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1",
     "test:public": "node scripts/check_public.cjs"
   },

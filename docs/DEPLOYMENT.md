@@ -12,7 +12,7 @@ Vercel Hobby hosts curated recorded evidence and `/api/webhook`. It does not hos
 
 The Mac worker makes outbound requests to GitHub, claims queued issues, reads the pinned module, verifies the original and candidate, and optionally creates a **draft** PR. It exposes no inbound network port. Queue labels survive worker downtime. Local semantic keys prevent replayed execution; incomplete claims require explicit operator recovery. The queue is designed for one worker, enforced by a local file lock; it is not a distributed multi-worker queue.
 
-The public interface is a read-only evidence preview. It has no local session token, credentials, mutable review API, live private database, or arbitrary repair endpoint. Public visitors may inspect saved educational patches and download their evidence. The owner uses http://127.0.0.1:8765/ for live records and review.
+The public interface is a read-only evidence preview. It has no local session token, credentials, mutable review API, live private database, or arbitrary repair endpoint. Public visitors may inspect 12 graded repository proposals and three practice repairs, share a link to a selected revision and download its evidence. The owner uses http://127.0.0.1:8765/ for live records and review.
 
 ## Restart the local worker
 
@@ -67,7 +67,7 @@ Revoke an installation in GitHub to stop repository access. Rotate the App key a
 
 The real issue [#3](https://github.com/Chava-Sai/patchpilot-sample/issues/3) reached Vercel with HTTP 202. The local worker completed four Kubernetes checks in 15.157 seconds and `patchpilot-chava-sai[bot]` created [draft PR #4](https://github.com/Chava-Sai/patchpilot-sample/pull/4). It is unmerged, with review pending. Replaying that delivery returned 202 and left one semantic job record.
 
-Validation: 27 Python tests, 10 receiver security tests, twelve local browser tests, and public desktop/phone accessibility and exposure checks passed. Raw evidence is under reports/app-activation.json, reports/network-policy.json and reports/public-verification.json. These deployment checks are not a held-out research result.
+The initial deployment passed 27 Python tests, 10 receiver security tests, twelve local browser tests and public desktop/phone accessibility and exposure checks. The [workbench release](../reports/WORKBENCH_RELEASE.md) covers the latest checks. Raw evidence is under reports/app-activation.json, reports/network-policy.json and reports/public-verification.json. These deployment checks are not a held-out research result.
 
 ## Remaining boundaries
 

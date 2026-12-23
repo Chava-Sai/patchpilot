@@ -1,10 +1,31 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="How PatchPilot works — PatchPilot project documentation."><title>How PatchPilot works — PatchPilot</title><link rel="stylesheet" href="/project-docs.css"><link rel="icon" href="/favicon.svg"></head><body><header><a href="/">PatchPilot</a><a href="/#workbench">Inspect a repair</a></header><main><h1>How PatchPilot works</h1><p class="lead">A GitHub issue becomes a tested patch proposal. A person keeps the merge decision.</p>
-<h2>The repair path</h2>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How PatchPilot works — PatchPilot project documentation.">
+<title>How PatchPilot works — PatchPilot</title>
+<link rel="stylesheet" href="/project-docs.css"><link rel="icon" href="/favicon.svg">
+</head><body>
+<header id="top"><div class="bar">
+<a class="brand" href="/"><img src="/favicon.svg" width="32" height="27" alt="">PatchPilot</a>
+<a href="/#workbench">Inspect a repair →</a>
+</div></header>
+<main><h1>How PatchPilot <em>works</em></h1>
+<div class="content">
+<nav aria-label="Page sections">
+<div class="index"><strong>On this page</strong><a href="#two-ways-to-use-patchpilot">Two ways to use PatchPilot</a><a href="#the-repair-path">The repair path</a><a href="#where-each-part-runs">Where each part runs</a><a href="#supported-scope">Supported scope</a><a href="#technology">Technology</a></div>
+<details><summary>On this page</summary><a href="#two-ways-to-use-patchpilot">Two ways to use PatchPilot</a><a href="#the-repair-path">The repair path</a><a href="#where-each-part-runs">Where each part runs</a><a href="#supported-scope">Supported scope</a><a href="#technology">Technology</a></details>
+</nav>
+<article><p class="lead">PatchPilot reproduces a GitHub issue, proposes a change and tests it. You decide what to merge.</p>
+<p>Start with <a href="/?run=pytest-dev__pytest-11143#workbench">the pytest docstring bug</a>. A source file starts with a number. The original code treats it as text and crashes. The patch adds a two-line check. Open <strong>Test evidence</strong> to compare the original failure with the passing results.</p>
+<h2 id="two-ways-to-use-patchpilot">Two ways to use PatchPilot</h2>
+<p>The public workbench replays saved repairs. Twelve records show the model’s actual proposals from studies V3 through V5, including failures. Three practice examples show the simpler local workflow. The first six research attempts never produced a usable edit and remain in the <a href="/research-report.html">research report</a>.</p>
+<p>The private App works on a selected sample repository. It runs the steps below. The research studies use a separate Docker evaluator with archived public issues.</p>
+<h2 id="the-repair-path">The repair path</h2>
 <ol>
 <li>
 <strong>Receive and validate.</strong> GitHub sends an issue webhook to Vercel. The receiver checks its signature, installation, repository and issue author. Eligible issues receive a queue label.</li>
 <li>
-<strong>Pin the starting point.</strong> The worker reads the controlled sample module at a fixed GitHub commit. A repeated issue is not silently executed twice.</li>
+<strong>Pin the starting point.</strong> The worker reads the controlled sample module at a fixed GitHub commit. The queue tracks repeated deliveries of the same issue.</li>
 <li>
 <strong>Reproduce the bug.</strong> The original must fail the reproduction check and pass the regression baseline. An infrastructure crash does not count as reproducing the issue.</li>
 <li>
@@ -16,7 +37,7 @@
 <li>
 <strong>Request human review.</strong> Passing proposals can become draft pull requests. Local acceptance records a review decision. There is no merge endpoint.</li>
 </ol>
-<h2>Where each part runs</h2>
+<h2 id="where-each-part-runs">Where each part runs</h2>
 <table>
 <thead>
 <tr>
@@ -27,7 +48,7 @@
 <tbody>
 <tr>
 <td>React interface</td>
-<td>Vercel serves this public recorded demonstration; the local server adds private repair controls.</td>
+<td>Vercel serves the recordings. The local server adds private repair controls.</td>
 </tr>
 <tr>
 <td>Webhook receiver</td>
@@ -47,10 +68,13 @@
 </tr>
 </tbody>
 </table>
-<h2>Supported scope</h2>
-<p>Three educational Python contracts and the private calculator sample adapter. This is not a general agent for arbitrary repositories or hostile code. Finite tests support a proposal; they do not prove correctness.</p>
-<h2>Technology</h2>
-<p>React, TypeScript, Vite, Motion, Radix Dialog and Lucide; a Python standard-library backend; Ollama; Docker; Kubernetes; GitHub App authentication; Vercel; Playwright and Axe.</p>
+<h2 id="supported-scope">Supported scope</h2>
+<p>Three educational Python contracts and the private calculator sample adapter. The App does not accept arbitrary repositories or hostile code. Tests cover selected behaviors and can miss regressions.</p>
+<h2 id="technology">Technology</h2>
+<p>The React interface uses TypeScript, Vite, Motion, Radix Dialog and Lucide. A Python worker connects to GitHub, Ollama and the container runtime. Playwright and Axe check the review interface.</p>
 <p>
 <a href="/project-status.html">See the completion audit</a> or <a href="/testing-guide.html">prepare a test case</a>.</p>
-</main><footer><a href="/">Return to PatchPilot</a></footer></body></html>
+</article>
+</div></main>
+<footer><div class="bar"><a href="/project-status.html">Project status</a><a href="/testing-guide.html">Test PatchPilot</a><a href="/research-report.html">Frozen issue studies</a><a href="#top">Back to top ↑</a></div></footer>
+</body></html>

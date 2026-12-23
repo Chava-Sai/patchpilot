@@ -1,17 +1,19 @@
 <p class="lead">Four model proposals pass the official grader. Broader checks caught a regression in one.</p>
-<p>The additional checks reject the older geometry proposal because it admits imaginary coordinates when evaluation is disabled. A separate assistant-authored revision fixes that behavior and passes the official checks plus 26 coordinate probes. The original model patch and benchmark grade remain unchanged. No patch is merged or independently accepted by a person.</p>
+<p>The <a href="/?run=sympy__sympy-22714#workbench">geometry patch</a> admits imaginary coordinates when evaluation is disabled. Select <strong>Assistant revision</strong> to compare the two changes. A separate assistant-authored revision fixes that behavior and passes the official checks plus 26 coordinate probes. The original model patch and benchmark grade remain unchanged. No patch is merged or independently accepted by a person.</p>
 <h2>Frozen issue results</h2>
 <table><thead><tr><th>Study</th><th>Issues resolved</th><th>Reference controls</th></tr></thead><tbody>
-<tr><td>V3: symbol context and source anchors</td><td>1 of 4</td><td>4 of 4 pass</td></tr>
-<tr><td>V4: helper context and source review</td><td>2 of 4</td><td>4 of 4 pass</td></tr>
-<tr><td>V5: bounded contexts and stricter completion</td><td>1 of 4</td><td>3 of 4 pass; comparison limited</td></tr>
+<tr><td>V1 · Requests and Flask, 3B</td><td>0 of 4</td><td>2 of 4 pass</td></tr>
+<tr><td>V2 · Flask, 7B</td><td>0 of 2</td><td>2 of 2 pass</td></tr>
+<tr><td>V3 · symbol context and source anchors</td><td>1 of 4</td><td>4 of 4 pass</td></tr>
+<tr><td>V4 · helper context and source review</td><td>2 of 4</td><td>4 of 4 pass</td></tr>
+<tr><td>V5 · bounded contexts and stricter completion</td><td>1 of 4</td><td>3 of 4 pass</td></tr>
 </tbody></table>
 <p>All 18 attempts across the five differently scoped studies remain recorded, including the earlier unsuccessful 3B and 7B cohorts. These are cumulative project counts, not a general repair accuracy estimate. Public issues may occur in model training. Testing successive new cohorts until repairs work is an adaptive process; earlier failures are retained.</p>
 <h2>Review the proposals</h2>
 <ul>
-<li><a href="https://github.com/Chava-Sai/patchpilot/blob/main/reports/repository-frozen-v3-2026-12-11/pytest-dev__pytest-11143.patch">pytest docstring repair</a>: its issue test and 114 designated existing tests pass. Nine additional probes pass.</li>
-<li><a href="https://github.com/Chava-Sai/patchpilot/blob/main/reports/repository-frozen-v4-2026-12-11/sympy__sympy-23262.patch">SymPy tuple-printing repair</a>: its issue test and 61 designated existing tests pass. Ten nested tuple/list probes pass.</li>
-<li><a href="https://github.com/Chava-Sai/patchpilot/blob/main/reports/repository-frozen-v5-2026-12-12/sympy__sympy-21847.patch">SymPy monomial repair</a>: its issue test and nine designated existing tests pass. Forty-six additional degree/bounds probes pass.</li>
+<li><a href="/?run=pytest-dev__pytest-11143#workbench">pytest docstring repair</a>: its issue test and 114 designated existing tests pass. Nine additional probes pass.</li>
+<li><a href="/?run=sympy__sympy-23262#workbench">SymPy tuple-printing repair</a>: its issue test and 61 designated existing tests pass. Ten nested tuple/list probes pass.</li>
+<li><a href="/?run=sympy__sympy-21847#workbench">SymPy monomial repair</a>: its issue test and nine designated existing tests pass. Forty-six additional degree/bounds probes pass.</li>
 <li><strong>Geometry proposal: request changes.</strong> The original passes its benchmark checks but fails an additional domain-invariant check. <a href="https://github.com/Chava-Sai/patchpilot/blob/main/reports/point-contract-revision-2026-12-12/REPORT.md">Read the separately tested assistant-authored revision</a>. It is not counted as a new local-model success.</li>
 </ul>
 <p><a href="https://github.com/Chava-Sai/patchpilot/blob/main/reports/extended-contracts-2026-12-12/REPORT.md">Inspect all additional contract programs and results</a>. They are post-hoc checks of exposed proposals, not a fresh benchmark or independent human acceptance study.</p>
@@ -28,7 +30,7 @@
 <p><a href="https://github.com/Chava-Sai/patchpilot/blob/main/reports/REPAIR_QUALITY.md">Full results and failure analysis</a> · <a href="https://github.com/Chava-Sai/patchpilot/blob/main/docs/REPOSITORY_REPAIR.md">Reproduce the local studies</a> · <a href="/project-status.html">Project completion audit</a></p>
 
 <h2>Earlier four-issue baseline</h2>
-<p>This small Requests/Flask study is separate from the 3/3 known educational repairs shown in the workbench. Issues were selected before inference using repository metadata and a fixed hash ordering. Dataset revision, base commits, model digest, settings and environment are pinned.</p>
+<p>The workbench lists the twelve graded proposals. The first four Requests and Flask issues failed before repository tests could run on a model patch. Issues were selected before inference using repository metadata and a fixed hash ordering. Dataset revision, base commits, model digest, settings and environment are pinned.</p>
 <h2>Observed results</h2>
 <table>
 <thead>

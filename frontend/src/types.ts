@@ -2,12 +2,34 @@ export type EvidenceEvent = {
   label: string;
   passed: boolean;
   output: string;
-  seconds: number;
+  seconds?: number;
+  counts?: string;
+  count?: number | null;
   offset_seconds?: number;
   span_id?: string;
 };
 export type Run = {
   id: string;
+  study?: {
+    repo: string;
+    folder: string;
+    base: string;
+    digest: string;
+    license: string;
+    resolved: boolean;
+    control: boolean;
+    generation: number;
+    calls: number;
+    existing: number;
+    introduced: number;
+    extra: {
+      passed: boolean;
+      count: number | null;
+      output: string;
+      seconds: number;
+    } | null;
+    revision?: { patch: string; probes: number };
+  };
   case_id: string;
   title: string;
   issue: string;
