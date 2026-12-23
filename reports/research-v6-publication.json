@@ -1,0 +1,35 @@
+{
+  "verified_at": 1798020751.695881,
+  "release_commit": "39b859ec0407cb8b29524a959a5532c927a4b11d",
+  "report_url": "https://patchpilot-chava-sai.vercel.app/research-report.html",
+  "http_status": 200,
+  "deployment_url": "https://vercel-6rpsx4sgg-httpschava-saigithubioportfolio.vercel.app",
+  "ci_url": "https://github.com/Chava-Sai/patchpilot/actions/runs/51305970182",
+  "ci_conclusion": "success",
+  "ci_jobs": [
+    {
+      "name": "browser",
+      "conclusion": "success"
+    },
+    {
+      "name": "tests",
+      "conclusion": "success"
+    }
+  ],
+  "python_tests": 91,
+  "browser_interaction_tests": 21,
+  "webhook_tests": 10,
+  "local_webkit_widths": [
+    320,
+    390,
+    768,
+    1440
+  ],
+  "research_page_checks": 12,
+  "unique_links": 28,
+  "anchor_checks": 61,
+  "recording_links": 12,
+  "link_errors": 0,
+  "paid_api_spend_usd": 0,
+  "human_acceptance": null
+}

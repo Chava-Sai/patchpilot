@@ -77,6 +77,30 @@
       "status": 200
     },
     {
+      "text": "Read the protocol, every outcome and failure analysis",
+      "url": "https://github.com/Chava-Sai/patchpilot/blob/main/reports/adaptive-v6-2026-12-23/REPORT.md",
+      "status": 429,
+      "verificationMethod": "GitHub REST resource; HTML temporarily rate-limited",
+      "verificationStatus": 200
+    },
+    {
+      "text": "Inspect the recomputed metrics",
+      "url": "https://github.com/Chava-Sai/patchpilot/blob/main/reports/adaptive-v6-2026-12-23/summary.json",
+      "status": 200
+    },
+    {
+      "text": "Inspect the guided patches and limits",
+      "url": "https://github.com/Chava-Sai/patchpilot/blob/main/reports/guided-feedback-2026-12-23/REPORT.md",
+      "status": 200
+    },
+    {
+      "text": "Inspect the module test replay",
+      "url": "https://github.com/Chava-Sai/patchpilot/blob/main/reports/module-guard-development-2026-12-23/REPORT.md",
+      "status": 429,
+      "verificationMethod": "GitHub REST resource; HTML temporarily rate-limited",
+      "verificationStatus": 200
+    },
+    {
       "text": "SymPy tuple-printing repair",
       "url": "https://patchpilot-chava-sai.vercel.app/?run=sympy__sympy-23262",
       "status": 200
@@ -99,7 +123,9 @@
     {
       "text": "Full results and failure analysis",
       "url": "https://github.com/Chava-Sai/patchpilot/blob/main/reports/REPAIR_QUALITY.md",
-      "status": 200
+      "status": 429,
+      "verificationMethod": "GitHub REST resource; HTML temporarily rate-limited",
+      "verificationStatus": 200
     },
     {
       "text": "Reproduce the local studies",
@@ -109,9 +135,7 @@
     {
       "text": "Read the full protocol, artifacts and failure analysis",
       "url": "https://github.com/Chava-Sai/patchpilot/blob/main/reports/swebench-2026-12-11/REPORT.md",
-      "status": 429,
-      "verificationMethod": "GitHub REST resource; HTML temporarily rate-limited",
-      "verificationStatus": 200
+      "status": 200
     },
     {
       "text": "Read the literature context",
@@ -279,6 +303,21 @@
     },
     {
       "from": "/research-report.html",
+      "target": "#latest-paired-experiment",
+      "passed": true
+    },
+    {
+      "from": "/research-report.html",
+      "target": "#what-the-follow-up-improved",
+      "passed": true
+    },
+    {
+      "from": "/research-report.html",
+      "target": "#earlier-v1-through-v5-results",
+      "passed": true
+    },
+    {
+      "from": "/research-report.html",
       "target": "#frozen-issue-results",
       "passed": true
     },
@@ -335,6 +374,21 @@
     {
       "from": "/research-report.html",
       "target": "#separately-frozen-7b-follow-up",
+      "passed": true
+    },
+    {
+      "from": "/research-report.html",
+      "target": "#latest-paired-experiment",
+      "passed": true
+    },
+    {
+      "from": "/research-report.html",
+      "target": "#what-the-follow-up-improved",
+      "passed": true
+    },
+    {
+      "from": "/research-report.html",
+      "target": "#earlier-v1-through-v5-results",
       "passed": true
     },
     {
