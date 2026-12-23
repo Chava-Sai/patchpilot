@@ -7,13 +7,28 @@
       "status": 200
     },
     {
-      "text": "How the pipeline works",
+      "text": "Research",
+      "url": "https://patchpilot-chava-sai.vercel.app/research-report.html",
+      "status": 200
+    },
+    {
+      "text": "Project status",
+      "url": "https://patchpilot-chava-sai.vercel.app/project-status.html",
+      "status": 200
+    },
+    {
+      "text": "GitHub",
+      "url": "https://github.com/Chava-Sai/patchpilot",
+      "status": 200
+    },
+    {
+      "text": "Project guide",
       "url": "https://patchpilot-chava-sai.vercel.app/project-guide.html",
       "status": 200
     },
     {
-      "text": "Completion audit",
-      "url": "https://patchpilot-chava-sai.vercel.app/project-status.html",
+      "text": "Study report",
+      "url": "https://github.com/Chava-Sai/patchpilot/blob/main/reports/repository-frozen-v3-2026-12-11/REPORT.md",
       "status": 200
     },
     {
@@ -22,18 +37,23 @@
       "status": 200
     },
     {
-      "text": "Research report",
-      "url": "https://patchpilot-chava-sai.vercel.app/research-report.html",
-      "status": 200
-    },
-    {
-      "text": "Source code",
-      "url": "https://github.com/Chava-Sai/patchpilot",
-      "status": 200
-    },
-    {
       "text": "SWE-bench",
       "url": "https://github.com/SWE-bench/SWE-bench",
+      "status": 200
+    },
+    {
+      "text": "Separate revision results",
+      "url": "https://github.com/Chava-Sai/patchpilot/blob/main/reports/point-contract-revision-2026-12-12/REPORT.md",
+      "status": 200
+    },
+    {
+      "text": "Study report",
+      "url": "https://github.com/Chava-Sai/patchpilot/blob/main/reports/repository-frozen-v4-2026-12-11/REPORT.md",
+      "status": 200
+    },
+    {
+      "text": "Study report",
+      "url": "https://github.com/Chava-Sai/patchpilot/blob/main/reports/repository-frozen-v5-2026-12-12/REPORT.md",
       "status": 200
     },
     {
@@ -42,44 +62,38 @@
       "status": 200
     },
     {
-      "text": "pytest docstring repair",
-      "url": "https://github.com/Chava-Sai/patchpilot/blob/main/reports/repository-frozen-v3-2026-12-11/pytest-dev__pytest-11143.patch",
+      "text": "the pytest docstring bug",
+      "url": "https://patchpilot-chava-sai.vercel.app/?run=pytest-dev__pytest-11143",
+      "status": 200
+    },
+    {
+      "text": "separate correction",
+      "url": "https://patchpilot-chava-sai.vercel.app/?run=sympy__sympy-22714",
+      "status": 200
+    },
+    {
+      "text": "the parser repair",
+      "url": "https://patchpilot-chava-sai.vercel.app/?run=sympy__sympy-24102",
       "status": 200
     },
     {
       "text": "SymPy tuple-printing repair",
-      "url": "https://github.com/Chava-Sai/patchpilot/blob/main/reports/repository-frozen-v4-2026-12-11/sympy__sympy-23262.patch",
+      "url": "https://patchpilot-chava-sai.vercel.app/?run=sympy__sympy-23262",
       "status": 200
     },
     {
       "text": "SymPy monomial repair",
-      "url": "https://github.com/Chava-Sai/patchpilot/blob/main/reports/repository-frozen-v5-2026-12-12/sympy__sympy-21847.patch",
+      "url": "https://patchpilot-chava-sai.vercel.app/?run=sympy__sympy-21847",
       "status": 200
-    },
-    {
-      "text": "Read the separately tested assistant-authored revision",
-      "url": "https://github.com/Chava-Sai/patchpilot/blob/main/reports/point-contract-revision-2026-12-12/REPORT.md",
-      "status": 429,
-      "verificationMethod": "GitHub REST resource; HTML temporarily rate-limited",
-      "verificationStatus": 200
     },
     {
       "text": "Inspect all additional contract programs and results",
       "url": "https://github.com/Chava-Sai/patchpilot/blob/main/reports/extended-contracts-2026-12-12/REPORT.md",
-      "status": 429,
-      "verificationMethod": "GitHub REST resource; HTML temporarily rate-limited",
-      "verificationStatus": 200
+      "status": 200
     },
     {
       "text": "Read the compatibility diagnostic",
       "url": "https://github.com/Chava-Sai/patchpilot/blob/main/reports/namespace-compat-diagnostic-2026-12-12/REPORT.md",
-      "status": 429,
-      "verificationMethod": "GitHub REST resource; HTML temporarily rate-limited",
-      "verificationStatus": 200
-    },
-    {
-      "text": "the full V5 report",
-      "url": "https://github.com/Chava-Sai/patchpilot/blob/main/reports/repository-frozen-v5-2026-12-12/REPORT.md",
       "status": 200
     },
     {
@@ -95,19 +109,21 @@
     {
       "text": "Read the full protocol, artifacts and failure analysis",
       "url": "https://github.com/Chava-Sai/patchpilot/blob/main/reports/swebench-2026-12-11/REPORT.md",
-      "status": 200
+      "status": 429,
+      "verificationMethod": "GitHub REST resource; HTML temporarily rate-limited",
+      "verificationStatus": 200
     },
     {
       "text": "Read the literature context",
       "url": "https://github.com/Chava-Sai/patchpilot/blob/main/docs/LITERATURE_REVIEW.md",
-      "status": 200
+      "status": 429,
+      "verificationMethod": "GitHub REST resource; HTML temporarily rate-limited",
+      "verificationStatus": 200
     },
     {
       "text": "Read the follow-up protocol, controls and results",
       "url": "https://github.com/Chava-Sai/patchpilot/blob/main/reports/flask-frozen-v2-2026-12-11/REPORT.md",
-      "status": 429,
-      "verificationMethod": "GitHub REST resource; HTML temporarily rate-limited",
-      "verificationStatus": 200
+      "status": 200
     }
   ],
   "anchors": [
@@ -133,15 +149,311 @@
     },
     {
       "from": "/?preview",
-      "target": "#research",
+      "target": "#top",
       "passed": true
     },
     {
-      "from": "/?preview",
+      "from": "/project-guide.html",
+      "target": "#two-ways-to-use-patchpilot",
+      "passed": true
+    },
+    {
+      "from": "/project-guide.html",
+      "target": "#the-repair-path",
+      "passed": true
+    },
+    {
+      "from": "/project-guide.html",
+      "target": "#where-each-part-runs",
+      "passed": true
+    },
+    {
+      "from": "/project-guide.html",
+      "target": "#supported-scope",
+      "passed": true
+    },
+    {
+      "from": "/project-guide.html",
+      "target": "#technology",
+      "passed": true
+    },
+    {
+      "from": "/project-guide.html",
+      "target": "#two-ways-to-use-patchpilot",
+      "passed": true
+    },
+    {
+      "from": "/project-guide.html",
+      "target": "#the-repair-path",
+      "passed": true
+    },
+    {
+      "from": "/project-guide.html",
+      "target": "#where-each-part-runs",
+      "passed": true
+    },
+    {
+      "from": "/project-guide.html",
+      "target": "#supported-scope",
+      "passed": true
+    },
+    {
+      "from": "/project-guide.html",
+      "target": "#technology",
+      "passed": true
+    },
+    {
+      "from": "/project-guide.html",
+      "target": "#top",
+      "passed": true
+    },
+    {
+      "from": "/project-status.html",
+      "target": "#verified-engineering-deliverables",
+      "passed": true
+    },
+    {
+      "from": "/project-status.html",
+      "target": "#research-and-operating-limits",
+      "passed": true
+    },
+    {
+      "from": "/project-status.html",
+      "target": "#verified-engineering-deliverables",
+      "passed": true
+    },
+    {
+      "from": "/project-status.html",
+      "target": "#research-and-operating-limits",
+      "passed": true
+    },
+    {
+      "from": "/project-status.html",
+      "target": "#top",
+      "passed": true
+    },
+    {
+      "from": "/testing-guide.html",
+      "target": "#public-review-tests",
+      "passed": true
+    },
+    {
+      "from": "/testing-guide.html",
+      "target": "#private-local-tests",
+      "passed": true
+    },
+    {
+      "from": "/testing-guide.html",
+      "target": "#send-a-useful-test-case",
+      "passed": true
+    },
+    {
+      "from": "/testing-guide.html",
+      "target": "#what-a-passing-test-means",
+      "passed": true
+    },
+    {
+      "from": "/testing-guide.html",
+      "target": "#public-review-tests",
+      "passed": true
+    },
+    {
+      "from": "/testing-guide.html",
+      "target": "#private-local-tests",
+      "passed": true
+    },
+    {
+      "from": "/testing-guide.html",
+      "target": "#send-a-useful-test-case",
+      "passed": true
+    },
+    {
+      "from": "/testing-guide.html",
+      "target": "#what-a-passing-test-means",
+      "passed": true
+    },
+    {
+      "from": "/testing-guide.html",
+      "target": "#top",
+      "passed": true
+    },
+    {
+      "from": "/research-report.html",
+      "target": "#frozen-issue-results",
+      "passed": true
+    },
+    {
+      "from": "/research-report.html",
+      "target": "#review-the-proposals",
+      "passed": true
+    },
+    {
+      "from": "/research-report.html",
+      "target": "#what-the-tests-missed",
+      "passed": true
+    },
+    {
+      "from": "/research-report.html",
+      "target": "#stricter-repair-boundaries",
+      "passed": true
+    },
+    {
+      "from": "/research-report.html",
+      "target": "#environment-controls",
+      "passed": true
+    },
+    {
+      "from": "/research-report.html",
+      "target": "#time-cost-and-remaining-limits",
+      "passed": true
+    },
+    {
+      "from": "/research-report.html",
+      "target": "#earlier-four-issue-baseline",
+      "passed": true
+    },
+    {
+      "from": "/research-report.html",
+      "target": "#observed-results",
+      "passed": true
+    },
+    {
+      "from": "/research-report.html",
+      "target": "#why-generation-failed",
+      "passed": true
+    },
+    {
+      "from": "/research-report.html",
+      "target": "#what-the-controls-establish",
+      "passed": true
+    },
+    {
+      "from": "/research-report.html",
+      "target": "#interpretation",
+      "passed": true
+    },
+    {
+      "from": "/research-report.html",
+      "target": "#separately-frozen-7b-follow-up",
+      "passed": true
+    },
+    {
+      "from": "/research-report.html",
+      "target": "#frozen-issue-results",
+      "passed": true
+    },
+    {
+      "from": "/research-report.html",
+      "target": "#review-the-proposals",
+      "passed": true
+    },
+    {
+      "from": "/research-report.html",
+      "target": "#what-the-tests-missed",
+      "passed": true
+    },
+    {
+      "from": "/research-report.html",
+      "target": "#stricter-repair-boundaries",
+      "passed": true
+    },
+    {
+      "from": "/research-report.html",
+      "target": "#environment-controls",
+      "passed": true
+    },
+    {
+      "from": "/research-report.html",
+      "target": "#time-cost-and-remaining-limits",
+      "passed": true
+    },
+    {
+      "from": "/research-report.html",
+      "target": "#earlier-four-issue-baseline",
+      "passed": true
+    },
+    {
+      "from": "/research-report.html",
+      "target": "#observed-results",
+      "passed": true
+    },
+    {
+      "from": "/research-report.html",
+      "target": "#why-generation-failed",
+      "passed": true
+    },
+    {
+      "from": "/research-report.html",
+      "target": "#what-the-controls-establish",
+      "passed": true
+    },
+    {
+      "from": "/research-report.html",
+      "target": "#interpretation",
+      "passed": true
+    },
+    {
+      "from": "/research-report.html",
+      "target": "#separately-frozen-7b-follow-up",
+      "passed": true
+    },
+    {
+      "from": "/research-report.html",
       "target": "#top",
       "passed": true
     }
   ],
-  "assets": [],
+  "assets": [
+    {
+      "src": "/favicon.svg",
+      "loaded": true
+    },
+    {
+      "src": "/images/github.svg",
+      "loaded": true
+    },
+    {
+      "src": "/images/flight.webp",
+      "loaded": true
+    },
+    {
+      "src": "/images/python.svg",
+      "loaded": true
+    },
+    {
+      "src": "/favicon.svg",
+      "loaded": true
+    },
+    {
+      "src": "/favicon.svg",
+      "loaded": true
+    },
+    {
+      "src": "/favicon.svg",
+      "loaded": true
+    },
+    {
+      "src": "/favicon.svg",
+      "loaded": true
+    },
+    {
+      "src": "/favicon.svg",
+      "loaded": true
+    }
+  ],
+  "recordings": [
+    "pytest-dev__pytest-11143",
+    "sympy__sympy-22714",
+    "sympy__sympy-21847",
+    "sympy__sympy-23262",
+    "pytest-dev__pytest-11148",
+    "sympy__sympy-20322",
+    "pytest-dev__pytest-9359",
+    "pytest-dev__pytest-7490",
+    "pytest-dev__pytest-8365",
+    "sympy__sympy-20442",
+    "sympy__sympy-24102",
+    "pytest-dev__pytest-8906"
+  ],
   "errors": []
 }

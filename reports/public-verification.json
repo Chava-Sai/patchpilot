@@ -6,6 +6,16 @@
   ],
   "checks": [
     {
+      "test": "Separate geometry revision",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "test": "Separate geometry revision",
+      "width": 390,
+      "passed": true
+    },
+    {
       "path": "/api/state",
       "status": 404
     },
