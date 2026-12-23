@@ -1,0 +1,122 @@
+{
+  "instance_id": "sympy__sympy-20639",
+  "action": "retry",
+  "has_patch": true,
+  "payload": {
+    "tests": [
+      [
+        "sympy/printing/pretty/tests/test_pretty.py",
+        "test_MatrixSymbol_printing"
+      ],
+      [
+        "sympy/printing/pretty/tests/test_pretty.py",
+        "test_pretty_print_tensor_partial_deriv"
+      ],
+      [
+        "sympy/printing/pretty/tests/test_pretty.py",
+        "test_pretty_functions"
+      ],
+      [
+        "sympy/printing/pretty/tests/test_pretty.py",
+        "test_pretty_print_tensor_expr"
+      ],
+      [
+        "sympy/interactive/tests/test_ipythonprinting.py",
+        "test_print_builtin_option"
+      ],
+      [
+        "sympy/vector/tests/test_printing.py",
+        "test_pretty_print_unicode_v"
+      ],
+      [
+        "sympy/utilities/tests/test_codegen.py",
+        "test_c_with_printer"
+      ],
+      [
+        "sympy/interactive/tests/test_ipythonprinting.py",
+        "test_builtin_containers"
+      ]
+    ],
+    "probe": "from sympy import pi, E\nfrom sympy.printing.pretty import pretty\nexpr = pi**(1/E)\nresult = pretty(expr)\nassert result == 'pi**exp(-1)', f'Got: {repr(result)}'"
+  },
+  "base": {
+    "tests": {
+      "sympy/printing/pretty/tests/test_pretty.py::test_MatrixSymbol_printing": {
+        "status": "pass"
+      },
+      "sympy/printing/pretty/tests/test_pretty.py::test_pretty_print_tensor_partial_deriv": {
+        "status": "pass"
+      },
+      "sympy/printing/pretty/tests/test_pretty.py::test_pretty_functions": {
+        "status": "pass"
+      },
+      "sympy/printing/pretty/tests/test_pretty.py::test_pretty_print_tensor_expr": {
+        "status": "pass"
+      },
+      "sympy/interactive/tests/test_ipythonprinting.py::test_print_builtin_option": {
+        "status": "unavailable",
+        "error": "ModuleNotFoundError"
+      },
+      "sympy/vector/tests/test_printing.py::test_pretty_print_unicode_v": {
+        "status": "pass"
+      },
+      "sympy/utilities/tests/test_codegen.py::test_c_with_printer": {
+        "status": "pass"
+      },
+      "sympy/interactive/tests/test_ipythonprinting.py::test_builtin_containers": {
+        "status": "unavailable",
+        "error": "ModuleNotFoundError"
+      }
+    },
+    "probe": {
+      "status": "fail",
+      "error": "AssertionError",
+      "message": "Got: '-1___\\n\u2572\u2571 \u03c0 '"
+    },
+    "seconds": 2.244
+  },
+  "draft": {
+    "tests": {
+      "sympy/printing/pretty/tests/test_pretty.py::test_MatrixSymbol_printing": {
+        "status": "pass"
+      },
+      "sympy/printing/pretty/tests/test_pretty.py::test_pretty_print_tensor_partial_deriv": {
+        "status": "pass"
+      },
+      "sympy/printing/pretty/tests/test_pretty.py::test_pretty_functions": {
+        "status": "pass"
+      },
+      "sympy/printing/pretty/tests/test_pretty.py::test_pretty_print_tensor_expr": {
+        "status": "pass"
+      },
+      "sympy/interactive/tests/test_ipythonprinting.py::test_print_builtin_option": {
+        "status": "unavailable",
+        "error": "ModuleNotFoundError"
+      },
+      "sympy/vector/tests/test_printing.py::test_pretty_print_unicode_v": {
+        "status": "pass"
+      },
+      "sympy/utilities/tests/test_codegen.py::test_c_with_printer": {
+        "status": "pass"
+      },
+      "sympy/interactive/tests/test_ipythonprinting.py::test_builtin_containers": {
+        "status": "unavailable",
+        "error": "ModuleNotFoundError"
+      }
+    },
+    "probe": {
+      "status": "fail",
+      "error": "AssertionError",
+      "message": "Got: '-1___\\n\u2572\u2571 \u03c0 '"
+    },
+    "seconds": 1.689
+  },
+  "evidence": {
+    "base_probe": "fail",
+    "candidate_probe": "fail",
+    "comparable": 6,
+    "regressions": [],
+    "lost": []
+  },
+  "seconds": 8.176
+}

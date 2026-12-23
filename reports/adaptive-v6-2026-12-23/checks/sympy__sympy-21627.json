@@ -1,0 +1,118 @@
+{
+  "instance_id": "sympy__sympy-21627",
+  "action": "withhold",
+  "has_patch": true,
+  "payload": {
+    "tests": [
+      [
+        "sympy/core/tests/test_args.py",
+        "test_sympy__functions__elementary__hyperbolic__acosh"
+      ],
+      [
+        "sympy/core/tests/test_args.py",
+        "test_sympy__functions__elementary__hyperbolic__cosh"
+      ],
+      [
+        "sympy/core/tests/test_basic.py",
+        "test_literal_evalf_is_number_is_zero_is_comparable"
+      ],
+      [
+        "sympy/core/tests/test_args.py",
+        "test_sympy__functions__elementary__piecewise__ExprCondPair"
+      ],
+      [
+        "sympy/core/tests/test_args.py",
+        "test_sympy__functions__elementary__trigonometric__acos"
+      ],
+      [
+        "sympy/functions/elementary/tests/test_hyperbolic.py",
+        "test_cosh_nonnegative"
+      ],
+      [
+        "sympy/external/tests/test_sage.py",
+        "test_functions"
+      ],
+      [
+        "sympy/functions/elementary/tests/test_complexes.py",
+        "test_Abs"
+      ]
+    ],
+    "probe": ""
+  },
+  "base": {
+    "tests": {
+      "sympy/core/tests/test_args.py::test_sympy__functions__elementary__hyperbolic__acosh": {
+        "status": "pass"
+      },
+      "sympy/core/tests/test_args.py::test_sympy__functions__elementary__hyperbolic__cosh": {
+        "status": "pass"
+      },
+      "sympy/core/tests/test_basic.py::test_literal_evalf_is_number_is_zero_is_comparable": {
+        "status": "pass"
+      },
+      "sympy/core/tests/test_args.py::test_sympy__functions__elementary__piecewise__ExprCondPair": {
+        "status": "pass"
+      },
+      "sympy/core/tests/test_args.py::test_sympy__functions__elementary__trigonometric__acos": {
+        "status": "pass"
+      },
+      "sympy/functions/elementary/tests/test_hyperbolic.py::test_cosh_nonnegative": {
+        "status": "pass"
+      },
+      "sympy/external/tests/test_sage.py::test_functions": {
+        "status": "fail",
+        "error": "AttributeError",
+        "message": "'NoneType' object has no attribute 'var'"
+      },
+      "sympy/functions/elementary/tests/test_complexes.py::test_Abs": {
+        "status": "pass"
+      }
+    },
+    "probe": {
+      "status": "invalid"
+    },
+    "seconds": 2.853
+  },
+  "draft": {
+    "tests": {
+      "sympy/core/tests/test_args.py::test_sympy__functions__elementary__hyperbolic__acosh": {
+        "status": "pass"
+      },
+      "sympy/core/tests/test_args.py::test_sympy__functions__elementary__hyperbolic__cosh": {
+        "status": "pass"
+      },
+      "sympy/core/tests/test_basic.py::test_literal_evalf_is_number_is_zero_is_comparable": {
+        "status": "pass"
+      },
+      "sympy/core/tests/test_args.py::test_sympy__functions__elementary__piecewise__ExprCondPair": {
+        "status": "pass"
+      },
+      "sympy/core/tests/test_args.py::test_sympy__functions__elementary__trigonometric__acos": {
+        "status": "pass"
+      },
+      "sympy/functions/elementary/tests/test_hyperbolic.py::test_cosh_nonnegative": {
+        "status": "pass"
+      },
+      "sympy/external/tests/test_sage.py::test_functions": {
+        "status": "fail",
+        "error": "AttributeError",
+        "message": "'NoneType' object has no attribute 'var'"
+      },
+      "sympy/functions/elementary/tests/test_complexes.py::test_Abs": {
+        "status": "pass"
+      }
+    },
+    "probe": {
+      "status": "invalid"
+    },
+    "seconds": 9.804
+  },
+  "evidence": {
+    "base_probe": "invalid",
+    "candidate_probe": "invalid",
+    "comparable": 7,
+    "regressions": [],
+    "lost": []
+  },
+  "seconds": 15.075
+}

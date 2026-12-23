@@ -1067,21 +1067,21 @@ function App() {
           <article id="research" className="results-note">
             <h2>Frozen issue results</h2>
             <p>
-              Five studies cover 18 different issues. The latest four used
-              Qwen3.5 9B and the SWE-bench Docker evaluator.
+              The latest study froze 15 new SymPy issues. All original failures
+              reproduced and all reference fixes passed.
             </p>
             <dl>
               <div>
                 <dt>Latest study</dt>
-                <dd>1 of 4 resolved</dd>
+                <dd>1 of 15 resolved</dd>
               </div>
               <div>
                 <dt>New failures in existing tests</dt>
-                <dd>0 of 4 patches</dd>
+                <dd>2 of 10 patches</dd>
               </div>
               <div>
-                <dt>Median generation and evaluation</dt>
-                <dd>184.17 s</dd>
+                <dt>Median generation and verification</dt>
+                <dd>84.00 s</dd>
               </div>
               <div>
                 <dt>Model API cost per attempt</dt>
@@ -1093,8 +1093,9 @@ function App() {
               </div>
             </dl>
             <p className="results-limit">
-              One reference control failed. The timing excludes shared setup and
-              queues. Hardware and electricity costs are unknown.
+              The passing issue included a proposed fix. Automatic verification
+              withheld every draft. Timing excludes setup, queues and benchmark
+              scoring. Hardware and electricity costs are unknown.
             </p>
             <div className="details-links">
               <a className="quiet-link" href="/research-report.html">

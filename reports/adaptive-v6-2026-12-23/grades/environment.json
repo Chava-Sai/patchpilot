@@ -1,0 +1,10 @@
+{
+  "started_at": 1798004925.58632,
+  "jobs": 41,
+  "workers": 3,
+  "python_mpmath": "3.9.25 (main, Nov  3 2025, 22:33:42) \n[GCC 11.2.0]\n1.3.0",
+  "swebench": "3.0.15",
+  "image": "sha256:9299b211e83aa160d6d67af3298b8f33113e93fc816654e658d8437778a86eeb",
+  "evaluator_sha256": "d1594372dd97f0ade41d4a8148bbd08b3e5517999e309eb48ddc34d56ca56e3a",
+  "decision_seal_sha256": "2da37487e7d280a07582038591429505ace9db6823c102c5a2fc1e1e2e369597"
+}

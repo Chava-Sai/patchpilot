@@ -1,0 +1,118 @@
+{
+  "instance_id": "sympy__sympy-24909",
+  "action": "retry",
+  "has_patch": true,
+  "payload": {
+    "tests": [
+      [
+        "sympy/core/tests/test_args.py",
+        "test_sympy__physics__units__prefixes__Prefix"
+      ],
+      [
+        "sympy/physics/units/tests/test_unitsystem.py",
+        "test_get_units_non_prefixed"
+      ],
+      [
+        "sympy/core/tests/test_args.py",
+        "test_sympy__physics__units__quantities__Quantity"
+      ],
+      [
+        "sympy/physics/units/tests/test_prefixes.py",
+        "test_prefix_unit"
+      ],
+      [
+        "sympy/physics/units/tests/test_util.py",
+        "test_quantity_simplify_across_dimensions"
+      ],
+      [
+        "sympy/physics/units/tests/test_prefixes.py",
+        "test_prefix_operations"
+      ],
+      [
+        "sympy/core/tests/test_args.py",
+        "test_sympy__physics__units__dimensions__Dimension"
+      ],
+      [
+        "sympy/core/tests/test_args.py",
+        "test_sympy__physics__units__dimensions__DimensionSystem"
+      ]
+    ],
+    "probe": "from sympy.physics.units import milli, W\nassert (milli*W).is_number is True"
+  },
+  "base": {
+    "tests": {
+      "sympy/core/tests/test_args.py::test_sympy__physics__units__prefixes__Prefix": {
+        "status": "pass"
+      },
+      "sympy/physics/units/tests/test_unitsystem.py::test_get_units_non_prefixed": {
+        "status": "pass"
+      },
+      "sympy/core/tests/test_args.py::test_sympy__physics__units__quantities__Quantity": {
+        "status": "pass"
+      },
+      "sympy/physics/units/tests/test_prefixes.py::test_prefix_unit": {
+        "status": "pass"
+      },
+      "sympy/physics/units/tests/test_util.py::test_quantity_simplify_across_dimensions": {
+        "status": "pass"
+      },
+      "sympy/physics/units/tests/test_prefixes.py::test_prefix_operations": {
+        "status": "pass"
+      },
+      "sympy/core/tests/test_args.py::test_sympy__physics__units__dimensions__Dimension": {
+        "status": "pass"
+      },
+      "sympy/core/tests/test_args.py::test_sympy__physics__units__dimensions__DimensionSystem": {
+        "status": "pass"
+      }
+    },
+    "probe": {
+      "status": "fail",
+      "error": "AttributeError",
+      "message": "'int' object has no attribute 'is_number'"
+    },
+    "seconds": 2.389
+  },
+  "draft": {
+    "tests": {
+      "sympy/core/tests/test_args.py::test_sympy__physics__units__prefixes__Prefix": {
+        "status": "pass"
+      },
+      "sympy/physics/units/tests/test_unitsystem.py::test_get_units_non_prefixed": {
+        "status": "pass"
+      },
+      "sympy/core/tests/test_args.py::test_sympy__physics__units__quantities__Quantity": {
+        "status": "pass"
+      },
+      "sympy/physics/units/tests/test_prefixes.py::test_prefix_unit": {
+        "status": "pass"
+      },
+      "sympy/physics/units/tests/test_util.py::test_quantity_simplify_across_dimensions": {
+        "status": "pass"
+      },
+      "sympy/physics/units/tests/test_prefixes.py::test_prefix_operations": {
+        "status": "pass"
+      },
+      "sympy/core/tests/test_args.py::test_sympy__physics__units__dimensions__Dimension": {
+        "status": "pass"
+      },
+      "sympy/core/tests/test_args.py::test_sympy__physics__units__dimensions__DimensionSystem": {
+        "status": "pass"
+      }
+    },
+    "probe": {
+      "status": "fail",
+      "error": "AssertionError",
+      "message": ""
+    },
+    "seconds": 1.592
+  },
+  "evidence": {
+    "base_probe": "fail",
+    "candidate_probe": "fail",
+    "comparable": 8,
+    "regressions": [],
+    "lost": []
+  },
+  "seconds": 8.02
+}

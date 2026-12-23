@@ -1,0 +1,26 @@
+{
+  "instance_id": "sympy__sympy-23117",
+  "stage": "reference",
+  "started_at": 1798004936.140539,
+  "patch_sha256": "05baa345b3ee6bb9d40b5eee0f5ef02cf18cfe23b79ea30a245212ea00ef9f89",
+  "test_patch_sha256": "41804ea686e4d707d7e9b0c7b53208f9d4eef59455ef27b29c630ae1afe8dad0",
+  "resolved": true,
+  "command": [
+    "/opt/miniconda3/envs/testbed/bin/python",
+    "bin/test",
+    "-C",
+    "--verbose",
+    "sympy/tensor/array/tests/test_ndim_array.py"
+  ],
+  "exit_code": 0,
+  "log_sha256": "87c31ac445200f52c102059a1e02db95b4fa5ebdf7968dd468c9b6527c2b51b2",
+  "issue": {
+    "test_issue_17851": "PASSED"
+  },
+  "existing": {
+    "test_array_negative_indices": "PASSED",
+    "test_issue_18361": "PASSED",
+    "test_issue_20222": "PASSED"
+  },
+  "seconds": 2.279
+}

@@ -1,0 +1,14 @@
+{
+  "instance_id": "sympy__sympy-20639",
+  "files": [
+    {
+      "path": "sympy/printing/pretty/tests/test_pretty.py",
+      "base_passes": 141,
+      "paired_passes": 141,
+      "regressions": [],
+      "lost": [],
+      "complete": true
+    }
+  ],
+  "seconds": 134.927
+}

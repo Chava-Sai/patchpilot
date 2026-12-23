@@ -1,0 +1,14 @@
+{
+  "instance_id": "sympy__sympy-23117",
+  "files": [
+    {
+      "path": "sympy/tensor/array/tests/test_ndim_array.py",
+      "base_passes": 3,
+      "paired_passes": 3,
+      "regressions": [],
+      "lost": [],
+      "complete": true
+    }
+  ],
+  "seconds": 61.032
+}

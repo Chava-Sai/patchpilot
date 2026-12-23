@@ -1,6 +1,6 @@
-# Project status — 12 December 2026
+# Project status — 23 December 2026
 
-The controlled App engineering milestone is implemented and deployed. The broader goal of a dependable general software-repair agent is not complete. The research now includes four official local-model resolutions across the V3–V5 cohorts, with an additional-contract failure in one older proposal and a separately tested assistant-authored correction, alongside retained failures and evaluator-control limits. General reliability and independent human acceptance remain open.
+The controlled App engineering milestone is implemented and deployed. The broader goal of a dependable general software-repair agent is not complete. V6 adds 15 fresh SymPy cases with all controls healthy, one designated resolution, and zero proposals clearing the automatic review gate. The passing issue contained a suggested fix. The research previously recorded four official local-model resolutions across the V3–V5 cohorts, with an additional-contract failure in one older proposal and a separately tested assistant-authored correction, alongside retained failures and evaluator-control limits. General reliability and independent human acceptance remain open.
 
 - Live demonstration: https://patchpilot-chava-sai.vercel.app/
 - Full source: https://github.com/Chava-Sai/patchpilot
@@ -20,7 +20,7 @@ The controlled App engineering milestone is implemented and deployed. The broade
 | Deployment | Free Vercel frontend/receiver; supervised macOS login worker |
 | Source and CI | Public source, credential scan, pinned CI actions and verified hosted workflow |
 | Timing | 52.393 s from issue creation to completion, including delivery and queue time. Repair execution took 16.264 s. |
-| Research artifacts | Five frozen cohorts covering 18 issues, model digest/configuration, official evaluator, baseline/positive controls, retained failures and literature context |
+| Research artifacts | Six frozen cohorts covering 33 issues, model digest/configuration, official evaluator, baseline/positive controls, retained failures and literature context |
 | Review preparation | Owner review sheet and separate AI technical review; no fabricated human judgments |
 
 ## What remains a real limitation
@@ -46,3 +46,7 @@ React/TypeScript:frontend/src. Python pipeline/App/operations:patchpilot. Produc
 ## Workbench release
 
 The [repair inspector](https://patchpilot-chava-sai.vercel.app/) presents the twelve generated proposals, their exact source changes and designated tests. Six earlier attempts produced no usable edit. The [container checks](../reports/controlled-model-checks/README.md) exercise the stricter model response validation on three known examples. They leave all frozen research results unchanged. See the [verification record](../reports/WORKBENCH_RELEASE.md).
+
+## Paired verification release
+
+[V6](../reports/adaptive-v6-2026-12-23/REPORT.md) is complete with sealed candidates, pre-grading decisions, canonical controls, paired metrics and all outcomes. Verification did not improve resolution. [Guided development](../reports/guided-feedback-2026-12-23/REPORT.md) and [module checks](../reports/module-guard-development-2026-12-23/REPORT.md) identify concrete improvements and remaining defects. They need prospective validation in other repositories. Independent human review and general reliability remain open. The installed App continues using its controlled sample adapter.

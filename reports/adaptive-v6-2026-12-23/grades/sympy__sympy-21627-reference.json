@@ -1,0 +1,49 @@
+{
+  "instance_id": "sympy__sympy-21627",
+  "stage": "reference",
+  "started_at": 1798004958.621799,
+  "patch_sha256": "b5ba97320a3af097a979e4fd2ec66ade3c7480c130a611a6c7aab137387144f2",
+  "test_patch_sha256": "92f1f2a16bb8e757c797091153e9b22a6adad18619fe24b971105098620c4b10",
+  "resolved": true,
+  "command": [
+    "/opt/miniconda3/envs/testbed/bin/python",
+    "bin/test",
+    "-C",
+    "--verbose",
+    "sympy/functions/elementary/tests/test_complexes.py"
+  ],
+  "exit_code": 0,
+  "log_sha256": "f7225418286a575fc94e5e6e12a53fc299cee781baf1ec9a78d915b2776aaf14",
+  "issue": {
+    "test_Abs": "PASSED"
+  },
+  "existing": {
+    "test_re": "PASSED",
+    "test_im": "PASSED",
+    "test_sign": "PASSED",
+    "test_as_real_imag": "PASSED",
+    "test_Abs_rewrite": "PASSED",
+    "test_Abs_real": "PASSED",
+    "test_Abs_properties": "PASSED",
+    "test_abs": "PASSED",
+    "test_arg": "PASSED",
+    "test_arg_rewrite": "PASSED",
+    "test_adjoint": "PASSED",
+    "test_conjugate": "PASSED",
+    "test_conjugate_transpose": "PASSED",
+    "test_transpose": "PASSED",
+    "test_polarify": "PASSED",
+    "test_unpolarify": "PASSED",
+    "test_issue_4035": "PASSED",
+    "test_issue_3206": "PASSED",
+    "test_issue_4754_derivative_conjugate": "PASSED",
+    "test_derivatives_issue_4757": "PASSED",
+    "test_issue_11413": "PASSED",
+    "test_periodic_argument": "PASSED",
+    "test_principal_branch": "PASSED",
+    "test_issue_14216": "PASSED",
+    "test_issue_14238": "PASSED",
+    "test_zero_assumptions": "PASSED"
+  },
+  "seconds": 4.05
+}

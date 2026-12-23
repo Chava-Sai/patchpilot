@@ -1,0 +1,174 @@
+{
+  "plan": {
+    "targets": [
+      {
+        "path": "sympy/physics/units/unitsystem.py",
+        "symbol": "UnitSystem._collect_factor_and_dimension"
+      },
+      {
+        "path": "sympy/functions/elementary/exponential.py",
+        "symbol": "exp"
+      },
+      {
+        "path": "sympy/core/power.py",
+        "symbol": "Pow"
+      }
+    ],
+    "probe": "from sympy import exp\nfrom sympy.physics import units\nfrom sympy.physics.units.systems.si import SI\n\nexpr = units.second / (units.ohm * units.farad)\nSI._collect_factor_and_dimension(expr)[1]\n\nbuggy_expr = 100 + exp(expr)\nresult = SI._collect_factor_and_dimension(buggy_expr)\nassert result[1].is_dimensionless"
+  },
+  "issue_focus": {
+    "raw_sha256": "f96812d2e3e17bd07f17b6e553bc354c0bd522bf3dcf81aec841676c8a371b7b",
+    "focused_sha256": "6120c42ba615791d4cb4f6dfafec2347b38719e2fbb74cd367d29f1d42bc57ef",
+    "raw_characters": 605,
+    "focused_characters": 589,
+    "omissions": []
+  },
+  "calls": [
+    {
+      "call": 1,
+      "stage": "localize_and_probe",
+      "request_status": "response_received",
+      "options": {
+        "num_ctx": 16384,
+        "num_predict": 700,
+        "temperature": 0.35,
+        "seed": 42,
+        "top_p": 0.9
+      },
+      "think": false,
+      "prompt_sha256": "31c0f8e2c86b02a69e078bc9a7ef36b1e07f7432dc6517c99cb5946f8bd6408e",
+      "input_tokens": 1732,
+      "output_tokens": 180,
+      "seconds": 15.714,
+      "done_reason": "stop",
+      "response": "{\n    \"targets\": [\n        {\"path\": \"sympy/physics/units/unitsystem.py\", \"symbol\": \"UnitSystem._collect_factor_and_dimension\"},\n        {\"path\": \"sympy/functions/elementary/exponential.py\", \"symbol\": \"exp\"},\n        {\"path\": \"sympy/core/power.py\", \"symbol\": \"Pow\"}\n    ],\n    \"probe\": \"from sympy import exp\\nfrom sympy.physics import units\\nfrom sympy.physics.units.systems.si import SI\\n\\nexpr = units.second / (units.ohm * units.farad)\\nSI._collect_factor_and_dimension(expr)[1]\\n\\nbuggy_expr = 100 + exp(expr)\\nresult = SI._collect_factor_and_dimension(buggy_expr)\\nassert result[1].is_dimensionless\"\n}"
+    },
+    {
+      "call": 2,
+      "stage": "repair",
+      "request_status": "response_received",
+      "options": {
+        "num_ctx": 16384,
+        "num_predict": 1800,
+        "temperature": 0.35,
+        "seed": 42,
+        "top_p": 0.9
+      },
+      "think": false,
+      "prompt_sha256": "73efabfef6dc902d3c2cecacb03873f648847ed98cb99d9be5e1101233ef2c62",
+      "input_tokens": 2802,
+      "output_tokens": 176,
+      "seconds": 20.935,
+      "done_reason": "stop",
+      "response": "FILE: sympy/physics/units/unitsystem.py\n<<<<<<< SEARCH\n        elif isinstance(expr, Pow):\n            factor, dim = self._collect_factor_and_dimension(expr.base)\n            exp_factor, exp_dim = self._collect_factor_and_dimension(expr.exp)\n            if self.get_dimension_system().is_dimensionless(exp_dim):\n                exp_dim = 1\n            return factor ** exp_factor, dim ** (exp_factor * exp_dim)\n=======\n        elif isinstance(expr, Pow):\n            factor, dim = self._collect_factor_and_dimension(expr.base)\n            exp_factor, exp_dim = self._collect_factor_and_dimension(expr.exp)\n            if self.get_dimension_system().is_dimensionless(exp_dim):\n                exp_dim = S.One\n            return factor ** exp_factor, dim ** (exp_factor * exp_dim)\n>>>>>>> REPLACE"
+    }
+  ],
+  "context": {
+    "sympy/physics/units/unitsystem.py": {
+      "sha256": "2c765fbe5101c3209644e3b9a9cc8f89e1c7a4efdf0655b1dc5d61380a4d03d1",
+      "ranges": [
+        [
+          1,
+          25
+        ],
+        [
+          28,
+          28
+        ],
+        [
+          70,
+          71
+        ],
+        [
+          73,
+          77
+        ],
+        [
+          107,
+          117
+        ],
+        [
+          139,
+          139
+        ],
+        [
+          144,
+          144
+        ],
+        [
+          150,
+          201
+        ]
+      ]
+    },
+    "sympy/functions/elementary/exponential.py": {
+      "sha256": "54701e4d0107ff1c4cf5b27dc08ff93fb3bcad77643f8ceeb93e2079f3f545cc",
+      "ranges": [
+        [
+          1,
+          25
+        ],
+        [
+          66,
+          66
+        ],
+        [
+          72,
+          80
+        ],
+        [
+          97,
+          97
+        ],
+        [
+          107,
+          107
+        ],
+        [
+          129,
+          129
+        ],
+        [
+          176,
+          176
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          271,
+          378
+        ],
+        [
+          396,
+          396
+        ],
+        [
+          487,
+          487
+        ],
+        [
+          491,
+          491
+        ],
+        [
+          525,
+          525
+        ],
+        [
+          531,
+          553
+        ],
+        [
+          639,
+          639
+        ]
+      ]
+    }
+  },
+  "validation_error": null,
+  "changed_files": [
+    "sympy/physics/units/unitsystem.py"
+  ]
+}

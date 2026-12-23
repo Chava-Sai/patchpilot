@@ -1,0 +1,35 @@
+{
+  "scope": "Exposed development only",
+  "model": "gpt-oss:20b",
+  "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+  "options": {
+    "num_ctx": 8192,
+    "num_predict": 2800,
+    "temperature": 0.2,
+    "seed": 42
+  },
+  "think": "low",
+  "cases": {
+    "21614": [
+      "sympy/core/function.py",
+      1669,
+      1671,
+      "from sympy import Derivative, MatrixSymbol, Symbol\nx = Symbol('x')\nA = MatrixSymbol('A', 2, 2)\nassert Derivative(A,x).kind == A.kind\nassert Derivative(x**2,x).kind == x.kind\nassert Derivative(A,x,x).kind == A.kind"
+    ],
+    "23117": [
+      "sympy/tensor/array/ndim_array.py",
+      194,
+      203,
+      "from sympy import Array\nassert Array([]).shape == (0,)\nassert Array([[], []]).shape == (2, 0)\nassert Array([1, 2]).shape == (2,)\nassert Array([[1, 2], [3, 4]]).shape == (2, 2)"
+    ],
+    "24909": [
+      "sympy/physics/units/prefixes.py",
+      81,
+      97,
+      "from sympy.physics.units import W, V, milli, kilo\nassert milli * W == W / 1000\nassert milli * V == V / 1000\nassert milli * kilo == 1\nassert kilo * milli == 1"
+    ]
+  },
+  "code_sha256": "793ff750a842290d1d4786e6266627911f2c1725e096619a92d80dcdd3447b35",
+  "study_sha256": "608e3d804118cc452071dd23a30f58387949c26081f5b178e3d8a60a8473cd10",
+  "started_at": 1798005052.202271
+}

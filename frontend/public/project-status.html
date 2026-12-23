@@ -16,7 +16,7 @@
 <details><summary>On this page</summary><a href="#verified-engineering-deliverables">Verified engineering deliverables</a><a href="#research-and-operating-limits">Research and operating limits</a></details>
 </nav>
 <article><p class="lead">The private sample App is deployed. The public workbench shows 12 graded proposals and three practice repairs. Independent human review and broader reliability testing remain open.</p>
-<p>The latest frozen study is V5. <a href="https://github.com/Chava-Sai/patchpilot">Full source on GitHub</a>.</p>
+<p>The latest frozen study is V6, with 15 new SymPy cases and a paired verification experiment. <a href="https://github.com/Chava-Sai/patchpilot">Full source on GitHub</a>.</p>
 <h2 id="verified-engineering-deliverables">Verified engineering deliverables</h2>
 <ul>
 <li>Production signed webhook, selected-repository App installation and durable issue queue.</li>
@@ -39,11 +39,11 @@
 <tbody>
 <tr>
 <td>Real-issue resolution</td>
-<td>V1: 0/4. V2: 0/2. V3: 1/4, including pytest-11143 with 114 existing tests preserved. V4: 2/4. V5: 1/4 with only 3/4 reference controls fully passing. All 18 attempts remain retained; the dependency compatibility diagnostic is separate from the frozen result. These studies are not pooled into a general accuracy score.</td>
+<td>V1: 0/4. V2: 0/2. V3: 1/4, including pytest-11143 with 114 existing tests preserved. V4: 2/4. V5: 1/4 with only 3/4 reference controls fully passing. V6 resolves 1/15 with all controls passing, and withholds every proposal. Its passing issue contained a suggested solution. All 33 attempts remain retained; the dependency compatibility diagnostic is separate from the frozen result. These studies are not pooled into a general accuracy score.</td>
 </tr>
 <tr>
 <td>Regressions</td>
-<td>V3 introduced failures in 1/3 candidates with comparable designated coverage. V4/V5 introduce none under their designated tests, but additional checks reject the original geometry proposal. Its <a href="/?run=sympy__sympy-22714#workbench">separate correction</a> passes the official checks and 26 added probes. Different test selections are reported separately.</td>
+<td>V6 has 35 newly failing designated checks across 2/10 patches. A later module replay finds failures across three drafts on a different test set. V3 introduced failures in 1/3 candidates with comparable designated coverage. V4/V5 introduce none under their designated tests, but additional checks reject the original geometry proposal. Its <a href="/?run=sympy__sympy-22714#workbench">separate correction</a> passes the official checks and 26 added probes. Different test selections are reported separately.</td>
 </tr>
 <tr>
 <td>Human acceptance</td>
@@ -51,7 +51,7 @@
 </tr>
 <tr>
 <td>Completion time</td>
-<td>One supported App issue measured end to end. For V5 the median was 162.512 seconds for generation and 184.169 seconds including evaluation. Both exclude shared builds, downloads and queue delay.</td>
+<td>One supported App issue measured end to end. V6 median generation plus verification was 83.996 seconds, excluding final scoring. For V5 the median was 162.512 seconds for generation and 184.169 seconds including evaluation. Both exclude shared builds, downloads and queue delay.</td>
 </tr>
 <tr>
 <td>Cost</td>

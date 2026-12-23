@@ -1,0 +1,211 @@
+{
+  "plan": {
+    "targets": [
+      {
+        "path": "sympy/assumptions/refine.py",
+        "symbol": "refine"
+      },
+      {
+        "path": "sympy/functions/elementary/complexes.py",
+        "symbol": "arg"
+      },
+      {
+        "path": "sympy/integrals/integrals.py",
+        "symbol": "Integral.doit"
+      }
+    ],
+    "probe": "from sympy import *\n\na = Symbol('a', positive=True)\nx = Symbol('x')\nJ = Integral(sin(x)*exp(-a*x), (x, 0, oo))\nresult = J.doit()\nrefined = refine(result, Q.positive(a))\nassert refined.args[0][1] == True"
+  },
+  "issue_focus": {
+    "raw_sha256": "5fd224c389e80da161fb130b1b25f5c0b02b9f1741ea95a46feb60978e94f08b",
+    "focused_sha256": "007f37b6e8958b73069c679dcf5a1898a912a5b37b9d7d6c0f0ff85d18d2c1bb",
+    "raw_characters": 1029,
+    "focused_characters": 1011,
+    "omissions": []
+  },
+  "calls": [
+    {
+      "call": 1,
+      "stage": "localize_and_probe",
+      "request_status": "response_received",
+      "options": {
+        "num_ctx": 16384,
+        "num_predict": 700,
+        "temperature": 0.35,
+        "seed": 42,
+        "top_p": 0.9
+      },
+      "think": false,
+      "prompt_sha256": "c34b06ff7707d18a8b604dd22d6a971b9fdad9b88bb9d3b7577a31dc3332b758",
+      "input_tokens": 2036,
+      "output_tokens": 168,
+      "seconds": 21.023,
+      "done_reason": "stop",
+      "response": "{\n    \"targets\": [\n        {\"path\": \"sympy/assumptions/refine.py\", \"symbol\": \"refine\"},\n        {\"path\": \"sympy/functions/elementary/complexes.py\", \"symbol\": \"arg\"},\n        {\"path\": \"sympy/integrals/integrals.py\", \"symbol\": \"Integral.doit\"}\n    ],\n    \"probe\": \"from sympy import *\\n\\na = Symbol('a', positive=True)\\nx = Symbol('x')\\nJ = Integral(sin(x)*exp(-a*x), (x, 0, oo))\\nresult = J.doit()\\nrefined = refine(result, Q.positive(a))\\nassert refined.args[0][1] == True\"\n}"
+    },
+    {
+      "call": 2,
+      "stage": "repair",
+      "request_status": "response_received",
+      "options": {
+        "num_ctx": 16384,
+        "num_predict": 1800,
+        "temperature": 0.35,
+        "seed": 42,
+        "top_p": 0.9
+      },
+      "think": false,
+      "prompt_sha256": "216eab7fcee089d2a915550ca418ad72ade13047bead215c764f6507815d1297",
+      "input_tokens": 2208,
+      "output_tokens": 415,
+      "seconds": 28.57,
+      "done_reason": "stop",
+      "response": "FILE: sympy/assumptions/refine.py\n<<<<<<< SEARCH\n    'Abs': refine_abs,\n    'Pow': refine_Pow,\n    'atan2': refine_atan2,\n    're': refine_re,\n    'im': refine_im,\n    'sign': refine_sign,\n    'MatrixElement': refine_matrixelement\n}  # type: Dict[str, Callable[[Expr, Boolean], Expr]]\n=======\n    'Abs': refine_abs,\n    'Pow': refine_Pow,\n    'atan2': refine_atan2,\n    're': refine_re,\n    'im': refine_im,\n    'sign': refine_sign,\n    'arg': refine_arg,\n    'MatrixElement': refine_matrixelement\n}  # type: Dict[str, Callable[[Expr, Boolean], Expr]]\n>>>>>>> REPLACE\n\nFILE: sympy/assumptions/refine.py\n<<<<<<< SEARCH\ndef refine_sign(expr, assumptions):\n    if expr.is_Mul:\n        return Mul(*[sign(arg) for arg in expr.args])\n    elif expr.is_Add:\n        return Add(*[sign(arg) for arg in expr.args])\n    else:\n        return sign(expr)\n\n\ndef refine_matrixelement(expr, assumptions):\n=======\ndef refine_sign(expr, assumptions):\n    if expr.is_Mul:\n        return Mul(*[sign(arg) for arg in expr.args])\n    elif expr.is_Add:\n        return Add(*[sign(arg) for arg in expr.args])\n    else:\n        return sign(expr)\n\n\ndef refine_arg(expr, assumptions):\n    from sympy.core.numbers import Integer\n    if Q.positive(assumptions):\n        return S.Zero\n    if Q.negative(assumptions):\n        return pi\n    if Q.real(assumptions):\n        return S.Zero\n    return expr\n\n\ndef refine_matrixelement(expr, assumptions):\n>>>>>>> REPLACE"
+    },
+    {
+      "call": 3,
+      "stage": "repair",
+      "request_status": "response_received",
+      "options": {
+        "num_ctx": 16384,
+        "num_predict": 1800,
+        "temperature": 0.35,
+        "seed": 42,
+        "top_p": 0.9
+      },
+      "think": false,
+      "prompt_sha256": "60eff4ceeca14b392019237715239b66fa2d5b8b6dc6afea0ed8ca624d50319a",
+      "input_tokens": 2665,
+      "output_tokens": 425,
+      "seconds": 28.43,
+      "done_reason": "stop",
+      "response": "FILE: sympy/assumptions/refine.py\n<<<<<<< SEARCH\nhandlers_dict = {\n    'Abs': refine_abs,\n    'Pow': refine_Pow,\n    'atan2': refine_atan2,\n    're': refine_re,\n    'im': refine_im,\n    'sign': refine_sign,\n    'MatrixElement': refine_matrixelement\n}  # type: Dict[str, Callable[[Expr, Boolean], Expr]]\n=======\nhandlers_dict = {\n    'Abs': refine_abs,\n    'Pow': refine_Pow,\n    'atan2': refine_atan2,\n    're': refine_re,\n    'im': refine_im,\n    'sign': refine_sign,\n    'arg': refine_arg,\n    'MatrixElement': refine_matrixelement\n}  # type: Dict[str, Callable[[Expr, Boolean], Expr]]\n>>>>>>> REPLACE\n\nFILE: sympy/assumptions/refine.py\n<<<<<<< SEARCH\ndef refine_sign(expr, assumptions):\n    if expr.is_Mul:\n        return Mul(*[sign(arg) for arg in expr.args])\n    elif expr.is_Add:\n        return Add(*[sign(arg) for arg in expr.args])\n    else:\n        return sign(expr)\n\n\ndef refine_matrixelement(expr, assumptions):\n=======\ndef refine_sign(expr, assumptions):\n    if expr.is_Mul:\n        return Mul(*[sign(arg) for arg in expr.args])\n    elif expr.is_Add:\n        return Add(*[sign(arg) for arg in expr.args])\n    else:\n        return sign(expr)\n\n\ndef refine_arg(expr, assumptions):\n    from sympy.core.numbers import Integer\n    if Q.positive(assumptions):\n        return S.Zero\n    if Q.negative(assumptions):\n        return pi\n    if Q.real(assumptions):\n        return S.Zero\n    return expr\n\n\ndef refine_matrixelement(expr, assumptions):\n>>>>>>> REPLACE"
+    }
+  ],
+  "context": {
+    "sympy/assumptions/refine.py": {
+      "sha256": "5ba8e6bfdb9c1bf483ded815dfef82c2011e6a51bed2ed3e031d203d68fe17a5",
+      "ranges": [
+        [
+          1,
+          67
+        ],
+        [
+          88,
+          88
+        ],
+        [
+          186,
+          186
+        ],
+        [
+          270,
+          270
+        ],
+        [
+          293,
+          293
+        ],
+        [
+          336,
+          336
+        ],
+        [
+          376,
+          384
+        ]
+      ]
+    },
+    "sympy/functions/elementary/complexes.py": {
+      "sha256": "f339145b42db3b45d77fe16c12a7ca44f0feda95b3ee4ea589e59948c38a8449",
+      "ranges": [
+        [
+          1,
+          25
+        ],
+        [
+          62,
+          62
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          83,
+          83
+        ],
+        [
+          186,
+          186
+        ],
+        [
+          188,
+          188
+        ],
+        [
+          206,
+          206
+        ],
+        [
+          326,
+          326
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          516,
+          516
+        ],
+        [
+          541,
+          541
+        ],
+        [
+          675,
+          677
+        ],
+        [
+          698,
+          771
+        ],
+        [
+          817,
+          817
+        ],
+        [
+          953,
+          953
+        ],
+        [
+          1027,
+          1027
+        ],
+        [
+          1029,
+          1029
+        ],
+        [
+          1032,
+          1032
+        ],
+        [
+          1100,
+          1100
+        ],
+        [
+          1102,
+          1102
+        ],
+        [
+          1264,
+          1264
+        ]
+      ]
+    }
+  },
+  "validation_error": "Source anchor must match exactly once, including indentation",
+  "changed_files": []
+}

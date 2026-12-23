@@ -1,0 +1,14 @@
+{
+  "instance_id": "sympy__sympy-24066",
+  "files": [
+    {
+      "path": "sympy/physics/units/tests/test_unitsystem.py",
+      "base_passes": 8,
+      "paired_passes": 8,
+      "regressions": [],
+      "lost": [],
+      "complete": true
+    }
+  ],
+  "seconds": 53.297
+}

@@ -1,0 +1,187 @@
+{
+  "plan": {
+    "targets": [
+      {
+        "path": "sympy/physics/units/unitsystem.py",
+        "symbol": "UnitSystem._collect_factor_and_dimension"
+      },
+      {
+        "path": "sympy/physics/units/dimensions.py",
+        "symbol": "Dimension.__mul__"
+      }
+    ],
+    "probe": "from sympy.physics import units\nfrom sympy.physics.units.systems.si import SI\n\nv1 = units.Quantity('v1')\nSI.set_quantity_dimension(v1, units.velocity)\nSI.set_quantity_scale_factor(v1, 2 * units.meter / units.second)\n\na1 = units.Quantity('a1')\nSI.set_quantity_dimension(a1, units.acceleration)\nSI.set_quantity_scale_factor(a1, -9.8 * units.meter / units.second**2)\n\nt1 = units.Quantity('t1')\nSI.set_quantity_dimension(t1, units.time)\nSI.set_quantity_scale_factor(t1, 5 * units.second)\n\nexpr1 = a1*t1 + v1\nresult = SI._collect_factor_and_dimension(expr1)\nassert result == (2.0 * units.meter / units.second) + (-9.8 * units.meter / units.second**2) * (5 * units.second)"
+  },
+  "issue_focus": {
+    "raw_sha256": "643ce391df54dc5676bb5ccb2bc1f1a1963be8b0f54cee9bc816a1fe1ca2310b",
+    "focused_sha256": "c0a033d0e2bea74640854dd6c70c93fb61e042c6e3dcbe9906bba275ccf0b970",
+    "raw_characters": 1023,
+    "focused_characters": 996,
+    "omissions": []
+  },
+  "calls": [
+    {
+      "call": 1,
+      "stage": "localize_and_probe",
+      "request_status": "response_received",
+      "options": {
+        "num_ctx": 16384,
+        "num_predict": 700,
+        "temperature": 0.35,
+        "seed": 42,
+        "top_p": 0.9
+      },
+      "think": false,
+      "prompt_sha256": "d2a35ed555c53afabb131baebc0bc85df54680b527ce72b15be679722cfee323",
+      "input_tokens": 1638,
+      "output_tokens": 297,
+      "seconds": 11.51,
+      "done_reason": "stop",
+      "response": "{\n\"targets\": [\n    {\n        \"path\": \"sympy/physics/units/unitsystem.py\",\n        \"symbol\": \"UnitSystem._collect_factor_and_dimension\"\n    },\n    {\n        \"path\": \"sympy/physics/units/dimensions.py\",\n        \"symbol\": \"Dimension.__mul__\"\n    }\n]\n,\n\"probe\": \"from sympy.physics import units\\nfrom sympy.physics.units.systems.si import SI\\n\\nv1 = units.Quantity('v1')\\nSI.set_quantity_dimension(v1, units.velocity)\\nSI.set_quantity_scale_factor(v1, 2 * units.meter / units.second)\\n\\na1 = units.Quantity('a1')\\nSI.set_quantity_dimension(a1, units.acceleration)\\nSI.set_quantity_scale_factor(a1, -9.8 * units.meter / units.second**2)\\n\\nt1 = units.Quantity('t1')\\nSI.set_quantity_dimension(t1, units.time)\\nSI.set_quantity_scale_factor(t1, 5 * units.second)\\n\\nexpr1 = a1*t1 + v1\\nresult = SI._collect_factor_and_dimension(expr1)\\nassert result == (2.0 * units.meter / units.second) + (-9.8 * units.meter / units.second**2) * (5 * units.second)\"\n}"
+    },
+    {
+      "call": 2,
+      "stage": "repair",
+      "request_status": "response_received",
+      "options": {
+        "num_ctx": 16384,
+        "num_predict": 1800,
+        "temperature": 0.35,
+        "seed": 42,
+        "top_p": 0.9
+      },
+      "think": false,
+      "prompt_sha256": "c0fad2b9dd077ffce33365a9965a8faa15a8c82eba6c2453a81599f661b50ffa",
+      "input_tokens": 1880,
+      "output_tokens": 255,
+      "seconds": 12.509,
+      "done_reason": "stop",
+      "response": "FILE: sympy/physics/units/unitsystem.py\n<<<<<<< SEARCH\n        elif isinstance(expr, Add):\n            factor, dim = self._collect_factor_and_dimension(expr.args[0])\n            for addend in expr.args[1:]:\n                addend_factor, addend_dim = \\\n                    self._collect_factor_and_dimension(addend)\n                if dim != addend_dim:\n                    raise ValueError(\n                        'Dimension of \"{}\" is {}, '\\\n                        'but it should be {}'.format(\n                            addend, addend_dim, dim))\n                factor += addend_factor\n            return factor, dim\n=======\n        elif isinstance(expr, Add):\n            factor, dim = self._collect_factor_and_dimension(expr.args[0])\n            for addend in expr.args[1:]:\n                addend_factor, addend_dim = \\\n                    self._collect_factor_and_dimension(addend)\n                if not dim.equals(addend_dim):\n                    raise ValueError(\n                        'Dimension of \"{}\" is {}, '\\\n                        'but it should be {}'.format(\n                            addend, addend_dim, dim))\n                factor += addend_factor\n            return factor, dim\n>>>>>>> REPLACE"
+    },
+    {
+      "call": 3,
+      "stage": "repair",
+      "request_status": "response_received",
+      "options": {
+        "num_ctx": 16384,
+        "num_predict": 1800,
+        "temperature": 0.35,
+        "seed": 42,
+        "top_p": 0.9
+      },
+      "think": false,
+      "prompt_sha256": "8d524da566b31de1a936936532220b689574e4acc3b2d19211511f290574390e",
+      "input_tokens": 2181,
+      "output_tokens": 255,
+      "seconds": 14.264,
+      "done_reason": "stop",
+      "response": "FILE: sympy/physics/units/unitsystem.py\n<<<<<<< SEARCH\n        elif isinstance(expr, Add):\n            factor, dim = self._collect_factor_and_dimension(expr.args[0])\n            for addend in expr.args[1:]:\n                addend_factor, addend_dim = \\\n                    self._collect_factor_and_dimension(addend)\n                if dim != addend_dim:\n                    raise ValueError(\n                        'Dimension of \"{}\" is {}, \\'\n                        'but it should be {}'.format(\n                            addend, addend_dim, dim))\n                factor += addend_factor\n            return factor, dim\n=======\n        elif isinstance(expr, Add):\n            factor, dim = self._collect_factor_and_dimension(expr.args[0])\n            for addend in expr.args[1:]:\n                addend_factor, addend_dim = \\\n                    self._collect_factor_and_dimension(addend)\n                if not dim.equals(addend_dim):\n                    raise ValueError(\n                        'Dimension of \"{}\" is {}, \\'\n                        'but it should be {}'.format(\n                            addend, addend_dim, dim))\n                factor += addend_factor\n            return factor, dim\n>>>>>>> REPLACE"
+    }
+  ],
+  "context": {
+    "sympy/physics/units/unitsystem.py": {
+      "sha256": "fc8ce616d7227f673f01a4166dc3ac848eca7bbfca5229c6bc756f135c853bfb",
+      "ranges": [
+        [
+          1,
+          25
+        ],
+        [
+          28,
+          28
+        ],
+        [
+          70,
+          71
+        ],
+        [
+          73,
+          77
+        ],
+        [
+          107,
+          117
+        ],
+        [
+          139,
+          139
+        ],
+        [
+          144,
+          144
+        ],
+        [
+          150,
+          200
+        ]
+      ]
+    },
+    "sympy/physics/units/dimensions.py": {
+      "sha256": "0fd6ea9c6c13e23fb1e2d9c79f842d7cccdd3685be8686b6322290596afe10ba",
+      "ranges": [
+        [
+          1,
+          25
+        ],
+        [
+          42,
+          42
+        ],
+        [
+          45,
+          45
+        ],
+        [
+          49,
+          49
+        ],
+        [
+          145,
+          145
+        ],
+        [
+          153,
+          153
+        ],
+        [
+          155,
+          155
+        ],
+        [
+          161,
+          161
+        ],
+        [
+          165,
+          165
+        ],
+        [
+          169,
+          174
+        ],
+        [
+          196,
+          196
+        ],
+        [
+          222,
+          236
+        ],
+        [
+          344,
+          344
+        ],
+        [
+          361,
+          361
+        ],
+        [
+          363,
+          363
+        ]
+      ]
+    }
+  },
+  "validation_error": "Source anchor must match exactly once, including indentation",
+  "changed_files": []
+}

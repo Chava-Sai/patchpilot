@@ -1,0 +1,300 @@
+{
+  "plan": {
+    "targets": [
+      {
+        "path": "sympy/printing/latex.py",
+        "symbol": "_print_SingularityFunction"
+      },
+      {
+        "path": "sympy/printing/latex.py",
+        "symbol": "_print_Pow"
+      },
+      {
+        "path": "sympy/printing/printer.py",
+        "symbol": "_PrintFunction.__call__"
+      }
+    ],
+    "probe": "from sympy import symbols, latex\nfrom sympy.physics.continuum_mechanics import Beam\nx = symbols('x')\nS = lambda x: x**2 # placeholder for SingularityFunction behavior if needed, but we test the direct method signature\n# Simulate the structure that triggers _print_SingularityFunction with an 'exp' kwarg\n# The error occurs because _print_SingularityFunction in latex.py is missing the 'exp' argument\n# which is passed by _print_Pow.\nfrom sympy.printing.latex import LatexPrinter\nprinter = LatexPrinter()\n# Create a SingularityFunction-like object or directly test the method signature\n# Since we cannot easily instantiate a SingularityFunction without specific imports that might not be present in minimal env,\n# we will inspect the function signature of _print_SingularityFunction.\nimport inspect\nsig = inspect.signature(printer._print_SingularityFunction)\nparams = list(sig.parameters.keys())\nassert 'exp' in params, f\"_print_SingularityFunction must accept 'exp' parameter, got {params}\""
+  },
+  "issue_focus": {
+    "raw_sha256": "2841698a8f1415079a45a29fef9e0541c1fca52cb4cf40aa4a722ab9ad4a739a",
+    "focused_sha256": "b2ac7f5a12f7099e67d0c81d649439166a2e08e306ef31495c7ecc0e82cdcf1b",
+    "raw_characters": 8391,
+    "focused_characters": 8202,
+    "omissions": []
+  },
+  "calls": [
+    {
+      "call": 1,
+      "stage": "localize_and_probe",
+      "request_status": "response_received",
+      "options": {
+        "num_ctx": 16384,
+        "num_predict": 700,
+        "temperature": 0.35,
+        "seed": 42,
+        "top_p": 0.9
+      },
+      "think": false,
+      "prompt_sha256": "6f6ef02e35488132f0d3f7d50d02d8a3750265fa39fc16cc6e1da65c2d5b52f9",
+      "input_tokens": 4104,
+      "output_tokens": 328,
+      "seconds": 37.817,
+      "done_reason": "stop",
+      "response": "{\n    \"targets\": [\n        {\"path\": \"sympy/printing/latex.py\", \"symbol\": \"_print_SingularityFunction\"},\n        {\"path\": \"sympy/printing/latex.py\", \"symbol\": \"_print_Pow\"},\n        {\"path\": \"sympy/printing/printer.py\", \"symbol\": \"_PrintFunction.__call__\"}\n    ],\n    \"probe\": \"from sympy import symbols, latex\\nfrom sympy.physics.continuum_mechanics import Beam\\nx = symbols('x')\\nS = lambda x: x**2 # placeholder for SingularityFunction behavior if needed, but we test the direct method signature\\n# Simulate the structure that triggers _print_SingularityFunction with an 'exp' kwarg\\n# The error occurs because _print_SingularityFunction in latex.py is missing the 'exp' argument\\n# which is passed by _print_Pow.\\nfrom sympy.printing.latex import LatexPrinter\\nprinter = LatexPrinter()\\n# Create a SingularityFunction-like object or directly test the method signature\\n# Since we cannot easily instantiate a SingularityFunction without specific imports that might not be present in minimal env,\\n# we will inspect the function signature of _print_SingularityFunction.\\nimport inspect\\nsig = inspect.signature(printer._print_SingularityFunction)\\nparams = list(sig.parameters.keys())\\nassert 'exp' in params, f\\\"_print_SingularityFunction must accept 'exp' parameter, got {params}\\\"\"\n}"
+    },
+    {
+      "call": 2,
+      "stage": "repair",
+      "request_status": "response_received",
+      "options": {
+        "num_ctx": 16384,
+        "num_predict": 1800,
+        "temperature": 0.35,
+        "seed": 42,
+        "top_p": 0.9
+      },
+      "think": false,
+      "prompt_sha256": "fc8dfd2d5669a1bec08447206ce65fa3dbb735146baa39256ac7df56a4cbcd86",
+      "input_tokens": 5921,
+      "output_tokens": 165,
+      "seconds": 43.405,
+      "done_reason": "stop",
+      "response": "FILE: sympy/printing/latex.py\n<<<<<<< SEARCH\n    def _print_SingularityFunction(self, expr):\n        shift = self._print(expr.args[0] - expr.args[1])\n        power = self._print(expr.args[2])\n        tex = r\"{\\left\\langle %s \\right\\rangle}^{%s}\" % (shift, power)\n        return tex\n=======\n    def _print_SingularityFunction(self, expr):\n        shift = self._print(expr.args[0] - expr.args[1])\n        power = self._print(expr.args[2])\n        tex = r\"{\\left\\langle %s \\right\\rangle}^{%s}\" % (shift, power)\n        return tex\n>>>>>>> REPLACE"
+    }
+  ],
+  "context": {
+    "sympy/printing/latex.py": {
+      "sha256": "797475ce98dd7c3c409156af49908786b4b7287128e8118d690578e0fed84600",
+      "ranges": [
+        [
+          1,
+          25
+        ],
+        [
+          116,
+          119
+        ],
+        [
+          129,
+          129
+        ],
+        [
+          131,
+          133
+        ],
+        [
+          227,
+          252
+        ],
+        [
+          254,
+          254
+        ],
+        [
+          374,
+          374
+        ],
+        [
+          394,
+          394
+        ],
+        [
+          399,
+          399
+        ],
+        [
+          402,
+          403
+        ],
+        [
+          450,
+          450
+        ],
+        [
+          491,
+          491
+        ],
+        [
+          495,
+          670
+        ],
+        [
+          744,
+          745
+        ],
+        [
+          757,
+          757
+        ],
+        [
+          832,
+          832
+        ],
+        [
+          851,
+          851
+        ],
+        [
+          872,
+          872
+        ],
+        [
+          973,
+          973
+        ],
+        [
+          981,
+          981
+        ],
+        [
+          983,
+          984
+        ],
+        [
+          993,
+          993
+        ],
+        [
+          1001,
+          1001
+        ],
+        [
+          1020,
+          1020
+        ],
+        [
+          1056,
+          1056
+        ],
+        [
+          1071,
+          1071
+        ],
+        [
+          1075,
+          1075
+        ],
+        [
+          1079,
+          1079
+        ],
+        [
+          1086,
+          1086
+        ],
+        [
+          1090,
+          1090
+        ],
+        [
+          1098,
+          1099
+        ],
+        [
+          1109,
+          1109
+        ],
+        [
+          1116,
+          1116
+        ],
+        [
+          1123,
+          1124
+        ],
+        [
+          1155,
+          1156
+        ],
+        [
+          1165,
+          1165
+        ],
+        [
+          1176,
+          1177
+        ],
+        [
+          1185,
+          1186
+        ],
+        [
+          1194,
+          1194
+        ],
+        [
+          1204,
+          1204
+        ],
+        [
+          1212,
+          1212
+        ],
+        [
+          1221,
+          1221
+        ],
+        [
+          1229,
+          1229
+        ],
+        [
+          1237,
+          1237
+        ],
+        [
+          1245,
+          1245
+        ],
+        [
+          1253,
+          1253
+        ],
+        [
+          1261,
+          1262
+        ],
+        [
+          1271,
+          1271
+        ],
+        [
+          1273,
+          1273
+        ],
+        [
+          1969,
+          1976
+        ],
+        [
+          2729,
+          2729
+        ]
+      ]
+    },
+    "sympy/printing/printer.py": {
+      "sha256": "afe809a38c09935e55e5bee72b05227a46487b928b340aec0f9e5ef8bf1fa128",
+      "ranges": [
+        [
+          1,
+          25
+        ],
+        [
+          247,
+          247
+        ],
+        [
+          327,
+          327
+        ],
+        [
+          370,
+          374
+        ]
+      ]
+    }
+  },
+  "validation_error": null,
+  "changed_files": []
+}

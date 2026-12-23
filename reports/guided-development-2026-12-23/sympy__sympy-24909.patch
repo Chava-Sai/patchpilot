@@ -1,0 +1,12 @@
+--- a/sympy/physics/units/prefixes.py
++++ b/sympy/physics/units/prefixes.py
+@@ -94,7 +94,8 @@
+                     return PREFIXES[p]
+             return fact
+ 
+-        return self.scale_factor * other
++        # For a Quantity, return the scaled quantity
++        return other / (1 / fact)
+ 
+     def __truediv__(self, other):
+         if not hasattr(other, "scale_factor"):

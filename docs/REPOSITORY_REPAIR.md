@@ -67,3 +67,22 @@ Each model request is journaled atomically before it starts and after its respon
 Before model grading, candidate-seal.json binds the manifest, generation provenance, original inputs, prediction file and individual patch files. The evaluator rejects changed IDs, labels, patches or seals. A separate audit compares evaluator records with the pinned canonical dataset; reference fixes and test patches remain outside model inputs. These checks detect accidental evidence drift; they are not an external attestation against a dishonest workspace owner.
 
 The default two-repository profile refuses to continue once either repository has too few unused eligible issues. For another experiment, explicitly declare a new profile, for example `--repositories sympy/sympy --per-repository 4`. Every profile and prior excluded ID is recorded. Never silently substitute easier cases or overwrite a finished study.
+
+## V6 reproduction and audit
+
+The [completed protocol](ADAPTIVE_PROTOCOL.md) freezes 15 unused SymPy issues. The [report](../reports/adaptive-v6-2026-12-23/REPORT.md) includes exact boundaries and all outcomes. The original agent code and manifests are immutable research records. The custom offline evaluator uses canonical commands and designated scoring functions in a cached image, with no instance image builds. Verification code uses only the original checkout and an independently written probe before benchmark scoring.
+
+To recompute the published metrics without models or containers, run the following from the project root.
+
+```sh
+python3.13 scripts/summarize_adaptive.py --study reports/adaptive-v6-2026-12-23
+python3.13 -m unittest discover -s tests -p test_adaptive.py
+```
+
+A new run needs a separate directory, the pinned parquet dataset, fetched base commits, locally installed weights matching the manifest, and the environment image digest. Research dependencies use Python 3.13, pyarrow and swebench 3.0.15 in `.patchpilot/research/venv`. The Docker context defaults to colima-patchpilot and can be selected using PATCHPILOT_DOCKER_CONTEXT. Its image must already exist. Inputs and paths are specific to the archived SymPy profile.
+
+Run `scripts/repository_experiment.py --output STUDY`, seal with `patchpilot.research_evidence.seal_predictions(STUDY)`, then `scripts/verify_adaptive.py --study STUDY`. Only after `decision-seal.json` exists may the research virtual environment run `scripts/grade_adaptive.py --study STUDY`. Scripts refuse to overwrite original evidence. Generation is a fresh model call and may vary even with pinned options and seed. The checked-in freeze script deliberately refuses another cohort once these IDs are present. A new study needs a new declared population and protocol. Replaying these 15 issues is development.
+
+The original model and policy files are pinned in the manifest. Later runner files are bound in verification and scoring records. Candidate, decision and grade seals detect changes. `scripts/module_guard.py` is an exposed-case replay of a broader test selection. `scripts/guided_repair.py`, `scripts/guided_feedback.py` and `scripts/check_guided.py` reproduce the separately labeled assisted experiments. They contain explicit localization and diagnostic help and must never be counted as independent frozen attempts.
+
+Only public research outputs are published. Private GitHub App credentials, original evaluator dataset, worker records and raw test logs remain under the ignored `.patchpilot` directory. The public UI continues to show twelve V3–V5 proposals, with V6 results on its research page.

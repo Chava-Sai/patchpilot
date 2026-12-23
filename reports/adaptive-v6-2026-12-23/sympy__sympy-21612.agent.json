@@ -1,0 +1,175 @@
+{
+  "plan": {
+    "targets": [
+      {
+        "path": "sympy/parsing/latex/_parse_latex_antlr.py",
+        "symbol": "convert_frac"
+      },
+      {
+        "path": "sympy/parsing/latex/_parse_latex_antlr.py",
+        "symbol": "MathErrorListener.syntaxError"
+      }
+    ],
+    "probe": "from sympy.parsing.latex import parse_latex\na, b, c = 1, 2, 3\nexpr_str = r'\\frac{\\frac{a^3+b}{c}}{\\frac{1}{c^2}}'\nresult = parse_latex(expr_str)\nexpected = ((a**3 + b)/c)/(1/(c**2))\nassert result == expected, f'Got {result}, expected {expected}'"
+  },
+  "issue_focus": {
+    "raw_sha256": "657b0dc782c25c6b54593dac7ccb7c4aaa95bd6da6e1a87b2e4b778f86d29b99",
+    "focused_sha256": "fe428b847e9eed07f39fc7fca5279466c20a20ebb81766b2c592ebfdfff926b2",
+    "raw_characters": 681,
+    "focused_characters": 657,
+    "omissions": []
+  },
+  "calls": [
+    {
+      "call": 1,
+      "stage": "localize_and_probe",
+      "request_status": "response_received",
+      "options": {
+        "num_ctx": 16384,
+        "num_predict": 700,
+        "temperature": 0.35,
+        "seed": 42,
+        "top_p": 0.9
+      },
+      "think": false,
+      "prompt_sha256": "caa86f6f1af1038497a62f890ae7ce9a6888e0f9f007c3fc7c2fb4e40470d8b3",
+      "input_tokens": 2026,
+      "output_tokens": 179,
+      "seconds": 16.771,
+      "done_reason": "stop",
+      "response": "{\n    \"targets\": [\n        {\"path\": \"sympy/parsing/latex/_parse_latex_antlr.py\", \"symbol\": \"convert_frac\"},\n        {\"path\": \"sympy/parsing/latex/_parse_latex_antlr.py\", \"symbol\": \"MathErrorListener.syntaxError\"}\n    ],\n    \"probe\": \"from sympy.parsing.latex import parse_latex\\na, b, c = 1, 2, 3\\nexpr_str = r'\\\\frac{\\\\frac{a^3+b}{c}}{\\\\frac{1}{c^2}}'\\nresult = parse_latex(expr_str)\\nexpected = ((a**3 + b)/c)/(1/(c**2))\\nassert result == expected, f'Got {result}, expected {expected}'\"\n}"
+    },
+    {
+      "call": 2,
+      "stage": "repair",
+      "request_status": "response_received",
+      "options": {
+        "num_ctx": 16384,
+        "num_predict": 1800,
+        "temperature": 0.35,
+        "seed": 42,
+        "top_p": 0.9
+      },
+      "think": false,
+      "prompt_sha256": "dc47c03e80be4da08889b783a8a418bbabd513cf1b476b3f93555192aa5793ef",
+      "input_tokens": 2211,
+      "output_tokens": 175,
+      "seconds": 16.496,
+      "done_reason": "stop",
+      "response": "FILE: sympy/parsing/latex/_parse_latex_antlr.py\n<<<<<<< SEARCH\n    expr_top = convert_expr(frac.upper)\n    expr_bot = convert_expr(frac.lower)\n    inverse_denom = sympy.Pow(expr_bot, -1, evaluate=False)\n    if expr_top == 1:\n        return inverse_denom\n    else:\n        return sympy.Mul(expr_top, inverse_denom, evaluate=False)\n=======\n    expr_top = convert_expr(frac.upper)\n    expr_bot = convert_expr(frac.lower)\n    inverse_denom = sympy.Pow(expr_bot, -1, evaluate=False)\n    if expr_top == 1:\n        return inverse_denom\n    else:\n        return sympy.Mul(expr_top, inverse_denom, evaluate=False)\n>>>>>>> REPLACE"
+    }
+  ],
+  "context": {
+    "sympy/parsing/latex/_parse_latex_antlr.py": {
+      "sha256": "06f8128b28b830334810a6e2363286dbfea6852906817cf7547c26ddc957e4a9",
+      "ranges": [
+        [
+          1,
+          25
+        ],
+        [
+          34,
+          88
+        ],
+        [
+          108,
+          112
+        ],
+        [
+          199,
+          199
+        ],
+        [
+          203,
+          203
+        ],
+        [
+          305,
+          305
+        ],
+        [
+          319,
+          319
+        ],
+        [
+          325,
+          325
+        ],
+        [
+          333,
+          390
+        ],
+        [
+          418,
+          418
+        ],
+        [
+          421,
+          421
+        ],
+        [
+          424,
+          424
+        ],
+        [
+          436,
+          436
+        ],
+        [
+          453,
+          453
+        ],
+        [
+          456,
+          456
+        ],
+        [
+          483,
+          483
+        ],
+        [
+          485,
+          485
+        ],
+        [
+          490,
+          490
+        ],
+        [
+          520,
+          520
+        ],
+        [
+          535,
+          535
+        ],
+        [
+          537,
+          537
+        ],
+        [
+          539,
+          539
+        ],
+        [
+          541,
+          541
+        ],
+        [
+          550,
+          550
+        ],
+        [
+          581,
+          581
+        ],
+        [
+          583,
+          594
+        ]
+      ]
+    }
+  },
+  "validation_error": null,
+  "changed_files": []
+}

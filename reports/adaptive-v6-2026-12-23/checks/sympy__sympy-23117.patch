@@ -1,0 +1,15 @@
+--- a/sympy/tensor/array/ndim_array.py
++++ b/sympy/tensor/array/ndim_array.py
+@@ -195,8 +195,10 @@
+                 return [pointer], ()
+ 
+             result = []
+-            elems, shapes = zip(*[f(i) for i in pointer])
+-            if len(set(shapes)) != 1:
++            elems_list, shapes_list = zip(*[f(i) for i in pointer])
++            if len(shapes_list) == 0:
++                return [], ()
++            if len(set(shapes_list)) != 1:
+                 raise ValueError("could not determine shape unambiguously")
+             for i in elems:
+                 result.extend(i)

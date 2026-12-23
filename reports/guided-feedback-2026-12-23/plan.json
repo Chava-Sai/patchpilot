@@ -1,0 +1,20 @@
+{
+  "scope": "Assistant-guided exposed cases, one feedback call per case",
+  "model": "gpt-oss:20b",
+  "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+  "options": {
+    "num_ctx": 8192,
+    "num_predict": 3200,
+    "temperature": 0.2,
+    "seed": 42
+  },
+  "think": "medium",
+  "diagnostics": {
+    "21614": "The unchanged property expr returns the operand. Add the missing kind property to Derivative in this block. Preserve expr exactly. Both matrix and scalar operands have a kind attribute.",
+    "23117": "The first draft passes for empty lists, but an empty iterator is truthy. Check the materialized child results before unpacking. Read the input only once, including nested iterables.",
+    "24909": "The old code returns the scalar 1 when factors cancel even if other is a Quantity. Separate handling of Quantity from Prefix before evaluating the combined factor. Preserve all existing Prefix by Prefix arithmetic."
+  },
+  "code_sha256": "6573ef846abb03f95e22b83bbaba4247e80d4282269bb095b56b7b54ab1f623e",
+  "contracts_sha256": "d4a45ae0828354d0921f2e986ef873e7289d3306dcecc510d2652ba53e077897",
+  "started_at": 1798005196.9524531
+}

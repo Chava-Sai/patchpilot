@@ -1,0 +1,50 @@
+{
+  "instance_id": "sympy__sympy-22840",
+  "files": [
+    {
+      "path": "sympy/simplify/tests/test_cse.py",
+      "base_passes": 42,
+      "paired_passes": 7,
+      "regressions": [
+        "test_cse_single",
+        "test_cse_single2",
+        "test_cse_not_possible",
+        "test_nested_substitution",
+        "test_subtraction_opt",
+        "test_multiple_expressions",
+        "test_bypass_non_commutatives",
+        "test_issue_4498",
+        "test_issue_4020",
+        "test_issue_4203",
+        "test_dont_cse_tuples",
+        "test_pow_invpow",
+        "test_postprocess",
+        "test_issue_4499",
+        "test_cse_Indexed",
+        "test_cse_MatrixSymbol",
+        "test_cse_MatrixExpr",
+        "test_Piecewise",
+        "test_ignore_order_terms",
+        "test_name_conflict",
+        "test_name_conflict_cust_symbols",
+        "test_symbols_exhausted_error",
+        "test_issue_7840",
+        "test_issue_8891",
+        "test_issue_11230",
+        "test_hollow_rejection",
+        "test_cse_ignore",
+        "test_cse_ignore_issue_15002",
+        "test_cse__performance",
+        "test_issue_12070",
+        "test_issue_13000",
+        "test_issue_18203",
+        "test_unevaluated_mul",
+        "test_cse_release_variables",
+        "test_unevaluated_Mul"
+      ],
+      "lost": [],
+      "complete": true
+    }
+  ],
+  "seconds": 10.174
+}

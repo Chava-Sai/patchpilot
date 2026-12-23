@@ -1,0 +1,81 @@
+{
+  "plan": {
+    "targets": [
+      {
+        "path": "sympy/physics/quantum/tensorproduct.py",
+        "symbol": "TensorProduct._eval_expand_tensorproduct"
+      }
+    ],
+    "probe": "from sympy import *\nfrom sympy.physics.quantum import TensorProduct, Operator\nU = Operator('U')\nV = Operator('V')\nP = TensorProduct(2*U - V, U + V)\nexpanded = P.expand(tensorproduct=True)\nexpected = 2*U@U + 2*U@V - V@U - V@V\nassert expanded == expected"
+  },
+  "issue_focus": {
+    "raw_sha256": "aa3445a87f82a5fbbfe971bca7bca544ce73e22c7f6a9925b9797de6878aaa1b",
+    "focused_sha256": "e0c20e44f31fcc7f58cb4f39b03947a5191b876209acf62d6e5052190cd277e6",
+    "raw_characters": 2334,
+    "focused_characters": 2298,
+    "omissions": []
+  },
+  "calls": [
+    {
+      "call": 1,
+      "stage": "localize_and_probe",
+      "request_status": "response_received",
+      "options": {
+        "num_ctx": 16384,
+        "num_predict": 700,
+        "temperature": 0.35,
+        "seed": 42,
+        "top_p": 0.9
+      },
+      "think": false,
+      "prompt_sha256": "d794d553d7a7e1d9dcb50607f54c762e90d1ee6781051b46aa741a67ee4d2147",
+      "input_tokens": 2415,
+      "output_tokens": 142,
+      "seconds": 18.601,
+      "done_reason": "stop",
+      "response": "{\n\"targets\": [\n    {\n        \"path\": \"sympy/physics/quantum/tensorproduct.py\",\n        \"symbol\": \"TensorProduct._eval_expand_tensorproduct\"\n    }\n],\n\"probe\": \"from sympy import *\\nfrom sympy.physics.quantum import TensorProduct, Operator\\nU = Operator('U')\\nV = Operator('V')\\nP = TensorProduct(2*U - V, U + V)\\nexpanded = P.expand(tensorproduct=True)\\nexpected = 2*U@U + 2*U@V - V@U - V@V\\nassert expanded == expected\"\n}"
+    },
+    {
+      "call": 2,
+      "stage": "repair",
+      "request_status": "response_received",
+      "options": {
+        "num_ctx": 16384,
+        "num_predict": 1800,
+        "temperature": 0.35,
+        "seed": 42,
+        "top_p": 0.9
+      },
+      "think": false,
+      "prompt_sha256": "83cc8273bb65e30257889c581554e5820b2c68bc516296aafed4c9dcb77b8cf9",
+      "input_tokens": 1141,
+      "output_tokens": 334,
+      "seconds": 14.659,
+      "done_reason": "stop",
+      "response": "FILE: sympy/physics/quantum/tensorproduct.py\n<<<<<<< SEARCH\n    def _eval_expand_tensorproduct(self, **hints):\n        \"\"\"Distribute TensorProducts across addition.\"\"\"\n        args = self.args\n        add_args = []\n        for i in range(len(args)):\n            if isinstance(args[i], Add):\n                for aa in args[i].args:\n                    tp = TensorProduct(*args[:i] + (aa,) + args[i + 1:])\n                    if isinstance(tp, TensorProduct):\n                        tp = tp._eval_expand_tensorproduct()\n                    add_args.append(tp)\n                break\n\n        if add_args:\n            return Add(*add_args)\n        else:\n            return self\n=======\n    def _eval_expand_tensorproduct(self, **hints):\n        \"\"\"Distribute TensorProducts across addition.\"\"\"\n        args = self.args\n        add_args = []\n        for i in range(len(args)):\n            if isinstance(args[i], Add):\n                for aa in args[i].args:\n                    tp = TensorProduct(*args[:i] + (aa,) + args[i + 1:])\n                    c_part, nc_part = tp.args_cnc()\n                    if len(nc_part) == 1 and isinstance(nc_part[0], TensorProduct):\n                        nc_part = (nc_part[0]._eval_expand_tensorproduct(), )\n                    add_args.append(Mul(*c_part)*Mul(*nc_part))\n                break\n\n        if add_args:\n            return Add(*add_args)\n        else:\n            return self\n>>>>>>> REPLACE"
+    }
+  ],
+  "context": {
+    "sympy/physics/quantum/tensorproduct.py": {
+      "sha256": "c3d6a3e5e70f151992096563998697c03e1ba50c5437ec32777413dca538bd9a",
+      "ranges": [
+        [
+          1,
+          25
+        ],
+        [
+          132,
+          132
+        ],
+        [
+          239,
+          258
+        ]
+      ]
+    }
+  },
+  "validation_error": null,
+  "changed_files": [
+    "sympy/physics/quantum/tensorproduct.py"
+  ]
+}

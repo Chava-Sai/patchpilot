@@ -1,0 +1,419 @@
+{
+  "plan": {
+    "targets": [
+      {
+        "path": "sympy/functions/elementary/hyperbolic.py",
+        "symbol": "sinh._eval_expand_trig"
+      },
+      {
+        "path": "sympy/functions/elementary/piecewise.py",
+        "symbol": "Piecewise._handle_irel"
+      },
+      {
+        "path": "sympy/core/symbol.py",
+        "symbol": "Symbol._eval_subs"
+      }
+    ],
+    "probe": "from sympy import *\nfrom sympy.core.cache import clear_cache\nx, y, z = symbols('x y z', real=True)\nexpr = exp(sinh(Piecewise((x, y > x), (y, True)) / z))\nclear_cache()\ntry:\n    expr.subs({1: 1.0})\n    assert False, 'Expected PolynomialError'\nexcept PolynomialError:\n    pass\n"
+  },
+  "issue_focus": {
+    "raw_sha256": "e199bb269f9d7eedd813b73859ebc266bbf9180ba44e93fee83257f13a7b3c38",
+    "focused_sha256": "a763b9cce287d9300fdf1848a5441caf3a044259cca92ee6b8ce6f3c4041ad56",
+    "raw_characters": 1781,
+    "focused_characters": 1748,
+    "omissions": []
+  },
+  "calls": [
+    {
+      "call": 1,
+      "stage": "localize_and_probe",
+      "request_status": "response_received",
+      "options": {
+        "num_ctx": 16384,
+        "num_predict": 700,
+        "temperature": 0.35,
+        "seed": 42,
+        "top_p": 0.9
+      },
+      "think": false,
+      "prompt_sha256": "dbc032f835f0385f7855fd6a171b63b1e3ee1079d02789719bfcaf992c83eaad",
+      "input_tokens": 2333,
+      "output_tokens": 223,
+      "seconds": 21.791,
+      "done_reason": "stop",
+      "response": "{\n  \"targets\": [\n    {\n      \"path\": \"sympy/functions/elementary/hyperbolic.py\",\n      \"symbol\": \"sinh._eval_expand_trig\"\n    },\n    {\n      \"path\": \"sympy/functions/elementary/piecewise.py\",\n      \"symbol\": \"Piecewise._handle_irel\"\n    },\n    {\n      \"path\": \"sympy/core/symbol.py\",\n      \"symbol\": \"Symbol._eval_subs\"\n    }\n  ],\n  \"probe\": \"from sympy import *\\nfrom sympy.core.cache import clear_cache\\nx, y, z = symbols('x y z', real=True)\\nexpr = exp(sinh(Piecewise((x, y > x), (y, True)) / z))\\nclear_cache()\\ntry:\\n    expr.subs({1: 1.0})\\n    assert False, 'Expected PolynomialError'\\nexcept PolynomialError:\\n    pass\\n\"\n}"
+    },
+    {
+      "call": 2,
+      "stage": "repair",
+      "request_status": "response_received",
+      "options": {
+        "num_ctx": 16384,
+        "num_predict": 1800,
+        "temperature": 0.35,
+        "seed": 42,
+        "top_p": 0.9
+      },
+      "think": false,
+      "prompt_sha256": "234a96ab3cd4d1987ad3ef5eb0f0b194e2f0973e0766aee24c19c40f229f435d",
+      "input_tokens": 3493,
+      "output_tokens": 1532,
+      "seconds": 67.472,
+      "done_reason": "stop",
+      "response": "FILE: sympy/functions/elementary/hyperbolic.py\n<<<<<<< SEARCH\n        arg = self.args[0].as_leading_term(x)\n        arg = self.args[0]\n        arg = self.args[0]\n        arg = self.args[0]\n        arg = sympify(arg)\n                x = arg.args[0]\n            x = sympify(x)\n        return re_part + im_part*S.ImaginaryUnit\n\n    def _eval_expand_trig(self, deep=True, **hints):\n        if deep:\n            arg = self.args[0].expand(deep, **hints)\n        else:\n            arg = self.args[0]\n        x = None\n        if arg.is_Add: # TODO, implement more if deep stuff here\n            x, y = arg.as_two_terms()\n        else:\n            coeff, terms = arg.as_coeff_Mul(rational=True)\n            if coeff is not S.One and coeff.is_Integer and terms is not S.One:\n                x = terms\n                y = (coeff - 1)*x\n        if x is not None:\n            return (sinh(x)*cosh(y) + sinh(y)*cosh(x)).expand(trig=True)\n        return sinh(arg)\n=======\n        arg = self.args[0]\n        arg = sympify(arg)\n                x = arg.args[0]\n            x = sympify(x)\n        return re_part + im_part*S.ImaginaryUnit\n\n    def _eval_expand_trig(self, deep=True, **hints):\n        if deep:\n            arg = self.args[0].expand(deep, **hints)\n        else:\n            arg = self.args[0]\n        x = None\n        if arg.is_Add: # TODO, implement more if deep stuff here\n            x, y = arg.as_two_terms()\n        else:\n            coeff, terms = arg.as_coeff_Mul(rational=True)\n            if coeff is not S.One and coeff.is_Integer and terms is not S.One:\n                x = terms\n                y = (coeff - 1)*x\n        if x is not None:\n            return (sinh(x)*cosh(y) + sinh(y)*cosh(x)).expand(trig=True)\n        return sinh(arg)\n>>>>>>> REPLACE\n\nFILE: sympy/functions/elementary/hyperbolic.py\n<<<<<<< SEARCH\n        arg = self.args[0].as_leading_term(x)\n        arg = self.args[0]\n        arg = self.args[0]\n        arg = sympify(arg)\n                x = arg.args[0]\n            x = sympify(x)\n        return re_part + im_part*S.ImaginaryUnit\n\n    def _eval_expand_trig(self, deep=True, **hints):\n        if deep:\n            arg = self.args[0].expand(deep, **hints)\n        else:\n            arg = self.args[0]\n        x = None\n        if arg.is_Add: # TODO, implement more if deep stuff here\n            x, y = arg.as_two_terms()\n        else:\n            coeff, terms = arg.as_coeff_Mul(rational=True)\n            if coeff is not S.One and coeff.is_Integer and terms is not S.One:\n                x = terms\n                y = (coeff - 1)*x\n        if x is not None:\n            return (cosh(x)*cosh(y) + sinh(x)*sinh(y)).expand(trig=True)\n        return cosh(arg)\n=======\n        arg = self.args[0]\n        arg = sympify(arg)\n                x = arg.args[0]\n            x = sympify(x)\n        return re_part + im_part*S.ImaginaryUnit\n\n    def _eval_expand_trig(self, deep=True, **hints):\n        if deep:\n            arg = self.args[0].expand(deep, **hints)\n        else:\n            arg = self.args[0]\n        x = None\n        if arg.is_Add: # TODO, implement more if deep stuff here\n            x, y = arg.as_two_terms()\n        else:\n            coeff, terms = arg.as_coeff_Mul(rational=True)\n            if coeff is not S.One and coeff.is_Integer and terms is not S.One:\n                x = terms\n                y = (coeff - 1)*x\n        if x is not None:\n            return (cosh(x)*cosh(y) + sinh(x)*sinh(y)).expand(trig=True)\n        return cosh(arg)\n>>>>>>> REPLACE\n\nFILE: sympy/functions/elementary/hyperbolic.py\n<<<<<<< SEARCH\n        arg = self.args[0].as_leading_term(x)\n        arg = self.args[0]\n        arg = self.args[0]\n        arg = self.args[0]\n        arg = sympify(arg)\n                x = arg.args[0]\n                x = arg.args[0]\n            x = sympify(x)\n        arg = self.args[0].as_leading_term(x)\n        arg = self.args[0]\n        arg = self.args[0]\n        arg = self.args[0]\n        arg = sympify(arg)\n                x = arg.args[0]\n                x = arg.args[0]\n            x = sympify(x)\n        arg = self.args[0].as_leading_term(x)\n            x = sympify(x)\n            x = sympify(x)\n        arg = sympify(arg)\n            x = sympify(x)\n        arg = self.args[0].as_leading_term(x)\n        arg = self.args[0]\n        arg = sympify(arg)\n            x = sympify(x)\n        arg = self.args[0].as_leading_term(x)\n        arg = sympify(arg)\n            x = sympify(x)\n        arg = self.args[0].as_leading_term(x)\n        arg = sympify(arg)\n            x = sympify(x)\n        arg = sympify(arg)\n=======\n        arg = self.args[0]\n        arg = sympify(arg)\n                x = arg.args[0]\n                x = arg.args[0]\n            x = sympify(x)\n        arg = self.args[0].as_leading_term(x)\n        arg = self.args[0]\n        arg = sympify(arg)\n            x = sympify(x)\n        arg = self.args[0].as_leading_term(x)\n        arg = sympify(arg)\n            x = sympify(x)\n        arg = self.args[0].as_leading_term(x)\n        arg = sympify(arg)\n            x = sympify(x)\n        arg = self.args[0].as_leading_term(x)\n        arg = sympify(arg)\n            x = sympify(x)\n        arg = self.args[0].as_leading_term(x)\n        arg = sympify(arg)\n            x = sympify(x)\n        arg = sympify(arg)\n>>>>>>> REPLACE"
+    },
+    {
+      "call": 3,
+      "stage": "repair",
+      "request_status": "response_received",
+      "options": {
+        "num_ctx": 16384,
+        "num_predict": 1800,
+        "temperature": 0.35,
+        "seed": 42,
+        "top_p": 0.9
+      },
+      "think": false,
+      "prompt_sha256": "f1189d970f3bcde793b03865a6b6f389965fe5a4dd59f5168fbfac6651958c67",
+      "input_tokens": 3929,
+      "output_tokens": 117,
+      "seconds": 31.743,
+      "done_reason": "stop",
+      "response": "The provided source text contains corrupted/duplicated lines (e.g., `arg = self.args[0].as_leading_term(x)` repeated multiple times) which makes it impossible to identify the exact original lines to patch. The actual implementation in SymPy's `hyperbolic.py` for `_eval_expand_trig` is clean and does not contain these duplicates. Since I cannot reliably locate the specific buggy line in the provided \"source\" snippet due to corruption, and the instruction requires matching the source exactly once, no valid edit can be generated from this input.\n\nNO_CHANGES"
+    }
+  ],
+  "context": {
+    "sympy/functions/elementary/hyperbolic.py": {
+      "sha256": "b128f77700db5f74996741e92079d517f375924b0a79bd2f4d17151ee0baa681",
+      "ranges": [
+        [
+          1,
+          25
+        ],
+        [
+          111,
+          111
+        ],
+        [
+          148,
+          148
+        ],
+        [
+          152,
+          152
+        ],
+        [
+          156,
+          156
+        ],
+        [
+          168,
+          168
+        ],
+        [
+          198,
+          216
+        ],
+        [
+          236,
+          236
+        ],
+        [
+          244,
+          244
+        ],
+        [
+          266,
+          266
+        ],
+        [
+          270,
+          270
+        ],
+        [
+          304,
+          304
+        ],
+        [
+          347,
+          347
+        ],
+        [
+          356,
+          356
+        ],
+        [
+          384,
+          402
+        ],
+        [
+          422,
+          422
+        ],
+        [
+          430,
+          430
+        ],
+        [
+          501,
+          501
+        ],
+        [
+          540,
+          540
+        ],
+        [
+          580,
+          580
+        ],
+        [
+          584,
+          584
+        ],
+        [
+          600,
+          600
+        ],
+        [
+          646,
+          646
+        ],
+        [
+          654,
+          654
+        ],
+        [
+          682,
+          682
+        ],
+        [
+          694,
+          694
+        ],
+        [
+          734,
+          734
+        ],
+        [
+          774,
+          774
+        ],
+        [
+          778,
+          778
+        ],
+        [
+          796,
+          796
+        ],
+        [
+          848,
+          848
+        ],
+        [
+          971,
+          971
+        ],
+        [
+          1030,
+          1030
+        ],
+        [
+          1087,
+          1087
+        ],
+        [
+          1139,
+          1139
+        ],
+        [
+          1151,
+          1151
+        ],
+        [
+          1168,
+          1168
+        ],
+        [
+          1203,
+          1203
+        ],
+        [
+          1288,
+          1288
+        ],
+        [
+          1300,
+          1300
+        ],
+        [
+          1346,
+          1346
+        ],
+        [
+          1399,
+          1399
+        ],
+        [
+          1404,
+          1404
+        ],
+        [
+          1415,
+          1415
+        ],
+        [
+          1456,
+          1456
+        ],
+        [
+          1496,
+          1496
+        ],
+        [
+          1501,
+          1501
+        ],
+        [
+          1565,
+          1565
+        ],
+        [
+          1629,
+          1629
+        ],
+        [
+          1696,
+          1696
+        ]
+      ]
+    },
+    "sympy/functions/elementary/piecewise.py": {
+      "sha256": "292d4e87c60238d6301365d7efc690fec69e6224363e3afd5b2bafb0a9b37c48",
+      "ranges": [
+        [
+          1,
+          25
+        ],
+        [
+          33,
+          48
+        ],
+        [
+          127,
+          128
+        ],
+        [
+          136,
+          136
+        ],
+        [
+          138,
+          138
+        ],
+        [
+          171,
+          171
+        ],
+        [
+          175,
+          175
+        ],
+        [
+          373,
+          441
+        ],
+        [
+          466,
+          473
+        ],
+        [
+          508,
+          508
+        ],
+        [
+          544,
+          551
+        ],
+        [
+          711,
+          712
+        ],
+        [
+          715,
+          715
+        ],
+        [
+          728,
+          728
+        ],
+        [
+          801,
+          801
+        ],
+        [
+          813,
+          813
+        ],
+        [
+          816,
+          816
+        ],
+        [
+          824,
+          824
+        ],
+        [
+          831,
+          831
+        ],
+        [
+          833,
+          833
+        ],
+        [
+          941,
+          941
+        ],
+        [
+          981,
+          981
+        ],
+        [
+          1009,
+          1009
+        ],
+        [
+          1020,
+          1020
+        ],
+        [
+          1129,
+          1129
+        ],
+        [
+          1189,
+          1189
+        ],
+        [
+          1199,
+          1199
+        ],
+        [
+          1205,
+          1205
+        ],
+        [
+          1208,
+          1208
+        ],
+        [
+          1234,
+          1234
+        ]
+      ]
+    }
+  },
+  "validation_error": "Unexpected content outside a complete edit block",
+  "changed_files": []
+}

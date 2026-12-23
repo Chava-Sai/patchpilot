@@ -1,0 +1,14 @@
+{
+  "instance_id": "sympy__sympy-21627",
+  "files": [
+    {
+      "path": "sympy/functions/elementary/tests/test_hyperbolic.py",
+      "base_passes": 61,
+      "paired_passes": 61,
+      "regressions": [],
+      "lost": [],
+      "complete": true
+    }
+  ],
+  "seconds": 62.414
+}

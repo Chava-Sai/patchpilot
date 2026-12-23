@@ -1,0 +1,114 @@
+{
+  "instance_id": "sympy__sympy-24066",
+  "action": "withhold",
+  "has_patch": true,
+  "payload": {
+    "tests": [
+      [
+        "sympy/core/tests/test_args.py",
+        "test_sympy__physics__units__dimensions__DimensionSystem"
+      ],
+      [
+        "sympy/physics/units/tests/test_unitsystem.py",
+        "test_get_units_non_prefixed"
+      ],
+      [
+        "sympy/physics/units/tests/test_quantities.py",
+        "test_factor_and_dimension"
+      ],
+      [
+        "sympy/physics/units/tests/test_quantities.py",
+        "test_issue_20288"
+      ],
+      [
+        "sympy/core/tests/test_args.py",
+        "test_sympy__physics__units__dimensions__Dimension"
+      ],
+      [
+        "sympy/physics/units/tests/test_unitsystem.py",
+        "test_derived_units_must_exist_in_unit_system"
+      ],
+      [
+        "sympy/physics/units/tests/test_util.py",
+        "test_quantity_simplify_across_dimensions"
+      ],
+      [
+        "sympy/core/tests/test_args.py",
+        "test_sympy__physics__units__prefixes__Prefix"
+      ]
+    ],
+    "probe": ""
+  },
+  "base": {
+    "tests": {
+      "sympy/core/tests/test_args.py::test_sympy__physics__units__dimensions__DimensionSystem": {
+        "status": "pass"
+      },
+      "sympy/physics/units/tests/test_unitsystem.py::test_get_units_non_prefixed": {
+        "status": "pass"
+      },
+      "sympy/physics/units/tests/test_quantities.py::test_factor_and_dimension": {
+        "status": "pass"
+      },
+      "sympy/physics/units/tests/test_quantities.py::test_issue_20288": {
+        "status": "pass"
+      },
+      "sympy/core/tests/test_args.py::test_sympy__physics__units__dimensions__Dimension": {
+        "status": "pass"
+      },
+      "sympy/physics/units/tests/test_unitsystem.py::test_derived_units_must_exist_in_unit_system": {
+        "status": "pass"
+      },
+      "sympy/physics/units/tests/test_util.py::test_quantity_simplify_across_dimensions": {
+        "status": "pass"
+      },
+      "sympy/core/tests/test_args.py::test_sympy__physics__units__prefixes__Prefix": {
+        "status": "pass"
+      }
+    },
+    "probe": {
+      "status": "invalid"
+    },
+    "seconds": 2.737
+  },
+  "draft": {
+    "tests": {
+      "sympy/core/tests/test_args.py::test_sympy__physics__units__dimensions__DimensionSystem": {
+        "status": "pass"
+      },
+      "sympy/physics/units/tests/test_unitsystem.py::test_get_units_non_prefixed": {
+        "status": "pass"
+      },
+      "sympy/physics/units/tests/test_quantities.py::test_factor_and_dimension": {
+        "status": "pass"
+      },
+      "sympy/physics/units/tests/test_quantities.py::test_issue_20288": {
+        "status": "pass"
+      },
+      "sympy/core/tests/test_args.py::test_sympy__physics__units__dimensions__Dimension": {
+        "status": "pass"
+      },
+      "sympy/physics/units/tests/test_unitsystem.py::test_derived_units_must_exist_in_unit_system": {
+        "status": "pass"
+      },
+      "sympy/physics/units/tests/test_util.py::test_quantity_simplify_across_dimensions": {
+        "status": "pass"
+      },
+      "sympy/core/tests/test_args.py::test_sympy__physics__units__prefixes__Prefix": {
+        "status": "pass"
+      }
+    },
+    "probe": {
+      "status": "invalid"
+    },
+    "seconds": 1.432
+  },
+  "evidence": {
+    "base_probe": "invalid",
+    "candidate_probe": "invalid",
+    "comparable": 8,
+    "regressions": [],
+    "lost": []
+  },
+  "seconds": 9.222
+}

@@ -1,0 +1,17 @@
+--- a/sympy/simplify/cse_main.py
++++ b/sympy/simplify/cse_main.py
+@@ -608,7 +608,13 @@
+             if expr in opt_subs:
+                 expr = opt_subs[expr]
+ 
+-            args = expr.args
++            # Handle MatrixElement (e.g., x0[0, 1]) which is iterable but not Basic
++            # and should be treated as a leaf for CSE purposes to avoid infinite recursion
++            # or incorrect grouping of matrix elements.
++            if isinstance(expr, MatrixElement):
++                args = []
++            else:
++                args = expr.args
+ 
+         list(map(_find_repeated, args))
+ 

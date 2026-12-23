@@ -1,0 +1,121 @@
+{
+  "instance_id": "sympy__sympy-22005",
+  "action": "retry",
+  "has_patch": true,
+  "payload": {
+    "tests": [
+      [
+        "sympy/solvers/tests/test_polysys.py",
+        "test_solve_poly_system"
+      ],
+      [
+        "sympy/solvers/tests/test_polysys.py",
+        "test_solve_biquadratic"
+      ],
+      [
+        "sympy/solvers/tests/test_inequalities.py",
+        "test_solve_univariate_inequality"
+      ],
+      [
+        "sympy/solvers/tests/test_solvers.py",
+        "test_solve_args"
+      ],
+      [
+        "sympy/solvers/tests/test_polysys.py",
+        "test_solve_issue_3686"
+      ],
+      [
+        "sympy/matrices/tests/test_sparse.py",
+        "test_sparse_matrix"
+      ],
+      [
+        "sympy/solvers/tests/test_solveset.py",
+        "test_return_root_of"
+      ],
+      [
+        "sympy/stats/tests/test_stochastic_process.py",
+        "test_DiscreteMarkovChain"
+      ]
+    ],
+    "probe": ""
+  },
+  "base": {
+    "tests": {
+      "sympy/solvers/tests/test_polysys.py::test_solve_poly_system": {
+        "status": "pass"
+      },
+      "sympy/solvers/tests/test_polysys.py::test_solve_biquadratic": {
+        "status": "pass"
+      },
+      "sympy/solvers/tests/test_inequalities.py::test_solve_univariate_inequality": {
+        "status": "pass"
+      },
+      "sympy/solvers/tests/test_solvers.py::test_solve_args": {
+        "status": "pass"
+      },
+      "sympy/solvers/tests/test_polysys.py::test_solve_issue_3686": {
+        "status": "pass"
+      },
+      "sympy/matrices/tests/test_sparse.py::test_sparse_matrix": {
+        "status": "pass"
+      },
+      "sympy/solvers/tests/test_solveset.py::test_return_root_of": {
+        "status": "pass"
+      },
+      "sympy/stats/tests/test_stochastic_process.py::test_DiscreteMarkovChain": {
+        "status": "pass"
+      }
+    },
+    "probe": {
+      "status": "invalid"
+    },
+    "seconds": 11.47
+  },
+  "draft": {
+    "tests": {
+      "sympy/solvers/tests/test_polysys.py::test_solve_poly_system": {
+        "status": "fail",
+        "error": "NotImplementedError",
+        "message": "\nonly zero-dimensional systems supported (finite number of solutions)"
+      },
+      "sympy/solvers/tests/test_polysys.py::test_solve_biquadratic": {
+        "status": "pass"
+      },
+      "sympy/solvers/tests/test_inequalities.py::test_solve_univariate_inequality": {
+        "status": "pass"
+      },
+      "sympy/solvers/tests/test_solvers.py::test_solve_args": {
+        "status": "fail",
+        "error": "AssertionError",
+        "message": ""
+      },
+      "sympy/solvers/tests/test_polysys.py::test_solve_issue_3686": {
+        "status": "pass"
+      },
+      "sympy/matrices/tests/test_sparse.py::test_sparse_matrix": {
+        "status": "pass"
+      },
+      "sympy/solvers/tests/test_solveset.py::test_return_root_of": {
+        "status": "pass"
+      },
+      "sympy/stats/tests/test_stochastic_process.py::test_DiscreteMarkovChain": {
+        "status": "pass"
+      }
+    },
+    "probe": {
+      "status": "invalid"
+    },
+    "seconds": 7.474
+  },
+  "evidence": {
+    "base_probe": "invalid",
+    "candidate_probe": "invalid",
+    "comparable": 6,
+    "regressions": [
+      "sympy/solvers/tests/test_polysys.py::test_solve_poly_system",
+      "sympy/solvers/tests/test_solvers.py::test_solve_args"
+    ],
+    "lost": []
+  },
+  "seconds": 23.616
+}

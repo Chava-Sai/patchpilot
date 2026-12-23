@@ -1,0 +1,116 @@
+{
+  "instance_id": "sympy__sympy-23191",
+  "action": "withhold",
+  "has_patch": true,
+  "payload": {
+    "tests": [
+      [
+        "sympy/printing/pretty/tests/test_pretty.py",
+        "test_vector_expr_pretty_printing"
+      ],
+      [
+        "sympy/core/tests/test_args.py",
+        "test_sympy__vector__coordsysrect__CoordSys3D"
+      ],
+      [
+        "sympy/vector/tests/test_field_functions.py",
+        "test_del_operator"
+      ],
+      [
+        "sympy/core/tests/test_args.py",
+        "test_sympy__vector__integrals__ParametricIntegral"
+      ],
+      [
+        "sympy/core/tests/test_args.py",
+        "test_sympy__vector__vector__Cross"
+      ],
+      [
+        "sympy/core/tests/test_args.py",
+        "test_sympy__vector__dyadic__BaseDyadic"
+      ],
+      [
+        "sympy/interactive/tests/test_ipython.py",
+        "test_print_builtin_option"
+      ],
+      [
+        "sympy/utilities/tests/test_wester.py",
+        "test_O4"
+      ]
+    ],
+    "probe": ""
+  },
+  "base": {
+    "tests": {
+      "sympy/printing/pretty/tests/test_pretty.py::test_vector_expr_pretty_printing": {
+        "status": "pass"
+      },
+      "sympy/core/tests/test_args.py::test_sympy__vector__coordsysrect__CoordSys3D": {
+        "status": "pass"
+      },
+      "sympy/vector/tests/test_field_functions.py::test_del_operator": {
+        "status": "pass"
+      },
+      "sympy/core/tests/test_args.py::test_sympy__vector__integrals__ParametricIntegral": {
+        "status": "pass"
+      },
+      "sympy/core/tests/test_args.py::test_sympy__vector__vector__Cross": {
+        "status": "pass"
+      },
+      "sympy/core/tests/test_args.py::test_sympy__vector__dyadic__BaseDyadic": {
+        "status": "pass"
+      },
+      "sympy/interactive/tests/test_ipython.py::test_print_builtin_option": {
+        "status": "unavailable",
+        "error": "ModuleNotFoundError"
+      },
+      "sympy/utilities/tests/test_wester.py::test_O4": {
+        "status": "pass"
+      }
+    },
+    "probe": {
+      "status": "invalid"
+    },
+    "seconds": 2.691
+  },
+  "draft": {
+    "tests": {
+      "sympy/printing/pretty/tests/test_pretty.py::test_vector_expr_pretty_printing": {
+        "status": "pass"
+      },
+      "sympy/core/tests/test_args.py::test_sympy__vector__coordsysrect__CoordSys3D": {
+        "status": "pass"
+      },
+      "sympy/vector/tests/test_field_functions.py::test_del_operator": {
+        "status": "pass"
+      },
+      "sympy/core/tests/test_args.py::test_sympy__vector__integrals__ParametricIntegral": {
+        "status": "pass"
+      },
+      "sympy/core/tests/test_args.py::test_sympy__vector__vector__Cross": {
+        "status": "pass"
+      },
+      "sympy/core/tests/test_args.py::test_sympy__vector__dyadic__BaseDyadic": {
+        "status": "pass"
+      },
+      "sympy/interactive/tests/test_ipython.py::test_print_builtin_option": {
+        "status": "unavailable",
+        "error": "ModuleNotFoundError"
+      },
+      "sympy/utilities/tests/test_wester.py::test_O4": {
+        "status": "pass"
+      }
+    },
+    "probe": {
+      "status": "invalid"
+    },
+    "seconds": 2.152
+  },
+  "evidence": {
+    "base_probe": "invalid",
+    "candidate_probe": "invalid",
+    "comparable": 7,
+    "regressions": [],
+    "lost": []
+  },
+  "seconds": 7.491
+}

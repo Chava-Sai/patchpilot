@@ -1,0 +1,107 @@
+[
+  {
+    "instance_id": "sympy__sympy-20639",
+    "retry": true,
+    "retained": "draft",
+    "review": false,
+    "seconds": 43.746
+  },
+  {
+    "instance_id": "sympy__sympy-24213",
+    "retry": false,
+    "retained": "empty",
+    "review": false,
+    "seconds": 0.0
+  },
+  {
+    "instance_id": "sympy__sympy-24909",
+    "retry": true,
+    "retained": "draft",
+    "review": false,
+    "seconds": 28.296
+  },
+  {
+    "instance_id": "sympy__sympy-24152",
+    "retry": false,
+    "retained": "draft",
+    "review": false,
+    "seconds": 15.921
+  },
+  {
+    "instance_id": "sympy__sympy-23117",
+    "retry": true,
+    "retained": "draft",
+    "review": false,
+    "seconds": 30.707
+  },
+  {
+    "instance_id": "sympy__sympy-22005",
+    "retry": true,
+    "retained": "draft",
+    "review": false,
+    "seconds": 74.123
+  },
+  {
+    "instance_id": "sympy__sympy-21612",
+    "retry": false,
+    "retained": "empty",
+    "review": false,
+    "seconds": 0.0
+  },
+  {
+    "instance_id": "sympy__sympy-21171",
+    "retry": false,
+    "retained": "empty",
+    "review": false,
+    "seconds": 0.0
+  },
+  {
+    "instance_id": "sympy__sympy-21055",
+    "retry": false,
+    "retained": "empty",
+    "review": false,
+    "seconds": 0.0
+  },
+  {
+    "instance_id": "sympy__sympy-24066",
+    "retry": false,
+    "retained": "draft",
+    "review": false,
+    "seconds": 9.222
+  },
+  {
+    "instance_id": "sympy__sympy-21379",
+    "retry": false,
+    "retained": "empty",
+    "review": false,
+    "seconds": 0.0
+  },
+  {
+    "instance_id": "sympy__sympy-21614",
+    "retry": false,
+    "retained": "draft",
+    "review": false,
+    "seconds": 5.566
+  },
+  {
+    "instance_id": "sympy__sympy-21627",
+    "retry": false,
+    "retained": "draft",
+    "review": false,
+    "seconds": 15.075
+  },
+  {
+    "instance_id": "sympy__sympy-22840",
+    "retry": false,
+    "retained": "draft",
+    "review": false,
+    "seconds": 13.734
+  },
+  {
+    "instance_id": "sympy__sympy-23191",
+    "retry": false,
+    "retained": "draft",
+    "review": false,
+    "seconds": 7.491
+  }
+]

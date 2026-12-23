@@ -1,0 +1,29 @@
+{
+  "instance_id": "sympy__sympy-21614",
+  "stage": "reference",
+  "started_at": 1798004951.285959,
+  "patch_sha256": "5a20f33fdb0a731064a81dc26e925e91557900bb7edbfce84463de6280e8e3cd",
+  "test_patch_sha256": "55d2672c66a3ddce4236b7cfe912c730232657a7008d7ab26ec50c40ad4a1ee7",
+  "resolved": true,
+  "command": [
+    "/opt/miniconda3/envs/testbed/bin/python",
+    "bin/test",
+    "-C",
+    "--verbose",
+    "sympy/core/tests/test_kind.py"
+  ],
+  "exit_code": 0,
+  "log_sha256": "1bf2d895290396e5e1118b084e8d24b162b017107f7fe08855c5fa9385f14a7e",
+  "issue": {
+    "test_Derivative_kind": "PASSED"
+  },
+  "existing": {
+    "test_NumberKind": "PASSED",
+    "test_Add_kind": "PASSED",
+    "test_mul_kind": "PASSED",
+    "test_Symbol_kind": "PASSED",
+    "test_Integral_kind": "PASSED",
+    "test_Matrix_kind": "PASSED"
+  },
+  "seconds": 1.201
+}

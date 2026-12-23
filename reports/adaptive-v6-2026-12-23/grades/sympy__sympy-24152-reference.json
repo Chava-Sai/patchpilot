@@ -1,0 +1,29 @@
+{
+  "instance_id": "sympy__sympy-24152",
+  "stage": "reference",
+  "started_at": 1798004934.163682,
+  "patch_sha256": "42b4c8e39f5e1798c46f6d7bac8f01a9d48a5e7a5e629832c89f1b1a0bace5be",
+  "test_patch_sha256": "ddb9acbf0a784f78b53cbe97bc5d679b31e042bd671fc5fa99dc807532ee8bf0",
+  "resolved": true,
+  "command": [
+    "/opt/miniconda3/envs/testbed/bin/python",
+    "bin/test",
+    "-C",
+    "--verbose",
+    "sympy/physics/quantum/tests/test_tensorproduct.py"
+  ],
+  "exit_code": 0,
+  "log_sha256": "b96cd2ee8fd78515f788d738d55c8e79e9d9169264ae139c998766fbf22160dc",
+  "issue": {
+    "test_tensor_product_expand": "PASSED"
+  },
+  "existing": {
+    "test_sparse_matrices": "PASSED",
+    "test_tensor_product_dagger": "PASSED",
+    "test_tensor_product_abstract": "PASSED",
+    "test_tensor_product_commutator": "PASSED",
+    "test_tensor_product_simp": "PASSED",
+    "test_issue_5923": "PASSED"
+  },
+  "seconds": 1.977
+}

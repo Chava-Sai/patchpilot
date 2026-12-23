@@ -1,0 +1,114 @@
+{
+  "instance_id": "sympy__sympy-24152",
+  "action": "withhold",
+  "has_patch": true,
+  "payload": {
+    "tests": [
+      [
+        "sympy/core/tests/test_args.py",
+        "test_sympy__physics__quantum__tensorproduct__TensorProduct"
+      ],
+      [
+        "sympy/core/tests/test_args.py",
+        "test_sympy__physics__quantum__hilbert__TensorProductHilbertSpace"
+      ],
+      [
+        "sympy/core/tests/test_args.py",
+        "test_sympy__physics__quantum__operator__OuterProduct"
+      ],
+      [
+        "sympy/physics/quantum/tests/test_tensorproduct.py",
+        "test_issue_5923"
+      ],
+      [
+        "sympy/core/tests/test_args.py",
+        "test_sympy__tensor__functions__TensorProduct"
+      ],
+      [
+        "sympy/physics/quantum/tests/test_tensorproduct.py",
+        "test_tensor_product_expand"
+      ],
+      [
+        "sympy/core/tests/test_singleton.py",
+        "test_names_in_namespace"
+      ],
+      [
+        "sympy/physics/quantum/tests/test_tensorproduct.py",
+        "test_eval_trace"
+      ]
+    ],
+    "probe": ""
+  },
+  "base": {
+    "tests": {
+      "sympy/core/tests/test_args.py::test_sympy__physics__quantum__tensorproduct__TensorProduct": {
+        "status": "pass"
+      },
+      "sympy/core/tests/test_args.py::test_sympy__physics__quantum__hilbert__TensorProductHilbertSpace": {
+        "status": "pass"
+      },
+      "sympy/core/tests/test_args.py::test_sympy__physics__quantum__operator__OuterProduct": {
+        "status": "pass"
+      },
+      "sympy/physics/quantum/tests/test_tensorproduct.py::test_issue_5923": {
+        "status": "pass"
+      },
+      "sympy/core/tests/test_args.py::test_sympy__tensor__functions__TensorProduct": {
+        "status": "pass"
+      },
+      "sympy/physics/quantum/tests/test_tensorproduct.py::test_tensor_product_expand": {
+        "status": "pass"
+      },
+      "sympy/core/tests/test_singleton.py::test_names_in_namespace": {
+        "status": "pass"
+      },
+      "sympy/physics/quantum/tests/test_tensorproduct.py::test_eval_trace": {
+        "status": "pass"
+      }
+    },
+    "probe": {
+      "status": "invalid"
+    },
+    "seconds": 10.254
+  },
+  "draft": {
+    "tests": {
+      "sympy/core/tests/test_args.py::test_sympy__physics__quantum__tensorproduct__TensorProduct": {
+        "status": "pass"
+      },
+      "sympy/core/tests/test_args.py::test_sympy__physics__quantum__hilbert__TensorProductHilbertSpace": {
+        "status": "pass"
+      },
+      "sympy/core/tests/test_args.py::test_sympy__physics__quantum__operator__OuterProduct": {
+        "status": "pass"
+      },
+      "sympy/physics/quantum/tests/test_tensorproduct.py::test_issue_5923": {
+        "status": "pass"
+      },
+      "sympy/core/tests/test_args.py::test_sympy__tensor__functions__TensorProduct": {
+        "status": "pass"
+      },
+      "sympy/physics/quantum/tests/test_tensorproduct.py::test_tensor_product_expand": {
+        "status": "pass"
+      },
+      "sympy/core/tests/test_singleton.py::test_names_in_namespace": {
+        "status": "pass"
+      },
+      "sympy/physics/quantum/tests/test_tensorproduct.py::test_eval_trace": {
+        "status": "pass"
+      }
+    },
+    "probe": {
+      "status": "invalid"
+    },
+    "seconds": 3.217
+  },
+  "evidence": {
+    "base_probe": "invalid",
+    "candidate_probe": "invalid",
+    "comparable": 8,
+    "regressions": [],
+    "lost": []
+  },
+  "seconds": 15.921
+}

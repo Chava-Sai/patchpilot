@@ -1,0 +1,25 @@
+{
+  "instance_id": "sympy__sympy-22005",
+  "stage": "draft",
+  "started_at": 1798004938.500664,
+  "patch_sha256": "a6508a5d156d7e4385a26d269f183a6ebf4b75a6b2248fe4caf5911759ab03e2",
+  "test_patch_sha256": "02693afc0a8cf0d1335c5eaf67dea771e0064a3ec2d68c6d3047bb2b803930e4",
+  "resolved": false,
+  "command": [
+    "/opt/miniconda3/envs/testbed/bin/python",
+    "bin/test",
+    "-C",
+    "--verbose",
+    "sympy/solvers/tests/test_polysys.py"
+  ],
+  "exit_code": 1,
+  "log_sha256": "4144fdb0233646fa1a00dccd486da8a8e8286c25a4b1f6889eb03f5d188fbdce",
+  "issue": {
+    "test_solve_poly_system": "ERROR"
+  },
+  "existing": {
+    "test_solve_biquadratic": "PASSED",
+    "test_solve_triangulated": "PASSED"
+  },
+  "seconds": 3.011
+}

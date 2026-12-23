@@ -1,0 +1,14 @@
+{
+  "instance_id": "sympy__sympy-24152",
+  "files": [
+    {
+      "path": "sympy/physics/quantum/tests/test_tensorproduct.py",
+      "base_passes": 8,
+      "paired_passes": 8,
+      "regressions": [],
+      "lost": [],
+      "complete": true
+    }
+  ],
+  "seconds": 58.631
+}

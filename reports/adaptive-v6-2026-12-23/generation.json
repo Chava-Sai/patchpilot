@@ -1,0 +1,262 @@
+[
+  {
+    "instance_id": "sympy__sympy-20639",
+    "started_at": 1798003156.930778,
+    "api_cost_usd": 0,
+    "compute_cost_usd": null,
+    "status": "patch_generated",
+    "validation_error": null,
+    "changed_files": [
+      "sympy/printing/pretty/pretty.py"
+    ],
+    "model_calls": 2,
+    "token_usage_complete": true,
+    "observed_input_tokens": 6371,
+    "observed_output_tokens": 597,
+    "input_tokens": 6371,
+    "output_tokens": 597,
+    "seconds": 40.25
+  },
+  {
+    "instance_id": "sympy__sympy-24213",
+    "started_at": 1798003197.181005,
+    "api_cost_usd": 0,
+    "compute_cost_usd": null,
+    "status": "edit_error",
+    "validation_error": "Source anchor must match exactly once, including indentation",
+    "changed_files": [],
+    "model_calls": 3,
+    "token_usage_complete": true,
+    "observed_input_tokens": 5699,
+    "observed_output_tokens": 807,
+    "input_tokens": 5699,
+    "output_tokens": 807,
+    "seconds": 46.511
+  },
+  {
+    "instance_id": "sympy__sympy-24909",
+    "started_at": 1798003243.6934001,
+    "api_cost_usd": 0,
+    "compute_cost_usd": null,
+    "status": "patch_generated",
+    "validation_error": null,
+    "changed_files": [
+      "sympy/physics/units/prefixes.py"
+    ],
+    "model_calls": 3,
+    "token_usage_complete": true,
+    "observed_input_tokens": 7170,
+    "observed_output_tokens": 2269,
+    "input_tokens": 7170,
+    "output_tokens": 2269,
+    "seconds": 137.215
+  },
+  {
+    "instance_id": "sympy__sympy-24152",
+    "started_at": 1798003380.909041,
+    "api_cost_usd": 0,
+    "compute_cost_usd": null,
+    "status": "patch_generated",
+    "validation_error": null,
+    "changed_files": [
+      "sympy/physics/quantum/tensorproduct.py"
+    ],
+    "model_calls": 2,
+    "token_usage_complete": true,
+    "observed_input_tokens": 3556,
+    "observed_output_tokens": 476,
+    "input_tokens": 3556,
+    "output_tokens": 476,
+    "seconds": 42.301
+  },
+  {
+    "instance_id": "sympy__sympy-23117",
+    "started_at": 1798003423.210519,
+    "api_cost_usd": 0,
+    "compute_cost_usd": null,
+    "status": "patch_generated",
+    "validation_error": null,
+    "changed_files": [
+      "sympy/tensor/array/ndim_array.py"
+    ],
+    "model_calls": 2,
+    "token_usage_complete": true,
+    "observed_input_tokens": 4204,
+    "observed_output_tokens": 426,
+    "input_tokens": 4204,
+    "output_tokens": 426,
+    "seconds": 44.296
+  },
+  {
+    "instance_id": "sympy__sympy-22005",
+    "started_at": 1798003467.507172,
+    "api_cost_usd": 0,
+    "compute_cost_usd": null,
+    "status": "patch_generated",
+    "validation_error": null,
+    "changed_files": [
+      "sympy/solvers/polysys.py"
+    ],
+    "model_calls": 2,
+    "token_usage_complete": true,
+    "observed_input_tokens": 3876,
+    "observed_output_tokens": 205,
+    "input_tokens": 3876,
+    "output_tokens": 205,
+    "seconds": 33.943
+  },
+  {
+    "instance_id": "sympy__sympy-21612",
+    "started_at": 1798003501.451048,
+    "api_cost_usd": 0,
+    "compute_cost_usd": null,
+    "status": "abstained",
+    "validation_error": null,
+    "changed_files": [],
+    "model_calls": 2,
+    "token_usage_complete": true,
+    "observed_input_tokens": 4237,
+    "observed_output_tokens": 354,
+    "input_tokens": 4237,
+    "output_tokens": 354,
+    "seconds": 39.479
+  },
+  {
+    "instance_id": "sympy__sympy-21171",
+    "started_at": 1798003540.932132,
+    "api_cost_usd": 0,
+    "compute_cost_usd": null,
+    "status": "abstained",
+    "validation_error": null,
+    "changed_files": [],
+    "model_calls": 2,
+    "token_usage_complete": true,
+    "observed_input_tokens": 10025,
+    "observed_output_tokens": 493,
+    "input_tokens": 10025,
+    "output_tokens": 493,
+    "seconds": 88.518
+  },
+  {
+    "instance_id": "sympy__sympy-21055",
+    "started_at": 1798003629.451533,
+    "api_cost_usd": 0,
+    "compute_cost_usd": null,
+    "status": "edit_error",
+    "validation_error": "Source anchor must match exactly once, including indentation",
+    "changed_files": [],
+    "model_calls": 3,
+    "token_usage_complete": true,
+    "observed_input_tokens": 6909,
+    "observed_output_tokens": 1008,
+    "input_tokens": 6909,
+    "output_tokens": 1008,
+    "seconds": 84.478
+  },
+  {
+    "instance_id": "sympy__sympy-24066",
+    "started_at": 1798003713.930366,
+    "api_cost_usd": 0,
+    "compute_cost_usd": null,
+    "status": "patch_generated",
+    "validation_error": null,
+    "changed_files": [
+      "sympy/physics/units/unitsystem.py"
+    ],
+    "model_calls": 2,
+    "token_usage_complete": true,
+    "observed_input_tokens": 4534,
+    "observed_output_tokens": 356,
+    "input_tokens": 4534,
+    "output_tokens": 356,
+    "seconds": 44.377
+  },
+  {
+    "instance_id": "sympy__sympy-21379",
+    "started_at": 1798003758.308042,
+    "api_cost_usd": 0,
+    "compute_cost_usd": null,
+    "status": "edit_error",
+    "validation_error": "Unexpected content outside a complete edit block",
+    "changed_files": [],
+    "model_calls": 3,
+    "token_usage_complete": true,
+    "observed_input_tokens": 9755,
+    "observed_output_tokens": 1872,
+    "input_tokens": 9755,
+    "output_tokens": 1872,
+    "seconds": 128.425
+  },
+  {
+    "instance_id": "sympy__sympy-21614",
+    "started_at": 1798003886.734085,
+    "api_cost_usd": 0,
+    "compute_cost_usd": null,
+    "status": "patch_generated",
+    "validation_error": null,
+    "changed_files": [
+      "sympy/core/function.py"
+    ],
+    "model_calls": 2,
+    "token_usage_complete": true,
+    "observed_input_tokens": 5918,
+    "observed_output_tokens": 418,
+    "input_tokens": 5918,
+    "output_tokens": 418,
+    "seconds": 60.175
+  },
+  {
+    "instance_id": "sympy__sympy-21627",
+    "started_at": 1798003946.910614,
+    "api_cost_usd": 0,
+    "compute_cost_usd": null,
+    "status": "patch_generated",
+    "validation_error": null,
+    "changed_files": [
+      "sympy/functions/elementary/hyperbolic.py"
+    ],
+    "model_calls": 2,
+    "token_usage_complete": true,
+    "observed_input_tokens": 7771,
+    "observed_output_tokens": 363,
+    "input_tokens": 7771,
+    "output_tokens": 363,
+    "seconds": 69.772
+  },
+  {
+    "instance_id": "sympy__sympy-22840",
+    "started_at": 1798004016.68353,
+    "api_cost_usd": 0,
+    "compute_cost_usd": null,
+    "status": "patch_generated",
+    "validation_error": null,
+    "changed_files": [
+      "sympy/simplify/cse_main.py"
+    ],
+    "model_calls": 2,
+    "token_usage_complete": true,
+    "observed_input_tokens": 7619,
+    "observed_output_tokens": 856,
+    "input_tokens": 7619,
+    "output_tokens": 856,
+    "seconds": 78.587
+  },
+  {
+    "instance_id": "sympy__sympy-23191",
+    "started_at": 1798004095.271432,
+    "api_cost_usd": 0,
+    "compute_cost_usd": null,
+    "status": "patch_generated",
+    "validation_error": null,
+    "changed_files": [
+      "sympy/vector/basisdependent.py"
+    ],
+    "model_calls": 3,
+    "token_usage_complete": true,
+    "observed_input_tokens": 6631,
+    "observed_output_tokens": 534,
+    "input_tokens": 6631,
+    "output_tokens": 534,
+    "seconds": 42.17
+  }
+]

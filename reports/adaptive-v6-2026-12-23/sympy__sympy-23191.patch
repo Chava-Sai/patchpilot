@@ -1,0 +1,19 @@
+--- a/sympy/vector/basisdependent.py
++++ b/sympy/vector/basisdependent.py
+@@ -288,11 +288,11 @@
+         return obj
+ 
+     def _sympystr(self, printer):
+-        measure_str = printer._print(self._measure_number)
+-        if ('(' in measure_str or '-' in measure_str or
+-                '+' in measure_str):
+-            measure_str = '(' + measure_str + ')'
+-        return measure_str + '*' + printer._print(self._base_instance)
++        expr_str = printer._print(self._base_instance)
++        if ('(' in expr_str or '-' in expr_str or
++                '+' in expr_str):
++            expr_str = '(' + expr_str + ')'
++        return self._measure_number * expr_str
+ 
+ 
+ class BasisDependentZero(BasisDependent):

@@ -1,0 +1,22 @@
+--- a/sympy/tensor/array/ndim_array.py
++++ b/sympy/tensor/array/ndim_array.py
+@@ -194,13 +194,18 @@
+             if not isinstance(pointer, Iterable):
+                 return [pointer], ()
+ 
++            # Handle empty iterables explicitly to avoid zip() error
++            if not pointer:
++                # An empty iterable has shape (0,)
++                return [], (0,)
++
+             result = []
+             elems, shapes = zip(*[f(i) for i in pointer])
+             if len(set(shapes)) != 1:
+                 raise ValueError("could not determine shape unambiguously")
+             for i in elems:
+                 result.extend(i)
+-            return result, (len(shapes),)+shapes[0]
++            return result, (len(shapes),) + shapes[0]
+ 
+         return f(iterable)
+ 

@@ -1,0 +1,16 @@
+{
+  "instance_id": "sympy__sympy-22005",
+  "files": [
+    {
+      "path": "sympy/solvers/tests/test_polysys.py",
+      "base_passes": 4,
+      "paired_passes": 3,
+      "regressions": [
+        "test_solve_poly_system"
+      ],
+      "lost": [],
+      "complete": true
+    }
+  ],
+  "seconds": 103.345
+}

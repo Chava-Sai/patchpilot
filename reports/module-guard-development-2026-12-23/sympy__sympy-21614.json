@@ -1,0 +1,14 @@
+{
+  "instance_id": "sympy__sympy-21614",
+  "files": [
+    {
+      "path": "sympy/core/tests/test_function.py",
+      "base_passes": 84,
+      "paired_passes": 84,
+      "regressions": [],
+      "lost": [],
+      "complete": true
+    }
+  ],
+  "seconds": 98.319
+}

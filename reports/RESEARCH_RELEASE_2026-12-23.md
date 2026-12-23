@@ -1,0 +1,7 @@
+# Research release, 23 December 2026
+
+The [15-issue paired study](adaptive-v6-2026-12-23/REPORT.md), [guided repairs](guided-feedback-2026-12-23/REPORT.md) and [broader module checks](module-guard-development-2026-12-23/REPORT.md) are complete. The report preserves unsuccessful attempts and distinguishes designated benchmark passes from whole-suite and contract failures. The public research page and status summary reflect these findings.
+
+Local release checks passed with 91 Python tests, 21 browser interaction tests, ten webhook tests and a production build. WebKit checks passed at 320, 390, 768 and 1440 pixels. [Research-page checks](research-v6-layout.json) cover two pages in Chromium and WebKit at 320, 390 and 1440 pixels, with no horizontal overflow or automated accessibility violations. The mobile research page was also inspected visually. Automated accessibility checks do not substitute for manual assistive-technology review.
+
+All model-generated patches and source notices preserve their original bytes. The Git whitespace configuration exempts these archived artifacts. Candidate and decision seals, grade inventory and guided-output hashes were checked before publication. Temporary test containers were removed. The original App and Kubernetes worker remain limited to the controlled sample. Independent human acceptance, broader repository reliability and a persistent cloud worker remain open. Nothing auto-merges.

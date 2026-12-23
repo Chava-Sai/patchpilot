@@ -1,0 +1,23 @@
+{
+  "generation_phase": "response_received",
+  "calls": [
+    {
+      "call": 1,
+      "stage": "diagnostic_revision",
+      "request_status": "response_received",
+      "options": {
+        "num_ctx": 8192,
+        "num_predict": 3200,
+        "temperature": 0.2,
+        "seed": 42
+      },
+      "think": "medium",
+      "prompt_sha256": "27bba983ad339f35b47ce05dfee564ebdf055b75d5a44a75d78199e1daa2b8c0",
+      "input_tokens": 923,
+      "output_tokens": 3200,
+      "seconds": 170.575,
+      "done_reason": "length",
+      "response": ""
+    }
+  ]
+}

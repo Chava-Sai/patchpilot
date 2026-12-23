@@ -1,0 +1,53 @@
+{
+  "instance_id": "sympy__sympy-24066",
+  "stage": "draft",
+  "started_at": 1798004948.2119942,
+  "patch_sha256": "1ece5f5146d5f3f354371f92a3369c1233c578f41edc4b5969a034b90ba16891",
+  "test_patch_sha256": "9561e6f005a08e91edab9a49c1cc8722e4d6d57f255f3e8639c092c72d50473c",
+  "resolved": false,
+  "command": [
+    "/opt/miniconda3/envs/testbed/bin/python",
+    "bin/test",
+    "-C",
+    "--verbose",
+    "sympy/physics/units/tests/test_quantities.py"
+  ],
+  "exit_code": 1,
+  "log_sha256": "039679a1a282ecf4cbf1f06bbd0f65d3a24512b5892528c9b698676c86be7781",
+  "issue": {
+    "test_issue_24062": "ERROR"
+  },
+  "existing": {
+    "test_str_repr": "PASSED",
+    "test_eq": "PASSED",
+    "test_convert_to": "PASSED",
+    "test_Quantity_definition": "PASSED",
+    "test_abbrev": "PASSED",
+    "test_print": "PASSED",
+    "test_Quantity_eq": "PASSED",
+    "test_add_sub": "PASSED",
+    "test_quantity_abs": "PASSED",
+    "test_check_unit_consistency": "PASSED",
+    "test_mul_div": "PASSED",
+    "test_units": "PASSED",
+    "test_issue_quart": "PASSED",
+    "test_issue_5565": "PASSED",
+    "test_find_unit": "PASSED",
+    "test_Quantity_derivative": "PASSED",
+    "test_quantity_postprocessing": "PASSED",
+    "test_factor_and_dimension": "PASSED",
+    "test_dimensional_expr_of_derivative": "PASSED",
+    "test_get_dimensional_expr_with_function": "PASSED",
+    "test_binary_information": "PASSED",
+    "test_conversion_with_2_nonstandard_dimensions": "PASSED",
+    "test_eval_subs": "PASSED",
+    "test_issue_14932": "PASSED",
+    "test_issue_14547": "PASSED",
+    "test_deprecated_quantity_methods": "PASSED",
+    "test_issue_22164": "PASSED",
+    "test_issue_22819": "PASSED",
+    "test_issue_20288": "PASSED",
+    "test_prefixed_property": "PASSED"
+  },
+  "seconds": 1.914
+}

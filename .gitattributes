@@ -1,0 +1,9 @@
+
+# Preserve exact research diffs, including blank context lines.
+reports/adaptive-v6-2026-12-23/**/*.patch -whitespace
+reports/adaptive-v6-2026-12-23/*.patch -whitespace
+reports/guided-development-2026-12-23/*.patch -whitespace
+reports/guided-feedback-2026-12-23/*.patch -whitespace
+reports/adaptive-v6-2026-12-23/upstream-licenses/*.txt -whitespace
+reports/guided-development-2026-12-23/upstream-licenses/*.txt -whitespace
+reports/guided-feedback-2026-12-23/upstream-licenses/*.txt -whitespace

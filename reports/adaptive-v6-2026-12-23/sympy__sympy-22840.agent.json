@@ -1,0 +1,214 @@
+{
+  "plan": {
+    "targets": [
+      {
+        "path": "sympy/simplify/cse_main.py",
+        "symbol": "tree_cse._find_repeated"
+      },
+      {
+        "path": "sympy/matrices/expressions/matexpr.py",
+        "symbol": "MatrixElement.__new__"
+      },
+      {
+        "path": "sympy/tensor/indexed.py",
+        "symbol": "IndexedBase.__getitem__"
+      }
+    ],
+    "probe": "from sympy import MatrixSymbol, symbols, cse\na = MatrixSymbol('a', 4, 4)\nb = MatrixSymbol('b', 4, 4)\n# Create a flat list of symbols representing the matrix elements manually\nflat_a = [symbols(f'a_{i}_{j}') for i in range(4) for j in range(4)]\nflat_b = [symbols(f'b_{i}_{j}') for i in range(4) for j in range(4)]\n# Construct the expression a*b using these flat symbols\nexpr_flat = sum(flat_a[i] * flat_b[j] for i in range(4) for j in range(4))\n# Now construct the expression using MatrixElement (which is what cse sees internally)\na_mat = a[0, 0]\nb_mat = b[0, 0]\nexpr_matrix = sum(a[i, j] * b[i, j] for i in range(4) for j in range(4))\n# Perform CSE on the matrix element expression\ncse_subs, cse_reduced = cse(expr_matrix)\n# Check if the number of substitutions is reasonable (should be much less than 16*16)\n# The bug causes it to treat every MatrixElement as a unique symbol\nnum_subs = len(cse_subs)\nassert num_subs < 50, f'CSE produced too many substitutions ({num_subs}) for matrix multiplication. Expected efficient common subexpression elimination.'"
+  },
+  "issue_focus": {
+    "raw_sha256": "6722c7125fa55203303dc7fb4bf053d1626adadccd5eb32bc782345f881f2aa3",
+    "focused_sha256": "8cefe91c8d121edb722ad59f75b78994499bee1021e25c6610d9657d1f97a2e7",
+    "raw_characters": 3651,
+    "focused_characters": 3494,
+    "omissions": []
+  },
+  "calls": [
+    {
+      "call": 1,
+      "stage": "localize_and_probe",
+      "request_status": "response_received",
+      "options": {
+        "num_ctx": 16384,
+        "num_predict": 700,
+        "temperature": 0.35,
+        "seed": 42,
+        "top_p": 0.9
+      },
+      "think": false,
+      "prompt_sha256": "43cd96718e6c67f06cf64fbd62de6199ba52e726bda55125622a90c425aa6351",
+      "input_tokens": 3924,
+      "output_tokens": 404,
+      "seconds": 36.696,
+      "done_reason": "stop",
+      "response": "{\"targets\": [{\"path\": \"sympy/simplify/cse_main.py\", \"symbol\": \"tree_cse._find_repeated\"}, {\"path\": \"sympy/matrices/expressions/matexpr.py\", \"symbol\": \"MatrixElement.__new__\"}, {\"path\": \"sympy/tensor/indexed.py\", \"symbol\": \"IndexedBase.__getitem__\"}], \"probe\": \"from sympy import MatrixSymbol, symbols, cse\\na = MatrixSymbol('a', 4, 4)\\nb = MatrixSymbol('b', 4, 4)\\n# Create a flat list of symbols representing the matrix elements manually\\nflat_a = [symbols(f'a_{i}_{j}') for i in range(4) for j in range(4)]\\nflat_b = [symbols(f'b_{i}_{j}') for i in range(4) for j in range(4)]\\n# Construct the expression a*b using these flat symbols\\nexpr_flat = sum(flat_a[i] * flat_b[j] for i in range(4) for j in range(4))\\n# Now construct the expression using MatrixElement (which is what cse sees internally)\\na_mat = a[0, 0]\\nb_mat = b[0, 0]\\nexpr_matrix = sum(a[i, j] * b[i, j] for i in range(4) for j in range(4))\\n# Perform CSE on the matrix element expression\\ncse_subs, cse_reduced = cse(expr_matrix)\\n# Check if the number of substitutions is reasonable (should be much less than 16*16)\\n# The bug causes it to treat every MatrixElement as a unique symbol\\nnum_subs = len(cse_subs)\\nassert num_subs < 50, f'CSE produced too many substitutions ({num_subs}) for matrix multiplication. Expected efficient common subexpression elimination.'\"}"
+    },
+    {
+      "call": 2,
+      "stage": "repair",
+      "request_status": "response_received",
+      "options": {
+        "num_ctx": 16384,
+        "num_predict": 1800,
+        "temperature": 0.35,
+        "seed": 42,
+        "top_p": 0.9
+      },
+      "think": false,
+      "prompt_sha256": "6a3285beb39f422a69f3099023964fdb6f89711355beeb364c1be1eecfee6d38",
+      "input_tokens": 3695,
+      "output_tokens": 452,
+      "seconds": 35.483,
+      "done_reason": "stop",
+      "response": "FILE: sympy/simplify/cse_main.py\n<<<<<<< SEARCH\n    excluded_symbols = set()\n\n    def _find_repeated(expr):\n        if not isinstance(expr, (Basic, Unevaluated)):\n            return\n\n        if isinstance(expr, RootOf):\n            return\n\n        if isinstance(expr, Basic) and (expr.is_Atom or expr.is_Order):\n            if expr.is_Symbol:\n                excluded_symbols.add(expr)\n            return\n\n        if iterable(expr):\n            args = expr\n\n        else:\n            if expr in seen_subexp:\n                for ign in ignore:\n                    if ign in expr.free_symbols:\n                        break\n                else:\n                    to_eliminate.add(expr)\n                    return\n\n            seen_subexp.add(expr)\n\n            if expr in opt_subs:\n                expr = opt_subs[expr]\n\n            args = expr.args\n\n        list(map(_find_repeated, args))\n=======\n    excluded_symbols = set()\n\n    def _find_repeated(expr):\n        if not isinstance(expr, (Basic, Unevaluated)):\n            return\n\n        if isinstance(expr, RootOf):\n            return\n\n        if isinstance(expr, Basic) and (expr.is_Atom or expr.is_Order):\n            if expr.is_Symbol:\n                excluded_symbols.add(expr)\n            return\n\n        if iterable(expr):\n            args = expr\n\n        else:\n            if expr in seen_subexp:\n                for ign in ignore:\n                    if ign in expr.free_symbols:\n                        break\n                else:\n                    to_eliminate.add(expr)\n                    return\n\n            seen_subexp.add(expr)\n\n            if expr in opt_subs:\n                expr = opt_subs[expr]\n\n            # Handle MatrixElement (e.g., x0[0, 1]) which is iterable but not Basic\n            # and should be treated as a leaf for CSE purposes to avoid infinite recursion\n            # or incorrect grouping of matrix elements.\n            if isinstance(expr, MatrixElement):\n                args = []\n            else:\n                args = expr.args\n\n        list(map(_find_repeated, args))\n>>>>>>> REPLACE"
+    }
+  ],
+  "context": {
+    "sympy/simplify/cse_main.py": {
+      "sha256": "94342506c88ae32652b096178179633620aaabf1839b0965fdcc7301ed690756",
+      "ranges": [
+        [
+          1,
+          25
+        ],
+        [
+          180,
+          180
+        ],
+        [
+          206,
+          206
+        ],
+        [
+          349,
+          354
+        ],
+        [
+          482,
+          482
+        ],
+        [
+          487,
+          487
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          573,
+          573
+        ],
+        [
+          577,
+          577
+        ],
+        [
+          579,
+          614
+        ],
+        [
+          622,
+          622
+        ],
+        [
+          644,
+          644
+        ],
+        [
+          652,
+          652
+        ],
+        [
+          654,
+          654
+        ],
+        [
+          656,
+          656
+        ],
+        [
+          658,
+          658
+        ],
+        [
+          660,
+          660
+        ],
+        [
+          811,
+          811
+        ],
+        [
+          815,
+          815
+        ],
+        [
+          818,
+          818
+        ]
+      ]
+    },
+    "sympy/matrices/expressions/matexpr.py": {
+      "sha256": "d955e247df1a2ae8c4fea709d3dfbdfb051cc96748e400890b5a400405d50b19",
+      "ranges": [
+        [
+          1,
+          25
+        ],
+        [
+          27,
+          27
+        ],
+        [
+          73,
+          73
+        ],
+        [
+          78,
+          83
+        ],
+        [
+          379,
+          379
+        ],
+        [
+          475,
+          475
+        ],
+        [
+          585,
+          585
+        ],
+        [
+          587,
+          603
+        ],
+        [
+          607,
+          607
+        ],
+        [
+          609,
+          609
+        ],
+        [
+          663,
+          663
+        ],
+        [
+          665,
+          677
+        ],
+        [
+          680,
+          685
+        ]
+      ]
+    }
+  },
+  "validation_error": null,
+  "changed_files": [
+    "sympy/simplify/cse_main.py"
+  ]
+}

@@ -1,0 +1,12 @@
+--- a/sympy/functions/elementary/hyperbolic.py
++++ b/sympy/functions/elementary/hyperbolic.py
+@@ -329,6 +329,9 @@
+                 if m:
+                     return cosh(m)*cosh(x) + sinh(m)*sinh(x)
+ 
++            # Avoid infinite recursion when checking is_zero on complex expressions
++            # by evaluating the argument first.
++            arg_eval = arg.evalf() if hasattr(arg, 'evalf') else arg
+             if arg.is_zero:
+                 return S.One
+ 

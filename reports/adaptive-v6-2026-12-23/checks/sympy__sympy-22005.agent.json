@@ -1,0 +1,92 @@
+{
+  "plan": {
+    "targets": [
+      {
+        "path": "sympy/solvers/polysys.py",
+        "symbol": "_solve_reduced_system"
+      },
+      {
+        "path": "sympy/solvers/tests/test_polysys.py",
+        "symbol": "test_solve_poly_system"
+      }
+    ],
+    "probe": "from sympy import solve_poly_system, Poly\ntry:\n    solve_poly_system((Poly(y - 1, x, y),), (x, y))\nexcept NotImplementedError:\n    pass\nelse:\n    raise AssertionError(\"Expected NotImplementedError for infinite solution request\")"
+  },
+  "issue_focus": {
+    "raw_sha256": "23a52322cb18b34e22f0a2ca9af8b3ad9c7da99a80dacbe6a38c1e1564a24d97",
+    "focused_sha256": "005b2bda61c31b71951a8205613643a647f98f599c63e5f4a2c55da8dd172ee7",
+    "raw_characters": 1509,
+    "focused_characters": 1471,
+    "omissions": []
+  },
+  "calls": [
+    {
+      "call": 1,
+      "stage": "feedback_repair",
+      "request_status": "response_received",
+      "options": {
+        "num_ctx": 16384,
+        "num_predict": 1800,
+        "temperature": 0.35,
+        "seed": 42,
+        "top_p": 0.9
+      },
+      "think": false,
+      "prompt_sha256": "f93e29d31693460535c21dd70a6632066bd53310d5b57d799e7af0bc68e79b61",
+      "input_tokens": 1848,
+      "output_tokens": 1800,
+      "seconds": 44.388,
+      "done_reason": "length",
+      "response": "The previous fix was incorrect because it added a condition `and len(gens) == 1` which is too restrictive. The issue arises when the system has only one equation (e.g., `(y - 1,)`) but multiple generators (`x, y`). In this case, `_is_univariate` filters out polynomials that depend on other variables in the generator list (like `x` in `y-1` when solving for `x, y`), resulting in an empty `univariate` list. The code then incorrectly raises `NotImplementedError`.\n\nThe correct logic should be: if we have exactly one univariate polynomial in the Groebner basis, we can solve it. We do not need to check `len(gens) == 1`. The error message \"only zero-dimensional systems supported\" is appropriate when `univariate` is empty (meaning no variable could be isolated), but it should *not* be raised just because `len(univariate) != 1` if we have a valid univariate polynomial.\n\nHowever, looking at the failing test case:\n`solve_poly_system((y - 1,), x, y)` -> `Poly(y - 1, x, y)` with gens `(x, y)`.\nGroebner basis of `[y-1]` wrt `[x, y]` is `[y-1]`.\n`_is_univariate(y-1)` checks monoms. `y-1` has monom `(0, 1)`. The last variable is `y`. Is it univariate in `y`? Yes.\nWait, let's re-read `_is_univariate`:\n```python\ndef _is_univariate(f):\n    for monom in f.monoms():\n        if any(monom[:-1]):\n            return False\n    return True\n```\nFor `f = y - 1` (in vars `x, y`):\nMonoms are `(0, 1)` (for `y`) and `(0, 0)` (for `-1`).\nCheck `(0, 1)`: `monom[:-1]` is `(0,)`. `any((0,))` is `False`.\nSo it returns `True`.\nSo `univariate = [y-1]`. `len(univariate) == 1`.\nThe previous code: `if len(univariate) == 1 and len(gens) == 1:`. Here `len(gens)` is 2 (`x, y`). So condition fails. It goes to `else`, raises `NotImplementedError`. This is the bug.\n\nBut wait, if `univariate` has 1 element, we can solve for that variable. Why did the previous fix add `and len(gens) == 1`?\nPerhaps the original author thought if `len(gens) > 1`, then having only one univariate polynomial implies infinite solutions?\nExample: `solve_poly_system([x*y - 1], x, y)`. Groebner basis might be `[y - 1/x]` (not poly) or something else.\nActually, if the system is zero-dimensional, we expect a finite number of solutions. If we have one univariate polynomial in the Groebner basis, it usually implies we can solve for that variable, and then substitute back to find others. This works even if `len(gens) > 1`.\nThe case where `len(univariate) == 0` is indeed infinite (or inconsistent).\nSo the condition should just be `if len(univariate) == 1:`. The previous fix was wrong.\n\nLet's verify the logic again.\nCase 1: `solve_poly_system((x - 1,), x, y)`.\nPolys: `[x-1]`. Gens: `(x, y)`.\nGroebner basis of `[x-1]` wrt `[x, y]`: `[x-1]`.\n`_is_univariate(x-1)`: Monom `(1, 0)`. `monom[:-1]` is `(1,)`. `any` is True. Returns False.\n`univariate = []`.\nCode: `if len(univariate) == 1 ...` -> False. Raises `NotImplementedError`. Correct behavior (infinite solutions? No, actually inconsistent or infinite depending on context, but here `x=1`, `y` is free -> infinite).\n\nCase 2: `solve_poly_system((y - 1,), x, y)`.\nPolys: `[y-1]`. Gens: `(x, y)`.\nGroebner basis of `[y-1]` wrt `[x, y]`: `[y-1]`.\n`_is_univariate(y-1)`: Monom `(0, 1)`. `monom[:-1]` is `(0,)`. `any` is False. Returns True.\n`univariate = [y-1]`. `len` is 1.\nPrevious fix: `if len(univariate) == 1 and len(gens) == 1:` -> `1 == 1 and 2 == 1` -> False. Raises `NotImplementedError`. **Incorrect**. It should solve to `[(1,)]`? Wait.\nIf `y=1`, then `x` is free. Solutions are `(x, 1)` for any `x`. This is infinite.\nThe example output in the issue description says:\n```python\n>>> solve_poly_system((y - 1,), x, y)  <--- this is not handled correctly\n[(1,)]\n```\nWait, if `y=1` and `x` is free, the solution set is `{(c, 1) | c in C}`. It is NOT `(1,)`. `(1,)` implies `x=1, y` undefined? Or maybe the user expects `[(any, 1)]`?\nActually, looking at the error message \"only zero-dimensional systems supported (finite number of solutions)\".\nIf `y-1=0`, then `y=1`. `x` is unconstrained. This is a 1D solution space (infinite).\nSo raising `NotImplementedError` for this case IS correct behavior! The function should reject infinite systems.\n\nLet's re-read the issue description carefully.\n```python\n>>> solve_poly_system((x - 1,), x, y)\n...\nNotImplementedError: only zero-dimensional systems supported (finite number of solutions)\n>>> solve_poly_system((y - 1,), x, y)  <--- this is not handled correctly\n[(1,)]\n```\nThe user claims `solve_poly_system((y - 1,), x, y)` returns `[(1,)]` which is \"not handled correctly\".\nWhy would it return `[(1,)]`?\nIf the code path was:\n`univariate = [y-1]`.\n`f = univariate.pop()` -> `f = y-1`.\n`gens = f.gens` -> `gens` of `y-1` in `(x, y)` is `(y,)`. (Since `x` doesn't appear).\n`gen = gens[-1]` -> `y`.\n`zeros = list(roots(f.ltrim(gen)).keys())` -> roots of `(y-1).ltrim(y)` which is `-1`. Roots of constant? Empty.\nWait, `f.ltrim(gen)`: `f` is `y-1`. `gen` is `y`. `ltrim` removes terms not involving `gen`? No, `ltrim` usually keeps lowest degree or something?\nIn SymPy `Poly.ltrim(var)`: returns polynomial with only terms containing `var`? Or lowest degree in `var`?\nDoc: \"Return the part of the polynomial that depends on var\".\nIf `f = y - 1`, `gen = y`. Terms depending on `y`: `y`. Constant `-1` is dropped?\nIf so, `f.ltrim(y)` is `y`. Roots of `y` are `[0]`.\nThen `zeros = [0]`.\nSolution construction: `[(zero,) for zero in zeros]` -> `[(0,)]`.\nBut the variable order in solution should match `gens` passed to `_solve_reduced_system`.\nIn `_solve_reduced_system`, `gens` is `(x, y)"
+    }
+  ],
+  "context": {
+    "sympy/solvers/polysys.py": {
+      "sha256": "fa495579c64fa1f211572a6625d7654afad8c46be569e839f71d86bd4b7b5811",
+      "ranges": [
+        [
+          1,
+          25
+        ],
+        [
+          119,
+          119
+        ],
+        [
+          125,
+          125
+        ],
+        [
+          129,
+          129
+        ],
+        [
+          208,
+          283
+        ],
+        [
+          285,
+          285
+        ],
+        [
+          352,
+          353
+        ],
+        [
+          376,
+          377
+        ],
+        [
+          387,
+          387
+        ],
+        [
+          389,
+          389
+        ]
+      ]
+    }
+  },
+  "validation_error": "Incomplete model response",
+  "changed_files": []
+}

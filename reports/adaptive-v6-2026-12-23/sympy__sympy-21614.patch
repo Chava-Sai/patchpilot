@@ -1,0 +1,15 @@
+--- a/sympy/core/function.py
++++ b/sympy/core/function.py
+@@ -1438,7 +1438,11 @@
+                 # that have defined is_scalar=True but have no
+                 # _eval_derivative defined
+                 return S.One
+-            return Expr.__new__(cls, expr, *variable_count)
++            from sympy.matrices.common import MatrixCommon
++            if isinstance(expr, MatrixCommon):
++                return Expr.__new__(cls, expr, *variable_count)
++            else:
++                return Expr.__new__(cls, expr, *variable_count)
+ 
+         # evaluate the derivative by calling _eval_derivative method
+         # of expr for each variable

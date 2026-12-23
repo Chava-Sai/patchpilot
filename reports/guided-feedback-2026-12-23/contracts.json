@@ -1,0 +1,70 @@
+{
+  "sympy__sympy-21614": {
+    "contract": {
+      "program": "from sympy import Derivative, MatrixSymbol, Symbol\nx = Symbol('x')\nA = MatrixSymbol('A', 2, 2)\nassert Derivative(A,x).kind == A.kind\nassert Derivative(x**2,x).kind == x.kind\nassert Derivative(A,x,x).kind == A.kind",
+      "base": {
+        "status": "fail",
+        "error": "AssertionError",
+        "message": ""
+      },
+      "candidate": {
+        "status": "fail",
+        "error": "AssertionError",
+        "message": ""
+      }
+    },
+    "extra": {
+      "program": "from sympy import Symbol, Derivative, MatrixSymbol\nx = Symbol('x')\nA = MatrixSymbol('A', 3, 2)\nassert Derivative(A*x,x).kind == A.kind\nassert Derivative(x,x, evaluate=False).kind == x.kind",
+      "base": {
+        "status": "fail",
+        "error": "AssertionError",
+        "message": ""
+      },
+      "candidate": {
+        "status": "pass"
+      }
+    }
+  },
+  "sympy__sympy-23117": {
+    "contract": {
+      "program": "from sympy import Array\nassert Array([]).shape == (0,)\nassert Array([[], []]).shape == (2, 0)\nassert Array([1, 2]).shape == (2,)\nassert Array([[1, 2], [3, 4]]).shape == (2, 2)",
+      "base": {
+        "status": "fail",
+        "error": "ValueError",
+        "message": "not enough values to unpack (expected 2, got 0)"
+      },
+      "candidate": {
+        "status": "pass"
+      }
+    },
+    "extra": {
+      "program": "from sympy import Array\nassert Array(iter([])).shape == (0,)\nassert Array(iter([1,2])).shape == (2,)\nassert Array([[],[],[]]).shape == (3,0)\ntry:\n    Array([[], [1]])\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError('Ragged array accepted')",
+      "base": {
+        "status": "fail",
+        "error": "ValueError",
+        "message": "not enough values to unpack (expected 2, got 0)"
+      },
+      "candidate": {
+        "status": "pass"
+      }
+    }
+  },
+  "sympy__sympy-24909": {
+    "contract": {
+      "program": "from sympy.physics.units import W, V, milli, kilo\nassert milli * W == W / 1000\nassert milli * V == V / 1000\nassert milli * kilo == 1\nassert kilo * milli == 1",
+      "base": {
+        "status": "fail",
+        "error": "AssertionError",
+        "message": ""
+      }
+    },
+    "extra": {
+      "program": "from sympy.physics.units import W, V, meter, milli, kilo, micro\nfor unit in [meter, W, V]:\n    for prefix in [milli, kilo, micro]:\n        assert prefix * unit == prefix.scale_factor * unit\nassert milli * milli == micro",
+      "base": {
+        "status": "fail",
+        "error": "AssertionError",
+        "message": ""
+      }
+    }
+  }
+}

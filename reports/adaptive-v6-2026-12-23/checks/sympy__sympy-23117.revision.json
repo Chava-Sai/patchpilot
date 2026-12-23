@@ -1,0 +1,54 @@
+{
+  "instance_id": "sympy__sympy-23117",
+  "keep_revision": false,
+  "validation_error": null,
+  "revision": {
+    "tests": {
+      "sympy/core/tests/test_args.py::test_sympy__tensor__array__dense_ndim_array__ImmutableDenseNDimArray": {
+        "status": "pass"
+      },
+      "sympy/tensor/array/tests/test_arrayop.py::test_import_NDimArray": {
+        "status": "pass"
+      },
+      "sympy/tensor/array/tests/test_immutable_ndim_array.py::test_ndim_array_initiation": {
+        "status": "unavailable",
+        "error": "NameError"
+      },
+      "sympy/tensor/array/tests/test_mutable_ndim_array.py::test_ndim_array_initiation": {
+        "status": "unavailable",
+        "error": "NameError"
+      },
+      "sympy/printing/tests/test_aesaracode.py::test_aesara_function_scalar": {
+        "status": "unavailable",
+        "error": "ModuleNotFoundError"
+      },
+      "sympy/printing/tests/test_theanocode.py::test_theano_function_scalar": {
+        "status": "unavailable",
+        "error": "ImportError"
+      },
+      "sympy/core/tests/test_args.py::test_sympy__tensor__array__sparse_ndim_array__ImmutableSparseNDimArray": {
+        "status": "pass"
+      },
+      "sympy/matrices/tests/test_sparse.py::test_sparse_matrix": {
+        "status": "pass"
+      }
+    },
+    "probe": {
+      "status": "fail",
+      "error": "ValueError",
+      "message": "not enough values to unpack (expected 2, got 0)"
+    },
+    "seconds": 1.324
+  },
+  "evidence": {
+    "base_probe": "fail",
+    "candidate_probe": "fail",
+    "comparable": 4,
+    "regressions": [],
+    "lost": [
+      "sympy/tensor/array/tests/test_immutable_ndim_array.py::test_ndim_array_initiation",
+      "sympy/tensor/array/tests/test_mutable_ndim_array.py::test_ndim_array_initiation"
+    ]
+  },
+  "seconds": 15.003
+}

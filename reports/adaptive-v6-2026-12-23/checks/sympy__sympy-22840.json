@@ -1,0 +1,114 @@
+{
+  "instance_id": "sympy__sympy-22840",
+  "action": "withhold",
+  "has_patch": true,
+  "payload": {
+    "tests": [
+      [
+        "sympy/core/tests/test_args.py",
+        "test_sympy__matrices__expressions__matexpr__MatrixElement"
+      ],
+      [
+        "sympy/simplify/tests/test_simplify.py",
+        "test_nc_simplify"
+      ],
+      [
+        "sympy/core/tests/test_args.py",
+        "test_sympy__matrices__expressions__matexpr__MatrixSymbol"
+      ],
+      [
+        "sympy/core/tests/test_args.py",
+        "test_sympy__matrices__expressions__funcmatrix__FunctionMatrix"
+      ],
+      [
+        "sympy/matrices/expressions/tests/test_indexing.py",
+        "test_matrix_expression_from_index_summation"
+      ],
+      [
+        "sympy/core/tests/test_args.py",
+        "test_sympy__matrices__expressions__sets__MatrixSet"
+      ],
+      [
+        "sympy/matrices/tests/test_sparse.py",
+        "test_sparse_matrix"
+      ],
+      [
+        "sympy/stats/tests/test_stochastic_process.py",
+        "test_DiscreteMarkovChain"
+      ]
+    ],
+    "probe": ""
+  },
+  "base": {
+    "tests": {
+      "sympy/core/tests/test_args.py::test_sympy__matrices__expressions__matexpr__MatrixElement": {
+        "status": "pass"
+      },
+      "sympy/simplify/tests/test_simplify.py::test_nc_simplify": {
+        "status": "pass"
+      },
+      "sympy/core/tests/test_args.py::test_sympy__matrices__expressions__matexpr__MatrixSymbol": {
+        "status": "pass"
+      },
+      "sympy/core/tests/test_args.py::test_sympy__matrices__expressions__funcmatrix__FunctionMatrix": {
+        "status": "pass"
+      },
+      "sympy/matrices/expressions/tests/test_indexing.py::test_matrix_expression_from_index_summation": {
+        "status": "pass"
+      },
+      "sympy/core/tests/test_args.py::test_sympy__matrices__expressions__sets__MatrixSet": {
+        "status": "pass"
+      },
+      "sympy/matrices/tests/test_sparse.py::test_sparse_matrix": {
+        "status": "pass"
+      },
+      "sympy/stats/tests/test_stochastic_process.py::test_DiscreteMarkovChain": {
+        "status": "pass"
+      }
+    },
+    "probe": {
+      "status": "invalid"
+    },
+    "seconds": 3.861
+  },
+  "draft": {
+    "tests": {
+      "sympy/core/tests/test_args.py::test_sympy__matrices__expressions__matexpr__MatrixElement": {
+        "status": "pass"
+      },
+      "sympy/simplify/tests/test_simplify.py::test_nc_simplify": {
+        "status": "pass"
+      },
+      "sympy/core/tests/test_args.py::test_sympy__matrices__expressions__matexpr__MatrixSymbol": {
+        "status": "pass"
+      },
+      "sympy/core/tests/test_args.py::test_sympy__matrices__expressions__funcmatrix__FunctionMatrix": {
+        "status": "pass"
+      },
+      "sympy/matrices/expressions/tests/test_indexing.py::test_matrix_expression_from_index_summation": {
+        "status": "pass"
+      },
+      "sympy/core/tests/test_args.py::test_sympy__matrices__expressions__sets__MatrixSet": {
+        "status": "pass"
+      },
+      "sympy/matrices/tests/test_sparse.py::test_sparse_matrix": {
+        "status": "pass"
+      },
+      "sympy/stats/tests/test_stochastic_process.py::test_DiscreteMarkovChain": {
+        "status": "pass"
+      }
+    },
+    "probe": {
+      "status": "invalid"
+    },
+    "seconds": 5.753
+  },
+  "evidence": {
+    "base_probe": "invalid",
+    "candidate_probe": "invalid",
+    "comparable": 8,
+    "regressions": [],
+    "lost": []
+  },
+  "seconds": 13.734
+}

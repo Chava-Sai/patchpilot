@@ -1,0 +1,26 @@
+{
+  "instance_id": "sympy__sympy-23191",
+  "stage": "draft",
+  "started_at": 1798004968.595999,
+  "patch_sha256": "3dd17ce81b97149d14b5f3f453c78ed3a354865cab0bc63354b45cacc230d9b0",
+  "test_patch_sha256": "b612e8091dc68df8eb3a7d01f8093ca72459f2b14ce8a9c0f52fe93ec0a8aefc",
+  "resolved": false,
+  "command": [
+    "/opt/miniconda3/envs/testbed/bin/python",
+    "bin/test",
+    "-C",
+    "--verbose",
+    "sympy/vector/tests/test_printing.py"
+  ],
+  "exit_code": 1,
+  "log_sha256": "4dcd2498e6968a5237959319532c8e6eb6407ae2cef115702d741a16c70d662b",
+  "issue": {
+    "test_issue_23058": "FAILED"
+  },
+  "existing": {
+    "test_str_printing": "FAILED",
+    "test_pretty_print_unicode_v": "PASSED",
+    "test_latex_printing": "PASSED"
+  },
+  "seconds": 1.409
+}

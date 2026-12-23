@@ -1,0 +1,16 @@
+{
+  "instance_id": "sympy__sympy-23191",
+  "files": [
+    {
+      "path": "sympy/vector/tests/test_printing.py",
+      "base_passes": 4,
+      "paired_passes": 3,
+      "regressions": [
+        "test_str_printing"
+      ],
+      "lost": [],
+      "complete": true
+    }
+  ],
+  "seconds": 2.462
+}

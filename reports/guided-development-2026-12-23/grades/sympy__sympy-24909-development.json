@@ -1,0 +1,25 @@
+{
+  "instance_id": "sympy__sympy-24909",
+  "stage": "development",
+  "started_at": 1798005154.044464,
+  "patch_sha256": "79a98026da9eea7f64ca8723ab2ddaec8d94b5ea2840b4c24dc23c95ec09ba51",
+  "test_patch_sha256": "2337eacab354d4dff2b0085a67f74b17d4ffae49f1e6510a16016c1f13b7572e",
+  "resolved": false,
+  "command": [
+    "/opt/miniconda3/envs/testbed/bin/python",
+    "bin/test",
+    "-C",
+    "--verbose",
+    "sympy/physics/units/tests/test_prefixes.py"
+  ],
+  "exit_code": 1,
+  "log_sha256": "d5e49673c3d4747302df13cd85cd8071c46999124b5d576c0dd97ad9f614835a",
+  "issue": {
+    "test_prefix_operations": "FAILED"
+  },
+  "existing": {
+    "test_prefix_unit": "PASSED",
+    "test_bases": "PASSED"
+  },
+  "seconds": 3.26
+}

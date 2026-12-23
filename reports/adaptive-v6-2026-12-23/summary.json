@@ -1,0 +1,505 @@
+{
+  "summary": {
+    "attempts": 15,
+    "valid_controls": 15,
+    "generation": {
+      "patch_generated": 10,
+      "edit_error": 3,
+      "abstained": 2
+    },
+    "probes": {
+      "fail": 3,
+      "invalid": 6,
+      "pass": 1
+    },
+    "feedback_attempts": 4,
+    "wins": 0,
+    "losses": 0,
+    "ties": 15,
+    "sign_test_p": null,
+    "median_seconds": {
+      "generation_s": 46.511,
+      "verification_s": 9.222,
+      "total_s": 83.996
+    },
+    "total_extra_seconds": 243.881,
+    "total_feedback_seconds": 121.356,
+    "api_cost_usd_per_attempt": 0.0,
+    "compute_cost_usd": null,
+    "human_acceptance": null,
+    "draft": {
+      "resolved": 1,
+      "wilson95": [
+        0.01187,
+        0.29817
+      ],
+      "regressed": 2,
+      "comparable": 10,
+      "test_regressions": 35,
+      "test_pairs": 312,
+      "lost": 0
+    },
+    "retained": {
+      "resolved": 1,
+      "wilson95": [
+        0.01187,
+        0.29817
+      ],
+      "regressed": 2,
+      "comparable": 10,
+      "test_regressions": 35,
+      "test_pairs": 312,
+      "lost": 0
+    },
+    "all_drafts": {
+      "proposed": 10,
+      "confirmed": 1,
+      "failed": 9,
+      "unknown": 0,
+      "missed": 0
+    },
+    "verified_drafts": {
+      "proposed": 0,
+      "confirmed": 0,
+      "failed": 0,
+      "unknown": 0,
+      "missed": 1
+    },
+    "adaptive": {
+      "proposed": 0,
+      "confirmed": 0,
+      "failed": 0,
+      "unknown": 0,
+      "missed": 1
+    }
+  },
+  "cases": [
+    {
+      "instance_id": "sympy__sympy-20639",
+      "controls_valid": true,
+      "generation": "patch_generated",
+      "action": "retry",
+      "base_probe": "fail",
+      "local_regressions": [],
+      "draft_confirmed": false,
+      "retained_confirmed": false,
+      "retained": "draft",
+      "review": false,
+      "draft_checks": {
+        "paired_existing": 139,
+        "new_failures": [],
+        "lost": 0
+      },
+      "retained_checks": {
+        "paired_existing": 139,
+        "new_failures": [],
+        "lost": 0
+      },
+      "generation_s": 40.25,
+      "verification_s": 43.746,
+      "feedback_s": 35.57,
+      "total_s": 83.996
+    },
+    {
+      "instance_id": "sympy__sympy-24213",
+      "controls_valid": true,
+      "generation": "edit_error",
+      "action": "withhold",
+      "base_probe": null,
+      "local_regressions": [],
+      "draft_confirmed": false,
+      "retained_confirmed": false,
+      "retained": "empty",
+      "review": false,
+      "draft_checks": null,
+      "retained_checks": null,
+      "generation_s": 46.511,
+      "verification_s": 0.0,
+      "feedback_s": 0,
+      "total_s": 46.511
+    },
+    {
+      "instance_id": "sympy__sympy-24909",
+      "controls_valid": true,
+      "generation": "patch_generated",
+      "action": "retry",
+      "base_probe": "fail",
+      "local_regressions": [],
+      "draft_confirmed": false,
+      "retained_confirmed": false,
+      "retained": "draft",
+      "review": false,
+      "draft_checks": {
+        "paired_existing": 2,
+        "new_failures": [],
+        "lost": 0
+      },
+      "retained_checks": {
+        "paired_existing": 2,
+        "new_failures": [],
+        "lost": 0
+      },
+      "generation_s": 137.215,
+      "verification_s": 28.296,
+      "feedback_s": 20.276,
+      "total_s": 165.511
+    },
+    {
+      "instance_id": "sympy__sympy-24152",
+      "controls_valid": true,
+      "generation": "patch_generated",
+      "action": "withhold",
+      "base_probe": "invalid",
+      "local_regressions": [],
+      "draft_confirmed": true,
+      "retained_confirmed": true,
+      "retained": "draft",
+      "review": false,
+      "draft_checks": {
+        "paired_existing": 6,
+        "new_failures": [],
+        "lost": 0
+      },
+      "retained_checks": {
+        "paired_existing": 6,
+        "new_failures": [],
+        "lost": 0
+      },
+      "generation_s": 42.301,
+      "verification_s": 15.921,
+      "feedback_s": 0,
+      "total_s": 58.222
+    },
+    {
+      "instance_id": "sympy__sympy-23117",
+      "controls_valid": true,
+      "generation": "patch_generated",
+      "action": "retry",
+      "base_probe": "fail",
+      "local_regressions": [],
+      "draft_confirmed": false,
+      "retained_confirmed": false,
+      "retained": "draft",
+      "review": false,
+      "draft_checks": {
+        "paired_existing": 3,
+        "new_failures": [],
+        "lost": 0
+      },
+      "retained_checks": {
+        "paired_existing": 3,
+        "new_failures": [],
+        "lost": 0
+      },
+      "generation_s": 44.296,
+      "verification_s": 30.707,
+      "feedback_s": 15.003,
+      "total_s": 75.003
+    },
+    {
+      "instance_id": "sympy__sympy-22005",
+      "controls_valid": true,
+      "generation": "patch_generated",
+      "action": "retry",
+      "base_probe": "invalid",
+      "local_regressions": [
+        "sympy/solvers/tests/test_polysys.py::test_solve_poly_system",
+        "sympy/solvers/tests/test_solvers.py::test_solve_args"
+      ],
+      "draft_confirmed": false,
+      "retained_confirmed": false,
+      "retained": "draft",
+      "review": false,
+      "draft_checks": {
+        "paired_existing": 2,
+        "new_failures": [],
+        "lost": 0
+      },
+      "retained_checks": {
+        "paired_existing": 2,
+        "new_failures": [],
+        "lost": 0
+      },
+      "generation_s": 33.943,
+      "verification_s": 74.123,
+      "feedback_s": 50.507,
+      "total_s": 108.066
+    },
+    {
+      "instance_id": "sympy__sympy-21612",
+      "controls_valid": true,
+      "generation": "abstained",
+      "action": "withhold",
+      "base_probe": null,
+      "local_regressions": [],
+      "draft_confirmed": false,
+      "retained_confirmed": false,
+      "retained": "empty",
+      "review": false,
+      "draft_checks": null,
+      "retained_checks": null,
+      "generation_s": 39.479,
+      "verification_s": 0.0,
+      "feedback_s": 0,
+      "total_s": 39.479
+    },
+    {
+      "instance_id": "sympy__sympy-21171",
+      "controls_valid": true,
+      "generation": "abstained",
+      "action": "withhold",
+      "base_probe": null,
+      "local_regressions": [],
+      "draft_confirmed": false,
+      "retained_confirmed": false,
+      "retained": "empty",
+      "review": false,
+      "draft_checks": null,
+      "retained_checks": null,
+      "generation_s": 88.518,
+      "verification_s": 0.0,
+      "feedback_s": 0,
+      "total_s": 88.518
+    },
+    {
+      "instance_id": "sympy__sympy-21055",
+      "controls_valid": true,
+      "generation": "edit_error",
+      "action": "withhold",
+      "base_probe": null,
+      "local_regressions": [],
+      "draft_confirmed": false,
+      "retained_confirmed": false,
+      "retained": "empty",
+      "review": false,
+      "draft_checks": null,
+      "retained_checks": null,
+      "generation_s": 84.478,
+      "verification_s": 0.0,
+      "feedback_s": 0,
+      "total_s": 84.478
+    },
+    {
+      "instance_id": "sympy__sympy-24066",
+      "controls_valid": true,
+      "generation": "patch_generated",
+      "action": "withhold",
+      "base_probe": "invalid",
+      "local_regressions": [],
+      "draft_confirmed": false,
+      "retained_confirmed": false,
+      "retained": "draft",
+      "review": false,
+      "draft_checks": {
+        "paired_existing": 30,
+        "new_failures": [],
+        "lost": 0
+      },
+      "retained_checks": {
+        "paired_existing": 30,
+        "new_failures": [],
+        "lost": 0
+      },
+      "generation_s": 44.377,
+      "verification_s": 9.222,
+      "feedback_s": 0,
+      "total_s": 53.599
+    },
+    {
+      "instance_id": "sympy__sympy-21379",
+      "controls_valid": true,
+      "generation": "edit_error",
+      "action": "withhold",
+      "base_probe": null,
+      "local_regressions": [],
+      "draft_confirmed": false,
+      "retained_confirmed": false,
+      "retained": "empty",
+      "review": false,
+      "draft_checks": null,
+      "retained_checks": null,
+      "generation_s": 128.425,
+      "verification_s": 0.0,
+      "feedback_s": 0,
+      "total_s": 128.425
+    },
+    {
+      "instance_id": "sympy__sympy-21614",
+      "controls_valid": true,
+      "generation": "patch_generated",
+      "action": "withhold",
+      "base_probe": "pass",
+      "local_regressions": [],
+      "draft_confirmed": false,
+      "retained_confirmed": false,
+      "retained": "draft",
+      "review": false,
+      "draft_checks": {
+        "paired_existing": 6,
+        "new_failures": [],
+        "lost": 0
+      },
+      "retained_checks": {
+        "paired_existing": 6,
+        "new_failures": [],
+        "lost": 0
+      },
+      "generation_s": 60.175,
+      "verification_s": 5.566,
+      "feedback_s": 0,
+      "total_s": 65.741
+    },
+    {
+      "instance_id": "sympy__sympy-21627",
+      "controls_valid": true,
+      "generation": "patch_generated",
+      "action": "withhold",
+      "base_probe": "invalid",
+      "local_regressions": [],
+      "draft_confirmed": false,
+      "retained_confirmed": false,
+      "retained": "draft",
+      "review": false,
+      "draft_checks": {
+        "paired_existing": 26,
+        "new_failures": [],
+        "lost": 0
+      },
+      "retained_checks": {
+        "paired_existing": 26,
+        "new_failures": [],
+        "lost": 0
+      },
+      "generation_s": 69.772,
+      "verification_s": 15.075,
+      "feedback_s": 0,
+      "total_s": 84.847
+    },
+    {
+      "instance_id": "sympy__sympy-22840",
+      "controls_valid": true,
+      "generation": "patch_generated",
+      "action": "withhold",
+      "base_probe": "invalid",
+      "local_regressions": [],
+      "draft_confirmed": false,
+      "retained_confirmed": false,
+      "retained": "draft",
+      "review": false,
+      "draft_checks": {
+        "paired_existing": 95,
+        "new_failures": [
+          "test_cse_single",
+          "test_cse_single2",
+          "test_cse_not_possible",
+          "test_nested_substitution",
+          "test_subtraction_opt",
+          "test_multiple_expressions",
+          "test_bypass_non_commutatives",
+          "test_issue_4498",
+          "test_issue_4020",
+          "test_issue_4203",
+          "test_dont_cse_tuples",
+          "test_pow_invpow",
+          "test_postprocess",
+          "test_issue_4499",
+          "test_cse_Indexed",
+          "test_cse_MatrixExpr",
+          "test_Piecewise",
+          "test_ignore_order_terms",
+          "test_name_conflict",
+          "test_name_conflict_cust_symbols",
+          "test_symbols_exhausted_error",
+          "test_issue_7840",
+          "test_issue_8891",
+          "test_issue_11230",
+          "test_hollow_rejection",
+          "test_cse_ignore",
+          "test_cse_ignore_issue_15002",
+          "test_cse__performance",
+          "test_issue_12070",
+          "test_issue_13000",
+          "test_issue_18203",
+          "test_unevaluated_mul",
+          "test_cse_release_variables",
+          "test_ccode_cse"
+        ],
+        "lost": 0
+      },
+      "retained_checks": {
+        "paired_existing": 95,
+        "new_failures": [
+          "test_cse_single",
+          "test_cse_single2",
+          "test_cse_not_possible",
+          "test_nested_substitution",
+          "test_subtraction_opt",
+          "test_multiple_expressions",
+          "test_bypass_non_commutatives",
+          "test_issue_4498",
+          "test_issue_4020",
+          "test_issue_4203",
+          "test_dont_cse_tuples",
+          "test_pow_invpow",
+          "test_postprocess",
+          "test_issue_4499",
+          "test_cse_Indexed",
+          "test_cse_MatrixExpr",
+          "test_Piecewise",
+          "test_ignore_order_terms",
+          "test_name_conflict",
+          "test_name_conflict_cust_symbols",
+          "test_symbols_exhausted_error",
+          "test_issue_7840",
+          "test_issue_8891",
+          "test_issue_11230",
+          "test_hollow_rejection",
+          "test_cse_ignore",
+          "test_cse_ignore_issue_15002",
+          "test_cse__performance",
+          "test_issue_12070",
+          "test_issue_13000",
+          "test_issue_18203",
+          "test_unevaluated_mul",
+          "test_cse_release_variables",
+          "test_ccode_cse"
+        ],
+        "lost": 0
+      },
+      "generation_s": 78.587,
+      "verification_s": 13.734,
+      "feedback_s": 0,
+      "total_s": 92.321
+    },
+    {
+      "instance_id": "sympy__sympy-23191",
+      "controls_valid": true,
+      "generation": "patch_generated",
+      "action": "withhold",
+      "base_probe": "invalid",
+      "local_regressions": [],
+      "draft_confirmed": false,
+      "retained_confirmed": false,
+      "retained": "draft",
+      "review": false,
+      "draft_checks": {
+        "paired_existing": 3,
+        "new_failures": [
+          "test_str_printing"
+        ],
+        "lost": 0
+      },
+      "retained_checks": {
+        "paired_existing": 3,
+        "new_failures": [
+          "test_str_printing"
+        ],
+        "lost": 0
+      },
+      "generation_s": 42.17,
+      "verification_s": 7.491,
+      "feedback_s": 0,
+      "total_s": 49.661
+    }
+  ]
+}

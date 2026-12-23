@@ -1,0 +1,114 @@
+{
+  "instance_id": "sympy__sympy-21614",
+  "action": "withhold",
+  "has_patch": true,
+  "payload": {
+    "tests": [
+      [
+        "sympy/core/tests/test_args.py",
+        "test_sympy__matrices__expressions__matexpr__MatrixSymbol"
+      ],
+      [
+        "sympy/core/tests/test_args.py",
+        "test_sympy__matrices__expressions__applyfunc__ElementwiseApplyFunction"
+      ],
+      [
+        "sympy/core/tests/test_args.py",
+        "test_sympy__matrices__expressions__special__OneMatrix"
+      ],
+      [
+        "sympy/core/tests/test_args.py",
+        "test_sympy__matrices__expressions__funcmatrix__FunctionMatrix"
+      ],
+      [
+        "sympy/core/tests/test_function.py",
+        "test_undefined_function_eval"
+      ],
+      [
+        "sympy/core/tests/test_kind.py",
+        "test_Integral_kind"
+      ],
+      [
+        "sympy/core/tests/test_function.py",
+        "test_nfloat"
+      ],
+      [
+        "sympy/core/tests/test_function.py",
+        "test_subs_in_derivative"
+      ]
+    ],
+    "probe": "from sympy import Derivative, MatrixSymbol, Integral\nfrom sympy.abc import x\nA = MatrixSymbol('A', 2, 2)\ni = Integral(A, x)\nassert i.kind is not None, 'Integral kind should be defined'\nd = Derivative(A, x)\nassert d.kind is not None, f'Derivative of MatrixSymbol kind should be defined but got {d.kind}'"
+  },
+  "base": {
+    "tests": {
+      "sympy/core/tests/test_args.py::test_sympy__matrices__expressions__matexpr__MatrixSymbol": {
+        "status": "pass"
+      },
+      "sympy/core/tests/test_args.py::test_sympy__matrices__expressions__applyfunc__ElementwiseApplyFunction": {
+        "status": "pass"
+      },
+      "sympy/core/tests/test_args.py::test_sympy__matrices__expressions__special__OneMatrix": {
+        "status": "pass"
+      },
+      "sympy/core/tests/test_args.py::test_sympy__matrices__expressions__funcmatrix__FunctionMatrix": {
+        "status": "pass"
+      },
+      "sympy/core/tests/test_function.py::test_undefined_function_eval": {
+        "status": "pass"
+      },
+      "sympy/core/tests/test_kind.py::test_Integral_kind": {
+        "status": "pass"
+      },
+      "sympy/core/tests/test_function.py::test_nfloat": {
+        "status": "pass"
+      },
+      "sympy/core/tests/test_function.py::test_subs_in_derivative": {
+        "status": "pass"
+      }
+    },
+    "probe": {
+      "status": "pass"
+    },
+    "seconds": 1.661
+  },
+  "draft": {
+    "tests": {
+      "sympy/core/tests/test_args.py::test_sympy__matrices__expressions__matexpr__MatrixSymbol": {
+        "status": "pass"
+      },
+      "sympy/core/tests/test_args.py::test_sympy__matrices__expressions__applyfunc__ElementwiseApplyFunction": {
+        "status": "pass"
+      },
+      "sympy/core/tests/test_args.py::test_sympy__matrices__expressions__special__OneMatrix": {
+        "status": "pass"
+      },
+      "sympy/core/tests/test_args.py::test_sympy__matrices__expressions__funcmatrix__FunctionMatrix": {
+        "status": "pass"
+      },
+      "sympy/core/tests/test_function.py::test_undefined_function_eval": {
+        "status": "pass"
+      },
+      "sympy/core/tests/test_kind.py::test_Integral_kind": {
+        "status": "pass"
+      },
+      "sympy/core/tests/test_function.py::test_nfloat": {
+        "status": "pass"
+      },
+      "sympy/core/tests/test_function.py::test_subs_in_derivative": {
+        "status": "pass"
+      }
+    },
+    "probe": {
+      "status": "pass"
+    },
+    "seconds": 1.655
+  },
+  "evidence": {
+    "base_probe": "pass",
+    "candidate_probe": "pass",
+    "comparable": 8,
+    "regressions": [],
+    "lost": []
+  },
+  "seconds": 5.566
+}

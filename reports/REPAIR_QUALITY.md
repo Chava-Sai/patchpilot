@@ -1,4 +1,8 @@
-# Repair quality — 12 December 2026
+# Repair quality
+
+The latest [V6 paired experiment](adaptive-v6-2026-12-23/REPORT.md) covers 15 new issues and resolves one, with all controls passing and no proposals clearing automatic review. The passing issue contains a suggested fix. Six frozen cohorts retain 33 distinct attempts. [Guided development](guided-feedback-2026-12-23/REPORT.md) yields two designated passes with remaining limits. [Module checks](module-guard-development-2026-12-23/REPORT.md) catch regressions missed by the smaller selection.
+
+## Earlier report from 12 December 2026
 
 **Four local-model proposals pass the official SWE-bench grader. Broader checks reject one older proposal; a separately labeled assistant-authored revision fixes that regression.** No patch is merged or independently accepted by a person.
 

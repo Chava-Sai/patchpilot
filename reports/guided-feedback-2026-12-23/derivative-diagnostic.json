@@ -1,0 +1,65 @@
+{
+  "program": "import json\nfrom sympy import Derivative, MatrixSymbol, Symbol\nx=Symbol('x'); A=MatrixSymbol('A',2,2)\nitems=[('matrix',Derivative(A,x),A),('scalar',Derivative(x**2,x),x),('repeated',Derivative(A,x,x),A)]\nprint(json.dumps([{'name':name,'actual':str(d.kind),'operand':str(a.kind),'matches':d.kind==a.kind} for name,d,a in items]))\n",
+  "observations": {
+    "base": [
+      {
+        "name": "matrix",
+        "actual": "UndefinedKind",
+        "operand": "MatrixKind(NumberKind)",
+        "matches": false
+      },
+      {
+        "name": "scalar",
+        "actual": "UndefinedKind",
+        "operand": "NumberKind",
+        "matches": false
+      },
+      {
+        "name": "repeated",
+        "actual": "UndefinedKind",
+        "operand": "MatrixKind(NumberKind)",
+        "matches": false
+      }
+    ],
+    "reference": [
+      {
+        "name": "matrix",
+        "actual": "MatrixKind(NumberKind)",
+        "operand": "MatrixKind(NumberKind)",
+        "matches": true
+      },
+      {
+        "name": "scalar",
+        "actual": "UndefinedKind",
+        "operand": "NumberKind",
+        "matches": false
+      },
+      {
+        "name": "repeated",
+        "actual": "MatrixKind(NumberKind)",
+        "operand": "MatrixKind(NumberKind)",
+        "matches": true
+      }
+    ],
+    "model": [
+      {
+        "name": "matrix",
+        "actual": "MatrixKind(NumberKind)",
+        "operand": "MatrixKind(NumberKind)",
+        "matches": true
+      },
+      {
+        "name": "scalar",
+        "actual": "UndefinedKind",
+        "operand": "NumberKind",
+        "matches": false
+      },
+      {
+        "name": "repeated",
+        "actual": "MatrixKind(NumberKind)",
+        "operand": "MatrixKind(NumberKind)",
+        "matches": true
+      }
+    ]
+  }
+}
