@@ -44,7 +44,9 @@
     {
       "text": "Separate revision results",
       "url": "https://github.com/Chava-Sai/patchpilot/blob/main/reports/point-contract-revision-2026-12-12/REPORT.md",
-      "status": 200
+      "status": 429,
+      "verificationMethod": "GitHub REST resource; HTML temporarily rate-limited",
+      "verificationStatus": 200
     },
     {
       "text": "Study report",
@@ -77,16 +79,28 @@
       "status": 200
     },
     {
-      "text": "Read the protocol, every outcome and failure analysis",
-      "url": "https://github.com/Chava-Sai/patchpilot/blob/main/reports/adaptive-v6-2026-12-23/REPORT.md",
+      "text": "Read every V7 outcome and failure analysis",
+      "url": "https://github.com/Chava-Sai/patchpilot/blob/main/reports/frozen-v7-2026-12-23/REPORT.md",
+      "status": 200
+    },
+    {
+      "text": "Inspect sealed metrics",
+      "url": "https://github.com/Chava-Sai/patchpilot/blob/main/reports/frozen-v7-2026-12-23/summary.json",
       "status": 429,
       "verificationMethod": "GitHub REST resource; HTML temporarily rate-limited",
       "verificationStatus": 200
     },
     {
+      "text": "Read the protocol, every outcome and failure analysis",
+      "url": "https://github.com/Chava-Sai/patchpilot/blob/main/reports/adaptive-v6-2026-12-23/REPORT.md",
+      "status": 200
+    },
+    {
       "text": "Inspect the recomputed metrics",
       "url": "https://github.com/Chava-Sai/patchpilot/blob/main/reports/adaptive-v6-2026-12-23/summary.json",
-      "status": 200
+      "status": 429,
+      "verificationMethod": "GitHub REST resource; HTML temporarily rate-limited",
+      "verificationStatus": 200
     },
     {
       "text": "Inspect the guided patches and limits",
@@ -96,9 +110,7 @@
     {
       "text": "Inspect the module test replay",
       "url": "https://github.com/Chava-Sai/patchpilot/blob/main/reports/module-guard-development-2026-12-23/REPORT.md",
-      "status": 429,
-      "verificationMethod": "GitHub REST resource; HTML temporarily rate-limited",
-      "verificationStatus": 200
+      "status": 200
     },
     {
       "text": "SymPy tuple-printing repair",
@@ -113,7 +125,9 @@
     {
       "text": "Inspect all additional contract programs and results",
       "url": "https://github.com/Chava-Sai/patchpilot/blob/main/reports/extended-contracts-2026-12-12/REPORT.md",
-      "status": 200
+      "status": 429,
+      "verificationMethod": "GitHub REST resource; HTML temporarily rate-limited",
+      "verificationStatus": 200
     },
     {
       "text": "Read the compatibility diagnostic",
@@ -123,9 +137,7 @@
     {
       "text": "Full results and failure analysis",
       "url": "https://github.com/Chava-Sai/patchpilot/blob/main/reports/REPAIR_QUALITY.md",
-      "status": 429,
-      "verificationMethod": "GitHub REST resource; HTML temporarily rate-limited",
-      "verificationStatus": 200
+      "status": 200
     },
     {
       "text": "Reproduce the local studies",
@@ -140,9 +152,7 @@
     {
       "text": "Read the literature context",
       "url": "https://github.com/Chava-Sai/patchpilot/blob/main/docs/LITERATURE_REVIEW.md",
-      "status": 429,
-      "verificationMethod": "GitHub REST resource; HTML temporarily rate-limited",
-      "verificationStatus": 200
+      "status": 200
     },
     {
       "text": "Read the follow-up protocol, controls and results",
@@ -303,7 +313,12 @@
     },
     {
       "from": "/research-report.html",
-      "target": "#latest-paired-experiment",
+      "target": "#earlier-v6-study",
+      "passed": true
+    },
+    {
+      "from": "/research-report.html",
+      "target": "#earlier-v6-paired-experiment",
       "passed": true
     },
     {
@@ -378,7 +393,12 @@
     },
     {
       "from": "/research-report.html",
-      "target": "#latest-paired-experiment",
+      "target": "#earlier-v6-study",
+      "passed": true
+    },
+    {
+      "from": "/research-report.html",
+      "target": "#earlier-v6-paired-experiment",
       "passed": true
     },
     {
