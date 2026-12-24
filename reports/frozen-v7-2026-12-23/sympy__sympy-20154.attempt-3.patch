@@ -1,0 +1,35 @@
+--- a/sympy/utilities/iterables.py
++++ b/sympy/utilities/iterables.py
+@@ -1743,7 +1743,7 @@
+     taking constant time, independent of n.
+ 
+     >>> [p for p in partitions(6, k=2)]
+-    [{1: 6}, {1: 6}, {1: 6}, {1: 6}]
++    [{2: 3}, {1: 2, 2: 2}, {1: 4, 2: 1}, {1: 6}]
+ 
+     If you want to build a list of the returned dictionaries then
+     make a copy of them:
+@@ -1802,9 +1802,9 @@
+         keys.append(r)
+     room = m - q - bool(r)
+     if size:
+-        yield sum(ms.values()), ms
++        yield sum(ms.values()), ms.copy()
+     else:
+-        yield ms
++        yield ms.copy()
+ 
+     while keys != [1]:
+         # Reuse any 1's.
+@@ -1842,9 +1842,9 @@
+             break
+         room -= need
+         if size:
+-            yield sum(ms.values()), ms
++            yield sum(ms.values()), ms.copy()
+         else:
+-            yield ms
++            yield ms.copy()
+ 
+ 
+ def ordered_partitions(n, m=None, sort=True):

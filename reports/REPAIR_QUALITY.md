@@ -1,6 +1,8 @@
 # Repair quality
 
-The latest [V6 paired experiment](adaptive-v6-2026-12-23/REPORT.md) covers 15 new issues and resolves one, with all controls passing and no proposals clearing automatic review. The passing issue contains a suggested fix. Six frozen cohorts retain 33 distinct attempts. [Guided development](guided-feedback-2026-12-23/REPORT.md) yields two designated passes with remaining limits. [Module checks](module-guard-development-2026-12-23/REPORT.md) catch regressions missed by the smaller selection.
+Latest completed study — [V7](frozen-v7-2026-12-23/REPORT.md) resolves 2/8 fresh issues with all eight controls valid. Structured edits produce eight patches, but reproduction checks withhold every proposal. Two patches break five designated existing checks. Median generation and verification is 129.235 seconds with $0 paid API cost. Seven cohorts retain 41 distinct attempts. Human acceptance and general reliability remain unmeasured. Earlier results below remain historical.
+
+The earlier [V6 paired experiment](adaptive-v6-2026-12-23/REPORT.md) covers 15 new issues and resolves one, with all controls passing and no proposals clearing automatic review. The passing issue contains a suggested fix. Six frozen cohorts retain 33 distinct attempts. [Guided development](guided-feedback-2026-12-23/REPORT.md) yields two designated passes with remaining limits. [Module checks](module-guard-development-2026-12-23/REPORT.md) catch regressions missed by the smaller selection.
 
 ## Earlier report from 12 December 2026
 

@@ -1,0 +1,20 @@
+--- a/sympy/physics/vector/point.py
++++ b/sympy/physics/vector/point.py
+@@ -366,6 +366,7 @@
+         self._check_point(otherpoint)
+         self._pos_dict.update({otherpoint: value})
+         otherpoint._pos_dict.update({self: -value})
++        self.p0 = otherpoint  # Add this line to store the reference point
+ 
+     def set_vel(self, frame, value):
+         """Sets the velocity Vector of this Point in a ReferenceFrame.
+@@ -519,8 +520,7 @@
+ 
+         _check_frame(frame)
+         if not (frame in self._vel_dict):
+-            raise ValueError('Velocity of point ' + self.name + ' has not been'
+-                             ' defined in ReferenceFrame ' + frame.name)
++            self.set_vel(frame, self.pos_from(self.p0).dt(frame))
+         return self._vel_dict[frame]
+ 
+     def partial_velocity(self, frame, *gen_speeds):

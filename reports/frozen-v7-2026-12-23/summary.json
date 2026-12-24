@@ -1,0 +1,275 @@
+{
+  "summary": {
+    "attempts": 8,
+    "controls_valid": 8,
+    "nonempty": 8,
+    "first_resolved": 2,
+    "chosen_resolved": 2,
+    "proposed": 0,
+    "proposed_confirmed": 0,
+    "proposed_failed": 0,
+    "withheld_successes": 2,
+    "wins": 0,
+    "losses": 0,
+    "ties": 8,
+    "paired_p": null,
+    "median_seconds": 129.235,
+    "api_cost_usd_per_attempt": 0,
+    "compute_cost_usd": null,
+    "human_acceptance": null,
+    "calls": 48,
+    "input_tokens_observed": 166853,
+    "output_tokens_observed": 16293,
+    "usage_complete": true,
+    "descriptive_wilson95": [
+      0.07148,
+      0.59072
+    ],
+    "first_regressions": {
+      "affected": 2,
+      "comparable": 8,
+      "failed_tests": 5,
+      "paired_tests": 409,
+      "lost": 0
+    },
+    "chosen_regressions": {
+      "affected": 2,
+      "comparable": 8,
+      "failed_tests": 5,
+      "paired_tests": 409,
+      "lost": 0
+    }
+  },
+  "cases": [
+    {
+      "instance_id": "sympy__sympy-18621",
+      "controls_valid": true,
+      "has_patch": true,
+      "ready": false,
+      "chosen": 1,
+      "first_resolved": false,
+      "chosen_resolved": false,
+      "first_regressions": {
+        "paired_existing": 15,
+        "new_failures": [],
+        "lost": 0
+      },
+      "chosen_regressions": {
+        "paired_existing": 15,
+        "new_failures": [],
+        "lost": 0
+      },
+      "whole_suite_exit": 1,
+      "seconds": 66.884,
+      "calls": 6,
+      "input_tokens": 18178,
+      "output_tokens": 789,
+      "usage_complete": true,
+      "base_probe": "pass",
+      "error": null
+    },
+    {
+      "instance_id": "sympy__sympy-18698",
+      "controls_valid": true,
+      "has_patch": true,
+      "ready": false,
+      "chosen": 1,
+      "first_resolved": false,
+      "chosen_resolved": false,
+      "first_regressions": {
+        "paired_existing": 147,
+        "new_failures": [],
+        "lost": 0
+      },
+      "chosen_regressions": {
+        "paired_existing": 147,
+        "new_failures": [],
+        "lost": 0
+      },
+      "whole_suite_exit": 1,
+      "seconds": 142.132,
+      "calls": 6,
+      "input_tokens": 24148,
+      "output_tokens": 1971,
+      "usage_complete": true,
+      "base_probe": "pass",
+      "error": null
+    },
+    {
+      "instance_id": "sympy__sympy-19254",
+      "controls_valid": true,
+      "has_patch": true,
+      "ready": false,
+      "chosen": 1,
+      "first_resolved": false,
+      "chosen_resolved": false,
+      "first_regressions": {
+        "paired_existing": 18,
+        "new_failures": [],
+        "lost": 0
+      },
+      "chosen_regressions": {
+        "paired_existing": 18,
+        "new_failures": [],
+        "lost": 0
+      },
+      "whole_suite_exit": 1,
+      "seconds": 95.528,
+      "calls": 6,
+      "input_tokens": 17443,
+      "output_tokens": 1385,
+      "usage_complete": true,
+      "base_probe": "invalid",
+      "error": null
+    },
+    {
+      "instance_id": "sympy__sympy-20154",
+      "controls_valid": true,
+      "has_patch": true,
+      "ready": false,
+      "chosen": 1,
+      "first_resolved": true,
+      "chosen_resolved": true,
+      "first_regressions": {
+        "paired_existing": 40,
+        "new_failures": [],
+        "lost": 0
+      },
+      "chosen_regressions": {
+        "paired_existing": 40,
+        "new_failures": [],
+        "lost": 0
+      },
+      "whole_suite_exit": 0,
+      "seconds": 265.19,
+      "calls": 6,
+      "input_tokens": 22008,
+      "output_tokens": 4655,
+      "usage_complete": true,
+      "base_probe": "unavailable",
+      "error": null
+    },
+    {
+      "instance_id": "sympy__sympy-18057",
+      "controls_valid": true,
+      "has_patch": true,
+      "ready": false,
+      "chosen": 1,
+      "first_resolved": true,
+      "chosen_resolved": true,
+      "first_regressions": {
+        "paired_existing": 98,
+        "new_failures": [],
+        "lost": 0
+      },
+      "chosen_regressions": {
+        "paired_existing": 98,
+        "new_failures": [],
+        "lost": 0
+      },
+      "whole_suite_exit": 0,
+      "seconds": 342.08,
+      "calls": 6,
+      "input_tokens": 21770,
+      "output_tokens": 996,
+      "usage_complete": true,
+      "base_probe": "pass",
+      "error": null
+    },
+    {
+      "instance_id": "sympy__sympy-18835",
+      "controls_valid": true,
+      "has_patch": true,
+      "ready": false,
+      "chosen": 1,
+      "first_resolved": false,
+      "chosen_resolved": false,
+      "first_regressions": {
+        "paired_existing": 41,
+        "new_failures": [
+          "test_necklaces",
+          "test_bracelets"
+        ],
+        "lost": 0
+      },
+      "chosen_regressions": {
+        "paired_existing": 41,
+        "new_failures": [
+          "test_necklaces",
+          "test_bracelets"
+        ],
+        "lost": 0
+      },
+      "whole_suite_exit": 1,
+      "seconds": 73.894,
+      "calls": 6,
+      "input_tokens": 16133,
+      "output_tokens": 1406,
+      "usage_complete": true,
+      "base_probe": "unavailable",
+      "error": null
+    },
+    {
+      "instance_id": "sympy__sympy-18189",
+      "controls_valid": true,
+      "has_patch": true,
+      "ready": false,
+      "chosen": 1,
+      "first_resolved": false,
+      "chosen_resolved": false,
+      "first_regressions": {
+        "paired_existing": 41,
+        "new_failures": [],
+        "lost": 0
+      },
+      "chosen_regressions": {
+        "paired_existing": 41,
+        "new_failures": [],
+        "lost": 0
+      },
+      "whole_suite_exit": 1,
+      "seconds": 250.151,
+      "calls": 6,
+      "input_tokens": 28767,
+      "output_tokens": 3595,
+      "usage_complete": true,
+      "base_probe": "pass",
+      "error": null
+    },
+    {
+      "instance_id": "sympy__sympy-20049",
+      "controls_valid": true,
+      "has_patch": true,
+      "ready": false,
+      "chosen": 1,
+      "first_resolved": false,
+      "chosen_resolved": false,
+      "first_regressions": {
+        "paired_existing": 9,
+        "new_failures": [
+          "test_point_partial_velocity",
+          "test_point_vel",
+          "test_auto_point_vel_if_tree_has_vel_but_inappropriate_pos_vector"
+        ],
+        "lost": 0
+      },
+      "chosen_regressions": {
+        "paired_existing": 9,
+        "new_failures": [
+          "test_point_partial_velocity",
+          "test_point_vel",
+          "test_auto_point_vel_if_tree_has_vel_but_inappropriate_pos_vector"
+        ],
+        "lost": 0
+      },
+      "whole_suite_exit": 1,
+      "seconds": 116.338,
+      "calls": 6,
+      "input_tokens": 18406,
+      "output_tokens": 1496,
+      "usage_complete": true,
+      "base_probe": "pass",
+      "error": null
+    }
+  ]
+}

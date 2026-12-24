@@ -1,0 +1,18 @@
+--- a/sympy/solvers/diophantine.py
++++ b/sympy/solvers/diophantine.py
+@@ -635,6 +635,7 @@
+ 
+     if diop_type == "linear":
+         return _diop_linear(var, coeff, param)
++    
+ 
+ 
+ def _diop_linear(var, coeff, param):
+@@ -922,6 +923,7 @@
+ 
+     if diop_type == "binary_quadratic":
+         return _diop_quadratic(var, coeff, param)
++    
+ 
+ 
+ def _diop_quadratic(var, coeff, t):

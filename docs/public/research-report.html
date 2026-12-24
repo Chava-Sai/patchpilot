@@ -1,6 +1,13 @@
+<p class="lead">Eight fresh issues. Two patches pass independent tests. Every proposal remains withheld from review.</p>
+<p>V7 uses free local Qwen2.5-Coder 7B, numbered source blocks, structured edits and broader original-module tests. All eight original/reference controls passed. Eight attempts produced valid patches. The two passing changes repair dictionary reuse and unsafe equality conversion. The dictionary issue suggests copying its output.</p>
+<table><thead><tr><th>Latest V7 measure</th><th>Result</th></tr></thead><tbody><tr><td>Designated resolutions</td><td>2 of 8</td></tr><tr><td>Patches breaking existing designated checks</td><td>2 of 8, five failing checks</td></tr><tr><td>Median generation and verification</td><td>129.235 seconds</td></tr><tr><td>Paid model API cost per attempt</td><td>$0</td></tr><tr><td>Independent human acceptance</td><td>Unmeasured</td></tr></tbody></table>
+<p>Reproduction remains the blocker. Five probes already passed before repair, two had unavailable imports and one was invalid. The gate withheld all patches, including both benchmark successes. Feedback added no resolutions. The descriptive 95% interval is 7.15–59.07%. Removing the issue suggesting its fix leaves 1 of 7 in a post-hoc check. Hardware and electricity costs are unknown.</p>
+<p>Seven frozen cohorts now retain 41 distinct attempts. Different cohorts and policies are not pooled into a general accuracy claim. The twelve earlier workbench recordings remain available. Nothing auto-merges.</p>
+<p><a href="https://github.com/Chava-Sai/patchpilot/blob/main/reports/frozen-v7-2026-12-23/REPORT.md">Read every V7 outcome and failure analysis</a> · <a href="https://github.com/Chava-Sai/patchpilot/blob/main/reports/frozen-v7-2026-12-23/summary.json">Inspect sealed metrics</a></p>
+<h2>Earlier V6 study</h2>
 <p class="lead">15 fresh issues. One designated resolution. No proposal cleared automatic verification.</p>
 <p>The December 23 study froze every remaining unused SymPy issue at version 1.8 or later in the pinned SWE-bench Lite dataset. Ten attempts produced patches, three failed edit validation and two abstained. All 15 original versions reproduced a failure and all 15 reference fixes passed.</p>
-<h2>Latest paired experiment</h2>
+<h2>Earlier V6 paired experiment</h2>
 <table><thead><tr><th>Measure</th><th>First draft</th><th>After verification and feedback</th></tr></thead><tbody>
 <tr><td>Confirmed resolutions</td><td>1 of 15</td><td>1 of 15</td></tr>
 <tr><td>Patches breaking designated existing checks</td><td>2 of 10</td><td>2 of 10 retained for analysis</td></tr>
@@ -15,7 +22,7 @@
 <p>Full module tests detected 37 regressions across three of the ten original drafts, among 359 base passes. They caught the two patches missed by the smaller sample and the solver problem it had detected. This policy was developed on exposed cases and still needs a new evaluation.</p>
 <p>With assistant-supplied locations and contracts, a second local model produced two changes that passed designated checks after guided feedback. The array revision also handles empty iterators. Another test in that file remains failing on a pre-existing behavior. A derivative scalar assertion fails for both the model and reference fixes. These drafts require review. They add no fresh benchmark successes.</p>
 <p><a href="https://github.com/Chava-Sai/patchpilot/blob/main/reports/guided-feedback-2026-12-23/REPORT.md">Inspect the guided patches and limits</a> · <a href="https://github.com/Chava-Sai/patchpilot/blob/main/reports/module-guard-development-2026-12-23/REPORT.md">Inspect the module test replay</a></p>
-<p>Six frozen cohorts now retain 33 different issue attempts. The workbench continues to show the twelve proposals from V3 through V5. V6 and its development follow-ups are documented above. Nothing auto-merges.</p>
+<p>V1 through V6 retain 33 different issue attempts. The workbench continues to show the twelve proposals from V3 through V5. V6 and its development follow-ups are documented above. Nothing auto-merges.</p>
 <h2>Earlier V1 through V5 results</h2><p>Four earlier model proposals passed the official grader. Broader checks caught a regression in one.</p>
 <p>The <a href="/?run=sympy__sympy-22714#workbench">geometry patch</a> admits imaginary coordinates when evaluation is disabled. Select <strong>Assistant revision</strong> to compare the two changes. A separate assistant-authored revision fixes that behavior and passes the official checks plus 26 coordinate probes. The original model patch and benchmark grade remain unchanged. No patch is merged or independently accepted by a person.</p>
 <h2>Frozen issue results</h2>

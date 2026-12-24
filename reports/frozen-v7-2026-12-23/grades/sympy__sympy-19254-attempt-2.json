@@ -1,0 +1,41 @@
+{
+  "instance_id": "sympy__sympy-19254",
+  "stage": "attempt-2",
+  "started_at": 1798040737.9372349,
+  "patch_sha256": "8a3f98d73e8db565dfa0dbeabc5d6a9e87feeee5766be76522fd7fe9c8ade3e1",
+  "test_patch_sha256": "663bb76ed4ede96cda50f017fae7a87ef4e7914c69222f19daedac05367166ac",
+  "resolved": false,
+  "command": [
+    "/opt/miniconda3/envs/testbed/bin/python",
+    "bin/test",
+    "-C",
+    "--verbose",
+    "sympy/polys/tests/test_factortools.py"
+  ],
+  "exit_code": 1,
+  "log_sha256": "3d0979d493f71d30a26db7cad83203bc7eb8847716cacebdab532c0bae5c6a19",
+  "issue": {
+    "test_dup_zz_mignotte_bound": "FAILED"
+  },
+  "existing": {
+    "test_dup_trial_division": "PASSED",
+    "test_dmp_trial_division": "PASSED",
+    "test_dmp_zz_mignotte_bound": "PASSED",
+    "test_dup_zz_hensel_step": "PASSED",
+    "test_dup_zz_hensel_lift": "PASSED",
+    "test_dup_zz_irreducible_p": "PASSED",
+    "test_dup_cyclotomic_p": "PASSED",
+    "test_dup_zz_cyclotomic_poly": "PASSED",
+    "test_dup_zz_cyclotomic_factor": "PASSED",
+    "test_dup_zz_factor": "PASSED",
+    "test_dmp_zz_wang": "PASSED",
+    "test_issue_6355": "PASSED",
+    "test_dmp_zz_factor": "PASSED",
+    "test_dup_ext_factor": "PASSED",
+    "test_dmp_ext_factor": "PASSED",
+    "test_dup_factor_list": "PASSED",
+    "test_dmp_factor_list": "PASSED",
+    "test_dup_irreducible_p": "PASSED"
+  },
+  "seconds": 2.29
+}

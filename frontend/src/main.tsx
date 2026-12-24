@@ -1067,21 +1067,21 @@ function App() {
           <article id="research" className="results-note">
             <h2>Frozen issue results</h2>
             <p>
-              The latest study froze 15 new SymPy issues. All original failures
+              The latest study froze eight new SymPy issues. All original failures
               reproduced and all reference fixes passed.
             </p>
             <dl>
               <div>
                 <dt>Latest study</dt>
-                <dd>1 of 15 resolved</dd>
+                <dd>2 of 8 resolved</dd>
               </div>
               <div>
                 <dt>New failures in existing tests</dt>
-                <dd>2 of 10 patches</dd>
+                <dd>2 of 8 patches</dd>
               </div>
               <div>
                 <dt>Median generation and verification</dt>
-                <dd>84.00 s</dd>
+                <dd>129.24 s</dd>
               </div>
               <div>
                 <dt>Model API cost per attempt</dt>
@@ -1093,7 +1093,7 @@ function App() {
               </div>
             </dl>
             <p className="results-limit">
-              The passing issue included a proposed fix. Automatic verification
+              One passing issue suggested the repair. Automatic verification
               withheld every draft. Timing excludes setup, queues and benchmark
               scoring. Hardware and electricity costs are unknown.
             </p>

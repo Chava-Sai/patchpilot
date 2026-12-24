@@ -1,0 +1,5 @@
+{
+  "scope": "Exposed development with same exposed cases, structured output and original test examples, non-thinking coder",
+  "model": "qwen2.5-coder:7b",
+  "code_sha256": "edea0401f0863bd144dd8447a5779f907586f5f1ea8c895ad21977f74bf4bca6"
+}

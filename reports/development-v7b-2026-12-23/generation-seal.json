@@ -1,0 +1,20 @@
+{
+  "sympy__sympy-24909.attempt-3.patch": "9f7cd45ddccd33527e65d4b18108d5284b1cc8fae574ca8be71d4132b0d58bdf",
+  "sympy__sympy-21614.attempt-2.patch": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "sympy__sympy-24909.patch": "0697535d7ba25eab288b8210a3f2e307d49cbd6eee8280f4bd1fe4a08d76f649",
+  "sympy__sympy-21614.agent.json": "be5f2830fc4bda790150f3a21d4b25775c060037a6488a13150837315003c59c",
+  "sympy__sympy-24909.attempt-1.patch": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "sympy__sympy-22840.attempt-3.patch": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "sympy__sympy-22840.attempt-1.patch": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "sympy__sympy-22840.agent.json": "644d587f3665bce9ff0c37face95339ec39831bb2a6e152d42d812d7a2f9c153",
+  "sympy__sympy-22840.json": "fbfe8ab39bbd960cd79f8e49b90110045a1111bc7577c85b77bd5123d2f1b745",
+  "sympy__sympy-21614.attempt-1.patch": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "sympy__sympy-21614.patch": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "sympy__sympy-21614.attempt-3.patch": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "sympy__sympy-24909.attempt-2.patch": "0697535d7ba25eab288b8210a3f2e307d49cbd6eee8280f4bd1fe4a08d76f649",
+  "sympy__sympy-22840.attempt-2.patch": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "sympy__sympy-24909.json": "06a103bb3ef1edb2a3600885bdb5bcf64a8cd347cb55bce676d24a54cbc44a4f",
+  "sympy__sympy-21614.json": "f229afe01efc26c675fdc4a0715d1f5db58604c7544fce8266ab3752b264ef85",
+  "sympy__sympy-22840.patch": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "sympy__sympy-24909.agent.json": "c87cdb8bec1ce71420f5ac0246c5c2387bf7f6787efa04742891029d5ca922fa"
+}

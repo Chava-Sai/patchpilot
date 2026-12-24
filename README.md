@@ -1,5 +1,7 @@
 # PatchPilot
 
+Latest completed study — [V7](reports/frozen-v7-2026-12-23/REPORT.md) resolves 2/8 fresh issues with all eight controls valid. Structured edits produce eight patches, but reproduction checks withhold every proposal. Two patches break five designated existing checks. Median generation and verification is 129.235 seconds with $0 paid API cost. Seven cohorts retain 41 distinct attempts. Human acceptance and general reliability remain unmeasured. Earlier results below remain historical.
+
 [Live demo](https://patchpilot-chava-sai.vercel.app/) · [Source](https://github.com/Chava-Sai/patchpilot) · [CI](https://github.com/Chava-Sai/patchpilot/actions/workflows/ci.yml)
 
 ![PatchPilot source and verification review](frontend/public/social-card.png)
@@ -8,7 +10,7 @@ A local AI software repair workbench: reproduce an issue, generate a patch, veri
 
 **Status: deployed controlled-sample prototype.** [Live evidence site](https://patchpilot-chava-sai.vercel.app/) and a private installed GitHub App. Vercel receives signed issues; an outbound worker on the owner’s Mac runs Ollama and Kubernetes. General-purpose repository repair remains out of scope. See [deployment and operation](docs/DEPLOYMENT.md) and [self-hosting onboarding](docs/ONBOARDING.md).
 
-Start with the [pytest docstring fix](https://patchpilot-chava-sai.vercel.app/?run=pytest-dev__pytest-11143#workbench), then compare [a SymPy proposal that passed its benchmark](https://patchpilot-chava-sai.vercel.app/?run=sympy__sympy-22714#workbench) with [the separate correction](https://patchpilot-chava-sai.vercel.app/?run=sympy__sympy-22714&revision=assistant#workbench). An extra check caught a regression in the original. The public workbench offers 12 graded proposals and three practice repairs. All six frozen cohorts covering 33 issues, including V6 and six earlier attempts without usable patches, are in the [research report](https://patchpilot-chava-sai.vercel.app/research-report.html).
+Start with the [pytest docstring fix](https://patchpilot-chava-sai.vercel.app/?run=pytest-dev__pytest-11143#workbench), then compare [a SymPy proposal that passed its benchmark](https://patchpilot-chava-sai.vercel.app/?run=sympy__sympy-22714#workbench) with [the separate correction](https://patchpilot-chava-sai.vercel.app/?run=sympy__sympy-22714&revision=assistant#workbench). An extra check caught a regression in the original. The public workbench offers 12 graded proposals and three practice repairs. The first six frozen cohorts covering 33 issues, including V6 and six earlier attempts without usable patches, are in the [research report](https://patchpilot-chava-sai.vercel.app/research-report.html).
 
 [Project status](https://patchpilot-chava-sai.vercel.app/project-status.html) · [How it works](https://patchpilot-chava-sai.vercel.app/project-guide.html) · [Testing guide](https://patchpilot-chava-sai.vercel.app/testing-guide.html) · [Latest container runs](reports/controlled-model-checks/README.md)
 

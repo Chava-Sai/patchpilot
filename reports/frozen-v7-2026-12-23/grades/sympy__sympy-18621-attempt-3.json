@@ -1,0 +1,38 @@
+{
+  "instance_id": "sympy__sympy-18621",
+  "stage": "attempt-3",
+  "started_at": 1798040712.001385,
+  "patch_sha256": "be1a5e6392d399deb6f81999cc65963710261af85b05e02a04482696a0055fa7",
+  "test_patch_sha256": "78a509df11911073c9994f2a87a0c83244b0a53d98eb8555e2293723f1b5a212",
+  "resolved": false,
+  "command": [
+    "/opt/miniconda3/envs/testbed/bin/python",
+    "bin/test",
+    "-C",
+    "--verbose",
+    "sympy/matrices/expressions/tests/test_blockmatrix.py"
+  ],
+  "exit_code": 1,
+  "log_sha256": "fcfdeb3c0674236ec41f1df9082974bcbee482fe1c31dc662b297add852a5b34",
+  "issue": {
+    "test_issue_18618": "ERROR"
+  },
+  "existing": {
+    "test_bc_matmul": "PASSED",
+    "test_bc_matadd": "PASSED",
+    "test_bc_transpose": "PASSED",
+    "test_bc_dist_diag": "PASSED",
+    "test_block_plus_ident": "PASSED",
+    "test_BlockMatrix": "PASSED",
+    "test_block_collapse_explicit_matrices": "PASSED",
+    "test_issue_17624": "PASSED",
+    "test_BlockMatrix_trace": "PASSED",
+    "test_BlockMatrix_Determinant": "PASSED",
+    "test_squareBlockMatrix": "PASSED",
+    "test_BlockDiagMatrix": "PASSED",
+    "test_blockcut": "PASSED",
+    "test_reblock_2x2": "PASSED",
+    "test_deblock": "PASSED"
+  },
+  "seconds": 2.743
+}

@@ -1,0 +1,282 @@
+{
+  "instance_id": "sympy__sympy-20049",
+  "model": "qwen2.5-coder:7b",
+  "api_cost_usd": 0,
+  "candidates": [
+    {
+      "attempt": 1,
+      "verification": {
+        "probe": {
+          "status": "fail",
+          "error": "AttributeError",
+          "message": "'Point' object has no attribute 'p0'"
+        },
+        "regressions": [
+          "sympy/physics/vector/tests/test_point.py::test_point_partial_velocity"
+        ],
+        "lost": [],
+        "paired": 6,
+        "suites": {
+          "sympy/physics/vector/tests/test_point.py": {
+            "tests": {
+              "test_point_v1pt_theorys": "ok",
+              "test_point_a1pt_theorys": "ok",
+              "test_point_v2pt_theorys": "ok",
+              "test_point_a2pt_theorys": "ok",
+              "test_point_funcs": "ok",
+              "test_point_pos": "ok",
+              "test_point_partial_velocity": "E"
+            },
+            "tail": "============================= test process starts ==============================\nexecutable:         /opt/miniconda3/envs/testbed/bin/python  (3.9.25-final-0) [CPython]\narchitecture:       64-bit\ncache:              no\nground types:       python \nnumpy:              None\nrandom seed:        42\nhash randomization: off\n\nsympy/physics/vector/tests/test_point.py[7] \ntest_point_v1pt_theorys ok\ntest_point_a1pt_theorys ok\ntest_point_v2pt_theorys ok\ntest_point_a2pt_theorys ok\ntest_point_funcs ok\ntest_point_pos ok\ntest_point_partial_velocity E                                             [FAIL]\n\n\n________________________________________________________________________________\n_____ sympy/physics/vector/tests/test_point.py:test_point_partial_velocity _____\nTraceback (most recent call last):\n  File \"/tmp/repo/sympy/physics/vector/tests/test_point.py\", line 128, in test_point_partial_velocity\n    raises(ValueError, lambda: p.partial_velocity(A, u1))\n  File \"/tmp/repo/sympy/testing/pytest.py\", line 104, in raises\n    code()\n  File \"/tmp/repo/sympy/physics/vector/tests/test_point.py\", line 128, in <lambda>\n    raises(ValueError, lambda: p.partial_velocity(A, u1))\n  File \"/tmp/repo/sympy/physics/vector/point.py\", line 560, in partial_velocity\n    partials = [self.vel(frame).diff(speed, frame, var_in_dcm=False) for\n  File \"/tmp/repo/sympy/physics/vector/point.py\", line 560, in <listcomp>\n    partials = [self.vel(frame).diff(speed, frame, var_in_dcm=False) for\n  File \"/tmp/repo/sympy/physics/vector/point.py\", line 522, in vel\n    self.set_vel(frame, self.pos_from(self.p0).dt(frame))\nAttributeError: 'Point' object has no attribute 'p0'\n\n=========== tests finished: 6 passed, 1 exceptions, in 0.24 seconds ============\nDO *NOT* COMMIT!\n",
+            "exit_code": 1
+          }
+        },
+        "ready": false
+      },
+      "ready": false,
+      "patch_sha256": "5e7daca4b1e3fb70f69f443326d401892a32984efa357bb7dea34fefc18f0d5d"
+    },
+    {
+      "attempt": 2,
+      "verification": {
+        "probe": {
+          "status": "pass"
+        },
+        "regressions": [
+          "sympy/physics/vector/tests/test_point.py::test_point_partial_velocity"
+        ],
+        "lost": [],
+        "paired": 6,
+        "suites": {
+          "sympy/physics/vector/tests/test_point.py": {
+            "tests": {
+              "test_point_v1pt_theorys": "ok",
+              "test_point_a1pt_theorys": "ok",
+              "test_point_v2pt_theorys": "ok",
+              "test_point_a2pt_theorys": "ok",
+              "test_point_funcs": "ok",
+              "test_point_pos": "ok",
+              "test_point_partial_velocity": "E"
+            },
+            "tail": "============================= test process starts ==============================\nexecutable:         /opt/miniconda3/envs/testbed/bin/python  (3.9.25-final-0) [CPython]\narchitecture:       64-bit\ncache:              no\nground types:       python \nnumpy:              None\nrandom seed:        42\nhash randomization: off\n\nsympy/physics/vector/tests/test_point.py[7] \ntest_point_v1pt_theorys ok\ntest_point_a1pt_theorys ok\ntest_point_v2pt_theorys ok\ntest_point_a2pt_theorys ok\ntest_point_funcs ok\ntest_point_pos ok\ntest_point_partial_velocity E                                             [FAIL]\n\n\n________________________________________________________________________________\n_____ sympy/physics/vector/tests/test_point.py:test_point_partial_velocity _____\nTraceback (most recent call last):\n  File \"/tmp/repo/sympy/physics/vector/tests/test_point.py\", line 128, in test_point_partial_velocity\n    raises(ValueError, lambda: p.partial_velocity(A, u1))\n  File \"/tmp/repo/sympy/testing/pytest.py\", line 104, in raises\n    code()\n  File \"/tmp/repo/sympy/physics/vector/tests/test_point.py\", line 128, in <lambda>\n    raises(ValueError, lambda: p.partial_velocity(A, u1))\n  File \"/tmp/repo/sympy/physics/vector/point.py\", line 560, in partial_velocity\n    partials = [self.vel(frame).diff(speed, frame, var_in_dcm=False) for\n  File \"/tmp/repo/sympy/physics/vector/point.py\", line 560, in <listcomp>\n    partials = [self.vel(frame).diff(speed, frame, var_in_dcm=False) for\n  File \"/tmp/repo/sympy/physics/vector/point.py\", line 523, in vel\n    self.set_vel(frame, self.pos_from(self.p0).dt(frame))\nAttributeError: 'Point' object has no attribute 'p0'\n\n=========== tests finished: 6 passed, 1 exceptions, in 0.33 seconds ============\nDO *NOT* COMMIT!\n",
+            "exit_code": 1
+          }
+        },
+        "ready": false
+      },
+      "ready": false,
+      "patch_sha256": "81104a2a7be74d2a882783b5fddeaa939eb5009913ab0d5a57473d8bd04da7d9"
+    },
+    {
+      "attempt": 3,
+      "verification": {
+        "probe": {
+          "status": "pass"
+        },
+        "regressions": [
+          "sympy/physics/vector/tests/test_point.py::test_point_partial_velocity"
+        ],
+        "lost": [],
+        "paired": 6,
+        "suites": {
+          "sympy/physics/vector/tests/test_point.py": {
+            "tests": {
+              "test_point_v1pt_theorys": "ok",
+              "test_point_a1pt_theorys": "ok",
+              "test_point_v2pt_theorys": "ok",
+              "test_point_a2pt_theorys": "ok",
+              "test_point_funcs": "ok",
+              "test_point_pos": "ok",
+              "test_point_partial_velocity": "E"
+            },
+            "tail": "============================= test process starts ==============================\nexecutable:         /opt/miniconda3/envs/testbed/bin/python  (3.9.25-final-0) [CPython]\narchitecture:       64-bit\ncache:              no\nground types:       python \nnumpy:              None\nrandom seed:        42\nhash randomization: off\n\nsympy/physics/vector/tests/test_point.py[7] \ntest_point_v1pt_theorys ok\ntest_point_a1pt_theorys ok\ntest_point_v2pt_theorys ok\ntest_point_a2pt_theorys ok\ntest_point_funcs ok\ntest_point_pos ok\ntest_point_partial_velocity E                                             [FAIL]\n\n\n________________________________________________________________________________\n_____ sympy/physics/vector/tests/test_point.py:test_point_partial_velocity _____\nTraceback (most recent call last):\n  File \"/tmp/repo/sympy/physics/vector/tests/test_point.py\", line 128, in test_point_partial_velocity\n    raises(ValueError, lambda: p.partial_velocity(A, u1))\n  File \"/tmp/repo/sympy/testing/pytest.py\", line 104, in raises\n    code()\n  File \"/tmp/repo/sympy/physics/vector/tests/test_point.py\", line 128, in <lambda>\n    raises(ValueError, lambda: p.partial_velocity(A, u1))\n  File \"/tmp/repo/sympy/physics/vector/point.py\", line 560, in partial_velocity\n    partials = [self.vel(frame).diff(speed, frame, var_in_dcm=False) for\n  File \"/tmp/repo/sympy/physics/vector/point.py\", line 560, in <listcomp>\n    partials = [self.vel(frame).diff(speed, frame, var_in_dcm=False) for\n  File \"/tmp/repo/sympy/physics/vector/point.py\", line 523, in vel\n    self.set_vel(frame, self.pos_from(self.p0).dt(frame))\nAttributeError: 'Point' object has no attribute 'p0'\n\n=========== tests finished: 6 passed, 1 exceptions, in 0.33 seconds ============\nDO *NOT* COMMIT!\n",
+            "exit_code": 1
+          }
+        },
+        "ready": false
+      },
+      "ready": false,
+      "patch_sha256": "81104a2a7be74d2a882783b5fddeaa939eb5009913ab0d5a57473d8bd04da7d9"
+    }
+  ],
+  "ready": false,
+  "targets": [
+    {
+      "path": "sympy/physics/vector/point.py",
+      "symbol": "Point.vel"
+    },
+    {
+      "path": "sympy/physics/vector/point.py",
+      "symbol": "Point.set_pos"
+    }
+  ],
+  "blocks": [
+    {
+      "id": 0,
+      "path": "sympy/physics/vector/point.py",
+      "symbol": "Point.vel",
+      "start": 499,
+      "end": 524,
+      "source": "    def vel(self, frame):\n        \"\"\"The velocity Vector of this Point in the ReferenceFrame.\n\n        Parameters\n        ==========\n\n        frame : ReferenceFrame\n            The frame in which the returned velocity vector will be defined in\n\n        Examples\n        ========\n\n        >>> from sympy.physics.vector import Point, ReferenceFrame\n        >>> N = ReferenceFrame('N')\n        >>> p1 = Point('p1')\n        >>> p1.set_vel(N, 10 * N.x)\n        >>> p1.vel(N)\n        10*N.x\n\n        \"\"\"\n\n        _check_frame(frame)\n        if not (frame in self._vel_dict):\n            raise ValueError('Velocity of point ' + self.name + ' has not been'\n                             ' defined in ReferenceFrame ' + frame.name)\n        return self._vel_dict[frame]\n",
+      "sha256": "f2ccf64e91886a78afcd794ca9602c024e87c899212b9f2e846f57f4ad1af61d"
+    },
+    {
+      "id": 1,
+      "path": "sympy/physics/vector/point.py",
+      "symbol": "Point.set_pos",
+      "start": 339,
+      "end": 368,
+      "source": "    def set_pos(self, otherpoint, value):\n        \"\"\"Used to set the position of this point w.r.t. another point.\n\n        Parameters\n        ==========\n\n        otherpoint : Point\n            The other point which this point's location is defined relative to\n        value : Vector\n            The vector which defines the location of this point\n\n        Examples\n        ========\n\n        >>> from sympy.physics.vector import Point, ReferenceFrame\n        >>> N = ReferenceFrame('N')\n        >>> p1 = Point('p1')\n        >>> p2 = Point('p2')\n        >>> p1.set_pos(p2, 10 * N.x)\n        >>> p1.pos_from(p2)\n        10*N.x\n\n        \"\"\"\n\n        if value == 0:\n            value = Vector(0)\n        value = _check_vector(value)\n        self._check_point(otherpoint)\n        self._pos_dict.update({otherpoint: value})\n        otherpoint._pos_dict.update({self: -value})\n",
+      "sha256": "f2ccf64e91886a78afcd794ca9602c024e87c899212b9f2e846f57f4ad1af61d"
+    },
+    {
+      "id": 2,
+      "path": "sympy/physics/vector/point.py",
+      "symbol": "Point.v2pt_theory",
+      "start": 452,
+      "end": 497,
+      "source": "    def v2pt_theory(self, otherpoint, outframe, fixedframe):\n        \"\"\"Sets the velocity of this point with the 2-point theory.\n\n        The 2-point theory for point velocity looks like this:\n\n        ^N v^P = ^N v^O + ^N omega^B x r^OP\n\n        where O and P are both points fixed in frame B, which is rotating in\n        frame N.\n\n        Parameters\n        ==========\n\n        otherpoint : Point\n            The first point of the 2-point theory (O)\n        outframe : ReferenceFrame\n            The frame we want this point's velocity defined in (N)\n        fixedframe : ReferenceFrame\n            The frame in which both points are fixed (B)\n\n        Examples\n        ========\n\n        >>> from sympy.physics.vector import Point, ReferenceFrame, dynamicsymbols\n        >>> from sympy.physics.vector import init_vprinting\n        >>> init_vprinting(pretty_print=False)\n        >>> q = dynamicsymbols('q')\n        >>> qd = dynamicsymbols('q', 1)\n        >>> N = ReferenceFrame('N')\n        >>> B = N.orientnew('B', 'Axis', [q, N.z])\n        >>> O = Point('O')\n        >>> P = O.locatenew('P', 10 * B.x)\n        >>> O.set_vel(N, 5 * N.x)\n        >>> P.v2pt_theory(O, N, B)\n        5*N.x + 10*q'*B.y\n\n        \"\"\"\n\n        _check_frame(outframe)\n        _check_frame(fixedframe)\n        self._check_point(otherpoint)\n        dist = self.pos_from(otherpoint)\n        v = otherpoint.vel(outframe)\n        omega = fixedframe.ang_vel_in(outframe)\n        self.set_vel(outframe, v + (omega ^ dist))\n        return self.vel(outframe)\n",
+      "sha256": "f2ccf64e91886a78afcd794ca9602c024e87c899212b9f2e846f57f4ad1af61d"
+    },
+    {
+      "id": 3,
+      "path": "sympy/physics/vector/point.py",
+      "symbol": "Point.set_vel",
+      "start": 370,
+      "end": 397,
+      "source": "    def set_vel(self, frame, value):\n        \"\"\"Sets the velocity Vector of this Point in a ReferenceFrame.\n\n        Parameters\n        ==========\n\n        frame : ReferenceFrame\n            The frame in which this point's velocity is defined\n        value : Vector\n            The vector value of this point's velocity in the frame\n\n        Examples\n        ========\n\n        >>> from sympy.physics.vector import Point, ReferenceFrame\n        >>> N = ReferenceFrame('N')\n        >>> p1 = Point('p1')\n        >>> p1.set_vel(N, 10 * N.x)\n        >>> p1.vel(N)\n        10*N.x\n\n        \"\"\"\n\n        if value == 0:\n            value = Vector(0)\n        value = _check_vector(value)\n        _check_frame(frame)\n        self._vel_dict.update({frame: value})\n",
+      "sha256": "f2ccf64e91886a78afcd794ca9602c024e87c899212b9f2e846f57f4ad1af61d"
+    }
+  ],
+  "probe_source": "import sympy as sm\nimport sympy.physics.mechanics as me\n\nA = me.ReferenceFrame('A')\nq = me.dynamicsymbols('q')\nB = A.orientnew('B', 'Axis', (q, A.x))\n\nP = me.Point('P')\nQ = me.Point('Q')\nr = q*A.x + 2*q*A.y\nQ.set_pos(P, r)\n\ntry:\n    Q.vel(A)\nexcept ValueError as e:\n    assert str(e) == 'Velocity of point Q has not been defined in ReferenceFrame A'",
+  "base_probe": {
+    "status": "pass"
+  },
+  "chosen": 1,
+  "baselines": {
+    "sympy/physics/vector/tests/test_point.py": {
+      "tests": {
+        "test_point_v1pt_theorys": "ok",
+        "test_point_a1pt_theorys": "ok",
+        "test_point_v2pt_theorys": "ok",
+        "test_point_a2pt_theorys": "ok",
+        "test_point_funcs": "ok",
+        "test_point_pos": "ok",
+        "test_point_partial_velocity": "ok"
+      },
+      "tail": "============================= test process starts ==============================\nexecutable:         /opt/miniconda3/envs/testbed/bin/python  (3.9.25-final-0) [CPython]\narchitecture:       64-bit\ncache:              no\nground types:       python \nnumpy:              None\nrandom seed:        42\nhash randomization: off\n\nsympy/physics/vector/tests/test_point.py[7] \ntest_point_v1pt_theorys ok\ntest_point_a1pt_theorys ok\ntest_point_v2pt_theorys ok\ntest_point_a2pt_theorys ok\ntest_point_funcs ok\ntest_point_pos ok\ntest_point_partial_velocity ok                                              [OK]\n\n\n================== tests finished: 7 passed, in 0.25 seconds ===================\n",
+      "exit_code": 0
+    }
+  },
+  "seconds": 116.338,
+  "calls": [
+    {
+      "call": 1,
+      "stage": "localize",
+      "request_status": "response_received",
+      "options": {
+        "num_ctx": 16384,
+        "num_predict": 4096,
+        "temperature": 0.25,
+        "seed": 42
+      },
+      "think": false,
+      "prompt_sha256": "5720fd5d834574457b7b957dc925bd3bac6be8bb4eac9b94eb6b75d74a509421",
+      "input_tokens": 2618,
+      "output_tokens": 65,
+      "seconds": 12.06,
+      "done_reason": "stop",
+      "response": "{\n  \"targets\": [\n    {\n      \"path\": \"sympy/physics/vector/point.py\",\n      \"symbol\": \"Point.vel\"\n    },\n    {\n      \"path\": \"sympy/physics/vector/point.py\",\n      \"symbol\": \"Point.set_pos\"\n    }\n  ]\n}"
+    },
+    {
+      "call": 2,
+      "stage": "reproduction",
+      "request_status": "response_received",
+      "options": {
+        "num_ctx": 16384,
+        "num_predict": 4096,
+        "temperature": 0.25,
+        "seed": 42
+      },
+      "think": false,
+      "prompt_sha256": "3d48d46dc9b56f223e6b28fd90548ab4f3432d75ca446de9b7f690192deca40b",
+      "input_tokens": 1744,
+      "output_tokens": 122,
+      "seconds": 10.894,
+      "done_reason": "stop",
+      "response": "```python\nimport sympy as sm\nimport sympy.physics.mechanics as me\n\nA = me.ReferenceFrame('A')\nq = me.dynamicsymbols('q')\nB = A.orientnew('B', 'Axis', (q, A.x))\n\nP = me.Point('P')\nQ = me.Point('Q')\nr = q*A.x + 2*q*A.y\nQ.set_pos(P, r)\n\ntry:\n    Q.vel(A)\nexcept ValueError as e:\n    assert str(e) == 'Velocity of point Q has not been defined in ReferenceFrame A'\n```"
+    },
+    {
+      "call": 3,
+      "stage": "reproduction",
+      "request_status": "response_received",
+      "options": {
+        "num_ctx": 16384,
+        "num_predict": 4096,
+        "temperature": 0.25,
+        "seed": 42
+      },
+      "think": false,
+      "prompt_sha256": "ebe0dab644299a6a3180e1c3f57d7d064843b276f54720a638fa2ae80663ce2a",
+      "input_tokens": 1907,
+      "output_tokens": 122,
+      "seconds": 5.629,
+      "done_reason": "stop",
+      "response": "```python\nimport sympy as sm\nimport sympy.physics.mechanics as me\n\nA = me.ReferenceFrame('A')\nq = me.dynamicsymbols('q')\nB = A.orientnew('B', 'Axis', (q, A.x))\n\nP = me.Point('P')\nQ = me.Point('Q')\nr = q*A.x + 2*q*A.y\nQ.set_pos(P, r)\n\ntry:\n    Q.vel(A)\nexcept ValueError as e:\n    assert str(e) == 'Velocity of point Q has not been defined in ReferenceFrame A'\n```"
+    },
+    {
+      "call": 4,
+      "stage": "edit",
+      "request_status": "response_received",
+      "options": {
+        "num_ctx": 16384,
+        "num_predict": 4096,
+        "temperature": 0.25,
+        "seed": 42
+      },
+      "think": false,
+      "prompt_sha256": "3b153ce7b12226a1e6f03fe336d1bd1e507c37fdcb1f40956328852e72546f3b",
+      "input_tokens": 3442,
+      "output_tokens": 213,
+      "seconds": 20.542,
+      "done_reason": "stop",
+      "response": "{\n  \"edits\": [\n    {\n      \"block\": 0,\n      \"replacement\": \"    def vel(self, frame):\\n        \\\"\\\"\\\"The velocity Vector of this Point in the ReferenceFrame.\\n\\n        Parameters\\n        ==========\\n\\n        frame : ReferenceFrame\\n            The frame in which the returned velocity vector will be defined in\\n\\n        Examples\\n        ========\\n\\n        >>> from sympy.physics.vector import Point, ReferenceFrame\\n        >>> N = ReferenceFrame('N')\\n        >>> p1 = Point('p1')\\n        >>> p1.set_vel(N, 10 * N.x)\\n        >>> p1.vel(N)\\n        10*N.x\\n\\n        \\\"\\\"\\\"\\n\\n        _check_frame(frame)\\n        if not (frame in self._vel_dict):\\n            self.set_vel(frame, self.pos_from(self.p0).dt(frame))\\n        return self._vel_dict[frame]\\n    \"\n    }\n  ]\n}"
+    },
+    {
+      "call": 5,
+      "stage": "edit",
+      "request_status": "response_received",
+      "options": {
+        "num_ctx": 16384,
+        "num_predict": 4096,
+        "temperature": 0.25,
+        "seed": 42
+      },
+      "think": false,
+      "prompt_sha256": "104743bc074dbc93b89897194381b334dbb05c1b4ba7bdfe802111c636d18b49",
+      "input_tokens": 4317,
+      "output_tokens": 487,
+      "seconds": 21.265,
+      "done_reason": "stop",
+      "response": "{\n  \"edits\": [\n    {\n      \"block\": 0,\n      \"replacement\": \"    def vel(self, frame):\\n        \\\"\\\"\\\"The velocity Vector of this Point in the ReferenceFrame.\\n\\n        Parameters\\n        ==========\\n\\n        frame : ReferenceFrame\\n            The frame in which the returned velocity vector will be defined in\\n\\n        Examples\\n        ========\\n\\n        >>> from sympy.physics.vector import Point, ReferenceFrame\\n        >>> N = ReferenceFrame('N')\\n        >>> p1 = Point('p1')\\n        >>> p1.set_vel(N, 10 * N.x)\\n        >>> p1.vel(N)\\n        10*N.x\\n\\n        \\\"\\\"\\\"\\n\\n        _check_frame(frame)\\n        if not (frame in self._vel_dict):\\n            self.set_vel(frame, self.pos_from(self.p0).dt(frame))\\n        return self._vel_dict[frame]\\n\"\n    },\n    {\n      \"block\": 1,\n      \"replacement\": \"    def set_pos(self, otherpoint, value):\\n        \\\"\\\"\\\"Used to set the position of this point w.r.t. another point.\\n\\n        Parameters\\n        ==========\\n\\n        otherpoint : Point\\n            The other point which this point's location is defined relative to\\n        value : Vector\\n            The vector which defines the location of this point\\n\\n        Examples\\n        ========\\n\\n        >>> from sympy.physics.vector import Point, ReferenceFrame\\n        >>> N = ReferenceFrame('N')\\n        >>> p1 = Point('p1')\\n        >>> p2 = Point('p2')\\n        >>> p1.set_pos(p2, 10 * N.x)\\n        >>> p1.pos_from(p2)\\n        10*N.x\\n\\n        \\\"\\\"\\\"\\n\\n        if value == 0:\\n            value = Vector(0)\\n        value = _check_vector(value)\\n        self._check_point(otherpoint)\\n        self._pos_dict.update({otherpoint: value})\\n        otherpoint._pos_dict.update({self: -value})\\n        self.p0 = otherpoint  # Add this line to store the reference point\\n\"\n    }\n  ]\n}"
+    },
+    {
+      "call": 6,
+      "stage": "edit",
+      "request_status": "response_received",
+      "options": {
+        "num_ctx": 16384,
+        "num_predict": 4096,
+        "temperature": 0.25,
+        "seed": 42
+      },
+      "think": false,
+      "prompt_sha256": "c57054dd34e43991bad251b1806a84b2033013b6824e2bb18854d61faa7962e9",
+      "input_tokens": 4378,
+      "output_tokens": 487,
+      "seconds": 23.559,
+      "done_reason": "stop",
+      "response": "{\n  \"edits\": [\n    {\n      \"block\": 0,\n      \"replacement\": \"    def vel(self, frame):\\n        \\\"\\\"\\\"The velocity Vector of this Point in the ReferenceFrame.\\n\\n        Parameters\\n        ==========\\n\\n        frame : ReferenceFrame\\n            The frame in which the returned velocity vector will be defined in\\n\\n        Examples\\n        ========\\n\\n        >>> from sympy.physics.vector import Point, ReferenceFrame\\n        >>> N = ReferenceFrame('N')\\n        >>> p1 = Point('p1')\\n        >>> p1.set_vel(N, 10 * N.x)\\n        >>> p1.vel(N)\\n        10*N.x\\n\\n        \\\"\\\"\\\"\\n\\n        _check_frame(frame)\\n        if not (frame in self._vel_dict):\\n            self.set_vel(frame, self.pos_from(self.p0).dt(frame))\\n        return self._vel_dict[frame]\\n\"\n    },\n    {\n      \"block\": 1,\n      \"replacement\": \"    def set_pos(self, otherpoint, value):\\n        \\\"\\\"\\\"Used to set the position of this point w.r.t. another point.\\n\\n        Parameters\\n        ==========\\n\\n        otherpoint : Point\\n            The other point which this point's location is defined relative to\\n        value : Vector\\n            The vector which defines the location of this point\\n\\n        Examples\\n        ========\\n\\n        >>> from sympy.physics.vector import Point, ReferenceFrame\\n        >>> N = ReferenceFrame('N')\\n        >>> p1 = Point('p1')\\n        >>> p2 = Point('p2')\\n        >>> p1.set_pos(p2, 10 * N.x)\\n        >>> p1.pos_from(p2)\\n        10*N.x\\n\\n        \\\"\\\"\\\"\\n\\n        if value == 0:\\n            value = Vector(0)\\n        value = _check_vector(value)\\n        self._check_point(otherpoint)\\n        self._pos_dict.update({otherpoint: value})\\n        otherpoint._pos_dict.update({self: -value})\\n        self.p0 = otherpoint  # Add this line to store the reference point\\n\"\n    }\n  ]\n}"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "instance_id": "sympy__sympy-20049",
+  "stage": "reference",
+  "started_at": 1798040947.443829,
+  "patch_sha256": "007bd75c83a1917f1164aea2a53e9ddcc32baa517725a6ef490194bf2770a961",
+  "test_patch_sha256": "3911133bebe58fd29ba01b7b4f919ff1533fbf6715e2403d0183a73fe5422b71",
+  "resolved": true,
+  "command": [
+    "/opt/miniconda3/envs/testbed/bin/python",
+    "bin/test",
+    "-C",
+    "--verbose",
+    "sympy/physics/vector/tests/test_point.py"
+  ],
+  "exit_code": 0,
+  "log_sha256": "62f8fa14e3ac654dac266060c530411583616d9911d14a69c850996a81f032ad",
+  "issue": {
+    "test_auto_point_vel": "PASSED",
+    "test_auto_point_vel_multiple_point_path": "PASSED",
+    "test_auto_vel_dont_overwrite": "PASSED",
+    "test_auto_point_vel_shortest_path": "PASSED"
+  },
+  "existing": {
+    "test_point_v1pt_theorys": "PASSED",
+    "test_point_a1pt_theorys": "PASSED",
+    "test_point_v2pt_theorys": "PASSED",
+    "test_point_a2pt_theorys": "PASSED",
+    "test_point_funcs": "PASSED",
+    "test_point_pos": "PASSED",
+    "test_point_partial_velocity": "PASSED",
+    "test_point_vel": "PASSED",
+    "test_auto_point_vel_if_tree_has_vel_but_inappropriate_pos_vector": "PASSED"
+  },
+  "seconds": 1.285
+}

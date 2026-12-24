@@ -1,0 +1,24 @@
+--- a/sympy/core/kind.py
++++ b/sympy/core/kind.py
+@@ -79,6 +79,10 @@
+             inst = super().__new__(cls)
+             cls._inst[args] = inst
+         return inst
++
++    @property
++    def kind(self):
++        return UndefinedKind
+ 
+ 
+ class _UndefinedKind(Kind):
+@@ -340,6 +344,10 @@
+         return result
+ 
+     @property
++    def kind(self):
++        return UndefinedKind
++
++    @property
+     def __doc__(self):
+         docs = [
+             "Kind dispatcher : %s" % self.name,

@@ -1,0 +1,17 @@
+--- a/sympy/physics/units/prefixes.py
++++ b/sympy/physics/units/prefixes.py
+@@ -85,8 +85,12 @@
+ 
+         fact = self.scale_factor * other.scale_factor
+ 
+-        if fact == 1:
+-            return 1
++        if isinstance(other, Quantity):
++            # Create prefixed unit when multiplying prefix by quantity
++            from sympy.physics.units.quantities import Quantity as Q
++            new_name = "%s%s" % (self.name, other.name)
++            new_abbrev = "%s%s" % (self.abbrev, other.abbrev)
++            return Q(new_name, abbrev=new_abbrev, is_prefixed=True, scale_factor=fact)
+         elif isinstance(other, Prefix):
+             # simplify prefix
+             for p in PREFIXES:

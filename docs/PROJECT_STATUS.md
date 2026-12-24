@@ -1,5 +1,7 @@
 # Project status — 23 December 2026
 
+Latest completed study — [V7](../reports/frozen-v7-2026-12-23/REPORT.md) resolves 2/8 fresh issues with all eight controls valid. Structured edits produce eight patches, but reproduction checks withhold every proposal. Two patches break five designated existing checks. Median generation and verification is 129.235 seconds with $0 paid API cost. Seven cohorts retain 41 distinct attempts. Human acceptance and general reliability remain unmeasured. Earlier results below remain historical.
+
 The controlled App engineering milestone is implemented and deployed. The broader goal of a dependable general software-repair agent is not complete. V6 adds 15 fresh SymPy cases with all controls healthy, one designated resolution, and zero proposals clearing the automatic review gate. The passing issue contained a suggested fix. The research previously recorded four official local-model resolutions across the V3–V5 cohorts, with an additional-contract failure in one older proposal and a separately tested assistant-authored correction, alongside retained failures and evaluator-control limits. General reliability and independent human acceptance remain open.
 
 - Live demonstration: https://patchpilot-chava-sai.vercel.app/
@@ -20,7 +22,7 @@ The controlled App engineering milestone is implemented and deployed. The broade
 | Deployment | Free Vercel frontend/receiver; supervised macOS login worker |
 | Source and CI | Public source, credential scan, pinned CI actions and verified hosted workflow |
 | Timing | 52.393 s from issue creation to completion, including delivery and queue time. Repair execution took 16.264 s. |
-| Research artifacts | Six frozen cohorts covering 33 issues, model digest/configuration, official evaluator, baseline/positive controls, retained failures and literature context |
+| Research artifacts | Seven frozen cohorts covering 41 issues, model digest/configuration, official evaluator, baseline/positive controls, retained failures and literature context |
 | Review preparation | Owner review sheet and separate AI technical review; no fabricated human judgments |
 
 ## What remains a real limitation

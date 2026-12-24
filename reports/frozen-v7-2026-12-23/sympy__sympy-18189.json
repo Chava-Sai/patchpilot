@@ -1,0 +1,445 @@
+{
+  "instance_id": "sympy__sympy-18189",
+  "model": "qwen2.5-coder:7b",
+  "api_cost_usd": 0,
+  "candidates": [
+    {
+      "attempt": 1,
+      "verification": {
+        "probe": {
+          "status": "pass"
+        },
+        "regressions": [],
+        "lost": [],
+        "paired": 43,
+        "suites": {
+          "sympy/solvers/tests/test_diophantine.py": {
+            "tests": {
+              "test_input_format": "ok",
+              "test_univariate": "ok",
+              "test_classify_diop": "ok",
+              "test_linear": "ok",
+              "test_quadratic_simple_hyperbolic_case": "ok",
+              "test_quadratic_elliptical_case": "ok",
+              "test_quadratic_parabolic_case": "ok",
+              "test_quadratic_perfect_square": "ok",
+              "test_quadratic_non_perfect_square": "ok",
+              "test_issue_9106": "ok",
+              "test_issue_18138": "ok",
+              "test_DN": "ok",
+              "test_bf_pell": "ok",
+              "test_length": "ok",
+              "test_transformation_to_pell": "ok",
+              "test_find_DN": "ok",
+              "test_ldescent": "ok",
+              "test_diop_ternary_quadratic_normal": "ok",
+              "test_transformation_to_normal": "ok",
+              "test_diop_ternary_quadratic": "ok",
+              "test_square_factor": "ok",
+              "test_parametrize_ternary_quadratic": "ok",
+              "test_no_square_ternary_quadratic": "ok",
+              "test_descent": "ok",
+              "test_diophantine": "ok",
+              "test_general_pythagorean": "ok",
+              "test_diop_general_sum_of_squares_quick": "ok",
+              "test_diop_partition": "ok",
+              "test_prime_as_sum_of_two_squares": "ok",
+              "test_sum_of_three_squares": "ok",
+              "test_sum_of_four_squares": "ok",
+              "test_power_representation": "ok",
+              "test_assumptions": "ok",
+              "test_diopcoverage": "ok",
+              "test_holzer": "ok",
+              "test_issue_9539": "ok",
+              "test_issue_8943": "ok",
+              "test_diop_sum_of_even_powers": "ok",
+              "test_sum_of_squares_powers": "ok",
+              "test__can_do_sum_of_squares": "ok",
+              "test_diophantine_permute_sign": "ok",
+              "test_issue_9538": "ok",
+              "test_ternary_quadratic": "ok"
+            },
+            "tail": "============================= test process starts ==============================\nexecutable:         /opt/miniconda3/envs/testbed/bin/python  (3.9.25-final-0) [CPython]\narchitecture:       64-bit\ncache:              no\nground types:       python \nnumpy:              None\nrandom seed:        42\nhash randomization: off\n\nsympy/solvers/tests/test_diophantine.py[46] \ntest_input_format ok\ntest_univariate ok\ntest_classify_diop ok\ntest_linear ok\ntest_quadratic_simple_hyperbolic_case ok\ntest_quadratic_elliptical_case ok\ntest_quadratic_parabolic_case ok\ntest_quadratic_perfect_square ok\ntest_quadratic_non_perfect_square ok\ntest_issue_9106 ok\ntest_issue_18138 ok\ntest_quadratic_non_perfect_slow Slow w\ntest_DN ok\ntest_bf_pell ok\ntest_length ok\ntest_transformation_to_pell ok\ntest_find_DN ok\ntest_ldescent ok\ntest_diop_ternary_quadratic_normal ok\ntest_transformation_to_normal ok\ntest_diop_ternary_quadratic ok\ntest_square_factor ok\ntest_parametrize_ternary_quadratic ok\ntest_no_square_ternary_quadratic ok\ntest_descent ok\ntest_diophantine ok\ntest_general_pythagorean ok\ntest_diop_general_sum_of_squares_quick ok\ntest_diop_partition ok\ntest_prime_as_sum_of_two_squares ok\ntest_sum_of_three_squares ok\ntest_sum_of_four_squares ok\ntest_power_representation ok\ntest_assumptions ok\ntest_diopcoverage ok\ntest_holzer ok\ntest_fail_holzer f\ntest_issue_9539 ok\ntest_issue_8943 ok\ntest_diop_sum_of_even_powers ok\ntest_sum_of_squares_powers ok\ntest__can_do_sum_of_squares ok\ntest_diophantine_permute_sign ok\ntest_not_implemented f\ntest_issue_9538 ok\ntest_ternary_quadratic ok                                                   [OK]\n\n\n== tests finished: 43 passed, 1 skipped, 2 expected to fail, in 13.04 seconds ==\n",
+            "exit_code": 0
+          }
+        },
+        "ready": true
+      },
+      "ready": false,
+      "patch_sha256": "d0615fc1071e61a6591854c719a90752fb6eac8acef0ddc0448ed28a139b318c"
+    },
+    {
+      "attempt": 2,
+      "verification": {
+        "probe": {
+          "status": "pass"
+        },
+        "regressions": [],
+        "lost": [],
+        "paired": 43,
+        "suites": {
+          "sympy/solvers/tests/test_diophantine.py": {
+            "tests": {
+              "test_input_format": "ok",
+              "test_univariate": "ok",
+              "test_classify_diop": "ok",
+              "test_linear": "ok",
+              "test_quadratic_simple_hyperbolic_case": "ok",
+              "test_quadratic_elliptical_case": "ok",
+              "test_quadratic_parabolic_case": "ok",
+              "test_quadratic_perfect_square": "ok",
+              "test_quadratic_non_perfect_square": "ok",
+              "test_issue_9106": "ok",
+              "test_issue_18138": "ok",
+              "test_DN": "ok",
+              "test_bf_pell": "ok",
+              "test_length": "ok",
+              "test_transformation_to_pell": "ok",
+              "test_find_DN": "ok",
+              "test_ldescent": "ok",
+              "test_diop_ternary_quadratic_normal": "ok",
+              "test_transformation_to_normal": "ok",
+              "test_diop_ternary_quadratic": "ok",
+              "test_square_factor": "ok",
+              "test_parametrize_ternary_quadratic": "ok",
+              "test_no_square_ternary_quadratic": "ok",
+              "test_descent": "ok",
+              "test_diophantine": "ok",
+              "test_general_pythagorean": "ok",
+              "test_diop_general_sum_of_squares_quick": "ok",
+              "test_diop_partition": "ok",
+              "test_prime_as_sum_of_two_squares": "ok",
+              "test_sum_of_three_squares": "ok",
+              "test_sum_of_four_squares": "ok",
+              "test_power_representation": "ok",
+              "test_assumptions": "ok",
+              "test_diopcoverage": "ok",
+              "test_holzer": "ok",
+              "test_issue_9539": "ok",
+              "test_issue_8943": "ok",
+              "test_diop_sum_of_even_powers": "ok",
+              "test_sum_of_squares_powers": "ok",
+              "test__can_do_sum_of_squares": "ok",
+              "test_diophantine_permute_sign": "ok",
+              "test_issue_9538": "ok",
+              "test_ternary_quadratic": "ok"
+            },
+            "tail": "============================= test process starts ==============================\nexecutable:         /opt/miniconda3/envs/testbed/bin/python  (3.9.25-final-0) [CPython]\narchitecture:       64-bit\ncache:              no\nground types:       python \nnumpy:              None\nrandom seed:        42\nhash randomization: off\n\nsympy/solvers/tests/test_diophantine.py[46] \ntest_input_format ok\ntest_univariate ok\ntest_classify_diop ok\ntest_linear ok\ntest_quadratic_simple_hyperbolic_case ok\ntest_quadratic_elliptical_case ok\ntest_quadratic_parabolic_case ok\ntest_quadratic_perfect_square ok\ntest_quadratic_non_perfect_square ok\ntest_issue_9106 ok\ntest_issue_18138 ok\ntest_quadratic_non_perfect_slow Slow w\ntest_DN ok\ntest_bf_pell ok\ntest_length ok\ntest_transformation_to_pell ok\ntest_find_DN ok\ntest_ldescent ok\ntest_diop_ternary_quadratic_normal ok\ntest_transformation_to_normal ok\ntest_diop_ternary_quadratic ok\ntest_square_factor ok\ntest_parametrize_ternary_quadratic ok\ntest_no_square_ternary_quadratic ok\ntest_descent ok\ntest_diophantine ok\ntest_general_pythagorean ok\ntest_diop_general_sum_of_squares_quick ok\ntest_diop_partition ok\ntest_prime_as_sum_of_two_squares ok\ntest_sum_of_three_squares ok\ntest_sum_of_four_squares ok\ntest_power_representation ok\ntest_assumptions ok\ntest_diopcoverage ok\ntest_holzer ok\ntest_fail_holzer f\ntest_issue_9539 ok\ntest_issue_8943 ok\ntest_diop_sum_of_even_powers ok\ntest_sum_of_squares_powers ok\ntest__can_do_sum_of_squares ok\ntest_diophantine_permute_sign ok\ntest_not_implemented f\ntest_issue_9538 ok\ntest_ternary_quadratic ok                                                   [OK]\n\n\n== tests finished: 43 passed, 1 skipped, 2 expected to fail, in 13.33 seconds ==\n",
+            "exit_code": 0
+          }
+        },
+        "ready": true
+      },
+      "ready": false,
+      "patch_sha256": "20083c76d06f3a598c97946a9e9cef6a0ce9bfbea00ebe8c88ac75289a264e93"
+    },
+    {
+      "attempt": 3,
+      "verification": {
+        "probe": {
+          "status": "pass"
+        },
+        "regressions": [],
+        "lost": [],
+        "paired": 43,
+        "suites": {
+          "sympy/solvers/tests/test_diophantine.py": {
+            "tests": {
+              "test_input_format": "ok",
+              "test_univariate": "ok",
+              "test_classify_diop": "ok",
+              "test_linear": "ok",
+              "test_quadratic_simple_hyperbolic_case": "ok",
+              "test_quadratic_elliptical_case": "ok",
+              "test_quadratic_parabolic_case": "ok",
+              "test_quadratic_perfect_square": "ok",
+              "test_quadratic_non_perfect_square": "ok",
+              "test_issue_9106": "ok",
+              "test_issue_18138": "ok",
+              "test_DN": "ok",
+              "test_bf_pell": "ok",
+              "test_length": "ok",
+              "test_transformation_to_pell": "ok",
+              "test_find_DN": "ok",
+              "test_ldescent": "ok",
+              "test_diop_ternary_quadratic_normal": "ok",
+              "test_transformation_to_normal": "ok",
+              "test_diop_ternary_quadratic": "ok",
+              "test_square_factor": "ok",
+              "test_parametrize_ternary_quadratic": "ok",
+              "test_no_square_ternary_quadratic": "ok",
+              "test_descent": "ok",
+              "test_diophantine": "ok",
+              "test_general_pythagorean": "ok",
+              "test_diop_general_sum_of_squares_quick": "ok",
+              "test_diop_partition": "ok",
+              "test_prime_as_sum_of_two_squares": "ok",
+              "test_sum_of_three_squares": "ok",
+              "test_sum_of_four_squares": "ok",
+              "test_power_representation": "ok",
+              "test_assumptions": "ok",
+              "test_diopcoverage": "ok",
+              "test_holzer": "ok",
+              "test_issue_9539": "ok",
+              "test_issue_8943": "ok",
+              "test_diop_sum_of_even_powers": "ok",
+              "test_sum_of_squares_powers": "ok",
+              "test__can_do_sum_of_squares": "ok",
+              "test_diophantine_permute_sign": "ok",
+              "test_issue_9538": "ok",
+              "test_ternary_quadratic": "ok"
+            },
+            "tail": "============================= test process starts ==============================\nexecutable:         /opt/miniconda3/envs/testbed/bin/python  (3.9.25-final-0) [CPython]\narchitecture:       64-bit\ncache:              no\nground types:       python \nnumpy:              None\nrandom seed:        42\nhash randomization: off\n\nsympy/solvers/tests/test_diophantine.py[46] \ntest_input_format ok\ntest_univariate ok\ntest_classify_diop ok\ntest_linear ok\ntest_quadratic_simple_hyperbolic_case ok\ntest_quadratic_elliptical_case ok\ntest_quadratic_parabolic_case ok\ntest_quadratic_perfect_square ok\ntest_quadratic_non_perfect_square ok\ntest_issue_9106 ok\ntest_issue_18138 ok\ntest_quadratic_non_perfect_slow Slow w\ntest_DN ok\ntest_bf_pell ok\ntest_length ok\ntest_transformation_to_pell ok\ntest_find_DN ok\ntest_ldescent ok\ntest_diop_ternary_quadratic_normal ok\ntest_transformation_to_normal ok\ntest_diop_ternary_quadratic ok\ntest_square_factor ok\ntest_parametrize_ternary_quadratic ok\ntest_no_square_ternary_quadratic ok\ntest_descent ok\ntest_diophantine ok\ntest_general_pythagorean ok\ntest_diop_general_sum_of_squares_quick ok\ntest_diop_partition ok\ntest_prime_as_sum_of_two_squares ok\ntest_sum_of_three_squares ok\ntest_sum_of_four_squares ok\ntest_power_representation ok\ntest_assumptions ok\ntest_diopcoverage ok\ntest_holzer ok\ntest_fail_holzer f\ntest_issue_9539 ok\ntest_issue_8943 ok\ntest_diop_sum_of_even_powers ok\ntest_sum_of_squares_powers ok\ntest__can_do_sum_of_squares ok\ntest_diophantine_permute_sign ok\ntest_not_implemented f\ntest_issue_9538 ok\ntest_ternary_quadratic ok                                                   [OK]\n\n\n== tests finished: 43 passed, 1 skipped, 2 expected to fail, in 15.45 seconds ==\n",
+            "exit_code": 0
+          }
+        },
+        "ready": true
+      },
+      "ready": false,
+      "patch_sha256": "6c0c81bbfa72bbe4d0bd32afb4e30a6f79b9db92f24c3dfadcbfd0967984180b"
+    }
+  ],
+  "ready": false,
+  "targets": [
+    {
+      "path": "sympy/solvers/diophantine.py",
+      "symbol": "diophantine"
+    },
+    {
+      "path": "sympy/polys/factortools.py",
+      "symbol": "dup_zz_diophantine"
+    }
+  ],
+  "blocks": [
+    {
+      "id": 0,
+      "path": "sympy/solvers/diophantine.py",
+      "symbol": "diop_linear",
+      "start": 594,
+      "end": 637,
+      "source": "def diop_linear(eq, param=symbols(\"t\", integer=True)):\n    \"\"\"\n    Solves linear diophantine equations.\n\n    A linear diophantine equation is an equation of the form `a_{1}x_{1} +\n    a_{2}x_{2} + .. + a_{n}x_{n} = 0` where `a_{1}, a_{2}, ..a_{n}` are\n    integer constants and `x_{1}, x_{2}, ..x_{n}` are integer variables.\n\n    Usage\n    =====\n\n    ``diop_linear(eq)``: Returns a tuple containing solutions to the\n    diophantine equation ``eq``. Values in the tuple is arranged in the same\n    order as the sorted variables.\n\n    Details\n    =======\n\n    ``eq`` is a linear diophantine equation which is assumed to be zero.\n    ``param`` is the parameter to be used in the solution.\n\n    Examples\n    ========\n\n    >>> from sympy.solvers.diophantine import diop_linear\n    >>> from sympy.abc import x, y, z, t\n    >>> diop_linear(2*x - 3*y - 5) # solves equation 2*x - 3*y - 5 == 0\n    (3*t_0 - 5, 2*t_0 - 5)\n\n    Here x = -3*t_0 - 5 and y = -2*t_0 - 5\n\n    >>> diop_linear(2*x - 3*y - 4*z -3)\n    (t_0, 2*t_0 + 4*t_1 + 3, -t_0 - 3*t_1 - 3)\n\n    See Also\n    ========\n\n    diop_quadratic(), diop_ternary_quadratic(), diop_general_pythagorean(),\n    diop_general_sum_of_squares()\n    \"\"\"\n    var, coeff, diop_type = classify_diop(eq, _dict=False)\n\n    if diop_type == \"linear\":\n        return _diop_linear(var, coeff, param)\n",
+      "sha256": "115abf9757d6a7dea7e46f4e30ef64a055b35cb4afb32d5667c8bba23974d0a1"
+    },
+    {
+      "id": 1,
+      "path": "sympy/solvers/diophantine.py",
+      "symbol": "diop_quadratic",
+      "start": 878,
+      "end": 924,
+      "source": "def diop_quadratic(eq, param=symbols(\"t\", integer=True)):\n    \"\"\"\n    Solves quadratic diophantine equations.\n\n    i.e. equations of the form `Ax^2 + Bxy + Cy^2 + Dx + Ey + F = 0`. Returns a\n    set containing the tuples `(x, y)` which contains the solutions. If there\n    are no solutions then `(None, None)` is returned.\n\n    Usage\n    =====\n\n    ``diop_quadratic(eq, param)``: ``eq`` is a quadratic binary diophantine\n    equation. ``param`` is used to indicate the parameter to be used in the\n    solution.\n\n    Details\n    =======\n\n    ``eq`` should be an expression which is assumed to be zero.\n    ``param`` is a parameter to be used in the solution.\n\n    Examples\n    ========\n\n    >>> from sympy.abc import x, y, t\n    >>> from sympy.solvers.diophantine import diop_quadratic\n    >>> diop_quadratic(x**2 + y**2 + 2*x + 2*y + 2, t)\n    {(-1, -1)}\n\n    References\n    ==========\n\n    .. [1] Methods to solve Ax^2 + Bxy + Cy^2 + Dx + Ey + F = 0, [online],\n          Available: http://www.alpertron.com.ar/METHODS.HTM\n    .. [2] Solving the equation ax^2+ bxy + cy^2 + dx + ey + f= 0, [online],\n          Available: http://www.jpr2718.org/ax2p.pdf\n\n    See Also\n    ========\n\n    diop_linear(), diop_ternary_quadratic(), diop_general_sum_of_squares(),\n    diop_general_pythagorean()\n    \"\"\"\n    var, coeff, diop_type = classify_diop(eq, _dict=False)\n\n    if diop_type == \"binary_quadratic\":\n        return _diop_quadratic(var, coeff, param)\n",
+      "sha256": "115abf9757d6a7dea7e46f4e30ef64a055b35cb4afb32d5667c8bba23974d0a1"
+    },
+    {
+      "id": 2,
+      "path": "sympy/solvers/diophantine.py",
+      "symbol": "diop_solve",
+      "start": 386,
+      "end": 473,
+      "source": "def diop_solve(eq, param=symbols(\"t\", integer=True)):\n    \"\"\"\n    Solves the diophantine equation ``eq``.\n\n    Unlike ``diophantine()``, factoring of ``eq`` is not attempted. Uses\n    ``classify_diop()`` to determine the type of the equation and calls\n    the appropriate solver function.\n\n    Use of ``diophantine()`` is recommended over other helper functions.\n    ``diop_solve()`` can return either a set or a tuple depending on the\n    nature of the equation.\n\n    Usage\n    =====\n\n    ``diop_solve(eq, t)``: Solve diophantine equation, ``eq`` using ``t``\n    as a parameter if needed.\n\n    Details\n    =======\n\n    ``eq`` should be an expression which is assumed to be zero.\n    ``t`` is a parameter to be used in the solution.\n\n    Examples\n    ========\n\n    >>> from sympy.solvers.diophantine import diop_solve\n    >>> from sympy.abc import x, y, z, w\n    >>> diop_solve(2*x + 3*y - 5)\n    (3*t_0 - 5, 5 - 2*t_0)\n    >>> diop_solve(4*x + 3*y - 4*z + 5)\n    (t_0, 8*t_0 + 4*t_1 + 5, 7*t_0 + 3*t_1 + 5)\n    >>> diop_solve(x + 3*y - 4*z + w - 6)\n    (t_0, t_0 + t_1, 6*t_0 + 5*t_1 + 4*t_2 - 6, 5*t_0 + 4*t_1 + 3*t_2 - 6)\n    >>> diop_solve(x**2 + y**2 - 5)\n    {(-2, -1), (-2, 1), (-1, -2), (-1, 2), (1, -2), (1, 2), (2, -1), (2, 1)}\n\n\n    See Also\n    ========\n\n    diophantine()\n    \"\"\"\n    var, coeff, eq_type = classify_diop(eq, _dict=False)\n\n    if eq_type == \"linear\":\n        return _diop_linear(var, coeff, param)\n\n    elif eq_type == \"binary_quadratic\":\n        return _diop_quadratic(var, coeff, param)\n\n    elif eq_type == \"homogeneous_ternary_quadratic\":\n        x_0, y_0, z_0 = _diop_ternary_quadratic(var, coeff)\n        return _parametrize_ternary_quadratic(\n            (x_0, y_0, z_0), var, coeff)\n\n    elif eq_type == \"homogeneous_ternary_quadratic_normal\":\n        x_0, y_0, z_0 = _diop_ternary_quadratic_normal(var, coeff)\n        return _parametrize_ternary_quadratic(\n            (x_0, y_0, z_0), var, coeff)\n\n    elif eq_type == \"general_pythagorean\":\n        return _diop_general_pythagorean(var, coeff, param)\n\n    elif eq_type == \"univariate\":\n        return set([(int(i),) for i in solveset_real(\n            eq, var[0]).intersect(S.Integers)])\n\n    elif eq_type == \"general_sum_of_squares\":\n        return _diop_general_sum_of_squares(var, -int(coeff[1]), limit=S.Infinity)\n\n    elif eq_type == \"general_sum_of_even_powers\":\n        for k in coeff.keys():\n            if k.is_Pow and coeff[k]:\n                p = k.exp\n        return _diop_general_sum_of_even_powers(var, p, -int(coeff[1]), limit=S.Infinity)\n\n    if eq_type is not None and eq_type not in diop_known:\n            raise ValueError(filldedent('''\n    Alhough this type of equation was identified, it is not yet\n    handled. It should, however, be listed in `diop_known` at the\n    top of this file. Developers should see comments at the end of\n    `classify_diop`.\n            '''))  # pragma: no cover\n    else:\n        raise NotImplementedError(\n            'No solver has been written for %s.' % eq_type)\n",
+      "sha256": "115abf9757d6a7dea7e46f4e30ef64a055b35cb4afb32d5667c8bba23974d0a1"
+    },
+    {
+      "id": 3,
+      "path": "sympy/polys/factortools.py",
+      "symbol": "dup_zz_diophantine",
+      "start": 734,
+      "end": 779,
+      "source": "def dup_zz_diophantine(F, m, p, K):\n    \"\"\"Wang/EEZ: Solve univariate Diophantine equations. \"\"\"\n    if len(F) == 2:\n        a, b = F\n\n        f = gf_from_int_poly(a, p)\n        g = gf_from_int_poly(b, p)\n\n        s, t, G = gf_gcdex(g, f, p, K)\n\n        s = gf_lshift(s, m, K)\n        t = gf_lshift(t, m, K)\n\n        q, s = gf_div(s, f, p, K)\n\n        t = gf_add_mul(t, q, g, p, K)\n\n        s = gf_to_int_poly(s, p)\n        t = gf_to_int_poly(t, p)\n\n        result = [s, t]\n    else:\n        G = [F[-1]]\n\n        for f in reversed(F[1:-1]):\n            G.insert(0, dup_mul(f, G[0], K))\n\n        S, T = [], [[1]]\n\n        for f, g in zip(F, G):\n            t, s = dmp_zz_diophantine([g, f], T[-1], [], 0, p, 1, K)\n            T.append(t)\n            S.append(s)\n\n        result, S = [], S + [T[-1]]\n\n        for s, f in zip(S, F):\n            s = gf_from_int_poly(s, p)\n            f = gf_from_int_poly(f, p)\n\n            r = gf_rem(gf_lshift(s, m, K), f, p, K)\n            s = gf_to_int_poly(r, p)\n\n            result.append(s)\n\n    return result\n",
+      "sha256": "c9858e0408a97ed3ae7b7a6cd737af68a1d2619535cd05fb197fffae361d3f9a"
+    },
+    {
+      "id": 4,
+      "path": "sympy/polys/factortools.py",
+      "symbol": "dmp_zz_diophantine",
+      "start": 782,
+      "end": 847,
+      "source": "def dmp_zz_diophantine(F, c, A, d, p, u, K):\n    \"\"\"Wang/EEZ: Solve multivariate Diophantine equations. \"\"\"\n    if not A:\n        S = [ [] for _ in F ]\n        n = dup_degree(c)\n\n        for i, coeff in enumerate(c):\n            if not coeff:\n                continue\n\n            T = dup_zz_diophantine(F, n - i, p, K)\n\n            for j, (s, t) in enumerate(zip(S, T)):\n                t = dup_mul_ground(t, coeff, K)\n                S[j] = dup_trunc(dup_add(s, t, K), p, K)\n    else:\n        n = len(A)\n        e = dmp_expand(F, u, K)\n\n        a, A = A[-1], A[:-1]\n        B, G = [], []\n\n        for f in F:\n            B.append(dmp_quo(e, f, u, K))\n            G.append(dmp_eval_in(f, a, n, u, K))\n\n        C = dmp_eval_in(c, a, n, u, K)\n\n        v = u - 1\n\n        S = dmp_zz_diophantine(G, C, A, d, p, v, K)\n        S = [ dmp_raise(s, 1, v, K) for s in S ]\n\n        for s, b in zip(S, B):\n            c = dmp_sub_mul(c, s, b, u, K)\n\n        c = dmp_ground_trunc(c, p, u, K)\n\n        m = dmp_nest([K.one, -a], n, K)\n        M = dmp_one(n, K)\n\n        for k in K.map(range(0, d)):\n            if dmp_zero_p(c, u):\n                break\n\n            M = dmp_mul(M, m, u, K)\n            C = dmp_diff_eval_in(c, k + 1, a, n, u, K)\n\n            if not dmp_zero_p(C, v):\n                C = dmp_quo_ground(C, K.factorial(k + 1), v, K)\n                T = dmp_zz_diophantine(G, C, A, d, p, v, K)\n\n                for i, t in enumerate(T):\n                    T[i] = dmp_mul(dmp_raise(t, 1, v, K), M, u, K)\n\n                for i, (s, t) in enumerate(zip(S, T)):\n                    S[i] = dmp_add(s, t, u, K)\n\n                for t, b in zip(T, B):\n                    c = dmp_sub_mul(c, t, b, u, K)\n\n                c = dmp_ground_trunc(c, p, u, K)\n\n        S = [ dmp_ground_trunc(s, p, u, K) for s in S ]\n\n    return S\n",
+      "sha256": "c9858e0408a97ed3ae7b7a6cd737af68a1d2619535cd05fb197fffae361d3f9a"
+    },
+    {
+      "id": 5,
+      "path": "sympy/polys/factortools.py",
+      "symbol": "dmp_zz_wang_hensel_lifting",
+      "start": 850,
+      "end": 899,
+      "source": "def dmp_zz_wang_hensel_lifting(f, H, LC, A, p, u, K):\n    \"\"\"Wang/EEZ: Parallel Hensel lifting algorithm. \"\"\"\n    S, n, v = [f], len(A), u - 1\n\n    H = list(H)\n\n    for i, a in enumerate(reversed(A[1:])):\n        s = dmp_eval_in(S[0], a, n - i, u - i, K)\n        S.insert(0, dmp_ground_trunc(s, p, v - i, K))\n\n    d = max(dmp_degree_list(f, u)[1:])\n\n    for j, s, a in zip(range(2, n + 2), S, A):\n        G, w = list(H), j - 1\n\n        I, J = A[:j - 2], A[j - 1:]\n\n        for i, (h, lc) in enumerate(zip(H, LC)):\n            lc = dmp_ground_trunc(dmp_eval_tail(lc, J, v, K), p, w - 1, K)\n            H[i] = [lc] + dmp_raise(h[1:], 1, w - 1, K)\n\n        m = dmp_nest([K.one, -a], w, K)\n        M = dmp_one(w, K)\n\n        c = dmp_sub(s, dmp_expand(H, w, K), w, K)\n\n        dj = dmp_degree_in(s, w, w)\n\n        for k in K.map(range(0, dj)):\n            if dmp_zero_p(c, w):\n                break\n\n            M = dmp_mul(M, m, w, K)\n            C = dmp_diff_eval_in(c, k + 1, a, w, w, K)\n\n            if not dmp_zero_p(C, w - 1):\n                C = dmp_quo_ground(C, K.factorial(k + 1), w - 1, K)\n                T = dmp_zz_diophantine(G, C, I, d, p, w - 1, K)\n\n                for i, (h, t) in enumerate(zip(H, T)):\n                    h = dmp_add_mul(h, dmp_raise(t, 1, w - 1, K), M, w, K)\n                    H[i] = dmp_ground_trunc(h, p, w, K)\n\n                h = dmp_sub(s, dmp_expand(H, w, K), w, K)\n                c = dmp_ground_trunc(h, p, w, K)\n\n    if dmp_expand(H, u, K) != f:\n        raise ExtraneousFactors  # pragma: no cover\n    else:\n        return H\n",
+      "sha256": "c9858e0408a97ed3ae7b7a6cd737af68a1d2619535cd05fb197fffae361d3f9a"
+    },
+    {
+      "id": 6,
+      "path": "sympy/polys/factortools.py",
+      "symbol": "dup_trial_division",
+      "start": 82,
+      "end": 102,
+      "source": "def dup_trial_division(f, factors, K):\n    \"\"\"\n    Determine multiplicities of factors for a univariate polynomial\n    using trial division.\n    \"\"\"\n    result = []\n\n    for factor in factors:\n        k = 0\n\n        while True:\n            q, r = dup_div(f, factor, K)\n\n            if not r:\n                f, k = q, k + 1\n            else:\n                break\n\n        result.append((factor, k))\n\n    return _sort_factors(result)\n",
+      "sha256": "c9858e0408a97ed3ae7b7a6cd737af68a1d2619535cd05fb197fffae361d3f9a"
+    }
+  ],
+  "probe_source": "from sympy import symbols, diophantine\n\nm, n = symbols('m n')\n\n# Test with permute=True and different order of symbols\nresult1 = diophantine(n**4 + m**4 - 2**4 - 3**4, syms=(m, n), permute=True)\nresult2 = diophantine(n**4 + m**4 - 2**4 - 3**4, syms=(n, m), permute=True)\n\n# Expected results\nexpected1 = {(-3, -2), (-3, 2), (-2, -3), (-2, 3), (2, -3), (2, 3), (3, -2), (3, 2)}\nexpected2 = {(3, 2)}\n\n# Assertions to check the correctness\nassert result1 == expected1, f\"Expected {expected1}, but got {result1}\"\nassert result2 == expected2, f\"Expected {expected2}, but got {result2}\"",
+  "base_probe": {
+    "status": "pass"
+  },
+  "chosen": 1,
+  "baselines": {
+    "sympy/solvers/tests/test_diophantine.py": {
+      "tests": {
+        "test_input_format": "ok",
+        "test_univariate": "ok",
+        "test_classify_diop": "ok",
+        "test_linear": "ok",
+        "test_quadratic_simple_hyperbolic_case": "ok",
+        "test_quadratic_elliptical_case": "ok",
+        "test_quadratic_parabolic_case": "ok",
+        "test_quadratic_perfect_square": "ok",
+        "test_quadratic_non_perfect_square": "ok",
+        "test_issue_9106": "ok",
+        "test_issue_18138": "ok",
+        "test_DN": "ok",
+        "test_bf_pell": "ok",
+        "test_length": "ok",
+        "test_transformation_to_pell": "ok",
+        "test_find_DN": "ok",
+        "test_ldescent": "ok",
+        "test_diop_ternary_quadratic_normal": "ok",
+        "test_transformation_to_normal": "ok",
+        "test_diop_ternary_quadratic": "ok",
+        "test_square_factor": "ok",
+        "test_parametrize_ternary_quadratic": "ok",
+        "test_no_square_ternary_quadratic": "ok",
+        "test_descent": "ok",
+        "test_diophantine": "ok",
+        "test_general_pythagorean": "ok",
+        "test_diop_general_sum_of_squares_quick": "ok",
+        "test_diop_partition": "ok",
+        "test_prime_as_sum_of_two_squares": "ok",
+        "test_sum_of_three_squares": "ok",
+        "test_sum_of_four_squares": "ok",
+        "test_power_representation": "ok",
+        "test_assumptions": "ok",
+        "test_diopcoverage": "ok",
+        "test_holzer": "ok",
+        "test_issue_9539": "ok",
+        "test_issue_8943": "ok",
+        "test_diop_sum_of_even_powers": "ok",
+        "test_sum_of_squares_powers": "ok",
+        "test__can_do_sum_of_squares": "ok",
+        "test_diophantine_permute_sign": "ok",
+        "test_issue_9538": "ok",
+        "test_ternary_quadratic": "ok"
+      },
+      "tail": "============================= test process starts ==============================\nexecutable:         /opt/miniconda3/envs/testbed/bin/python  (3.9.25-final-0) [CPython]\narchitecture:       64-bit\ncache:              no\nground types:       python \nnumpy:              None\nrandom seed:        42\nhash randomization: off\n\nsympy/solvers/tests/test_diophantine.py[46] \ntest_input_format ok\ntest_univariate ok\ntest_classify_diop ok\ntest_linear ok\ntest_quadratic_simple_hyperbolic_case ok\ntest_quadratic_elliptical_case ok\ntest_quadratic_parabolic_case ok\ntest_quadratic_perfect_square ok\ntest_quadratic_non_perfect_square ok\ntest_issue_9106 ok\ntest_issue_18138 ok\ntest_quadratic_non_perfect_slow Slow w\ntest_DN ok\ntest_bf_pell ok\ntest_length ok\ntest_transformation_to_pell ok\ntest_find_DN ok\ntest_ldescent ok\ntest_diop_ternary_quadratic_normal ok\ntest_transformation_to_normal ok\ntest_diop_ternary_quadratic ok\ntest_square_factor ok\ntest_parametrize_ternary_quadratic ok\ntest_no_square_ternary_quadratic ok\ntest_descent ok\ntest_diophantine ok\ntest_general_pythagorean ok\ntest_diop_general_sum_of_squares_quick ok\ntest_diop_partition ok\ntest_prime_as_sum_of_two_squares ok\ntest_sum_of_three_squares ok\ntest_sum_of_four_squares ok\ntest_power_representation ok\ntest_assumptions ok\ntest_diopcoverage ok\ntest_holzer ok\ntest_fail_holzer f\ntest_issue_9539 ok\ntest_issue_8943 ok\ntest_diop_sum_of_even_powers ok\ntest_sum_of_squares_powers ok\ntest__can_do_sum_of_squares ok\ntest_diophantine_permute_sign ok\ntest_not_implemented f\ntest_issue_9538 ok\ntest_ternary_quadratic ok                                                   [OK]\n\n\n== tests finished: 43 passed, 1 skipped, 2 expected to fail, in 12.96 seconds ==\n",
+      "exit_code": 0
+    }
+  },
+  "seconds": 250.151,
+  "calls": [
+    {
+      "call": 1,
+      "stage": "localize",
+      "request_status": "response_received",
+      "options": {
+        "num_ctx": 16384,
+        "num_predict": 4096,
+        "temperature": 0.25,
+        "seed": 42
+      },
+      "think": false,
+      "prompt_sha256": "fc129ec3c902ae14d87d259fe8e1b4134d325151726c4078aae68c1ced1b2749",
+      "input_tokens": 2632,
+      "output_tokens": 71,
+      "seconds": 7.903,
+      "done_reason": "stop",
+      "response": "{\n  \"targets\": [\n    {\n      \"path\": \"sympy/solvers/diophantine.py\",\n      \"symbol\": \"diophantine\"\n    },\n    {\n      \"path\": \"sympy/polys/factortools.py\",\n      \"symbol\": \"dup_zz_diophantine\"\n    }\n  ]\n}"
+    },
+    {
+      "call": 2,
+      "stage": "reproduction",
+      "request_status": "response_received",
+      "options": {
+        "num_ctx": 16384,
+        "num_predict": 4096,
+        "temperature": 0.25,
+        "seed": 42
+      },
+      "think": false,
+      "prompt_sha256": "e3352873e8baea84ce22e7dd9d18fd955e40cb3481b8fe31e8f5b73929ab5f52",
+      "input_tokens": 1704,
+      "output_tokens": 218,
+      "seconds": 10.241,
+      "done_reason": "stop",
+      "response": "```python\nfrom sympy import symbols, diophantine\n\nm, n = symbols('m n')\n\n# Test with permute=True and different order of symbols\nresult1 = diophantine(n**4 + m**4 - 2**4 - 3**4, syms=(m, n), permute=True)\nresult2 = diophantine(n**4 + m**4 - 2**4 - 3**4, syms=(n, m), permute=True)\n\n# Expected results\nexpected1 = {(-3, -2), (-3, 2), (-2, -3), (-2, 3), (2, -3), (2, 3), (3, -2), (3, 2)}\nexpected2 = {(3, 2)}\n\n# Assertions to check the correctness\nassert result1 == expected1, f\"Expected {expected1}, but got {result1}\"\nassert result2 == expected2, f\"Expected {expected2}, but got {result2}\"\n```"
+    },
+    {
+      "call": 3,
+      "stage": "reproduction",
+      "request_status": "response_received",
+      "options": {
+        "num_ctx": 16384,
+        "num_predict": 4096,
+        "temperature": 0.25,
+        "seed": 42
+      },
+      "think": false,
+      "prompt_sha256": "3d728c0e1709d55a967a9b38ff9e81586a50f955663e85dbddb900edb0b26fbd",
+      "input_tokens": 1962,
+      "output_tokens": 218,
+      "seconds": 6.741,
+      "done_reason": "stop",
+      "response": "```python\nfrom sympy import symbols, diophantine\n\nm, n = symbols('m n')\n\n# Test with permute=True and different order of symbols\nresult1 = diophantine(n**4 + m**4 - 2**4 - 3**4, syms=(m, n), permute=True)\nresult2 = diophantine(n**4 + m**4 - 2**4 - 3**4, syms=(n, m), permute=True)\n\n# Expected results\nexpected1 = {(-3, -2), (-3, 2), (-2, -3), (-2, 3), (2, -3), (2, 3), (3, -2), (3, 2)}\nexpected2 = {(3, 2)}\n\n# Assertions to check the correctness\nassert result1 == expected1, f\"Expected {expected1}, but got {result1}\"\nassert result2 == expected2, f\"Expected {expected2}, but got {result2}\"\n```"
+    },
+    {
+      "call": 4,
+      "stage": "edit",
+      "request_status": "response_received",
+      "options": {
+        "num_ctx": 16384,
+        "num_predict": 4096,
+        "temperature": 0.25,
+        "seed": 42
+      },
+      "think": false,
+      "prompt_sha256": "3018b2c49007627b8b87b4779b551caf18b1412742f7048bf1dcefe20d1321a9",
+      "input_tokens": 6649,
+      "output_tokens": 1013,
+      "seconds": 61.656,
+      "done_reason": "stop",
+      "response": "{\n  \"edits\": [\n    {\n      \"block\": 0,\n      \"replacement\": \"def diop_linear(eq, param=symbols(\\\"t\\\", integer=True)):\\n    \\\"\\\"\\\"\\n    Solves linear diophantine equations.\\n\\n    A linear diophantine equation is an equation of the form `a_{1}x_{1} +\\n    a_{2}x_{2} + .. + a_{n}x_{n} = 0` where `a_{1}, a_{2}, ..a_{n}` are\\n    integer constants and `x_{1}, x_{2}, ..x_{n}` are integer variables.\\n\\n    Usage\\n    =====\\n\\n    ``diop_linear(eq)``: Returns a tuple containing solutions to the\\n    diophantine equation ``eq``. Values in the tuple is arranged in the same\\n    order as the sorted variables.\\n\\n    Details\\n    =======\\n\\n    ``eq`` is a linear diophantine equation which is assumed to be zero.\\n    ``param`` is the parameter to be used in the solution.\\n\\n    Examples\\n    ========\\n\\n    >>> from sympy.solvers.diophantine import diop_linear\\n    >>> from sympy.abc import x, y, z, t\\n    >>> diop_linear(2*x - 3*y - 5) # solves equation 2*x - 3*y - 5 == 0\\n    (3*t_0 - 5, 2*t_0 - 5)\\n\\n    Here x = -3*t_0 - 5 and y = -2*t_0 - 5\\n\\n    >>> diop_linear(2*x - 3*y - 4*z -3)\\n    (t_0, 2*t_0 + 4*t_1 + 3, -t_0 - 3*t_1 - 3)\\n\\n    See Also\\n    ========\\n\\n    diop_quadratic(), diop_ternary_quadratic(), diop_general_pythagorean(),\\n    diop_general_sum_of_squares()\\n    \\\"\\\"\\\"\\n    var, coeff, diop_type = classify_diop(eq, _dict=False)\\n\\n    if diop_type == \\\"linear\\\":\\n        return _diop_linear(var, coeff, param)\\n    \"\n    },\n    {\n      \"block\": 1,\n      \"replacement\": \"def diop_quadratic(eq, param=symbols(\\\"t\\\", integer=True)):\\n    \\\"\\\"\\\"\\n    Solves quadratic diophantine equations.\\n\\n    i.e. equations of the form `Ax^2 + Bxy + Cy^2 + Dx + Ey + F = 0`. Returns a\\n    set containing the tuples `(x, y)` which contains the solutions. If there\\n    are no solutions then `(None, None)` is returned.\\n\\n    Usage\\n    =====\\n\\n    ``diop_quadratic(eq, param)``: ``eq`` is a quadratic binary diophantine\\n    equation. ``param`` is used to indicate the parameter to be used in the\\n    solution.\\n\\n    Details\\n    =======\\n\\n    ``eq`` should be an expression which is assumed to be zero.\\n    ``param`` is a parameter to be used in the solution.\\n\\n    Examples\\n    ========\\n\\n    >>> from sympy.abc import x, y, t\\n    >>> from sympy.solvers.diophantine import diop_quadratic\\n    >>> diop_quadratic(x**2 + y**2 + 2*x + 2*y + 2, t)\\n    {(-1, -1)}\\n\\n    References\\n    ==========\\n\\n    .. [1] Methods to solve Ax^2 + Bxy + Cy^2 + Dx + Ey + F = 0, [online],\\n          Available: http://www.alpertron.com.ar/METHODS.HTM\\n    .. [2] Solving the equation ax^2+ bxy + cy^2 + dx + ey + f= 0, [online],\\n          Available: http://www.jpr2718.org/ax2p.pdf\\n\\n    See Also\\n    ========\\n\\n    diop_linear(), diop_ternary_quadratic(), diop_general_sum_of_squares(),\\n    diop_general_pythagorean()\\n    \\\"\\\"\\\"\\n    var, coeff, diop_type = classify_diop(eq, _dict=False)\\n\\n    if diop_type == \\\"binary_quadratic\\\":\\n        return _diop_quadratic(var, coeff, param)\\n    \"\n    }\n  ]\n}"
+    },
+    {
+      "call": 5,
+      "stage": "edit",
+      "request_status": "response_received",
+      "options": {
+        "num_ctx": 16384,
+        "num_predict": 4096,
+        "temperature": 0.25,
+        "seed": 42
+      },
+      "think": false,
+      "prompt_sha256": "c06e86106eef625fb9e301ed80d3f4245f0c88fff92b44d7cfa7510791b24e81",
+      "input_tokens": 7892,
+      "output_tokens": 1046,
+      "seconds": 46.725,
+      "done_reason": "stop",
+      "response": "{\n  \"edits\": [\n    {\n      \"block\": 0,\n      \"replacement\": \"def diop_linear(eq, param=symbols(\\\"t\\\", integer=True)):\\n    \\\"\\\"\\\"\\n    Solves linear diophantine equations.\\n\\n    A linear diophantine equation is an equation of the form `a_{1}x_{1} +\\n    a_{2}x_{2} + .. + a_{n}x_{n} = 0` where `a_{1}, a_{2}, ..a_{n}` are\\n    integer constants and `x_{1}, x_{2}, ..x_{n}` are integer variables.\\n\\n    Usage\\n    =====\\n\\n    ``diop_linear(eq)``: Returns a tuple containing solutions to the\\n    diophantine equation ``eq``. Values in the tuple is arranged in the same\\n    order as the sorted variables.\\n\\n    Details\\n    =======\\n\\n    ``eq`` is a linear diophantine equation which is assumed to be zero.\\n    ``param`` is the parameter to be used in the solution.\\n\\n    Examples\\n    ========\\n\\n    >>> from sympy.solvers.diophantine import diop_linear\\n    >>> from sympy.abc import x, y, z, t\\n    >>> diop_linear(2*x - 3*y - 5) # solves equation 2*x - 3*y - 5 == 0\\n    (3*t_0 - 5, 2*t_0 - 5)\\n\\n    Here x = -3*t_0 - 5 and y = -2*t_0 - 5\\n\\n    >>> diop_linear(2*x - 3*y - 4*z -3)\\n    (t_0, 2*t_0 + 4*t_1 + 3, -t_0 - 3*t_1 - 3)\\n\\n    See Also\\n    ========\\n\\n    diop_quadratic(), diop_ternary_quadratic(), diop_general_pythagorean(),\\n    diop_general_sum_of_squares()\\n    \\\"\\\"\\\"\\n    var, coeff, diop_type = classify_diop(eq, _dict=False)\\n\\n    if diop_type == \\\"linear\\\":\\n        return _diop_linear(var, coeff, param)\\n\\n    # Add missing return statement for non-linear cases\\n    return set()\\n\"\n    },\n    {\n      \"block\": 1,\n      \"replacement\": \"def diop_quadratic(eq, param=symbols(\\\"t\\\", integer=True)):\\n    \\\"\\\"\\\"\\n    Solves quadratic diophantine equations.\\n\\n    i.e. equations of the form `Ax^2 + Bxy + Cy^2 + Dx + Ey + F = 0`. Returns a\\n    set containing the tuples `(x, y)` which contains the solutions. If there\\n    are no solutions then `(None, None)` is returned.\\n\\n    Usage\\n    =====\\n\\n    ``diop_quadratic(eq, param)``: ``eq`` is a quadratic binary diophantine\\n    equation. ``param`` is used to indicate the parameter to be used in the\\n    solution.\\n\\n    Details\\n    =======\\n\\n    ``eq`` should be an expression which is assumed to be zero.\\n    ``param`` is a parameter to be used in the solution.\\n\\n    Examples\\n    ========\\n\\n    >>> from sympy.abc import x, y, t\\n    >>> from sympy.solvers.diophantine import diop_quadratic\\n    >>> diop_quadratic(x**2 + y**2 + 2*x + 2*y + 2, t)\\n    {(-1, -1)}\\n\\n    References\\n    ==========\\n\\n    .. [1] Methods to solve Ax^2 + Bxy + Cy^2 + Dx + Ey + F = 0, [online],\\n          Available: http://www.alpertron.com.ar/METHODS.HTM\\n    .. [2] Solving the equation ax^2+ bxy + cy^2 + dx + ey + f= 0, [online],\\n          Available: http://www.jpr2718.org/ax2p.pdf\\n\\n    See Also\\n    ========\\n\\n    diop_linear(), diop_ternary_quadratic(), diop_general_sum_of_squares(),\\n    diop_general_pythagorean()\\n    \\\"\\\"\\\"\\n    var, coeff, diop_type = classify_diop(eq, _dict=False)\\n\\n    if diop_type == \\\"binary_quadratic\\\":\\n        return _diop_quadratic(var, coeff, param)\\n\\n    # Add missing return statement for non-binary quadratic cases\\n    return set()\\n\"\n    }\n  ]\n}"
+    },
+    {
+      "call": 6,
+      "stage": "edit",
+      "request_status": "response_received",
+      "options": {
+        "num_ctx": 16384,
+        "num_predict": 4096,
+        "temperature": 0.25,
+        "seed": 42
+      },
+      "think": false,
+      "prompt_sha256": "c558288d89a8bb5a5410539949eb022165354ec2726cbd63cc685867db03b1e2",
+      "input_tokens": 7928,
+      "output_tokens": 1029,
+      "seconds": 42.627,
+      "done_reason": "stop",
+      "response": "{\n  \"edits\": [\n    {\n      \"block\": 0,\n      \"replacement\": \"def diop_linear(eq, param=symbols(\\\"t\\\", integer=True)):\\n    \\\"\\\"\\\"\\n    Solves linear diophantine equations.\\n\\n    A linear diophantine equation is an equation of the form `a_{1}x_{1} +\\n    a_{2}x_{2} + .. + a_{n}x_{n} = 0` where `a_{1}, a_{2}, ..a_{n}` are\\n    integer constants and `x_{1}, x_{2}, ..x_{n}` are integer variables.\\n\\n    Usage\\n    =====\\n\\n    ``diop_linear(eq)``: Returns a tuple containing solutions to the\\n    diophantine equation ``eq``. Values in the tuple is arranged in the same\\n    order as the sorted variables.\\n\\n    Details\\n    =======\\n\\n    ``eq`` is a linear diophantine equation which is assumed to be zero.\\n    ``param`` is the parameter to be used in the solution.\\n\\n    Examples\\n    ========\\n\\n    >>> from sympy.solvers.diophantine import diop_linear\\n    >>> from sympy.abc import x, y, z, t\\n    >>> diop_linear(2*x - 3*y - 5) # solves equation 2*x - 3*y - 5 == 0\\n    (3*t_0 - 5, 2*t_0 - 5)\\n\\n    Here x = -3*t_0 - 5 and y = -2*t_0 - 5\\n\\n    >>> diop_linear(2*x - 3*y - 4*z -3)\\n    (t_0, 2*t_0 + 4*t_1 + 3, -t_0 - 3*t_1 - 3)\\n\\n    See Also\\n    ========\\n\\n    diop_quadratic(), diop_ternary_quadratic(), diop_general_pythagorean(),\\n    diop_general_sum_of_squares()\\n    \\\"\\\"\\\"\\n    var, coeff, diop_type = classify_diop(eq, _dict=False)\\n\\n    if diop_type == \\\"linear\\\":\\n        return _diop_linear(var, coeff, param)\\n    else:\\n        return set()\\n\"\n    },\n    {\n      \"block\": 1,\n      \"replacement\": \"def diop_quadratic(eq, param=symbols(\\\"t\\\", integer=True)):\\n    \\\"\\\"\\\"\\n    Solves quadratic diophantine equations.\\n\\n    i.e. equations of the form `Ax^2 + Bxy + Cy^2 + Dx + Ey + F = 0`. Returns a\\n    set containing the tuples `(x, y)` which contains the solutions. If there\\n    are no solutions then `(None, None)` is returned.\\n\\n    Usage\\n    =====\\n\\n    ``diop_quadratic(eq, param)``: ``eq`` is a quadratic binary diophantine\\n    equation. ``param`` is used to indicate the parameter to be used in the\\n    solution.\\n\\n    Details\\n    =======\\n\\n    ``eq`` should be an expression which is assumed to be zero.\\n    ``param`` is a parameter to be used in the solution.\\n\\n    Examples\\n    ========\\n\\n    >>> from sympy.abc import x, y, t\\n    >>> from sympy.solvers.diophantine import diop_quadratic\\n    >>> diop_quadratic(x**2 + y**2 + 2*x + 2*y + 2, t)\\n    {(-1, -1)}\\n\\n    References\\n    ==========\\n\\n    .. [1] Methods to solve Ax^2 + Bxy + Cy^2 + Dx + Ey + F = 0, [online],\\n          Available: http://www.alpertron.com.ar/METHODS.HTM\\n    .. [2] Solving the equation ax^2+ bxy + cy^2 + dx + ey + f= 0, [online],\\n          Available: http://www.jpr2718.org/ax2p.pdf\\n\\n    See Also\\n    ========\\n\\n    diop_linear(), diop_ternary_quadratic(), diop_general_sum_of_squares(),\\n    diop_general_pythagorean()\\n    \\\"\\\"\\\"\\n    var, coeff, diop_type = classify_diop(eq, _dict=False)\\n\\n    if diop_type == \\\"binary_quadratic\\\":\\n        return _diop_quadratic(var, coeff, param)\\n    else:\\n        return set()\\n\"\n    }\n  ]\n}"
+    }
+  ]
+}
